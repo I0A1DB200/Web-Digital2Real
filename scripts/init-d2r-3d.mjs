@@ -9,7 +9,7 @@ const destination = resolve(target);
 await mkdir(destination);
 for (const key of ["requirements", "scene", "simulation", "hardware", "electrical", "pneumatic", "mechanical",
   "plc/OB", "plc/FB", "plc/FC", "plc/DB", "plc/UDT", "plc/tags", "hmi", "networks",
-  "diagnostics", "documentation", "commissioning", "locales", "tests"]) {
+  "diagnostics", "references", "documentation", "commissioning", "locales", "tests"]) {
   await mkdir(join(destination, key), { recursive: true });
 }
 const template = join(root, "docs/templates/d2r-3d");
@@ -22,4 +22,10 @@ export const scaffold = manifest => createMachineAdapter(manifest, {
   signals: [],
   read: () => ({ time: null, sequence: null, values: {} }),
 });
+`, { flag: "wx" });
+const project = join(destination, "references/project.mjs");
+const graphRelative = relative(dirname(project), join(root, "Frontend/simulators/framework/engineering.js"));
+await writeFile(project, `import { engineeringGraph } from ${JSON.stringify(graphRelative.startsWith(".") ? graphRelative : "./" + graphRelative)};
+export const project = { nodes: [], edges: [] };
+export const validateProject = adapter => engineeringGraph(project, adapter.signalIds, adapter.entityIds);
 `, { flag: "wx" });

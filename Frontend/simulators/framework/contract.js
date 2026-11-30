@@ -41,13 +41,15 @@ export function createMachineAdapter(manifest, machine) {
   return {
     manifest,
     references,
+    signalIds: [...definitions.keys()],
+    entityIds: [...(machine.entities ?? [])],
     commands: machine.commands ?? {},
     read() {
       const { values, ...state } = machine.read();
       return {
         ...state,
         signals: [...definitions.values()].map(signal => {
-          const value = values[signal.id] ?? null;
+          const value = signal.origin === "unknown" ? null : values[signal.id] ?? null;
           const known = value !== null && (typeof value !== "number" || Number.isFinite(value));
           return { ...signal, value: known ? value : null, quality: known ? "available" : "unknown" };
         }),

@@ -5,15 +5,61 @@ import { threeVersion } from "../Frontend/simulators/framework/three.js";
 import inspection from "../Frontend/simulators/d2r-inspection-cell/manifest.js";
 import cobot from "../Frontend/simulators/cobot/manifest.js";
 
+import { engineeringGraph } from "../Frontend/simulators/framework/engineering.js";
+import { project as inspectionProject } from "../Frontend/simulators/d2r-inspection-cell/project.js";
+import { project as cobotProject } from "../Frontend/simulators/cobot/project.js";
+import inspectionSources from "../Frontend/simulators/d2r-inspection-cell/sources.js";
+import cobotSources from "../Frontend/simulators/cobot/sources.js";
+import { getNotebook } from "../Frontend/generated/notebooks/notebook.js";
+
 const root = new URL("../Frontend/simulators/", import.meta.url);
 const errors = [];
 const vendor = new URL(`d2r-inspection-cell/vendor/three-${threeVersion}/`, root);
 const digest = createHash("sha256").update(await readFile(new URL("three.module.min.js", vendor))).digest("hex");
 if (digest !== "6c2bfdf07626404916f34aef8cf57992926d849526bc6eb4556da96a3ba4e78c") errors.push("Three.js checksum mismatch");
 await access(new URL("LICENSE.md", vendor));
-for (const [path, manifest] of [["d2r-inspection-cell", inspection], ["cobot", cobot]]) {
+const catalog = JSON.parse(await readFile(new URL("../generated/experience-engine/catalog.json", root), "utf8"));
+const projects = [["d2r-inspection-cell", inspection, inspectionProject, inspectionSources, 1], ["cobot", cobot, cobotProject, cobotSources, 24]];
+for (const [path, manifest, project, sources, sourceCount] of projects) {
   errors.push(...validateManifest(manifest).map(error => `${path}: ${error}`));
   const html = await readFile(new URL(`${path}/index.html`, root), "utf8");
+  const signalPattern = manifest.model === "trace-replay" ? /\btag:'([^']+)'/g :
+    /\['[^']*','((?:DI_|DO_|DB_|Vision|Inspection|Safety)[^']*)'(?:,|\])/g;
+  const scenePattern = manifest.model === "trace-replay" ? /registerVisualTarget\('([^']+)'/g : /sensorBeacon\('([^']+)'/g;
+  const ids = pattern => [...html.matchAll(pattern)].map(match => match[1]);
+  try {
+    engineeringGraph(project, ids(signalPattern), ids(scenePattern).map(id => "3d:" + id));
+  } catch (error) {
+    errors.push(`${path}: ${error.message}`);
+  }
+  if (Object.keys(sources).length !== sourceCount || Object.values(sources).some(source => !source.trim())) {
+    errors.push(`${path}: canonical PLC source inventory mismatch`);
+  }
+  const chapters = new Set([...project.nodes.map(node => node.id), ...ids(/data-document-link data-title-es="(\d\d)/g).map(id => "doc:" + id)]);
+  for (let chapter = 0; chapter < 10; chapter++) {
+    if (!chapters.has(`doc:${String(chapter).padStart(2, "0")}`)) errors.push(`${path}: missing dossier chapter ${chapter}`);
+  }
+  for (const { links = [] } of project.nodes) {
+    for (const { href, title } of links) {
+      if (!title?.es || !title?.en) errors.push(`${path}: missing bilingual link title`);
+      const note = href.match(/#engineering-notes\/note\/(.+)$/);
+      const experience = href.match(/#experience-lab\/env\/([^/]+)\/preview\/(.+)$/);
+      if (note && ["es", "en"].some(lang => !getNotebook(lang).some(article => article.slug === note[1]))) {
+        errors.push(`${path}: unknown Notebook destination ${href}`);
+      }
+      if (experience) {
+        const item = catalog.experiences.find(entry => entry.id === experience[2]);
+        const env = catalog.environments.find(entry => entry.id === experience[1]);
+        if (!item || !env?.hotspots.some(hotspot => hotspot.experienceEditorialId === item.editorialId)) {
+          errors.push(`${path}: unknown Experience destination ${href}`);
+        }
+      }
+      if (!href.includes("#") && !href.startsWith("https://")) {
+        try { await access(new URL(href, new URL(`${path}/`, root))); }
+        catch { errors.push(`${path}: missing project file ${href}`); }
+      }
+    }
+  }
   for (const relative of html.matchAll(/(?:from |href=)["']((?:\.\.?\/|docs\/)[^"'?#]+)(?:[?#][^"']*)?["']/g)) {
     try {
       await access(new URL(relative[1], new URL(`${path}/`, root)));

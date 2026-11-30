@@ -66,3 +66,33 @@ test("ZIP contains every canonical SCL file and rejects traversal paths", async 
   }
   assert.deepEqual(entries, sources);
 });
+
+test("engineering graph traverses all references in both directions and rejects inconsistent kinds", async () => {
+  const { engineeringGraph, projectEntry } = await import("../../Frontend/simulators/framework/engineering.js");
+  const project = {
+    nodes: [projectEntry("hw:light", "hardware", "hardware", "Sensor", "Sensor")],
+    edges: [["hw:light", "observes", "DI_Light"], ["hw:light", "represents", "3d:light"]],
+  };
+  const graph = engineeringGraph(project, ["DI_Light"], ["3d:light"]);
+  assert.deepEqual(graph.related("DI_Light"), ["hw:light"]);
+  assert.deepEqual(graph.related("hw:light"), ["DI_Light", "3d:light"]);
+  assert.throws(() => engineeringGraph(project, ["DI_Light"], []), /Invalid represents/);
+  assert.throws(() => engineeringGraph({ ...project, edges: [["hw:light", "observes", "3d:light"]] },
+    ["DI_Light"], ["3d:light"]), /Invalid observes/);
+});
+
+test("a signal with unknown provenance cannot be promoted to a known value", () => {
+  const adapter = createMachineAdapter(cobot, {
+    signals: [{ id: "DI_Unknown", type: "BOOL", origin: "unknown" }],
+    read: () => ({ values: { DI_Unknown: false } }),
+  });
+  assert.equal(adapter.read().signals[0].value, null);
+  assert.equal(adapter.read().signals[0].quality, "unknown");
+});
+
+test("Notebook source links round-trip through the product route", async () => {
+  const { parseRoute, formatRoute } = await import("../../Frontend/navigation/labRoutes.js");
+  const route = { view: "engineering-notes", note: "udt-driven-plc-design" };
+  assert.deepEqual(parseRoute(formatRoute(route)), route);
+  assert.deepEqual(parseRoute("#engineering-notes/note/a/b"), { view: "engineering-notes" });
+});

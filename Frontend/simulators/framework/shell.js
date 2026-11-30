@@ -1,3 +1,4 @@
+import { engineeringGraph } from "./engineering.js";
 import { levels, spaces } from "./contract.js";
 import { localeStorage, readLocale } from "../../data/locale.js";
 
@@ -43,8 +44,10 @@ function button(text, action) {
   return node;
 }
 
-export function mountEngineeringShell(adapter, { content, trace, viewportControls = [] }) {
-  const { manifest, references } = adapter;
+export function mountEngineeringShell(adapter, { content, trace, viewportControls = [], project }) {
+  const { manifest } = adapter;
+  const graph = project && engineeringGraph(project, adapter.signalIds, adapter.entityIds);
+  const references = id => [...new Set([...adapter.references(id), ...(graph?.related(id) ?? [])])];
   const requested = new URLSearchParams(location.search).get("lang");
   let language = ["en", "es"].includes(requested) ? requested : readLocale(localeStorage(), "es");
   let active = "simulation";
@@ -132,17 +135,8 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       const value = element("td");
       const origin = element("td", t(signal.origin));
       const related = element("td");
-      for (const id of references(signal.id)) {
-        const finder = document.createElement("button");
-        finder.type = "button";
-        finder.textContent = id;
-        finder.addEventListener("click", () => {
-          active = "hardware";
-          render();
-          body.querySelector(`[data-engineering-entity="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest" });
-        });
-        related.append(finder);
-      }
+      appendReferences(related, signal.id);
+      row.dataset.engineeringEntity = signal.id;
       if (!related.hasChildNodes()) related.textContent = "—";
       row.append(name, value, origin, related);
       table.tBodies[0].append(row);
@@ -152,7 +146,12 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       select.append(option);
     }
     const timeline = element("ol");
-    body.append(sequence, event, table, element("h3", t("trace")), select, timeline);
+    const devices = element("p");
+    const deviceLabel = language === "en" ? "Device diagnostics" : "Diagnóstico de dispositivos";
+    const unknownLabel = language === "en" ? "signals without a reading" : "señales sin lectura";
+    const alarmHeading = language === "en" ? "Alarm manager · model events" : "Gestor de alarmas · eventos del modelo";
+    const sequenceHeading = language === "en" ? "Sequence monitor" : "Monitor de secuencia";
+    body.append(element("h3", sequenceHeading), sequence, element("h3", alarmHeading), event, element("h3", deviceLabel), devices, table, element("h3", t("trace")), select, timeline);
     let lastTrace;
     const refresh = () => {
       const snapshot = adapter.read();
@@ -160,6 +159,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       const translatedEvent = localized(snapshot.event, language);
       const originalEvent = snapshot.event?.es;
       event.textContent = `${t("event")} · ${translatedEvent || (originalEvent ? originalEvent + " [ES]" : t("unavailable"))}`;
+      devices.textContent = `${snapshot.signals.filter(signal => signal.quality === "unknown").length} / ${snapshot.signals.length} ${unknownLabel}`;
       for (const signal of snapshot.signals) readings.get(signal.id).textContent = valueText(signal);
       const samples = trace.recent().slice(-10);
       const key = [select.value, ...samples.map(sample => JSON.stringify([sample.time, sample.signals.find(signal => signal.id === select.value)?.value]))].join("|");
@@ -174,6 +174,23 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     select.addEventListener("change", refresh);
     live = refresh;
     refresh();
+  }
+
+  function appendReferences(host, id) {
+    for (const target of references(id)) {
+      const entity = graph?.byId.get(target);
+      const label = localized(entity?.title, language) ?? target;
+      host.append(button(label, () => {
+        active = entity?.space ?? (adapter.signalIds.includes(target) ? "diagnostics" : "hardware");
+        render();
+        const destination = body.querySelector(`[data-engineering-entity="${CSS.escape(target)}"]`);
+        if (destination) {
+          destination.tabIndex = -1;
+          destination.focus({ preventScroll: true });
+          destination.scrollIntoView({ block: "nearest" });
+        }
+      }));
+    }
   }
 
   function appendEntry(host, item) {
@@ -195,7 +212,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     }));
     if (item.render) item.render(entry, language);
     for (const child of item.items ?? []) appendEntry(entry, child);
-    if (item.id && references(item.id).length) entry.append(element("p", references(item.id).join(", ")));
+    if (item.id) appendReferences(entry, item.id);
     host.append(entry);
   }
 

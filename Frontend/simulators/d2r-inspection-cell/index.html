@@ -85,6 +85,9 @@ import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer
 import { mountEngineeringShell } from '../framework/shell.js';
 import { loadThree, showViewerError } from '../framework/three.js';
 import manifest from './manifest.js';
+import { project } from './project.js';
+import referenceSources from './sources.js';
+import { deviceEngineering, projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
 import { mountCodeViewer } from '../framework/code-viewer.js';
 import { hardwareEntries } from '../framework/hardware.js';
 import { notebookLink, experienceLabLink } from '../framework/learning.js';
@@ -552,7 +555,8 @@ const adapter = createMachineAdapter(manifest, {
   }),
 });
 const trace = createTrace();
-const documentEntries = [...document.querySelectorAll('[data-document-link]')].map(link => ({
+const documentEntries = [...document.querySelectorAll('[data-document-link]')].map((link, index) => ({
+  id: 'doc:' + String(index).padStart(2, '0'),
   title: { es: link.dataset.titleEs, en: link.dataset.titleEn },
   action: {
     title: { es: 'Abrir documento', en: 'Open document' },
@@ -578,20 +582,22 @@ const referenceCode = {
     else host.append(language === 'en' ? 'Source unavailable' : 'Fuente no disponible');
   },
 };
-mountEngineeringShell(adapter, { trace, viewportControls: [
+const contentBySpace = projectContent(project);
+mountEngineeringShell(adapter, { trace, project, viewportControls: [
   { title: { es: 'Vista general', en: 'Home view' }, run: () => document.querySelector('[data-focus="all"]').click() },
   { title: { es: 'Vista técnica', en: 'Technical view' }, pressed: () => technicalView, run: () => applyVisualStyle(!technicalView) },
 ], content: {
+  diagnostics: contentBySpace.diagnostics,
   simulation: [
     { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
     { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
   ],
-  hardware: hardwareEntries(sensors, [documentEntries[2], documentEntries[3], documentEntries[4]]),
-  software: [documentEntries[5], documentEntries[6], referenceCode],
-  project: [...documentEntries,
-    { title: { es: '08 · Mantenimiento y diagnóstico', en: '08 · Maintenance & troubleshooting' }, status: 'pending' },
-    { title: { es: '09 · Entrega', en: '09 · Project handover' }, status: 'pending' },
-  ],
+  hardware: hardwareEntries([...sensors, ...contentBySpace.hardware], [...deviceEngineering(adapter), documentEntries[2], documentEntries[3], documentEntries[4]]),
+  software: [documentEntries[5], documentEntries[6], ...contentBySpace.software.filter(entry => entry.kind === 'notebook'), {
+    ...referenceCode,
+  }, { ...plcExplorer(referenceSources, plcGroups, { adapter, initial: 'functions' }), id: 'plc:sequence' }],
+  project: [...documentEntries, ...contentBySpace.project.filter(entry =>
+    !documentEntries.some(document => document.id === entry.id))],
 }});
 reset();
 const time = new THREE.Clock();

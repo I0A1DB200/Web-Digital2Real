@@ -12,6 +12,7 @@ The repository's example fixture remains outside the browser publication root.
 | scene, simulation | Selectable objects, camera poses and read-only adapter |
 | hardware, electrical, pneumatic, mechanical, networks | Verified components and drawings with stated maturity |
 | plc, hmi | Canonical sources, conceptual names and evidence scope |
+| references | Typed graph linking hardware, runtime signals, sources and evidence |
 | diagnostics | Signal provenance, sequence and observed events |
 | documentation, commissioning | Dossier 00–09 and test procedures |
 | locales, tests | ES/EN content and deterministic regressions |
@@ -22,3 +23,7 @@ Experience Lab for knowledge and assessment. Run the validator and standard
 QA before proposing catalog registration. See the repository's
 `docs/00-blueprint/D2R-3D-BLUEPRINT.md` and
 `docs/02-standards/D2R-3D-QA-CHECKLIST.md`.
+
+Validate the generated project graph with `validateProject(adapter)`. The
+shared shell accepts the exported `project` alongside content and trace.
+Keep runtime signal IDs and object IDs owned by the adapter.

@@ -956,3 +956,9 @@ EE-0031 sustituye dos imágenes técnicamente equívocas por registros determini
 - Preserved Inspection Cell state-machine operation and Cobot trace replay.
 - Pinned both views to Three.js 0.164.1 and made the Cobot SCL ZIP derive from the source browser's canonical inputs.
 - Added Blueprint governance, a simulator scaffold and an automated Pages validation gate.
+
+## 2026-11-30 — D2R 3D Phase II
+
+- Added typed cross-references and keyboard navigation between the 3D engineering spaces, including signal provenance and hardware associations.
+- Added the shared PLC explorer, canonical source downloads, logical device inventory and contextual links to Notebook and Experience Engine.
+- Extended both project dossiers and the template. Updated the Pages validation gate to check generated learning destinations, graph integrity and source inventories.

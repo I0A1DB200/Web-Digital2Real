@@ -69,9 +69,10 @@ import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer
 import { mountEngineeringShell } from '../framework/shell.js';
 import { loadThree, showViewerError } from '../framework/three.js';
 import manifest from './manifest.js';
+import { project } from './project.js';
+import { deviceEngineering, projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
 import { hardwareEntries } from '../framework/hardware.js';
 import { notebookLink, experienceLabLink } from '../framework/learning.js';
-import dossier from './dossier.js';
 import SOURCES from './sources.js';
 import { download, mountCodeViewer, sourceArchive } from '../framework/code-viewer.js';
 
@@ -562,7 +563,8 @@ const hardware = [
   { category: 'control', title: { es: 'Controlador (S7-1515)', en: 'Controller (S7-1515)' }, status: 'partial' },
   { category: 'networks', title: { es: 'Configuración y redes', en: 'Device configuration and networks' }, status: 'pending' },
 ];
-mountEngineeringShell(adapter, { trace, viewportControls: [
+const contentBySpace = projectContent(project);
+mountEngineeringShell(adapter, { trace, project, viewportControls: [
   { title: { es: 'Vista general', en: 'Home view' }, run: () => $('home-camera').click() },
   { title: { es: 'Vista técnica', en: 'Technical view' }, pressed: () => technicalView, run: () => {
     if (!threeReady) return;
@@ -571,17 +573,20 @@ mountEngineeringShell(adapter, { trace, viewportControls: [
     scene.fog = technicalView ? null : industrialFog;
   }},
 ], content: {
+  diagnostics: contentBySpace.diagnostics,
   simulation: [
     { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
     { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
   ],
-  hardware: hardwareEntries(hardware, [open('Referencias robóticas', 'Robot references', 'robot')]),
+  hardware: hardwareEntries([...hardware, ...contentBySpace.hardware], [...deviceEngineering(adapter), open('Referencias robóticas', 'Robot references', 'robot')]),
   software: [
+    ...contentBySpace.software.filter(entry => entry.kind !== 'software'),
+    { ...plcExplorer(SOURCES, plcGroups, { adapter, initialFile: 'blocks/FB_CellControl.scl' }), id: 'plc:cell-control' },
     open('Bloques FB', 'FB program blocks', 'blocks'),
     open('Funciones FC', 'FC functions', 'functions'),
     open('Tipos UDT', 'UDT data types', 'types'),
   ],
-  project: [...dossier, open('Arquitectura de la célula', 'Cell architecture', 'about')],
+  project: [...contentBySpace.project, open('Arquitectura de la célula', 'Cell architecture', 'about')],
 }});
 function captureScan() { trace.record(adapter.read()); }
 init();

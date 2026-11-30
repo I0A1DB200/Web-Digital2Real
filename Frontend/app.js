@@ -140,6 +140,7 @@ async function renderRoute() {
     await new Promise(resolve => window.requestAnimationFrame(resolve));
     if (revision !== routeRevision) return;
   }
+  if (route.note && !notebook.some(article => article.slug === route.note)) route = { view: route.view };
   activeRoute = route;
   routeHasRendered = true;
   const hash = formatRoute(route);
@@ -166,6 +167,7 @@ async function renderRoute() {
   focus?.focus({ preventScroll: true });
   routing = false;
   saveNavigationPosition();
+  if (route.note) openArticle(notebook.find(article => article.slug === route.note));
 }
 
 function renderView(view) {
@@ -295,7 +297,10 @@ export async function openExperience(experienceId) {
 function openArticle(article, opener) {
   closeArticle();
 
-  const viewer = createArticleViewer(article, closeArticle, opener, { languageControl: languageControl.element });
+  const viewer = createArticleViewer(article, () => {
+    closeArticle();
+    if (activeRoute.note) navigateRoute({ view: "engineering-notes" });
+  }, opener, { languageControl: languageControl.element });
   activeArticleViewer = viewer;
   document.body.appendChild(viewer.element);
   viewer.activate();

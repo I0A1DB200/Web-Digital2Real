@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 235" role="img" aria-labelledby="title">
+  <title id="title">Cobot palletizing: conceptual process layout / Paletizado con cobot: disposición conceptual</title>
+  <rect width="640" height="235" fill="#151e28"/>
+  <g fill="#233849" stroke="#8da5b6" stroke-width="2">
+    <rect x="24" y="77" width="150" height="75" rx="8"/>
+    <rect x="245" y="77" width="150" height="75" rx="8"/>
+    <rect x="466" y="77" width="150" height="75" rx="8"/>
+  </g>
+  <g fill="#edf5fa" font-family="sans-serif" font-size="16" text-anchor="middle">
+    <text x="99" y="109">Infeed / Entrada</text>
+    <text x="99" y="132">PICK</text>
+    <text x="320" y="109">UR10e</text>
+    <text x="320" y="132">Vacuum / Vacío</text>
+    <text x="541" y="109">Pallet / Palé</text>
+    <text x="541" y="132">PLACE</text>
+    <text x="320" y="198">Conceptual · No scale / Sin escala</text>
+  </g>
+  <path d="M178 114h60m-12-7 12 7-12 7m174-7h60m-12-7 12 7-12 7" fill="none" stroke="#f0aa61" stroke-width="3"/>
+</svg>

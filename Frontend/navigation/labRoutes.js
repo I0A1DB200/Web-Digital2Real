@@ -7,6 +7,9 @@ export function parseRoute(hash = '') {
   try { parts = hash.replace(/^#/, '').split('/').map(decodeURIComponent); }
   catch { return { view: 'engineering-notes' }; }
   const [view, env, environmentId, mode, id] = parts;
+  if (view === 'engineering-notes' && env === 'note' && /^[\w-]+$/.test(environmentId ?? '') && parts.length === 3) {
+    return { view, note: environmentId };
+  }
   if (['engineering-notes', 'about'].includes(view) && parts.length === 1) return { view };
   if (view !== 'experience-lab') return { view: 'engineering-notes' };
   if (parts.length === 1) return { ...lab };
@@ -21,6 +24,7 @@ export function parseRoute(hash = '') {
 }
 
 export function formatRoute(route) {
+  if (route.view === 'engineering-notes' && route.note) return `#engineering-notes/note/${segment(route.note)}`;
   if (route.view !== 'experience-lab') return `#${route.view === 'about' ? 'about' : 'engineering-notes'}`;
   let hash = '#experience-lab';
   if (!route.environmentId) return hash;

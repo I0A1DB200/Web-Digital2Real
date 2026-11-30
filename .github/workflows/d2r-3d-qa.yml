@@ -1,0 +1,34 @@
+name: D2R 3D contract QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/d2r-3d-qa.yml'
+      - 'Frontend/**'
+      - 'content/**'
+      - 'experience-engine/**'
+      - 'docs/templates/d2r-3d/**'
+      - 'scripts/**'
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Generate learning catalogs
+        run: |
+          node scripts/package-notebook.mjs
+          node scripts/package-experience-engine.mjs --mode=preview
+      - name: Validate engineering contracts
+        run: |
+          node scripts/validate-d2r-3d.mjs
+          node --test scripts/tests/d2r3d.test.mjs

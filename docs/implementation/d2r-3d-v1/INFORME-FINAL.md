@@ -227,3 +227,12 @@ verificaciones aplicables de seguridad y aceptación del Blueprint.
 | Validado | Regresión nominal y herramientas de alcance documentado | Regresión de traza y herramientas de alcance documentado |
 | Integrado | Pendiente | Pendiente |
 | Desplegado | Pendiente | Pendiente |
+
+### Entrega Git de la Fase II
+
+Se subió la rama `feat/d2r-3d-blueprint-v1` a `origin` y se abrió el
+[PR borrador #22](https://github.com/I0A1DB200/Web-Digital2Real/pull/22)
+contra `main`. Las comprobaciones locales y la regresión de navegador se
+completaron. El workflow `D2R 3D contract QA` vuelve a verificar los catálogos
+y contratos en el PR con permiso de lectura. Su ejecución remota se consulta
+en la pestaña Checks del PR. Integración y despliegue siguen pendientes.

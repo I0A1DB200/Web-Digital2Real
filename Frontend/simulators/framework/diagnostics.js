@@ -9,7 +9,7 @@ const captions = {
   reference: b("Referencias", "References"), trace: b("Traza de señales", "Signal trace"),
   sequence: b("Monitor de secuencia", "Sequence monitor"), events: b("Registro de eventos", "Event log"),
   alarm: b("Gestor de alarmas", "Alarm manager"), device: b("Diagnóstico de dispositivos", "Device diagnostics"),
-  unknown: b("Sin datos", "Unavailable"), observed: b("Observable", "Observable"), simulated: b("Simulada", "Simulated"),
+  unknown: b("Sin datos", "Unavailable"), unknownOrigin: b("Desconocida", "Unknown"), observed: b("Observable", "Observable"), simulated: b("Simulada", "Simulated"),
   derived: b("Derivada", "Derived"), recorded: b("Registrada", "Recorded"), design: b("Diseño", "Design"),
   all: b("Todos", "All"), filter: b("Filtrar variables", "Filter variables"),
   selected: b("Variables seleccionadas", "Selected variables"), compare: b("Comparar con", "Compare with"),
@@ -93,13 +93,19 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   host.append(el("h3", t("sequence")), sequence, sequenceDetail, el("h3", t("alarm")), currentEvent);
   const alarm = el("details");
   alarm.append(el("summary", bText("Contrato de alarma", "Alarm contract")),
-    el("p", bText("Fuente de diseño SW-R01. Sin reconocimiento, eliminación de causa o rearme observados en el modelo nominal.",
-      "SW-R01 design source. The nominal model does not report acknowledgment, cause removal or reset.")));
+    el("p", bText("Fuente de diseño SW-R01. El reconocimiento registra que la alarma se ha visto. El rearme depende de la eliminación de la causa.",
+      "SW-R01 design source. Acknowledgment records that the alarm was seen. Reset depends on clearing its cause.")));
   for (const definition of diagnostic.alarms ?? []) {
     const item = el("article");
     item.append(el("h4", definition.id), el("p", text(definition.description, language)),
       el("p", bText("Severidad: inhibición de proceso · Calidad: sin estado observable · Procedencia: diseño",
         "Severity: process inhibit · Quality: no observable state · Provenance: design")));
+    const facts = el("dl");
+    for (const field of [bText("Activa", "Active"), bText("Reconocida", "Acknowledged"),
+      bText("Causa eliminada", "Cause cleared"), bText("Rearme", "Reset")]) {
+      facts.append(el("dt", field), el("dd", t("unknown")));
+    }
+    item.append(facts);
     appendReferences(item, definition.ref);
     alarm.append(item);
   }
@@ -139,7 +145,7 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
     row.insertCell().textContent = assignment ?? "—";
     const cell = row.insertCell();
     const quality = row.insertCell();
-    row.insertCell().textContent = t(signal.origin);
+    row.insertCell().textContent = t(signal.origin === "unknown" ? "unknownOrigin" : signal.origin);
     row.insertCell().textContent = signal.unit || "—";
     appendReferences(row.insertCell(), signal.id);
     readings.set(signal.id, { row, cell, quality });
@@ -181,7 +187,9 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   const follow = el("button", bText("Seguir muestra actual", "Follow current sample"));
   follow.type = "button";
   follow.addEventListener("click", () => { follows = true; refresh(); });
-  host.append(el("h3", t("trace")), timeBasis, primary, comparison, marker, follow, sample, canvas);
+  host.append(el("h3", t("trace")), timeBasis, primary, comparison, marker, follow, sample, canvas,
+    el("p", bText("Naranja: señal principal. Azul: comparación. Cada curva tiene escala propia y el marcador muestra unidades nativas.",
+      "Orange: primary signal. Blue: comparison. Each curve has its own scale and the marker shows native units.")));
   let follows = true, previousState, plotKey;
   function refresh() {
     const snapshot = adapter.read();
@@ -211,7 +219,10 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
     const selectedSample = samples[index];
     const keys = [primary.value, comparison.value].filter(Boolean);
     sample.textContent = selectedSample ? [`${selectedSample.time?.value ?? "—"} ${unit}`,
-      ...keys.map(id => `${id}: ${value(selectedSample.signals.find(item => item.id === id))}`)].join(" · ") : t("unknown");
+      ...keys.map(id => {
+        const signal = selectedSample.signals.find(item => item.id === id);
+        return `${id}: ${value(signal)}${signal?.unit && signal.value != null ? " " + signal.unit : ""}`;
+      })].join(" · ") : t("unknown");
     const recentEvents = samples.filter(row => row.event).filter((row, i, all) =>
       i === 0 || text(row.event, language) !== text(all[i - 1].event, language)).slice(-8);
     const key = JSON.stringify([index, keys, samples.map(row => [row.time, ...keys.map(id =>

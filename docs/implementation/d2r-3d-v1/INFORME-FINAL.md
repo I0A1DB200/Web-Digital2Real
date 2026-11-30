@@ -651,3 +651,210 @@ que resulte aplicable, conciliación y criterios de publicación. Rama
 `feat/d2r-3d-blueprint-v1`, base `071349e`, implementación `bfa3094`,
 [PR borrador #22](https://github.com/I0A1DB200/Web-Digital2Real/pull/22)
 y workflow read-only en Checks. Integración y despliegue pendientes.
+
+## Fases VII–VIII · Candidata DIAG-R01
+
+### A. Resumen ejecutivo
+
+Inspection Cell y Cobot Palletizing disponen de diagnóstico compartido y
+tres prácticas bilingües por máquina. Se reprodujo la baseline de 624
+pruebas y se verificaron los seis recorridos en Chromium. La candidata
+está abierta a revisión en el PR de integración. El Blueprint conserva
+requisitos parciales y el criterio M3 permanece abierto. [Baseline y evidencia](evidence/phase78/)
+
+### B. Arquitectura final
+
+El Machine Adapter entrega observaciones tipadas y el shell comparte la
+navegación por cinco espacios y tres niveles. El grafo resuelve referencias
+de componentes, canales, software, señales y expediente. Notebook mantiene
+la documentación reutilizable. Experience Engine V2 evalúa la práctica,
+revela evidencias y registra la progresión. El contexto 3D de solo lectura
+se abre en otra pestaña para conservar el estado de investigación. [Framework](../../../Frontend/simulators/framework/)
+
+### C. Comparativa antes y después
+
+| Aspecto | Baseline ENG-R01 | Candidata DIAG-R01 |
+|---|---|---|
+| Diagnóstico | Watch y referencias de ingeniería | Watch común con filtros, selección, calidad, procedencia, dirección y unidades. Traza digital/analógica con comparación y huecos. |
+| Secuencia | Estado nominal de cada vista | Lectura nominal con descripciones y referencias SW-R01 de las siete fases de Inspection y los estados registrados de Cobot. |
+| Práctica | Referencias a catálogo existente | Seis prácticas específicas ES/EN y contexto 3D. |
+| Publicación | Candidatas independientes | PR de integración con protección de artefacto y validaciones de elegibilidad. |
+
+### D. HW-R01
+
+Inventario, BOM, asignación de E/S, red y dispositivos de diseño conservados.
+El diagnóstico contextual remite a estos registros. Estados PROFINET,
+diagnóstico de módulo y confirmación de instalación quedan sin datos. [Fase III](#fase-iii--diseño-de-hardware-hw-r01)
+
+### E. SW-R01
+
+Inspection mantiene 13 fuentes de referencia y Cobot, 27. Las 24 fuentes
+históricas del Cobot se conservan. Se verifican inventario, fuentes,
+descarga y referencias en web. Compilación TIA y ejecución PLCSIM pendientes.
+Las condiciones temporizadas del runtime web y los permisos del software
+PLC se describen por separado. [Resultado nominal](evidence/phase78/nominal.json)
+
+### F. ENG-R01
+
+Permanecen siete planos y diez capítulos ES/EN por máquina. Los planos
+son conceptuales y están verificados como documentos web. Las verificaciones
+de fabricación, FAT, SAT y Safety siguen pendientes. [Expedientes y evidencias](evidence/phase56/)
+
+### G. DIAG-R01
+
+Watch distingue calidad, procedencia y valor desconocido. Inspection
+traza tiempo de simulación. Cobot permite navegar los 204 scans históricos
+por índice. TCP es geometría derivada. Las curvas conservan huecos y las
+discretas muestran cambios por escalón. Los marcadores muestran unidades
+nativas cuando existen. El registro recoge eventos del adaptador. Las tarjetas
+de alarma separan estado activo, reconocimiento, causa y rearme, que
+permanecen sin telemetría nominal verificable. Los dispositivos remiten a
+la asignación de diseño. El escenario muestra una instantánea inicial
+identificada y usa evidencias por etapas en Experience Engine. Quedan fuera
+de la evidencia de este pase la cronología de alarma completa y el
+diagnóstico físico. [Instrumentos](../../../Frontend/simulators/framework/diagnostics.js)
+
+### H. Experiences
+
+| ID | Investigación y verificación |
+|---|---|
+| IC-DIAG-01 | Comparar fotocélula, canal y Watch. Comprobar continuidad en la evidencia del caso y correlacionar el cambio de entrada con INSPECT. |
+| IC-DIAG-02 | Interpretar el handshake y la validez del resultado de visión. Verificar el resultado asociado al nuevo disparo. |
+| IC-DIAG-03 | Relacionar orden neumática, posición del expulsor y confirmación. Verificar ambos finales y una sola salida contabilizada. |
+| CB-DIAG-01 | Contrastar condición de agarre, sello y confirmación. Verificar permiso y liberación tras depósito. |
+| CB-DIAG-02 | Correlacionar ID solicitado y aceptado. Verificar que se rechaza el acuse antiguo en el banco lógico. |
+| CB-DIAG-03 | Revisar fin, ID consumido y liberación. Verificar consumo único sin repetir el movimiento completado. |
+
+Cada práctica ofrece síntoma, opciones de comprobación, feedback de reintento,
+intervención didáctica, evidencia de recuperación y debrief. La publicación
+de las seis queda sujeta a revisión técnica y editorial. [Casos y traducciones](../../../content/experiences/simulator-diagnostics/)
+
+### I. Trazabilidad
+
+| Máquina | Nodos / relaciones del grafo | Directos ENG-R01 | Relacionados | Abiertos | Censo |
+|---|---:|---:|---:|---:|---:|
+| Inspection | 187 / 394 | 88 | 46 | 0 | 134 |
+| Cobot | 186 / 363 | 61 | 80 | 1 | 142 |
+
+Directo indica un enlace a un ancla ENG-R01. Relacionado indica un enlace a otra
+entidad del grafo y sirve para investigar cobertura indirecta. El censo del
+exportador tiene las categorías históricas y añade tres nodos de prueba
+DIAG por máquina. Las excepciones técnicas incluyen tiempos OB1 físicos
+en V1.9 (no aplicable) y validación de dispositivos o pruebas PLC (bloqueada
+por dependencia externa). La presencia de un enlace acredita la relación
+documental, con el nivel de verificación de su fuente. [Métricas por entidad](evidence/phase78/validator.txt)
+
+### J. Plantilla definitiva
+
+El generador incorpora el módulo diagnostics y la plantilla define cómo
+proyectar un caso y suministrar referencias al grafo. Una prueba independiente
+incorpora la tercera máquina estructural fuera del catálogo con los
+contratos compartidos. [Plantilla](../../templates/d2r-3d/README.md)
+
+### K. Blueprint Validator
+
+El validador comprueba manifiestos, revisiones, inventario de señales y
+fuentes, referencias, planos, contexto y las entradas ES/EN de DIAG. CI
+ejecuta comprobaciones de preview y elegibilidad en publish. El flujo Pages
+de integración valida además la proyección final antes de empaquetar el
+artefacto. [Validador](../../../scripts/validate-d2r-3d.mjs)
+
+### L. Matriz de los 27 requisitos
+
+La matriz registra estados por máquina y los criterios pendientes de
+aceptación. [Matriz final](MATRIZ-BLUEPRINT-V1.md)
+
+### M. Pruebas y evidencias
+
+Reproducción desde la raíz con Node 24, Python, Chromium y Playwright.
+
+~~~sh
+node scripts/package-notebook.mjs
+node scripts/package-experience-engine.mjs --mode=preview
+node scripts/validate-d2r-3d.mjs
+node --test
+node scripts/package-experience-engine.mjs --mode=publish
+node scripts/validate-d2r-3d.mjs --mode=publish
+python -m http.server 8765
+~~~
+
+Con el servidor activo, ejecutar desde una segunda terminal.
+
+~~~sh
+python docs/implementation/d2r-3d-v1/browser_qa.py /tmp/d2r-nominal http://127.0.0.1:8765
+python docs/implementation/d2r-3d-v1/phase78_qa.py /tmp/d2r-diag http://127.0.0.1:8765
+~~~
+
+La regresión valida las siete fases, AUTO/PIEZA, FIN DE PIEZA, RESET y el
+lote 4 OK/3 NOK. En Cobot verifica 204 scans, seis cajas, reinicio y
+recuperación del contexto WebGL. Chromium recorrió reintento, evidencia,
+resolución, reinicio y contexto sin pérdida de progreso en los seis
+casos. La rama de trabajo supera 638 pruebas y el motor recorre ambos idiomas por caso.
+[Capturas y resultados](evidence/phase78/)
+
+### N. Seguridad y propiedad intelectual
+
+Three.js 0.164.1 se carga del mismo origen con licencia MIT y SHA-256
+verificado. El chequeo de firmas de credenciales de Pages pasó. La
+inspección se limita a ese conjunto de firmas y al artefacto preparado.
+Las prácticas gratuitas usan reglas visibles al inspeccionar sus
+artefactos de preview. La proyección Pages excluye sus payloads mientras
+estén en revisión y mantiene los síntomas del registro 3D. Las fuentes
+PLC distribuidas por visor y ZIP son descargables. La validación de
+cabeceras en destino y las aprobaciones de propiedad intelectual siguen
+pendientes. [Auditoría del artefacto](evidence/phase78/pages-audit.txt)
+
+### O. Conciliación de Pull Requests
+
+El PR #23 combina la rama #22 y los cambios compatibles de #18. Se
+resolvieron el workflow y las dos entradas HTML. Se conservó Three.js local
+y se adaptó la prueba de integridad para seguir el cargador compartido.
+La parte de #20 común con #18 está incluida por ascendencia. La API local,
+identidad, almacén y evaluación de #20 permanecen en su rama. Se corrigió
+la descripción del tráfico de Three.js en la documentación de privacidad
+de integración. [PR #22](https://github.com/I0A1DB200/Web-Digital2Real/pull/22) · [PR #23](https://github.com/I0A1DB200/Web-Digital2Real/pull/23)
+
+### P. Estado de CI
+
+El PR #22 ejecuta QA de contratos y el PR #23 añade construcción Pages
+con restricciones de despliegue. Los resultados remotos por commit se
+conservan en las comprobaciones de cada PR.
+[Comprobaciones #22](https://github.com/I0A1DB200/Web-Digital2Real/pull/22/checks) · [Comprobaciones #23](https://github.com/I0A1DB200/Web-Digital2Real/pull/23/checks)
+
+### Q. Madurez por máquina
+
+| Máquina | Evidencia para Engineering Preview | Estado |
+|---|---|---|
+| Inspection | Runtime y paquete de referencia verificados en web. Tres experiencias operativas en preview. Faltan revisión técnica del contenido, cierre de cobertura y evidencia industrial aplicable. | M1 vigente. M2 pendiente de aceptación técnica. M3 pendiente. |
+| Cobot | Replay y trazas verificados, señales desconocidas preservadas. Tres casos separados. Falta cerrar un nodo abierto del expediente y revisar el contenido y las dependencias externas. | M1 vigente. M2 pendiente de aceptación técnica. M3 pendiente. |
+
+### R. Riesgos y bloqueos
+
+Quedan revisión técnica de contenido y diagnóstico observacional, cobertura
+indirecta de ingeniería, perfil prolongado de recursos y auditoría amplia
+de accesibilidad. TIA, PLCSIM, FAT, SAT, Safety y verificación de
+cabeceras reales siguen pendientes. La operación comercial depende de
+controles del titular y queda fuera de esta candidata.
+
+### S. Preparación para publicación
+
+Preview incluye 46 prácticas, seis del blueprint. Publish estricto
+incluye dos prácticas del conjunto general y cero casos DIAG. La
+proyección compatible de Pages mantiene el catálogo previo de 40 y
+excluye los seis archivos de casos DIAG. Se verificó localmente el árbol de
+publicación y sus restricciones. En los PRs se construye el artefacto
+sin subida ni despliegue público. [Proyección Pages](evidence/phase78/phase78-release-site.log)
+
+### T. Recomendación de aceptación
+
+Aceptar el PR #23 para revisión técnica de la candidata, con requisitos
+abiertos identificados en la matriz. Posponer la aceptación M3 a la
+verificación y aprobación de los requisitos aplicables.
+
+### U. Decisiones pendientes del propietario
+
+Aprobar la revisión técnica y editorial de las seis prácticas, designar
+los responsables de verificaciones externas y decidir el alcance y la
+autorización de una eventual publicación. El diseño de referencia está
+implementado y verificado en web. La candidata está integrada en rama
+dedicada. Compilación TIA, verificación física y despliegue quedan pendientes.

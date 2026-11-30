@@ -1,7 +1,7 @@
 import { parseExperienceYaml } from "../experience-engine/adapter/yamlExperienceAdapter.js";
 import { scenarios, scenarioRoute } from "../Frontend/simulators/framework/diagnostic-scenarios.js";
 import { withDiagnosticCases } from "../Frontend/simulators/framework/diagnostics.js";
-import { makeEngineeringDossier, validateEngineeringDossier, withEngineeringDossier } from "../Frontend/simulators/framework/engineering-dossier.js";
+import { makeEngineeringDossier, traceCoverage, validateEngineeringDossier, withEngineeringDossier } from "../Frontend/simulators/framework/engineering-dossier.js";
 import { engRevision } from "../Frontend/simulators/framework/engineering-drawings.js";
 import inspectionEng from "../Frontend/simulators/d2r-inspection-cell/eng-spec.js";
 import cobotEng from "../Frontend/simulators/cobot/eng-spec.js";
@@ -81,12 +81,16 @@ for (const [path, manifest, project, sources, sourceCount, design] of projects) 
           !signals.includes(item.snapshot.signal) || !item.title.es || !item.title.en || !item.symptom.es || !item.symptom.en ||
           !scenarioRoute(item).endsWith(item.id)) errors.push(`${path}: invalid DIAG-R01 case ${item.id}`);
       const projected = catalog.experiences.find(candidate => candidate.id === item.experience);
-      const eligible = source.metadata.status === "published" && source.technical_validation.status === "pass";
+      const eligible = source.metadata.status === "published" && source.private.technical_validation.status === "pass";
       if (Boolean(projected) !== (publish || releaseSite ? eligible : true)) errors.push(`${path}: incorrect case eligibility ${item.id}`);
       if (projected && (projected.access !== "free" || !projected.locales?.es || !projected.locales?.en)) {
         errors.push(`${path}: incompatible projected case ${item.id}`);
       }
     }
+    const graph = engineeringGraph(integrated, signals, scene);
+    const coverage = traceCoverage(integrated, graph, dossier);
+    console.log(JSON.stringify({ machine, graphNodes: graph.byId.size, graphEdges: integrated.edges.length,
+      diagnosticCases: cases.length, dossierCoverage: coverage.counts }));
     errors.push(...validateEngineeringDossier(dossier, integrated, signals, scene)
       .map(error => `${path}: ${error}`));
   } catch (error) {

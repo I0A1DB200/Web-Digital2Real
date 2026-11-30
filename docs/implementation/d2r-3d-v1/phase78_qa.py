@@ -23,7 +23,7 @@ with sync_playwright() as playwright:
         page.get_by_role("button", name="Diagnostics", exact=True).click()
         watch = page.get_by_role("table", name="PLC Watch")
         watch.wait_for()
-        signal = "DI_InspectionPresent" if machine == "IC" else "DI_VacuumOk"
+        signal = "DI_InspectionPresent" if machine == "IC" else "DI_BoxSensor"
         page.get_by_role("searchbox", name="Filter variables").fill(signal)
         assert watch.locator("tbody tr:visible").count() == 1
         if machine == "CB":
@@ -44,15 +44,14 @@ with sync_playwright() as playwright:
                 page.locator(".experience-action--primary").click()
             intro = page.locator(".experience-decision").all_inner_texts()
             assert len(intro) == 2, page.locator(".experience-panel").all_inner_texts()
-            if index == 1:
-                with context.expect_page() as tab:
-                    link.click()
-                inspection = tab.value
-                snapshot = inspection.locator(f'[data-scenario-snapshot="{case}"]')
-                snapshot.wait_for()
-                assert "scenario" in snapshot.inner_text().lower() or "escenario" in snapshot.inner_text().lower()
-                inspection.close()
-                assert page.locator(".experience-decision").all_inner_texts() == intro
+            with context.expect_page() as tab:
+                link.click()
+            inspection = tab.value
+            snapshot = inspection.locator(f'[data-scenario-snapshot="{case}"]')
+            snapshot.wait_for()
+            assert "scenario" in snapshot.inner_text().lower() or "escenario" in snapshot.inner_text().lower()
+            inspection.close()
+            assert page.locator(".experience-decision").all_inner_texts() == intro
             page.locator(".experience-decision").nth(0).click()
             for _ in range(3):
                 if page.locator(".experience-decision").count():
@@ -72,7 +71,7 @@ with sync_playwright() as playwright:
             completion.locator("..").get_by_role("button").last.click()
             assert page.locator(".experience-simulator-context").get_attribute("href") == link.get_attribute("href")
             assert not errors, errors
-            results.append({"case": case, "retry": True, "completion": True, "restart": True, "context": index == 1})
+            results.append({"case": case, "retry": True, "completion": True, "restart": True, "context": True})
         context.close()
     browser.close()
 (out / "results.json").write_text(json.dumps(results, indent=2) + "\n")

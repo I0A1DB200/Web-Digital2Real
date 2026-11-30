@@ -112,14 +112,14 @@ translations:
       alt: "Simulated TIA Portal V17 diagnostic buffer showing ET 200SP station loss and return; the Event ID is unverified."
       caption: "This is not a real Siemens capture or proof of the physical fault mechanism."
     ART-004:
-      alt: "Simulated FALSE/TRUE commands compared with an external voltmeter beside ET 200SP reading 24.21 V and 17.82 V."
-      caption: "The Watch Table monitors booleans; an external instrument displays voltage. This image does not establish voltage at PS1."
+      alt: "Measurement extract across PS1 output terminals: 24.2 V idle, 17.8 V at peak and 24.1 V after the command."
+      caption: "Teaching record using the same +24 V/0 V reference at PS1; not a live physical reading."
     ART-005:
       alt: "Simulated command and clamp-current comparison: 1.20 A idle and 6.70 A during activation."
       caption: "1.20 A / 6.70 A"
     ART-006:
-      alt: "Proposed simulated recovery comparing 5 A and 10 A supplies at 3.68 A, with voltages of 17.82 V and 24.21 V."
-      caption: "5 A / 10 A"
+      alt: "Teaching record of the repeated worst start: PS1 voltage within design, remote I/O without restarts and protections retained."
+      caption: "Simulated-case verification after the approved solution; it does not claim a 10 A supply was selected."
   completion:
     title: "Technical debrief"
     summary: "simultaneous transient demand exceeds PS1's specified dynamic capability; the supply enters current limiting. Do not confuse this with a defective cable because the voltage also drops at PS1's own terminals. In the simulated scenario, the worst startup is repeated after the approved solution: the PS1 record stays within design limits and there are no restarts. Protection is retained. No supply model is selected without calculation and no overload is induced on a real cabinet."

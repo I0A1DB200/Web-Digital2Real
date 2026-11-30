@@ -1,0 +1,24 @@
+{
+  "edits": [
+    {
+      "rect": [
+        438,
+        54,
+        701,
+        414
+      ],
+      "image": "conductor-patch-1.png",
+      "fit": "stretch"
+    },
+    {
+      "rect": [
+        708,
+        54,
+        975,
+        414
+      ],
+      "image": "conductor-patch-2.png",
+      "fit": "stretch"
+    }
+  ]
+}

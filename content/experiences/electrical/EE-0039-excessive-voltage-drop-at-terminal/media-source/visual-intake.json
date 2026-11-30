@@ -1,0 +1,433 @@
+{
+  "format": "D2R Experience media intake",
+  "editorial_id": "EE-0039",
+  "canonical_id": "EXP-ELECTRICAL-DROP-039",
+  "status": "DRAFT_INTEGRATED_PUBLICATION_BLOCKED_HUMAN_QA",
+  "supplied_assets": 12,
+  "runtime_registered_assets": 12,
+  "runtime_presented_assets": 6,
+  "publication_allowed": false,
+  "assets": [
+    {
+      "runtime_id": "ART-001",
+      "asset_id": "ART-001",
+      "source_id": "EE-0039_ART-001.png",
+      "canonical_file": "assets/EE-0039_ART-001.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-001.png",
+      "sha256": "6bcc12bf4111e9a18ea40fcd1856debe162981b30eef8a140354c7737a4d3924",
+      "width": 1536,
+      "height": 1024,
+      "type": "derived_context",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "cover"
+      ],
+      "didactic_role": "cover",
+      "evidence_id": null,
+      "generation_method": "Pillow crop of supplied context",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Contexto sintético de PS2, X4 y Y4, sin lectura de instrumento visible.",
+          "caption": "Recorte del asset aportado ART-003; no acredita el defecto ni una medida real."
+        },
+        "en": {
+          "alt": "Synthetic context of PS2, X4 and Y4 with no meter reading visible.",
+          "caption": "Crop of supplied ART-003; it establishes neither the fault nor a real measurement."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-002",
+      "asset_id": "ART-002",
+      "source_id": "EE-0039_ART-002.png",
+      "canonical_file": "assets/EE-0039_ART-002.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-002.png",
+      "sha256": "b96feaa8360b8ddcf4f0b7985ddbd53cd69378e0a600a86c2980d2208d504388",
+      "width": 1520,
+      "height": 1000,
+      "type": "uploaded_synthetic_original",
+      "runtime_registered": true,
+      "runtime_presented": false,
+      "bindings": [],
+      "didactic_role": "registered_hidden_qa_pending",
+      "evidence_id": null,
+      "generation_method": "supplied unmodified",
+      "qa_status": "BLOCKED_NOT_PRESENTED",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "No claim; learner display blocked.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Recurso original ART-002 en revisión técnica; no se presenta.",
+          "caption": "Conservado para QA; carece de aprobación técnica para mostrarse."
+        },
+        "en": {
+          "alt": "Supplied original ART-002 under technical review; not presented.",
+          "caption": "Retained for QA; lacks technical approval for learner display."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-003",
+      "asset_id": "ART-003",
+      "source_id": "EE-0039_ART-003.png",
+      "canonical_file": "assets/EE-0039_ART-003.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-003.png",
+      "sha256": "eda55531ab75d04eb50b53feccc7ddefc9de57946378f78cb1cea8d92a7044f3",
+      "width": 1671,
+      "height": 941,
+      "type": "uploaded_synthetic_original",
+      "runtime_registered": true,
+      "runtime_presented": false,
+      "bindings": [],
+      "didactic_role": "registered_hidden_qa_pending",
+      "evidence_id": null,
+      "generation_method": "supplied unmodified",
+      "qa_status": "BLOCKED_NOT_PRESENTED",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "No claim; learner display blocked.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Recurso original ART-003 en revisión técnica; no se presenta.",
+          "caption": "Conservado para QA; carece de aprobación técnica para mostrarse."
+        },
+        "en": {
+          "alt": "Supplied original ART-003 under technical review; not presented.",
+          "caption": "Retained for QA; lacks technical approval for learner display."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-004",
+      "asset_id": "ART-004",
+      "source_id": "EE-0039_ART-004.png",
+      "canonical_file": "assets/EE-0039_ART-004.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-004.png",
+      "sha256": "4caad18f7625ebf450ef5f8dcb5e98fa3d1f2e261e176362070cfe1f203b67c9",
+      "width": 1774,
+      "height": 887,
+      "type": "uploaded_synthetic_original",
+      "runtime_registered": true,
+      "runtime_presented": false,
+      "bindings": [],
+      "didactic_role": "registered_hidden_qa_pending",
+      "evidence_id": null,
+      "generation_method": "supplied unmodified",
+      "qa_status": "BLOCKED_NOT_PRESENTED",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "No claim; learner display blocked.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Recurso original ART-004 en revisión técnica; no se presenta.",
+          "caption": "Conservado para QA; carece de aprobación técnica para mostrarse."
+        },
+        "en": {
+          "alt": "Supplied original ART-004 under technical review; not presented.",
+          "caption": "Retained for QA; lacks technical approval for learner display."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-005",
+      "asset_id": "ART-005",
+      "source_id": "EE-0039_ART-005.png",
+      "canonical_file": "assets/EE-0039_ART-005.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-005.png",
+      "sha256": "ebf86e0141fce007a101f109a60971eed53740e10a4b493fa63db7a5b503a362",
+      "width": 1672,
+      "height": 941,
+      "type": "uploaded_synthetic_original",
+      "runtime_registered": true,
+      "runtime_presented": false,
+      "bindings": [],
+      "didactic_role": "registered_hidden_qa_pending",
+      "evidence_id": null,
+      "generation_method": "supplied unmodified",
+      "qa_status": "BLOCKED_NOT_PRESENTED",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "No claim; learner display blocked.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Recurso original ART-005 en revisión técnica; no se presenta.",
+          "caption": "Conservado para QA; carece de aprobación técnica para mostrarse."
+        },
+        "en": {
+          "alt": "Supplied original ART-005 under technical review; not presented.",
+          "caption": "Retained for QA; lacks technical approval for learner display."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-006",
+      "asset_id": "ART-006",
+      "source_id": "EE-0039_ART-006.png",
+      "canonical_file": "assets/EE-0039_ART-006.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-006.png",
+      "sha256": "a5ec634c971f09c897e6bd25a98702426b5a3513a9704f0d77968e20dc908b36",
+      "width": 1671,
+      "height": 941,
+      "type": "uploaded_synthetic_original",
+      "runtime_registered": true,
+      "runtime_presented": false,
+      "bindings": [],
+      "didactic_role": "registered_hidden_qa_pending",
+      "evidence_id": null,
+      "generation_method": "supplied unmodified",
+      "qa_status": "BLOCKED_NOT_PRESENTED",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "No claim; learner display blocked.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Recurso original ART-006 en revisión técnica; no se presenta.",
+          "caption": "Conservado para QA; carece de aprobación técnica para mostrarse."
+        },
+        "en": {
+          "alt": "Supplied original ART-006 under technical review; not presented.",
+          "caption": "Retained for QA; lacks technical approval for learner display."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-007",
+      "asset_id": "ART-007",
+      "source_id": "EE-0039_ART-007.png",
+      "canonical_file": "assets/EE-0039_ART-007.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-007.png",
+      "sha256": "d9a05a54d8d2129ccc893a58439b02f91d656623a66f116e443ba7433bfcdd0d",
+      "width": 1670,
+      "height": 941,
+      "type": "uploaded_synthetic_original",
+      "runtime_registered": true,
+      "runtime_presented": false,
+      "bindings": [],
+      "didactic_role": "registered_hidden_qa_pending",
+      "evidence_id": null,
+      "generation_method": "supplied unmodified",
+      "qa_status": "BLOCKED_NOT_PRESENTED",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "No claim; learner display blocked.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Recurso original ART-007 en revisión técnica; no se presenta.",
+          "caption": "Conservado para QA; carece de aprobación técnica para mostrarse."
+        },
+        "en": {
+          "alt": "Supplied original ART-007 under technical review; not presented.",
+          "caption": "Retained for QA; lacks technical approval for learner display."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-008",
+      "asset_id": "ART-008",
+      "source_id": "EE-0039_ART-008.png",
+      "canonical_file": "assets/EE-0039_ART-008.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-008.png",
+      "sha256": "e2398cb3bacf7968a2fcfc3747370a06fb0ba6a8fc9d3db6ab4c5f9e8eab8468",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_record",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "didactic_role": "EVID-01-RECORD",
+      "evidence_id": "EVID-01-RECORD",
+      "generation_method": "deterministic SVG/Inkscape",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Comparación de fuente PS2 y carga Y4: 24,1 V, 23,9 V en vacío, 16,9 V bajo carga y 1,4 A.",
+          "caption": "Registro didáctico de valores canónicos después de D1; no es captura de un instrumento."
+        },
+        "en": {
+          "alt": "PS2 and Y4 comparison: 24.1 V, 23.9 V no load, 16.9 V loaded and 1.4 A.",
+          "caption": "Teaching graphic of authored values after D1; not an instrument capture."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-009",
+      "asset_id": "ART-009",
+      "source_id": "EE-0039_ART-009.png",
+      "canonical_file": "assets/EE-0039_ART-009.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-009.png",
+      "sha256": "f90f445f137cd354e0dbd7e2b2c75baaaac02cfd84257907124aae0a37777088",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_record",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-02-RECORD"
+      ],
+      "didactic_role": "EVID-02-RECORD",
+      "evidence_id": "EVID-02-RECORD",
+      "generation_method": "deterministic SVG/Inkscape",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Registro localizado en X4:12: 6,8 V bajo carga de 1,4 A, equivalentes aproximadamente a 4,9 ohmios en ese estado.",
+          "caption": "No supone resistencia constante con temperatura ni medida en vivo del alumno."
+        },
+        "en": {
+          "alt": "Localized X4:12 record: 6.8 V at 1.4 A loaded, approximately 4.9 ohms in that state.",
+          "caption": "It does not assume constant resistance with temperature or a live learner measurement."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-010",
+      "asset_id": "ART-010",
+      "source_id": "EE-0039_ART-010.png",
+      "canonical_file": "assets/EE-0039_ART-010.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-010.png",
+      "sha256": "90bf80ce875794aae6fae9d620e665a5059b8ac12f8232dc8dface60f56c7319",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_record",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-03-RECORD"
+      ],
+      "didactic_role": "EVID-03-RECORD",
+      "evidence_id": "EVID-03-RECORD",
+      "generation_method": "deterministic SVG/Inkscape",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Inspección aislada X4:12: apriete fuera de especificación y daño térmico.",
+          "caption": "Registro simulado adquirido después de D3; no prueba aislamiento físico real."
+        },
+        "en": {
+          "alt": "Isolated X4:12 inspection: tightness out of specification and thermal damage.",
+          "caption": "Simulated record acquired after D3; it does not certify real physical isolation."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-011",
+      "asset_id": "ART-011",
+      "source_id": "EE-0039_ART-011.png",
+      "canonical_file": "assets/EE-0039_ART-011.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-011.png",
+      "sha256": "4cc88a5261d831ff8e8bec0aa57c5d183783cc8493d8baf1aaa1402ece29c4fe",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_record",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-04-RECORD"
+      ],
+      "didactic_role": "EVID-04-RECORD",
+      "evidence_id": "EVID-04-RECORD",
+      "generation_method": "deterministic SVG/Inkscape",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Plan de intervención X4:12: reparar según especificación, revisar causa y verificar recuperación.",
+          "caption": "Después de D4 la recuperación sigue pendiente; no se eliminan protecciones ni se eleva la fuente."
+        },
+        "en": {
+          "alt": "X4:12 intervention plan: repair to specification, review cause and verify recovery.",
+          "caption": "After D4 recovery is still pending; no protection is removed and the supply is not raised."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-012",
+      "asset_id": "ART-012",
+      "source_id": "EE-0039_ART-012.png",
+      "canonical_file": "assets/EE-0039_ART-012.png",
+      "src": "assets/EXP-ELECTRICAL-DROP-039/EE-0039_ART-012.png",
+      "sha256": "cd4cce5871ce017624c4753837704f0c0b3ed5f3fbe8f0c0590a8299c02fdae3",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_record",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-05-RECORD"
+      ],
+      "didactic_role": "EVID-05-RECORD",
+      "evidence_id": "EVID-05-RECORD",
+      "generation_method": "deterministic SVG/Inkscape",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Registro final: tensión estable bajo carga, calentamiento y estado del borne revisados.",
+          "caption": "Verificación didáctica posterior a D5 sin tolerancia numérica inventada ni ensayo físico real."
+        },
+        "en": {
+          "alt": "Final record: stable loaded voltage, heating and terminal condition reviewed.",
+          "caption": "Teaching verification after D5 without an invented numeric tolerance or actual physical test."
+        }
+      }
+    }
+  ],
+  "bindings": {
+    "cover": "ART-001",
+    "EVID-01-RECORD": [
+      "ART-008"
+    ],
+    "EVID-02-RECORD": [
+      "ART-009"
+    ],
+    "EVID-03-RECORD": [
+      "ART-010"
+    ],
+    "EVID-04-RECORD": [
+      "ART-011"
+    ],
+    "EVID-05-RECORD": [
+      "ART-012"
+    ]
+  },
+  "no_engine_changes": true,
+  "uploaded_package_assessment": "Originals preserved unchanged; only selected context or isolated physical reference displayed. Defective readings/states hidden.",
+  "issues": [
+    "Human technical review and source-rights verification pending.",
+    "Incomplete or contradictory original assets blocked from learner display.",
+    "Historical Notebook references to withdrawn notes preserved."
+  ]
+}

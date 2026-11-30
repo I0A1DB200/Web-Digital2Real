@@ -1,0 +1,12 @@
+{
+  "reason": "Notebook conveyor creation/rights chain unverified; replace with original synthetic illustration with no reference images",
+  "source": "originals/new-original-conveyor-context.png",
+  "source_sha256": "9302d15ed30ba159ca08e256a07cfa486a97095a40b040fba8da5d9d933358ed",
+  "new_assets": {
+    "ART-001": "9302d15ed30ba159ca08e256a07cfa486a97095a40b040fba8da5d9d933358ed",
+    "ART-002": "c862a34789ae572c8d866793aa199ff874b1ddae6c29a380efe1b4039de51dd4"
+  },
+  "previous_assets": "previous/*_notebook-dependent.png",
+  "method": "ImageGen for new original, Pillow motor crop and relative arrows for stage1",
+  "human_review": "pending"
+}

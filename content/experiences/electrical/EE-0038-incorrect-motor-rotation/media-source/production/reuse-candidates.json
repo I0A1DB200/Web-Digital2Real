@@ -1,0 +1,852 @@
+{
+  "schema_version": "1.0",
+  "experience": "EE-0038",
+  "generated_utc": "2026-11-28T07:28:39.750479+00:00",
+  "scope": "Read-only asset/reuse search; no repo integration or publication performed by this agent. Contact sheets and this inventory only.",
+  "canonical_source": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/experience.yaml",
+  "canonical_limits": {
+    "motor_tag": "M4",
+    "topology": "DOL confirmed afterD1; no VFD",
+    "approved_mapping_afterD1": {
+      "L1": "U1",
+      "L2": "V1",
+      "L3": "W1"
+    },
+    "installed_mapping_afterD2": {
+      "L1": "V1",
+      "L2": "U1",
+      "L3": "W1"
+    },
+    "corrected_mapping_afterD4": {
+      "L1": "U1",
+      "L2": "V1",
+      "L3": "W1"
+    },
+    "not_provided": [
+      "Motor manufacturer/model",
+      "Nominal voltage/current/power/frequency",
+      "Star/delta winding bridge configuration",
+      "Shaft viewing direction",
+      "Clockwise/counterclockwise designation"
+    ],
+    "not_needed": [
+      "Watch Table",
+      "PLC status screenshot",
+      "Voltage/current meter reading"
+    ]
+  },
+  "search_order": [
+    "Existing D2R library/catalog and source governance",
+    "Repo assets and EE31-37 current/original/corrected assets",
+    "17 user-supplied attachment ZIP member inventories and extracted media-source",
+    "Manufacturer official asset terms (Siemens; no specific compatible image reuse grant found)",
+    "Commons primary file pages with explicit free-use licence"
+  ],
+  "library_state": {
+    "catalog": "assets/library/catalog.yaml",
+    "catalog_entries_at_search": 0,
+    "originals_preserved": true,
+    "source_binaries_not_moved": true,
+    "no_duplicate_library_binaries_created": true
+  },
+  "local_pixel_inventory": [
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset01_Cuadro.png",
+      "repo_path": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset01_Cuadro.png",
+      "sha256": "ebf3a0b4f92282149fac11cce92f105196b54f4f65f6ef43cd599495ec897095",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset02_Esquema.png",
+      "repo_path": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset02_Esquema.png",
+      "sha256": "6dca37476441b5a61b6ede3fc887fd398ce039ed5e63e0c4087d485fe8a57191",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset03_Pinza_5_6A.png",
+      "repo_path": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset03_Pinza_5_6A.png",
+      "sha256": "7e7902bd08a19156ba5b6096f4e7bf35c3cf86558020c90742665d1c3a261823",
+      "width": 1535,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset04_Termico_F2.png",
+      "repo_path": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset04_Termico_F2.png",
+      "sha256": "dca9635a102ea9b49cf41de5d14749da0d1a381cecb9e8f8b4c4b4dcc92b1e55",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset05_Continuidad_95_96.png",
+      "repo_path": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset05_Continuidad_95_96.png",
+      "sha256": "1a146237185dd1aa5a001f2aac23f3e8de87c67e05acad228d1ee811a0a36129",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset06_Rodillo_R1.png",
+      "repo_path": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset06_Rodillo_R1.png",
+      "sha256": "c131bd40529829d818988b4fc16e887495ab5376977166cf2ad592c364078199",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-01.png",
+      "repo_path": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-01.png",
+      "sha256": "017caf1fa770773613808b9cee2e9698a33d11bf151049191a88c449e26cfe41",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-02.png",
+      "repo_path": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-02.png",
+      "sha256": "de3a3773759b3e88cdf2e7b1726b9ac51df6950502e84d723eb0bdfbb60559a6",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-03.png",
+      "repo_path": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-03.png",
+      "sha256": "dccc1b130ad67a113a5c6887a965344f0bcf14deebd94eac59c2a5b165f877d7",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-04.png",
+      "repo_path": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-04.png",
+      "sha256": "e24dd15838751792de6fdbb73f4a8e5ad4f843c01f4d29eb3be20d0b41d6bf23",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-05.png",
+      "repo_path": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-05.png",
+      "sha256": "5aeef5f961033eaa5f799e33d3662cf5c2538e616ed8e84c0bb18be47b539c47",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-06.png",
+      "repo_path": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-06.png",
+      "sha256": "7158df6df37112efdac553e6b5b3562d8b9774b7baa472e90360db072bb5ec4e",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_03_watch_table.png",
+      "repo_path": "content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_03_watch_table.png",
+      "sha256": "33d3f67b1f4fd0547da3a4db2815149bd0962bcc4a0fd5d9fc0433d870531cb7",
+      "width": 1711,
+      "height": 919,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_01_cuadro_electrico.png",
+      "repo_path": "content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_01_cuadro_electrico.png",
+      "sha256": "597d99f69e6ce9ca405ca5035cb780bb68e0a503bbf58b16b50adf383354516d",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/Frontend/assets/images/notebook/article-001-conveyor-speed.png",
+      "repo_path": "Frontend/assets/images/notebook/article-001-conveyor-speed.png",
+      "sha256": "54509ed62b910155d6118f275da32a5eb4417051e7e6f7daccfa10b636c9c7e8",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/Frontend/assets/images/notebook/article-001-conveyor-speed2.png",
+      "repo_path": "Frontend/assets/images/notebook/article-001-conveyor-speed2.png",
+      "sha256": "c52accd9d88d1b3b53533578f402002f2d88f1f165c537c5861591a2aa9b1597",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    },
+    {
+      "path": "/workspace/Web-Digital2Real/Frontend/assets/images/notebook/motor/motor-notes-hero.png",
+      "repo_path": "Frontend/assets/images/notebook/motor/motor-notes-hero.png",
+      "sha256": "30e2657bcb433089de0133bc50597f0754479207e8eb115af6d490d9900cdb4b",
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "pixel_inspected": true,
+      "inspection_method": "Local contact sheet through view_image; EE33 roller and EE34 cabinet additionally viewed at full source resolution."
+    }
+  ],
+  "archive_inventory": [
+    {
+      "path": "/workspace/attachments/34c786d5-bf0c-4af9-8f60-92b3e9e5f4d6/ENV-004_Codex_Implementacion_Completa_Texto.zip",
+      "sha256": "b53608799baae45e5da4be7abbb6025a9a1460713f7a661bc8224f420bc37923",
+      "image_member_count": 2,
+      "members": [
+        "assets/ENV-004_Cover_Approved.png",
+        "assets/ENV-004_Hotspots_Review_Only.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/5bcbeb48-da83-4dce-bef2-b657f956449c/EE0031_Codex.zip",
+      "sha256": "ac9189cd294a212537229c3f285a26a2f1f8d55004c7622afaf2ff3e8bbcf7cf",
+      "image_member_count": 6,
+      "members": [
+        "assets/EE-0031_ASSET-01_Cabinet_Layout.png",
+        "assets/EE-0031_ASSET-03_TIA_Diagnostic_Buffer.png",
+        "assets/EE-0031_ASSET-05_Current_Watch_Comparison.png",
+        "assets/EE-0031_ASSET-06_Recovery_Verification.png",
+        "assets/EE-0031_ASSET-04_Voltage_Watch_Comparison.png",
+        "assets/EE-0031_ASSET-02_Electrical_Schematic.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/6a7f5320-7fb9-4730-9534-66404577b5d7/Digital2Real-logo-editorial-negro.zip",
+      "sha256": "d8963cae14094c41c815d37da266e30684dc25c23b6e48e2ada11dc07788a048",
+      "image_member_count": 1,
+      "members": [
+        "d2r-logo-editorial-dark.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/806423d3-72c1-4d30-b16f-13c9df452e7d/EE-0026_5_assets.zip",
+      "sha256": "5be662c1a81d8539584729fe4e253a506c3c3ae16b4707997ec92fde906953e7",
+      "image_member_count": 5,
+      "members": [
+        "EE-0026_5_assets/ASSET-01_S7-1500_original.png",
+        "EE-0026_5_assets/ASSET-02_TIA_MB_CLIENT.png",
+        "EE-0026_5_assets/ASSET-03_Wireshark_FC03.png",
+        "EE-0026_5_assets/ASSET-04_ModScan64.png",
+        "EE-0026_5_assets/ASSET-05_Diagnosis_TIA_ModScan.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/81a16f84-a084-46da-8b70-16eef10c6e91/EE0036_Codex.zip",
+      "sha256": "c7ca67514c24002adf6fde6be9a08b92df5952a99687c9041a02ae0eb3e19443",
+      "image_member_count": 7,
+      "members": [
+        "EE-0036/assets/EE-0036_01_cuadro_electrico.png",
+        "EE-0036/assets/EE-0036_02_esquema_electrico.png",
+        "EE-0036/assets/EE-0036_03_watch_table.png",
+        "EE-0036/assets/EE-0036_04_mediciones_tension.png",
+        "EE-0036/assets/EE-0036_05_continuidad_retorno.png",
+        "EE-0036/assets/EE-0036_06_causa_raiz.png",
+        "EE-0036/assets/EE-0036_07_verificacion_reparacion.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/90ab178c-6c01-49f0-ba26-9cb647017bd7/EE-0025_Modbus_RTU_assets_draft.zip",
+      "sha256": "4eeac85c459c0e7d33f521bbcd76af169549550c35225afc377205ff957dde58",
+      "image_member_count": 6,
+      "members": [
+        "EE-0025_assets/ASSET-01-installation-context.svg",
+        "EE-0025_assets/ASSET-02-plc-diagnostic.svg",
+        "EE-0025_assets/ASSET-03-rs485-topology.svg",
+        "EE-0025_assets/ASSET-04-client-serial-settings.svg",
+        "EE-0025_assets/ASSET-05-server-serial-settings.svg",
+        "EE-0025_assets/ASSET-06-recovery-verification.svg"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/9abfbee1-25e0-436c-909f-c2d52c16a44c/D2R_navigation_icons_codex.zip",
+      "sha256": "0d2531ac6680c40b0f2aa575e0c966a183cfee6fcf8f5c2559847a7d009b5b33",
+      "image_member_count": 4,
+      "members": [
+        "D2R_navigation_package/assets/about-fingerprint-approved.png",
+        "D2R_navigation_package/assets/user-account-approved-FUTURE.png",
+        "D2R_navigation_package/assets/engineering-notebook-REFERENCE-VERIFY.svg",
+        "D2R_navigation_package/assets/experience-lab-approved.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/a3584494-e68c-4b8d-98e2-c76d5c5ebcbd/EE-0014_Assets_y_Prompt_Codex.zip",
+      "sha256": "cf034fe292d067626a76ae2fb1645522ad03ef57b0fab1b77eed63f1eebd448a",
+      "image_member_count": 7,
+      "members": [
+        "EE-0014/EE-0014_ART-001.png",
+        "EE-0014/EE-0014_ART-002.png",
+        "EE-0014/EE-0014_ART-003.png",
+        "EE-0014/EE-0014_ART-004.png",
+        "EE-0014/EE-0014_ART-005.png",
+        "EE-0014/EE-0014_ART-006.png",
+        "EE-0014/EE-0014_ART-007.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/aa76180d-ce6e-4eb0-bfcd-f934bf60748a/EE0033_Codex.zip",
+      "sha256": "323acf01d70c950f71710139de9ac6ad3428e999234c2e6ad65f90b6083fb2d3",
+      "image_member_count": 6,
+      "members": [
+        "assets/EE0033_Asset02_Esquema.png",
+        "assets/EE0033_Asset01_Cuadro.png",
+        "assets/EE0033_Asset05_Continuidad_95_96.png",
+        "assets/EE0033_Asset04_Termico_F2.png",
+        "assets/EE0033_Asset03_Pinza_5_6A.png",
+        "assets/EE0033_Asset06_Rodillo_R1.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/c2d9b53b-b460-4f9a-874c-c2dc995629ee/D2R_logo_header_Codex.zip",
+      "sha256": "fb870ff629be1871a29398abe31869004d63a11dcfa680042a2cb71246f0d4fa",
+      "image_member_count": 2,
+      "members": [
+        "D2R_logo_header_package/assets/d2r-logo-editorial-original.png",
+        "D2R_logo_header_package/assets/d2r-logo-editorial-header.webp"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/deef95f6-7deb-4d71-8fe4-a833b10bcbc7/EE0032_Codex.zip",
+      "sha256": "5b83d0aea3a4e4d78bdb07513969c3d0819a452904e8b916a60d332b1289d20b",
+      "image_member_count": 5,
+      "members": [
+        "assets/01_disposicion_cuadro.png",
+        "assets/02_esquema_multifilar.png",
+        "assets/03_tension_S1_14.png",
+        "assets/04_continuidad_S1.png",
+        "assets/05_tension_bobina_KM1.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/e776c592-97b4-4f14-b2e8-bc99026dae69/EE0034_Codex.zip",
+      "sha256": "534e87d2381ba9000010ab51e10fdb47f24150e42f58eaa0de71931168e036b0",
+      "image_member_count": 6,
+      "members": [
+        "assets/EE-0034_ASSET-01.png",
+        "assets/EE-0034_ASSET-02.png",
+        "assets/EE-0034_ASSET-03.png",
+        "assets/EE-0034_ASSET-04.png",
+        "assets/EE-0034_ASSET-05.png",
+        "assets/EE-0034_ASSET-06.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/e9895a7e-76f9-4c48-a6e8-1731cbe47117/EE-0025_6_imagenes_originales.zip",
+      "sha256": "38588960e4166fa5bb8bf5dab7f3275553539ec191c63668377e21ff2a95246b",
+      "image_member_count": 6,
+      "members": [
+        "01_S7-1500_instalacion.png",
+        "02_TIA_Portal_diagnostico.png",
+        "03_RS485_esquema.png",
+        "04_Modbus_cliente_configuracion.png",
+        "05_Modbus_servidor_configuracion.png",
+        "06_Modbus_traza_comunicacion.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/fc1f1801-c67e-44ff-b46b-fef5bb6e728b/EE-0027_EtherCAT_6_assets.zip",
+      "sha256": "c103860c2c8d99bb3319a3ed0b55c676cda72125d1d4b8062732a60853af6dd3",
+      "image_member_count": 6,
+      "members": [
+        "ASSET-01_EVID-01-INCIDENT.png",
+        "ASSET-02_EVID-02-AL-DIAGNOSTIC.png",
+        "ASSET-03_EVID-03-EXPECTED-PDO.png",
+        "ASSET-04_EVID-04-ACTUAL-PDO.png",
+        "ASSET-05_EVID-05-MASTER-DIAGNOSTIC.png",
+        "ASSET-06_EVID-06-RECOVERY.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/fcc35fdd-9ce0-4392-8fac-9c148f45dadf/EE-0015_Codex_FINAL_6_ART.zip",
+      "sha256": "3e959defde21153c8ed637bf9c710cb42d86f7a7e2efd456edc9b5da845f7608",
+      "image_member_count": 6,
+      "members": [
+        "EE-0015_Codex_FINAL_6_ART/assets/ART-001.png",
+        "EE-0015_Codex_FINAL_6_ART/assets/ART-002.png",
+        "EE-0015_Codex_FINAL_6_ART/assets/ART-004.png",
+        "EE-0015_Codex_FINAL_6_ART/assets/ART-005.png",
+        "EE-0015_Codex_FINAL_6_ART/assets/ART-006.png",
+        "EE-0015_Codex_FINAL_6_ART/assets/ART-007.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/febeb48d-f499-4b10-9b9d-922ca318ddb2/EE-0029_BACnet_6_evidencias_Codex.zip",
+      "sha256": "69b8d330fe8206097351069a6a7c2b8340c4c9f8c243cd01091f199ade14a8aa",
+      "image_member_count": 6,
+      "members": [
+        "assets/EVID-01-INCIDENT.png",
+        "assets/EVID-02-IP-ADDRESSING.png",
+        "assets/EVID-03-SUBNET-ROUTING.png",
+        "assets/EVID-04-WHOIS-TRAFFIC.png",
+        "assets/EVID-05-BBMD-CONFIG.png",
+        "assets/EVID-06-RECOVERY.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    },
+    {
+      "path": "/workspace/attachments/ffbb78e4-256b-4687-b32e-1367ce3e6e3f/EE0035_Codex.zip",
+      "sha256": "3e8a5f9c4015cf87e1f43ea90852ba5a33af4f95b8b70d32439a80eb23fed8bd",
+      "image_member_count": 7,
+      "members": [
+        "assets/EE-0035_ART-001_cuadro.png",
+        "assets/EE-0035_ART-002_esquema.png",
+        "assets/EE-0035_ART-003_disparo.png",
+        "assets/EE-0035_ART-004_tension.png",
+        "assets/EE-0035_ART-005_bobina.png",
+        "assets/EE-0035_ART-006_cortocircuito.png",
+        "assets/EE-0035_ART-007_rearme.png"
+      ],
+      "scan": "Archive member names inspected; no new motor incoming-terminal photograph found in recent electrical EE31-36 packages."
+    }
+  ],
+  "contact_sheets": [
+    "/workspace/work/ee0038-production/reuse-sheet.jpg",
+    "/workspace/work/ee0038-production/local-crop-proposals.jpg"
+  ],
+  "ranked_candidates": [
+    {
+      "id": "EE38-REUSE-01",
+      "rank": 1,
+      "role": "Genuinely real industrial motor/mechanical-drive context candidate",
+      "source_kind": "Real photograph according to own-work declaration and camera EXIF; not a record of M4",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Industrial_Electric_Motor_and_Drive_Mechanism.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Industrial_Electric_Motor_and_Drive_Mechanism.jpg",
+      "author": "LJamesCPH",
+      "date": "2026-08-21",
+      "licence": {
+        "identifier": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercial_use": true,
+        "adaptation": true,
+        "obligations": [
+          "Credit author and source URL",
+          "Link licence",
+          "Describe crop/labels/edits",
+          "License derivative image under CC BY-SA4.0",
+          "Do not imply author endorsement"
+        ]
+      },
+      "source_dimensions": [
+        3472,
+        4640
+      ],
+      "orientation_note": "EXIF90CCW; transpose before selecting crop",
+      "metadata_evidence": "Commons file summary identifies own work and industrial motor with belt/pulley and secondary chain.",
+      "inspection": {
+        "downloaded": false,
+        "pixel_inspected": false,
+        "network_result": "HTTPS download of upload.wikimedia.org returned proxy403; no bypass attempted. Commons metadata was read with the search connector. Connector open(image) returned text marker only, not inspectable pixels.",
+        "crop_rectangle": null,
+        "qa_status": "METADATA_ONLY_PIXEL_QA_PENDING",
+        "publication_ready": false
+      },
+      "suitable_adaptation": [
+        "Acquire original under normal allowed network access; preserve bytes",
+        "Crop to motor body/guarded relevant mechanical context only if pixel inspection permits",
+        "Add only separate didactic M4 tag if required; record it as adaptation, not field identity"
+      ],
+      "limits": [
+        "Installation may not be a conveyor",
+        "Do not assert clockwise/counterclockwise or shaft viewpoint",
+        "Do not use exposed belt/chain as proof of guarded safe recovery",
+        "Do not inherit model/rating details into canonical case"
+      ],
+      "earliest_disclosure": "Preview only as clearly identified context, never proof of terminal mapping",
+      "selection": "PREFERRED_REAL_CONTEXT_PENDING_DOWNLOAD_AND_PIXEL_QA"
+    },
+    {
+      "id": "EE38-REUSE-02",
+      "rank": 2,
+      "role": "Real DOL starter hardware context/reference",
+      "source_kind": "Real photograph according to own-work declaration and EXIF; not this installation",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Inside_3_phase_motor_starter.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Inside_3_phase_motor_starter.jpg",
+      "author": "Suyash.dwivedi",
+      "date": "2020-11-23",
+      "licence": {
+        "identifier": "CC-BY-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercial_use": true,
+        "adaptation": true,
+        "obligations": [
+          "Credit author and source URL",
+          "Link licence",
+          "Describe crop/labels/edits",
+          "License derivative image under CC BY-SA4.0",
+          "Do not imply author endorsement"
+        ]
+      },
+      "source_dimensions": [
+        3000,
+        4000
+      ],
+      "inspection": {
+        "downloaded": false,
+        "pixel_inspected": false,
+        "network_result": "HTTPS download of upload.wikimedia.org returned proxy403; no bypass attempted. Commons metadata was read with the search connector. Connector open(image) returned text marker only, not inspectable pixels.",
+        "crop_rectangle": null,
+        "qa_status": "METADATA_ONLY_PIXEL_QA_PENDING",
+        "publication_ready": false
+      },
+      "suitable_adaptation": [
+        "Inspect actual hardware before any use",
+        "Select a context crop that introduces no unsupported auxiliary circuit or rating",
+        "Record all labels/overlays as didactic edits"
+      ],
+      "limits": [
+        "Cannot prove M4 incoming phase mapping",
+        "Must not assert depicted commercial model installed in EE38",
+        "No terminal crop coordinates approved without pixels"
+      ],
+      "earliest_disclosure": "AfterD1 if used to illustrate the now-confirmed direct-on-line topology",
+      "selection": "REAL_REFERENCE_PENDING_DOWNLOAD_AND_PIXEL_QA"
+    },
+    {
+      "id": "EE38-REUSE-03",
+      "rank": 3,
+      "role": "Real three-phase induction motor reference with public-domain photo rights",
+      "source_kind": "Real museum photograph of an ABB cutaway educational specimen, not an installed conveyor motor",
+      "source_url": "https://commons.wikimedia.org/wiki/File:TMW_50906_Schnittmodell_einer_Drehstrommaschine_(Asynchronmaschine).jpg",
+      "author": "No machine-readable photographer field; own-work uploader Tmw11w1",
+      "date": "2011-03-19",
+      "licence": {
+        "identifier": "PD-self",
+        "commercial_use": true,
+        "adaptation": true,
+        "evidence": "Commons licence explicitly releases photograph into public domain worldwide, fallback permission for any purpose without conditions required by law."
+      },
+      "source_dimensions": [
+        2019,
+        1665
+      ],
+      "inspection": {
+        "downloaded": false,
+        "pixel_inspected": false,
+        "network_result": "Original URL not downloaded; same Wikimedia-host acquisition limitation. Metadata inspected only.",
+        "crop_rectangle": null,
+        "qa_status": "METADATA_ONLY_PIXEL_QA_PENDING",
+        "publication_ready": false
+      },
+      "metadata_terminal_annotation_xywh": [
+        358,
+        103,
+        619,
+        264
+      ],
+      "annotation_warning": "Coordinates are Commons annotation of terminal-box area, not a visually verified crop proposal and not proof U1/V1/W1 are visible.",
+      "suitable_adaptation": [
+        "Use only as separately attributed/reference motor anatomy after pixel inspection",
+        "Do not convert cutaway into alleged intact M4"
+      ],
+      "limits": [
+        "Open cutaway museum specimen is unsuitable as installed motor/fault evidence",
+        "No terminal labels or topology inferred from annotation",
+        "ABB brand and specimen1999 date do not transfer to canonical case"
+      ],
+      "earliest_disclosure": "Reference only",
+      "selection": "REFERENCE_ONLY_NOT_M4_EVIDENCE"
+    },
+    {
+      "id": "EE38-REUSE-04",
+      "rank": 4,
+      "role": "Existing D2R conveyor context fallback",
+      "source": {
+        "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset06_Rodillo_R1.png",
+        "repo_path": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset06_Rodillo_R1.png",
+        "sha256": "c131bd40529829d818988b4fc16e887495ab5376977166cf2ad592c364078199",
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "source_kind": "Synthetic user-supplied teaching image; not a real photograph",
+      "rights": {
+        "basis": "Current user instruction authorizes reuse/adaptation of D2R-owned resources within this project. It is not a certification of copyright ownership or a manufacturer licence. Per-case provenance/technical limits remain attached.",
+        "source_type": "User-supplied synthetic teaching image",
+        "external_copyright_certification": false
+      },
+      "provenance_evidence": "content/experiences/electrical/EE-0033-motor-overload-trip/media-source/visual-intake.json",
+      "inspection": {
+        "pixel_inspected": true,
+        "findings": [
+          "Belt and driven end roller bearing support in realistic industrial context",
+          "Dust and bearing wear derive from earlier mechanical overload scenario",
+          "No motor terminal box, incoming terminal connections, manufacturer UI or meter visible"
+        ]
+      },
+      "crop_rectangle": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "suitable_adaptation": [
+        "Use only a contextual crop if real context is unavailable",
+        "Do not add arrows that assert an unprovided viewing direction",
+        "Retain synthetic provenance and record descendant hash"
+      ],
+      "limits": [
+        "Do not depict bearing wear as EE38 root cause",
+        "Cannot establish rotation, diagnosis, isolation, guards or recovery",
+        "Do not call source a photograph of actual failure"
+      ],
+      "earliest_disclosure": "Preview contextual only",
+      "selection": "SYNTHETIC_CONTEXT_FALLBACK_NOT_ROOT_CAUSE"
+    },
+    {
+      "id": "EE38-REUSE-05",
+      "rank": 5,
+      "role": "Existing D2R motor body for very limited localized label adaptation",
+      "source": {
+        "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-01.png",
+        "repo_path": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-01.png",
+        "sha256": "017caf1fa770773613808b9cee2e9698a33d11bf151049191a88c449e26cfe41",
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "source_kind": "Synthetic user-supplied teaching image; not a real photograph",
+      "rights": {
+        "basis": "Current user instruction authorizes reuse/adaptation of D2R-owned resources within this project. It is not a certification of copyright ownership or a manufacturer licence. Per-case provenance/technical limits remain attached.",
+        "source_type": "User-supplied synthetic teaching image",
+        "external_copyright_certification": false
+      },
+      "provenance_evidence": "content/experiences/electrical/EE-0034-single-phase-loss/media-source/visual-intake.json",
+      "inspection": {
+        "pixel_inspected": true,
+        "findings": [
+          "Blue motor M2 bottom-right with closed terminal box and no visible motor rating plate",
+          "Context includes Q2/KM2/F2 and unrelated auxiliary hardware",
+          "Uncovered shaft appears at x806-885,y890-955; must not imply safe guarded operation"
+        ]
+      },
+      "crop_rectangle": [
+        1000,
+        704,
+        1398,
+        1024
+      ],
+      "crop_convention": "x0,y0,x1,y1 exclusive right/bottom; excludes shaft, cabinet and most outgoing cable",
+      "localized_label_rect_source": [
+        1097,
+        744,
+        1195,
+        800
+      ],
+      "suitable_adaptation": [
+        "Crop body/closed box only",
+        "Replace only M2 label text with M4 using deterministic edit; preserve geometry, lighting, brand-free body",
+        "Keep all other source pixels unchanged, retain original and parent hash"
+      ],
+      "limits": [
+        "Crop is small398×320 and must not be upscaled as detailed physical evidence",
+        "Not connected to conveyor in source",
+        "No open incoming terminals; cannot prove correct or swapped mapping",
+        "Do not copy complete EE34 cabinet or its model/ratings/auxiliary numbers"
+      ],
+      "earliest_disclosure": "Preview context only",
+      "selection": "LIMITED_SYNTHETIC_CROP_FALLBACK"
+    },
+    {
+      "id": "EE38-REUSE-06",
+      "rank": 6,
+      "role": "Reuse drawing method/style for canonical documentary extract and evidence record",
+      "source": {
+        "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0037-incorrect-no-nc-contact/media-source/production/draw.py",
+        "repo_path": "content/experiences/electrical/EE-0037-incorrect-no-nc-contact/media-source/production/draw.py",
+        "sha256": "e0034a7bfb3a3620c5a65e380afa4d210d528ef0c6b21ddc005fdf4026fdbb0d"
+      },
+      "related_sources": [
+        {
+          "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0037-incorrect-no-nc-contact/media-source/production/EE-0037_ART-002.svg",
+          "repo_path": "content/experiences/electrical/EE-0037-incorrect-no-nc-contact/media-source/production/EE-0037_ART-002.svg",
+          "sha256": "bf4acbe2adc1a725830346882605e13ea7adf697b443010bbcfb39114165bb13"
+        },
+        {
+          "path": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0037-incorrect-no-nc-contact/media-source/production/connections.json",
+          "repo_path": "content/experiences/electrical/EE-0037-incorrect-no-nc-contact/media-source/production/connections.json",
+          "sha256": "cb0ecbe0e9c01f1eaf46c680d03f34173f489e11648c736e1b6816d4810c3032"
+        }
+      ],
+      "source_kind": "D2R deterministic technical authoring code and vector intermediates; not manufacturer artwork",
+      "rights": {
+        "basis": "Existing project code and D2R internal drawing source reused for project; no external photo pixel rights transferred."
+      },
+      "inspection": {
+        "source_read": true,
+        "pixel_inspected": "EE37 prior package documented as locally inspected; this search did not repeat its seven-asset pixel QA."
+      },
+      "suitable_adaptation": [
+        "Reuse local SVG drawing/rasterization approach",
+        "Author only EE38 canonical incoming feed mapping",
+        "Omit unspecified motor ratings, Y/Delta bridges and shaft-view arrows",
+        "Maintain disclosure: intended mapping afterD1; installed wrong mapping afterD2; comparison afterD3; correction afterD4; functional record afterD5"
+      ],
+      "limits": [
+        "Never reuse EE37 NO/NC contact blocks as motor terminal hardware",
+        "A diagram supports explanation and does not substitute a physical inspection photograph or establish real field findings"
+      ],
+      "selection": "RECOMMENDED_DETERMINISTIC_METHOD_REUSE"
+    },
+    {
+      "id": "EE38-REUSE-07",
+      "rank": 7,
+      "role": "Real generic screw-terminal photo rights-qualified but unsuitable for motor terminal evidence",
+      "source_kind": "Real photograph according to own work and PanasonicEXIF, not identified as motor terminalboard",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Block_of_terminals.JPG",
+      "author": "Dmitry G",
+      "date": "2013-03-07",
+      "licence": {
+        "identifier": "CC-BY-SA-3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "commercial_use": true,
+        "adaptation": true,
+        "obligations": [
+          "Credit author and source URL",
+          "Link licence",
+          "Describe changes",
+          "Distribute derivative under same/compatible licence",
+          "Do not imply author endorsement"
+        ]
+      },
+      "source_dimensions": [
+        3648,
+        2056
+      ],
+      "inspection": {
+        "downloaded": false,
+        "pixel_inspected": false,
+        "network_result": "Metadata inspected; original not downloaded for pixel QA.",
+        "crop_rectangle": null,
+        "qa_status": "METADATA_ONLY_PIXEL_QA_PENDING",
+        "publication_ready": false
+      },
+      "suitable_adaptation": [
+        "Reference only after actual pixel review if generic screw-terminal geometry is useful elsewhere"
+      ],
+      "limits": [
+        "Source description says block of terminals, with reuse in circular-saw circuit image; does not establish a three-phase motor terminalboard",
+        "Do not relabel generic small terminalstrip U1/V1/W1 or present as M4 physical hardware",
+        "Not selected for EE38"
+      ],
+      "selection": "REJECT_FOR_EE38_PHYSICAL_TERMINAL_EVIDENCE"
+    }
+  ],
+  "software_and_instruments": {
+    "real_authorized_watch_table_qualified": false,
+    "findings": [
+      "EE36 TIA V17-style Watch Table is explicitly user-supplied synthetic original in visual-intake.json",
+      "File names containing original or S7-1500 do not establish camera/screenshot provenance or adaptation rights",
+      "EE31-37 realistic clamp/multimeter images are teaching assets with authored simulated values; do not classify as actual measurement photos"
+    ],
+    "ee38_watch_table_required": false,
+    "real_authorized_measurement_instrument_qualified": false,
+    "ee38_instrument_required": false,
+    "recommended_instrument_library_action": "Index existing teaching templates as synthetic and technical_review_pending. Do not recast as approved manufacturer instrument bases without independent provenance and physical QA."
+  },
+  "rejected_external_graphics": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:3AC_delta_motor.jpg",
+      "author": "Dmitry G",
+      "licence": "PD-self",
+      "reason": "Non-photographic low-resolution diagram351×493; delta winding assumption not canonical."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Morsettiera_trifase_triangolo.svg",
+      "author": "A7N8X",
+      "licence": "CC-BY-SA-3.0 among alternatives",
+      "reason": "Delta bridges unsupported by EE38 canonical record; not a real physical observation."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Morsettiera_trifase_stella.svg",
+      "author": "A7N8X",
+      "licence": "CC-BY-SA-3.0 among alternatives",
+      "reason": "Star bridges unsupported by EE38 canonical record; not a real physical observation."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:3_phase_motor_reverse.jpg",
+      "author": "Dmitry G",
+      "licence": "CC-BY-SA-3.0",
+      "reason": "Reversing-starter circuit with extra contactors/controls is not the canonical DOL replacement fault."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Motor_disassembeled.JPG",
+      "author": "Jfer91; current crop Chetvorno",
+      "licence": "CC-BY-SA-3.0",
+      "reason": "Real photo but DC permanent-magnet motor; wrong technology for M4."
+    }
+  ],
+  "manufacturer_rights": {
+    "source": "https://downloads.dc.siemens.com/",
+    "finding": "Official DAM terms3.1 require asset-specific legal documentation;3.2 says obtain content-owner clearance when absent; no clearance means use prohibited. Public availability is not reuse permission.",
+    "manufacturer_images_copied": false,
+    "specific_compatible_motor_photo_reuse_grant_found": false
+  },
+  "gaps": [
+    {
+      "id": "GAP-TERMINAL-PHOTO",
+      "detail": "No inspected and rights-qualified real photograph of motor incoming terminals U1/V1/W1 found in available D2R/ZIP sources. External generic terminal photo is not a qualified substitute.",
+      "resolution": "Obtain appropriate authorized original, crop only incoming terminations without unprovided winding bridges, and inspect pixels before deciding whether localized mapping edits are technically valid. Otherwise use clearly synthetic physical illustration with explicit synthetic metadata; do not claim real photograph."
+    },
+    {
+      "id": "GAP-REMOTE-PIXELS",
+      "detail": "Real licensed external context candidates identified but pixel acquisition blocked by proxy403. Metadata-only research cannot approve crops or geometry.",
+      "resolution": "Normal permitted source download followed by local visual QA; do not bypass host controls."
+    },
+    {
+      "id": "GAP-ROTATION-TEST",
+      "detail": "A static motor, arrow, green LED, current or voltage image cannot prove observed intended direction, loaded response, guards and interlocks.",
+      "resolution": "Represent the existing authored afterD5 functional test as didactic record and keep it distinct from physical correction afterD4."
+    }
+  ],
+  "recommendation": "Use existing D2R drawing tooling for the canonical mapping/records; prefer a rights-qualified real context photo only after successful download and pixel QA. Do not add a PLC or meter to this case. Local motor/roller crops are explicitly synthetic context fallbacks. No suitable real motor-terminal observation has been approved by this search.",
+  "publication_ready": false,
+  "publication_reason": "Research inventory only; physical terminal source and external pixel QA remain unresolved. Parent must apply per-asset QA/disclosure/rights controls to chosen descendants."
+}

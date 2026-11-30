@@ -1,0 +1,116 @@
+schema_version: 1.0.0
+id: AST-000003
+title: EE-0031 clamp-current teaching comparison, numeric derivative
+domain: electrical
+equipment:
+  type: clamp_meter_illustration
+  visible_brand: Fluke
+  visible_model_text: 376 FC-like graphic; product fidelity unverified
+  signal_type: DC_current_illustrated
+classification: local_candidate_reference_only
+path_base: repository_root
+asset:
+  path: content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/assets/05-current-watch-comparison.png
+  sha256: 164fcc384dcef478dc2b18115728ff8aca9221c021b9e83f6aaa7bdbc9d9ffeb
+  role: existing_package_asset
+  mime: image/png
+  width: 1774
+  height: 887
+  color_mode: RGB
+source_ids: []
+provenance:
+  kind: user_supplied_simulated_composite_with_numeric_derivative
+  creator_identity: not_independently_established
+  source_metadata:
+  - path: content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/media-source/visual-intake.json
+    sha256: 869778f25942b2a222479e90712578f4156dbf1ab37e3e58e6fddc3200f7b457
+    role: existing_provenance_record
+  real_field_capture: false
+  note: Existing project resource indexed in place. No binary copied, migrated or newly acquired.
+  source_archive_label: EE0031_Codex.zip
+  additional_metadata:
+  - path: content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/media-source/visual-binding.json
+    sha256: 9b50ecd1651ba46a2ecd246137d549ebbc5f435692f6f05e3c4360b19c2419ff
+    role: current_binding_and_numeric_edit_record
+  lineage:
+  - relationship: derived_from_user_supplied_zip_member
+    parent_member_label: assets/EE-0031_ASSET-05_Current_Watch_Comparison.png
+    parent_sha256: 7bfd8660d8f5b550b5c1297e4a03029fa3c7927b84af0e433db8c6ac303d4ff7
+    method: Recorded ImageGen digit edit composited into two numeric rectangles only; source outside rectangles
+      retained.
+    note: Original bytes remain in the user source archive; no parent binary added to this library.
+rights:
+  license: null
+  copyright_holder: not_independently_established
+  verification_state: not_independently_established
+  user_authorized_project_reuse: true
+  authorization_scope: Current user asks to reuse existing D2R assets before creating new media. This authorizes
+    project work; it does not certify prior ownership, third-party rights, manufacturer permission or a reusable
+    licence.
+  manufacturer_permission_asserted: false
+  public_redistribution_license_established: false
+  production_reuse_approved: false
+review:
+  state: candidate
+  agent_pixel_inspection: inspected
+  agent_inspected_at: '2026-11-28'
+  human_technical_review: pending
+  human_semantic_review: pending
+  human_rights_review: pending
+  approved_for_reuse: false
+  approved_by: null
+  approved_at: null
+allowed_roles:
+- internal_visual_reference
+potential_roles_after_review:
+- localized_numeric_edit_reference
+- clamp_display_composition_reference
+semantic_limits:
+- This is a simulated illustration, not a real authorized instrument photo or authentic TIA screenshot.
+- Full clamp setup and measured circuit identity require technical review; no generic approved instrument master
+  is established.
+- Changing digits cannot prove that the instrument captured a transient peak or that a conductor carries total
+  current.
+- Supply model/rating and software values are bound to EE-0031 context; do not transfer them into another case.
+- Existing user visual acceptance and numeric-edit authorization do not certify device fidelity or clear third-party
+  licensing.
+known_uses:
+- owner: EE-0031
+  runtime_asset: ART-005
+  role: EVID-03-RECORD
+  binding_authority: content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/experience.yaml
+variants: []
+reuse_requirements:
+- Confirm target-case compatibility, rights and technical geometry before production reuse.
+- Keep the current source unchanged; create a separate descendant only when needed.
+- Record descendant source hash, local edits, disclosure and QA; do not duplicate a binary solely for library
+  indexing.
+- Never describe illustrative or synthetic pixels as an authentic fault photograph or real measurement.
+pixels_show:
+- Two simulated TIA V17-style Boolean watch panels above a branded24VDC/5A supply and clamp meter.
+- Clamp jaw surrounds one visible blue conductor in each panel; conductor role is not identified conclusively.
+- Current displays1.20A and6.70A; the visible instrument mode symbol depicts DC current.
+proves:
+- Displayed authored teaching values and command-state contrast only.
+does_not_prove:
+- Real Fluke product geometry, CAT/range suitability, zeroing or peak-capture method, total-machine current, measured
+  peak duration or a real overload cause.
+earliest_disclosure: EE-0031 current comparison follows D3 and EVID-03-RECORD. Full composite reveals both command
+  and current states; future descendants need target-specific timing.
+adaptation_regions:
+- kind: recorded_numeric_derivative
+  coordinate_system: source_pixels_xywh
+  rect:
+  - 510
+  - 658
+  - 145
+  - 90
+  status: historical_edit_not_blank_template
+- kind: recorded_numeric_derivative
+  coordinate_system: source_pixels_xywh
+  rect:
+  - 1395
+  - 658
+  - 147
+  - 90
+  status: historical_edit_not_blank_template

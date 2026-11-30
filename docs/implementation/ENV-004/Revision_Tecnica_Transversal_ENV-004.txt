@@ -1,0 +1,872 @@
+DIGITAL2REAL — ENV-004
+REVISIÓN TÉCNICA TRANSVERSAL DE LAS DIEZ EXPERIENCES
+Tensiones, corrientes, puntos de medida, esquemas, causas raíz,
+opciones de diagnóstico y seguridad
+
+Fecha: 12 de noviembre de 2026
+Versión revisada: 909a4446372d38eb98ee0594e729e61cc6c7d9cf
+Ámbito: EXP-EL-01…10 / EE-0031…EE-0040
+Naturaleza: revisión documental de ingeniería y de diseño diagnóstico.
+Formato: texto UTF-8.
+
+1. DICTAMEN EJECUTIVO
+====================
+
+El conjunto tiene una base didáctica útil: separa estado lógico y estado
+eléctrico, distingue caída en la fuente de caída en la distribución, evita
+sustituciones por descarte y exige una verificación posterior a la reparación.
+Las respuestas consideradas correctas no proponen puentear protecciones,
+utilizar PE como retorno ni medir aislamiento sobre electrónica energizada.
+
+No obstante, el contenido NO debe interpretarse como diez laboratorios
+eléctricamente validados ni como procedimientos para intervenir una máquina.
+Hay datos simulados, esquemas todavía no entregados y criterios de aceptación
+pendientes. Los PASS de software no resuelven esas carencias.
+
+Prioridad de revisión mayor:
+- EE-0031: distinguir demanda de corriente, corriente realmente suministrada
+  y curva dinámica de PS1; explicar la permanencia del PLC frente al reinicio
+  del módulo remoto.
+- EE-0034: justificar o reformular el patrón 400/0/400 V. No es una firma
+  universal de pérdida de fase ni queda definido su circuito equivalente.
+- EE-0035: fijar la posición de la conmutación que hace aparecer el corto al
+  ordenar Y2; concretar qué significa verificar la protección selectiva.
+- EE-0039: definir «sin carga», referencias de tensión y balance de caídas;
+  valorar la disipación en el borne deteriorado.
+- EE-0040: aportar un acta de aislamiento trazable y no atribuir a un
+  componente concreto lo que solo se ha localizado en un circuito.
+
+Los otros cinco casos son conceptualmente coherentes bajo las hipótesis del
+guion, con reservas detalladas en este documento. Esto no constituye su
+aprobación de producción: también necesitan esquemas y criterios verificables.
+
+Recomendación: mantener el estado técnico actual de preview / technical_review.
+Cerrar primero las definiciones eléctricas y los criterios de verificación;
+producir después los assets que representen esa única verdad técnica.
+
+Esta revisión no ha aplicado correcciones a las Experiences ni ha cambiado su
+publicación. Se entrega un documento de revisión, no una nueva implementación.
+
+2. ALCANCE, EVIDENCIA Y LÍMITES
+=============================
+
+Inspeccionado directamente:
+- Diez experience.yaml actuales, con escenarios, etapas, 150 opciones,
+  relaciones de evidencia, causas y condiciones de recuperación.
+- Localizaciones ES/EN y diez manifiestos de evidencia.
+- Especificación editorial archivada y estándares D2R de diseño y QA.
+- Referencias técnicas primarias citadas en la sección 12.
+
+Cobertura de la revisión:
+- 50 momentos D1–D5: 50 opciones correctas y 100 incorrectas.
+- 60 evidencias textuales de autoría: diez contextos y cincuenta adquiridas.
+- Comparación numérica ES/EN de 260 textos: situaciones de etapa, contenidos
+  de evidencia y acciones. Sin diferencias numéricas en esa comparación.
+- Comprobaciones aritméticas independientes de los casos con magnitudes.
+- Reejecución de las 24 pruebas focales ENV-004: 24 PASS / 0 FAIL.
+
+No disponible ni validado aquí:
+- Cero esquemas gráficos de evidencia aprobados en los paquetes nuevos.
+- No hay netlists verificados ni fichas de componentes reales seleccionados.
+- No hay mediciones de instalación real ni ensayos físicos ejecutados.
+- No se han fijado todas las curvas de protección, tolerancias, condiciones
+  ambientales, tiempos de observación ni límites de aceptación.
+
+Los E1–E4 de los manifiestos son especificaciones de evidencias futuras. Su
+existencia no demuestra que los esquemas estén dibujados o comprobados. La
+portada ilustrativa de ENV-004 tampoco constituye un esquema eléctrico.
+
+«Confirmado» en este documento distingue dos cosas:
+(a) confirmado en los archivos: el guion declara ese dato;
+(b) comprobado por razonamiento: su coherencia se puede evaluar con las
+    hipótesis disponibles.
+Ninguno de esos usos equivale a medir o certificar hardware.
+
+Clasificación de observaciones:
+ALTA: ambigüedad física, causal o de seguridad que debe cerrarse antes de dar
+      por validado el caso o producir una evidencia que la cristalice.
+MEDIA: precisión o trazabilidad insuficiente que puede enseñar una regla
+       excesivamente general o debilitar la decisión.
+EDITORIAL: presentación, vocabulario o diseño de opciones; no es por sí sola
+           una contradicción eléctrica.
+
+Las recomendaciones de seguridad son requisitos de contenido y de registros,
+no una secuencia operativa de LOTO, medición o puesta en servicio.
+
+3. RESULTADO TRANSVERSAL
+=======================
+
+3.1. Esquemas y datos de sistema — ALTA / todas las Experiences
+
+Faltan los esquemas contra los que validar de forma completa las magnitudes.
+Cada caso debe disponer de una topología propia, revisada, con origen, retorno,
+protecciones, elementos de conmutación, bornes y estado de referencia.
+
+No debe construirse un único esquema de ENV-004 suponiendo que todos los
+identificadores repetidos son necesariamente el mismo equipo. PS1, F2, KM1,
+etc. aparecen en casos independientes. Si se pretende que sean incidentes de
+una única máquina, habrá que declarar las configuraciones y estados que hacen
+compatibles los distintos casos. Hoy esa continuidad física no está probada.
+
+El esquema o netlist debe ser SSOT; la ilustración, el YAML, la tabla de
+medidas y cada opción deben derivarse de él. No se deben deducir conexiones
+por la posición de los hotspots ni por el cableado de la imagen de portada.
+
+3.2. Metadatos mínimos de una lectura — ALTA donde condiciona la causa
+
+Una lectura debería identificar: circuito y revisión; dos puntos concretos;
+polaridad o par de fases; referencia; estado de orden/contactos; carga
+conectada o desconectada; instante o ventana; instrumento y modo relevantes;
+y procedencia simulada o registro autorizado.
+
+No son equivalentes:
+- tensión de un borne respecto a 0 V;
+- tensión entre los dos bornes de una carga;
+- caída entre entrada y salida de una conexión del mismo conductor;
+- tensión entre fases y tensión fase-neutro;
+- corriente de línea, corriente de bobina y demanda estimada.
+
+Esta precisión es especialmente necesaria en EE-0031, EE-0034 y EE-0039.
+
+3.3. Cierre de recuperación — ALTA / criterios de aceptación pendientes
+
+Las diez historias completan el recorrido solo tras D5, lo que es correcto
+como flujo. Sin embargo, «dentro de límites», «estable» o «protección operativa»
+no bastan para una validación de ingeniería si no existe el criterio o acta
+que respalda esa afirmación.
+
+No todas las verificaciones necesitan un número: STOP, START y mantenimiento
+pueden comprobarse con una tabla de estados. Sí necesitan un resultado
+observable y definido. Cuando se evalúan tensión, corriente, temperatura o
+aislamiento, el criterio debe proceder del diseño y del fabricante aplicables.
+No se propone inventar límites universales ni una duración común para todos.
+
+3.4. Seguridad — base correcta, contextualización mejorable
+
+La advertencia común explicita simulación, personal autorizado, aislamiento,
+ausencia de tensión, energía almacenada y prohibición de bypass. Es coherente
+con la preferencia por trabajo y comprobaciones sin tensión de la guía HSE
+GS38 [S1]. Esa guía británica se usa como referencia técnica general, no como
+certificación de cumplimiento de una instalación en otra jurisdicción.
+
+MEJORA MEDIA: las opciones que dicen «comprobar tensión» o «buscar defecto»
+deberían formularse como elección o interpretación de un registro autorizado,
+para que un extracto de la pantalla no se lea como invitación a medir en vivo.
+Esto refuerza una restricción que ya existe; no se ha identificado una opción
+correcta que autorice explícitamente una medición energizada del alumno.
+
+Deben hacerse visibles los riesgos específicos antes del momento pertinente:
+- movimiento de válvulas y energías neumáticas/mecánicas en EE-0031/35/36;
+- tensión mecánica y movimiento de la cinta/rodillo en EE-0033;
+- arranque o giro inesperado en EE-0032/34/37/38;
+- temperatura del borne en EE-0039 y energía térmica del calefactor en EE-0040.
+No se prescribe una maniobra concreta; se pide identificar las energías del
+caso y remitir al procedimiento autorizado de esa instalación.
+
+3.5. Evaluación de seguridad — MEDIA / límite del modelo formativo
+
+Hay 20 opciones clasificadas como «unsafe» en el YAML. Todas tienen
+safety_effect = 0. Los errores permanecen en Retry y no ejecutan ninguna
+acción real, por lo que esto no convierte las acciones peligrosas en aceptadas.
+Sí impide interpretar ese valor numérico como evidencia de competencia en
+seguridad. El recorrido es de práctica, no una certificación de trabajo seguro.
+Si se diseña una evaluación de competencia futura, habrá que definir sus
+criterios críticos de seguridad expresamente, sin inferirlos del completado.
+
+3.6. Información y opciones — MEDIA / transversal
+
+Muchas situaciones ya incluyen la conclusión que luego se pide elegir.
+Ejemplos: EE-0032 D3 localiza la interrupción antes de la respuesta; EE-0039 D3
+califica la caída como anómala antes de preguntar por ella. Esto sirve para
+lectura guiada, pero reduce la exigencia de diagnóstico independiente.
+
+Separar datos brutos de deducción cuando esa deducción sea el objetivo de Dn.
+Revelar una conclusión después de la acción que la establece. No cambiar el
+Engine: el propietario de esta mejora es el contenido.
+
+La causa física se adelanta incluso en el título de EE-0036 («Un conductor
+interrumpido…»). Un título de síntoma, si se revisa editorialmente, preservaría
+mejor la incertidumbre inicial. Esto es una observación de diseño, no un error
+de tensión o continuidad.
+
+4. REVISIÓN INDIVIDUAL
+=====================
+
+4.1. EXP-EL-01 / EE-0031 — La alimentación de 24 V cae al arrancar
+----------------------------------------------------------------
+Archivo: content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/
+         experience.yaml
+Referencias: STAGE-03/04/05, líneas 94/106/118;
+EVID-02/03/05-RECORD, líneas 148/157/175.
+
+Magnitudes declaradas:
+PS1: 24 VDC / 5 A nominales. PLC: 1,2 A. Actuadores: 2,0 A habituales y
+5,5 A de pico. Tensión: 24,2 V sin actuación, 17,8 V en bornes de PS1 durante
+el pico y 24,1 V después de cesar la orden.
+
+Comprobación:
+- Demanda habitual declarada: 1,2 + 2,0 = 3,2 A.
+- Demanda simultánea declarada: 1,2 + 5,5 = 6,7 A.
+- 6,7 A supera 5 A nominales en un 34 %.
+- Una caída en los bornes de PS1 no puede explicarse ÚNICAMENTE por la
+  resistencia del cable que sale de la fuente. Es correcto investigar la
+  fuente y su demanda; esto no elimina causas aguas arriba de su entrada.
+
+ALTA — Demanda frente a corriente suministrada y curva dinámica.
+No consta si 5,5/6,7 A son demanda estimada a tensión nominal, medición
+simultánea real o valor de una simulación con limitador definido. 5 A nominales
+no es necesariamente el umbral de limitación ni la capacidad de pico: hay
+fuentes con reservas temporales específicas [S2]. No se puede confirmar la
+insuficiencia dinámica solo porque 6,7 > 5.
+
+Tampoco hay que declarar imposible una entrega transitoria de 6,7 A: depende
+de la curva. El producto 17,8 × 6,7 = 119,26 W es próximo a 24 × 5 = 120 W,
+pero esa coincidencia NO demuestra limitación de potencia constante. Sería
+una hipótesis nueva, no evidencia aportada.
+
+Corregir especificación: declarar curva o modelo simulado, significado de la
+corriente, duración del evento y condición de entrada/temperatura. No atribuir
+un pico alto al mero hecho de que existan dos bobinas DC: la tecnología de las
+cargas y su alimentación deben respaldar esa demanda.
+
+ALTA — PLC vivo y módulo remoto reiniciado.
+La separación de ramas no aísla automáticamente una caída común de PS1.
+Falta identificar de dónde se alimenta el módulo remoto y qué umbral/tiempo
+de subtensión o reserva explica su reinicio frente a la permanencia del PLC.
+Puede ser plausible; no está suficientemente definido. No añadir un UPS o un
+buffer ficticio para reconciliarlo.
+
+Opciones: A/B/B/A/C es la secuencia correcta del guion. D1–D3 están bien
+orientadas; D4 requiere los datos dinámicos y D5 criterios verificables.
+El cierre debe incluir tensión en la fuente Y en el consumidor afectado,
+registro de ausencia de reinicios y condición de arranque representativa.
+
+Estado: REVISIÓN MAYOR antes de validar la causalidad física completa.
+
+4.2. EXP-EL-02 / EE-0032 — El contactor no se activa
+-------------------------------------------------
+Archivo: content/experiences/electrical/EE-0032-contactor-does-not-energize/
+         experience.yaml
+Referencias: STAGE-01/02/03/04/05, líneas 70/82/94/106/118.
+
+Topología textual: +24 V → STOP S0 NC → contacto NC de protección F2 → START
+S1 NO → KM1:A1; KM1:A2 → 0 V; auxiliar KM1 NO de mantenimiento.
+
+Los +24 V antes y después de S0 y a la salida de F2, con 0 V a la salida de
+S1 mientras START está pulsado y retorno verificado, son coherentes con una
+interrupción en esa zona. El ensayo aislado que confirma que S1 no cierra es
+la evidencia que permite atribuirla al contacto, en vez de al cable o borne.
+No recibir tensión nominal evita culpar prematuramente a la bobina.
+
+MEDIA — «Continuidad funcional» en D2 es demasiado fuerte.
+Dos potenciales iguales respecto a 0 V, especialmente si S1 está abierto y
+circula poca o ninguna corriente por el mando, no acreditan capacidad de
+conducción bajo carga ni buen estado resistivo de S0. En el modelo simple son
+compatibles con S0 cerrado; no equivalen a certificar el contacto.
+Redacción aconsejada: «El registro no muestra caída entre ambos lados de S0
+en ese estado; todavía no valida su comportamiento bajo carga».
+
+El esquema definitivo debe mostrar el auxiliar de mantenimiento exactamente
+en paralelo con START, sin puentear STOP ni protección. Debe aclarar que F2 es
+el dispositivo cuyo auxiliar NC se representa; no dibujar un fusible como si
+tuviera por sí mismo ese contacto. No asignar bornes de fabricante sin ficha.
+
+El acta de S1 debe indicar accionamiento durante el ensayo, identificación
+real del contacto y circuito aislado sin caminos paralelos que falseen la
+interpretación. La tensión de bobina debe expresarse entre A1 y A2.
+
+Opciones A/B/C/A/B: coherentes, con la reserva de D2. D5 incluye los estados
+necesarios de START, STOP y auto-mantenimiento, además de protección. No se
+debe añadir una prueba deliberada de falta eléctrica para «verificar» esta.
+
+Estado: COHERENTE CON RESERVAS de medida y esquema.
+
+4.3. EXP-EL-03 / EE-0033 — El motor dispara por sobrecarga
+-------------------------------------------------------
+Archivo: content/experiences/electrical/EE-0033-motor-overload-trip/
+         experience.yaml
+Referencias: STAGE-01/02/03/04/05, líneas 70/82/94/106/118;
+EVID-05-RECORD, línea 175.
+
+Motor M1: 400 V / 3,2 A nominales. Relé documentado a 3,2 A. Corrientes de
+línea registradas: 4,5 / 4,4 / 4,6 A; tensiones aproximadamente equilibradas.
+
+Comprobación:
+- Corriente media: 4,5 A; equivale al 140,625 % del valor de placa.
+- Exceso medio: 40,625 %.
+- Máxima desviación de esas tres muestras respecto a su media: 0,1 A, un
+  2,22 %. Es un indicador aritmético, NO un umbral normativo de desequilibrio.
+
+Las muestras sostienen corriente elevada en las tres líneas y no apoyan una
+pérdida total de una fase en ese momento. No descartan por sí solas todos los
+fallos internos de motor ni todos los transitorios históricos. El retardo es
+compatible con actuación por sobrecarga, pero falta su curva para verificar
+un tiempo de disparo concreto; no se debe inventar ese tiempo.
+
+La resistencia mecánica anormal del rodillo, observada con procedimiento
+autorizado y comparada con una referencia, respalda la hipótesis mecánica.
+La reducción posterior de carga/corriente confirmaría su contribución.
+
+MEDIA — Faltan condiciones del registro y del ajuste.
+Especificar arranque o régimen, carga de producción, punto de las tres
+corrientes, conexión del motor y ubicación del relé. El ajuste de placa es
+coherente con un relé en línea en el arranque previsto, pero no debe
+universalizarse a cualquier conexión de relé y motor.
+
+«Resistencia del rodillo» es resistencia al movimiento, no ohmios. La ficha
+mecánica debe definir magnitud, condición y referencia comparables.
+
+ALTA para cierre técnico — «Corrientes dentro de límites» debe identificar
+el criterio aplicable y el estado de carga. No basta bajar de 3,2 A en vacío
+si el defecto aparece en producción. No se aumenta el ajuste para ocultar el
+problema ni se provoca una sobrecarga real como ejercicio de protección.
+El desacoplamiento exige contexto de energía mecánica, no solo ausencia de
+alimentación eléctrica.
+
+Opciones B/A/C/A/B: técnicamente orientadas; D5 necesita un acta de aceptación
+que se pueda comprobar.
+
+Estado: COHERENTE CON RESERVAS de condiciones, protección y verificación.
+
+4.4. EXP-EL-04 / EE-0034 — Falta una fase en el motor
+---------------------------------------------------
+Archivo: content/experiences/electrical/EE-0034-single-phase-loss/
+         experience.yaml
+Referencias: STAGE-02/03/04, líneas 82/94/106;
+EVID-02/03-RECORD, líneas 148/157.
+
+Datos: aguas arriba de KM2, 400 / 401 / 399 V entre fases; aguas abajo,
+L1-L2 = 400 V, L2-L3 = 0 V, L1-L3 = 400 V. El acta posterior identifica un
+polo L3 abierto por fallo de contacto.
+
+La comparación aguas arriba/abajo y la confirmación independiente del polo
+son una buena secuencia. Es acertado que el texto avise de inducción y
+retroalimentación. Esa advertencia, sin embargo, no define el circuito.
+
+ALTA — El patrón 400/0/400 V no es deducible del esquema todavía ausente.
+Un conductor desconectado puede quedar flotante o adquirir potencial a través
+del motor y del instrumento. La lectura depende de estrella/triángulo,
+impedancias, FEM, estado de giro y carga del medidor. L2-L3 = 0 V implica que
+los dos puntos están prácticamente al mismo potencial; no es consecuencia
+universal de abrir el polo L3.
+
+Contraejemplo analítico, NO medición añadida al caso: en un modelo puramente
+pasivo de tres impedancias iguales en estrella, sin FEM ni acoplamiento
+magnético, con alimentación de 400 V entre los dos conductores restantes,
+el terminal de la fase abierta queda al potencial del punto medio. Las
+lecturas hacia ese terminal pueden resultar de 200 V y 200 V, no 0/400 V.
+Esto solo demuestra la dependencia de la topología; no predice el motor real
+ni propone sustituir el guion por un nuevo juego de lecturas inventadas.
+
+Decisión recomendada: antes de producir la tabla, definir y resolver el
+modelo eléctrico que justifica los valores o retirar el patrón numérico
+como dato canónico. Mantener la conclusión prudente de D3: anomalía en la
+frontera medida, a contrastar con cada polo y con la carga.
+
+ALTA — Ensayo de contacto sin estado de referencia suficiente.
+Un contactor desenergizado y normalmente abierto presenta polos abiertos
+sanos. Para que el acta confirme un fallo de conducción debe declarar el
+estado de cierre que se verificaba, bajo el procedimiento del fabricante,
+con la potencia aislada y sin retroalimentación. No se prescribe aquí cómo
+accionarlo durante el ensayo.
+
+El esquema necesita entrada y salida de cada polo, conexión de M2 y puntos
+exactos de los pares de tensión. No se recomienda prolongar funcionamiento
+con fase perdida para obtener una captura.
+
+Opciones A/A/A/B/C: D1–D2 correctas; D3–D5 requieren cerrar el modelo y el
+acta. La identificación física de L3 debe proceder del ensayo, no del único
+par que marca 0 V.
+
+Estado: REVISIÓN MAYOR. No aprobar la tabla como firma de fase perdida.
+
+4.5. EXP-EL-05 / EE-0035 — Dispara la protección auxiliar
+------------------------------------------------------
+Archivo: content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/
+         experience.yaml
+Referencias: STAGE-01/03/04/05, líneas 70/94/106/118;
+DEC-05-B, línea 236.
+
+Datos: ramal F24.2 de 24 VDC, Y2, PS1 estable a 24,1 V, otras ramas activas.
+Se registra corriente de fallo muy elevada y, en inspección aislada, contacto
+entre conductores +24 V y 0 V del cable de Y2. La bobina separada no presenta
+anomalía.
+
+La localización al ramal y la separación cable/bobina son coherentes. Un
+corto metálico observado en el cable confirma un defecto, pero el log
+«corriente muy elevada» por sí solo no distingue todos los mecanismos.
+
+ALTA — Conmutación no representada.
+Si el cable defectuoso recibe +24 V permanentemente y está en corto a 0 V,
+el fallo no debería depender solamente de ordenar Y2. Para que aparezca con
+la orden, hay que definir qué elemento conmuta ese tramo o qué condición
+cambia físicamente. El esquema debe situar F24.2, salida/relé de mando, cable,
+bobina y retorno. Si hay una salida PLC protegida, no se puede asumir qué
+protección limita o desconecta primero sin su coordinación documentada.
+
+ALTA — «Verificar disparo selectivo» necesita un significado seguro.
+No debe leerse como realizar un corto real, puentear conductores ni provocar
+repetidamente el disparo. Pedir el registro o ensayo autorizado por fabricante
+que verifica el comportamiento pertinente, además de función de Y2 y
+conservación del servicio de otras ramas.
+
+No se afirma una selectividad de diseño completa solo porque en el incidente
+observado no cayeron otras ramas. Hay que diferenciar esa observación de una
+validación de coordinación para el conjunto de faltas previsto.
+
+MEDIA: aportar criterio de corriente/tiempo o categoría de evento si el log
+se usa como evidencia discriminante. No inventar un valor de cortocircuito
+solo para completar una tabla. Especificar riesgos de actuación neumática.
+
+Opciones A/B/C/A/B: conservan una lógica válida; D3 y D5 dependen de las
+precisiones anteriores.
+
+Estado: REVISIÓN MAYOR de topología y verificación de protección.
+
+4.6. EXP-EL-06 / EE-0036 — Retorno 0 V interrumpido
+-------------------------------------------------
+Archivo: content/experiences/electrical/EE-0036-open-return-conductor/
+         experience.yaml
+Referencias: STAGE-03/04, líneas 94/106; EVID-03-RECORD, línea 157;
+DEC-04-B y DEC-05-A, líneas 224/232.
+
+Circuito: Q0.3 → X2:7 → Y3:A1; Y3:A2 → X2:8 → barra 0 V.
+Bajo orden, Q0.3, A1 y A2 están aproximadamente a 24 V respecto al 0 V del
+cuadro; la diferencia A1-A2 es 0 V. El ensayo aislado encuentra abierto el
+retorno entre X2:8 y la barra.
+
+Coherencia: U(A1,A2) = V(A1) - V(A2) = 24 - 24 = 0 V. No son dos fuentes de
+24 V que sumen 48 V. Q0.3=TRUE no prueba alimentación efectiva de la carga.
+La continuidad aislada es la que localiza el tramo interrumpido.
+
+MEDIA — Mecanismo físico descrito como «acoplamiento a través de la bobina».
+En el modelo DC propuesto hay una conexión conductora desde +24 V a A2 a
+través de la bobina. Con el retorno abierto y un medidor de alta impedancia,
+puede aparecer casi el mismo potencial en A1 y A2 sin corriente suficiente
+para actuar. No hace falta invocar inducción o acoplamiento capacitivo para
+explicar este caso. Las tensiones fantasma por proximidad son otro mecanismo,
+descrito por Fluke [S3], que no debe mezclarse automáticamente con este.
+
+Redacción propuesta: «A2 queda llevado hacia el potencial de A1 a través de
+la bobina, con retorno abierto y la carga de medida indicada; la tensión
+entre bornes no alcanza el valor de actuación». Mantener 24/24/0 como datos
+idealizados del guion, no como resultado obligatorio de todo retorno abierto.
+
+La tabla debe indicar referencia común y carga del instrumento. El ensayo
+X2:8–0 V debe excluir caminos paralelos o equipos conectados que alteren la
+interpretación. La resistencia/continuidad sigue siendo sin tensión.
+El estado seguro debe contemplar el posible movimiento de Y3 al restaurar
+el retorno; no proponer PE como camino de prueba o retorno permanente.
+
+Opciones A/B/A/B/A: correctas dentro del modelo, con la precisión física de
+D4. El título adelanta el defecto antes del diagnóstico: revisar editorialmente
+si se quiere evaluar localización y no solo interpretación.
+
+Estado: COHERENTE CON RESERVAS; corregir vocabulario y ficha de medida.
+
+4.7. EXP-EL-07 / EE-0037 — Contacto NO/NC incorrecto
+-------------------------------------------------
+Archivo: content/experiences/electrical/EE-0037-incorrect-no-nc-contact/
+         experience.yaml
+Referencias: STAGE-01/02/03/04/05, líneas 70/82/94/106/118;
+DEC-04-B, línea 224.
+
+El circuito requiere STOP NC, pero está conectado al NO 13-14 en lugar de
+21-22 del componente documentado. Permiso ausente en reposo y presente al
+pulsar S3 es coherente con ese montaje, sujeto a verificar la conexión real.
+La designación no se basa en color y se limita expresamente al componente.
+
+No hay lecturas de tensión o corriente concretas que validar: el centro del
+caso es la tabla de estados y el contraste con el plano. Esto es legítimo;
+no se necesita añadir amperios o voltios de relleno.
+
+MEDIA / EDITORIAL — «Restituir plano» en la opción correcta D4.
+Puede interpretarse como modificar el plano para aceptar el cableado erróneo.
+La intención correcta aparece en la siguiente etapa y en EN: restaurar el
+cableado conforme al plano aprobado y registrar la desviación. Esa debe ser
+la redacción inequívoca en ES.
+
+El esquema debe mostrar la condición NC en serie, START y mantenimiento sin
+caminos de bypass. La validación debe expresar la respuesta de KM3 con S3 en
+reposo/accionado, START accionado/liberado y mantenimiento activo/inactivo.
+No se propone una tabla universal para cualquier mando: se derivará del plano.
+
+Mantener claramente la diferencia entre STOP de proceso y parada de emergencia.
+Corregir NO/NC no demuestra por sí solo una función de seguridad certificada.
+Controlar el riesgo de arranque al restituir el permiso.
+
+Opciones A/A/A/B/A: coherentes, con corrección de vocabulario en D4. El dato
+confirmatorio se expone antes de D4; es una elección de lectura guiada, no
+una nueva investigación del contacto en ese momento.
+
+Estado: COHERENTE CON RESERVAS editoriales y de tabla funcional.
+
+4.8. EXP-EL-08 / EE-0038 — Giro contrario del motor
+------------------------------------------------
+Archivo: content/experiences/electrical/EE-0038-incorrect-motor-rotation/
+         experience.yaml
+Referencias: STAGE-02/03/04/05, líneas 82/94/106/118.
+
+Motor M4 de arranque directo sin variador. Plano aprobado:
+L1→U1, L2→V1, L3→W1. Conexión observada:
+L1→V1, L2→U1, L3→W1.
+
+La comparación muestra dos fases permutadas; en el accionamiento declarado
+es una explicación coherente de la inversión del giro respecto al montaje
+validado. El neutro no es quien define el campo giratorio. No se debe
+trasladar esta corrección a un variador que no existe en el caso.
+
+MEDIA — Precisar el significado físico de «sentido correcto».
+Indicar punto de observación, sentido funcional del transportador y montaje
+mecánico de referencia. «Horario» sin indicar desde dónde se mira no es un
+criterio reproducible. Mantener identificada la secuencia aguas arriba y la
+referencia del montaje previo, sin presuponerlas a partir de colores.
+
+El futuro esquema debe incluir conexión de devanados/puentes compatible con
+la placa y alimentación; L1/U1 por sí solo no especifica estrella/triángulo.
+Es un dato pendiente de esquema, no una prueba de conexión errónea en el YAML.
+
+La intervención aislada está explícita y D5 verifica dirección, carga,
+resguardos, enclavamientos y documentación. Esa separación está bien planteada.
+No se autoriza intercambio en tensión, eliminación de resguardos ni alterar PE.
+No hay valores de corriente, frecuencia o tensión de prueba que el caso permita
+certificar; no se deben inventar para cerrar el documento.
+
+Opciones A/A/B/A/B: coherentes bajo el arranque directo y la comparación
+confirmada. El distractor «60 Hz» no explica por sí mismo inversión de fases.
+
+Estado: COHERENTE CON RESERVAS de referencia mecánica y esquema definitivo.
+
+4.9. EXP-EL-09 / EE-0039 — Caída de tensión en X4:12
+-------------------------------------------------
+Archivo: content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/
+         experience.yaml
+Referencias: STAGE-01/02/03/04/05, líneas 70/82/94/106/118;
+EVID-02-RECORD, línea 148; DEC-05-A, línea 232.
+
+Datos: PS2 mantiene 24,1 V. En Y4 hay 23,9 V «sin carga» y 16,9 V con 1,4 A.
+A través de X4:12 se registran 6,8 V. Se observa daño térmico y apriete fuera
+de especificación en la inspección aislada.
+
+Comprobaciones independientes, suponiendo mediciones simultáneas y referencias
+compatibles de un mismo lazo:
+- Caída total fuente–carga: 24,1 - 16,9 = 7,2 V.
+- Parte localizada en X4:12: 6,8 V.
+- Resto del lazo: 7,2 - 6,8 = 0,4 V.
+- Resistencia equivalente de X4:12 en ese estado: 6,8 / 1,4 = 4,857 Ω.
+- Disipación en la conexión: 6,8 × 1,4 = 9,52 W.
+
+El valor aproximado de 4,9 Ω del guion es correcto. No existe contradicción
+obligatoria entre 7,2 V totales y 6,8 V en el borne: pueden quedar 0,4 V en
+otros elementos. El esquema y los puntos de medida deben identificar ese resto.
+No se supone resistencia constante con temperatura ni que toda la pérdida sea
+exclusivamente X4:12.
+
+ALTA — «Funciona en vacío» y «sin carga» no están definidos.
+Puede significar carga desconectada eléctricamente, actuador sin carga
+mecánica o estado de mando distinto. No son situaciones equivalentes. En una
+bobina DC alimentada existe consumo aunque la válvula no mueva carga mecánica.
+Definir el estado de las dos lecturas y qué terminales se conservan conectados.
+
+ALTA — Faltan referencias completas de las tres tensiones.
+U_PS2 debe ser entre los bornes de salida de PS2; U_Y4, entre los bornes reales
+de Y4; y U_X4:12, entre ambos lados de la conexión del mismo conductor. Una
+lectura de un único punto respecto a 0 V no es una caída de contacto. No se
+asignan aquí nombres de bornes Y4 que no consten en el diseño.
+
+MEDIA — Daño térmico y reparación.
+9,52 W localizados son coherentes con una conexión seriamente deteriorada y
+requieren valorar también conductor, terminal y daño circundante. No presentar
+«apretar y seguir» como reparación universal: la sustitución o reparación
+apropiada depende del fabricante y del daño. No inventar par de apriete ni
+límite de temperatura. La corriente 1,4 A es la del estado de fallo descrito;
+no se debe convertir sin ficha en la corriente nominal del actuador.
+
+El cierre debe contener valores/criterios de tensión y caída bajo carga,
+condición térmica y función repetida representativa. Subir la fuente a 31 V o
+retirar protección siguen siendo opciones incorrectas.
+
+Opciones A/A/A/B/A: la dirección diagnóstica es correcta; D2 y D5 requieren
+cerrar estados de prueba, referencias y aceptación.
+
+Estado: REVISIÓN MAYOR de ficha de medida y del significado de la carga.
+
+4.10. EXP-EL-10 / EE-0040 — Aislamiento a masa en EH1
+--------------------------------------------------
+Archivo: content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/
+         experience.yaml
+Referencias: STAGE-01/03/04/05, líneas 70/94/106/118;
+EVID-03/04/05-RECORD, líneas 157/166/175.
+
+Es coherente distinguir el evento de RCD1 de una sobrecorriente en el
+magnetotérmico. El disparo correlacionado con EH1 y la humedad orienta la
+investigación al circuito calefactor; no prueba por sí solo una pieza concreta.
+
+ALTA — Acta de aislamiento no auditable con la información actual.
+«Resistencia anormalmente baja frente a límites aplicables» es un resultado
+cualitativo declarado, no una comparación que pueda comprobar el revisor.
+Para el acta final faltan objeto exacto, conexiones incluidas/excluidas,
+preparación, instrumento, tensión/condición de ensayo autorizada, resultado,
+criterio de aceptación y referencia de fabricante/norma aplicable.
+
+Es correcto NO publicar un umbral o tensión universales. La solución no es
+inventar uno: hay que seleccionar primero el equipo y su criterio. La
+advertencia sobre desconectar/proteger electrónica se mantiene; documentos de
+fabricante ilustran que esa preparación depende del equipo [S4]. No se
+traslada a EH1 el procedimiento ni el límite numérico de otro producto.
+
+ALTA — Causa más específica que la evidencia disponible.
+Una prueba entre el «circuito de EH1» y la envolvente puede incluir cableado,
+caja de conexiones y elemento calefactor. Si no se han separado o localizado
+esos elementos, no permite asegurar cuál está degradado. La humedad observada
+es compatible con el mecanismo, pero su contribución causal debe quedar
+respaldada por inspección/ensayo y no solo por coexistencia.
+
+Hasta disponer de esa localización, es más defendible escribir: «Defecto de
+aislamiento en el circuito asociado a EH1; componente/conexión y contribución
+de la humedad pendientes de localización». Es una propuesta de corrección,
+no un cambio aplicado ni una causa alternativa confirmada.
+
+El esquema debe identificar conductores activos de EH1, paso por RCD1, ruta
+de PE y configuración de alimentación/puesta a tierra relevante. No se
+presupone tipo o sensibilidad del RCD ni método de protección de toda máquina.
+
+D5 debe verificar el resultado eléctrico conforme al criterio específico y
+la función pertinente de protección con método autorizado. Secar no garantiza
+que un aislamiento dañado quede reparado. No retirar PE ni puentear RCD para
+obtener funcionamiento, ni usar el botón de prueba como certificación completa
+de toda la instalación. Considerar energía térmica y reaparición de humedad.
+
+Opciones A/B/A/B/A: las decisiones seguras y la distinción de protecciones
+son correctas; D4/D5 no pueden aprobar técnicamente un acta sin esos datos.
+
+Estado: REVISIÓN MAYOR de trazabilidad, localización y aceptación.
+
+5. MATRIZ DE PUNTOS Y CONDICIONES QUE DEBEN QUEDAR DEFINIDOS
+==========================================================
+
+EE-0031: bornes +24/0 V de PS1; alimentación concreta del PLC y del módulo
+remoto; corriente de cada rama y de salida, con ventana temporal común;
+entrada de la fuente y característica dinámica que se contrastan.
+
+EE-0032: puntos antes/después de S0, F2 y S1 con referencia 0 V explícita;
+S1 pulsado y estado del auxiliar de mantenimiento; tensión A1-A2; ensayo
+separado de S1 con su estado mecánico documentado.
+
+EE-0033: pares entre fases en los bornes de potencia definidos para M1;
+corrientes de línea individuales, misma condición de carga/ventana; punto
+de montaje del relé; magnitud mecánica y referencia del rodillo.
+
+EE-0034: entrada y salida de cada polo de KM2, cada par de tensión,
+conexión/carga de M2, instrumento y estado de giro; acta de no conducción
+con estado de cierre de referencia definido y potencia aislada.
+
+EE-0035: salida de PS1, rama F24.2, ubicación de la conmutación, ambos
+conductores del cable defectuoso y bobina Y2; evento de corriente y orden
+en una misma secuencia; alcance del ensayo autorizado de protección.
+
+EE-0036: Q0.3–0 V de cuadro, A1–0 V, A2–0 V y A1–A2; carga del medidor;
+tramo X2:8–barra 0 V aislado y sin caminos paralelos relevantes.
+
+EE-0037: identificación del bloque S3, pares 13-14 y 21-22, reposo y
+accionamiento; permisos, START y mantenimiento; respuesta esperada de KM3.
+
+EE-0038: correspondencia aprobada/real L1/L2/L3 con U1/V1/W1, puentes y placa;
+referencia de secuencia de alimentación; vista desde la que se define giro
+y sentido funcional del transportador.
+
+EE-0039: dos bornes de PS2, dos bornes de Y4 y lados de X4:12;
+estado exacto «sin carga»/«con carga», corriente y sincronismo de las lecturas;
+resto de caída del lazo y condición térmica tras reparación.
+
+EE-0040: alcance del circuito sometido al ensayo, conductores/masas de la
+medida, electrónica excluida/protegida y preparación; RCD y PE según diseño;
+resultado, criterio y referencia específica de la prueba y su verificación.
+
+Son campos que debe contener el expediente. No son instrucciones para que el
+alumno realice nuevas mediciones en tensión.
+
+6. MATRIZ DE LAS 50 DECISIONES
+============================
+
+C = selección conceptualmente coherente con el guion; no certifica hardware.
+R = revisar los datos, formulación o criterios que la sustentan; no significa
+    que deba cambiarse automáticamente cuál opción es correcta.
+
+Caso       D1      D2      D3      D4      D5      Observación principal
+EE-0031    A/C     B/C     B/C     A/R     C/R     Dinámica y aceptación.
+EE-0032    A/C     B/R     C/C     A/C     B/C     Alcance de continuidad.
+EE-0033    B/C     A/C     C/C     A/C     B/R     Límites y régimen de prueba.
+EE-0034    A/C     A/C     A/R     B/R     C/R     Topología y acta de polo.
+EE-0035    A/C     B/C     C/R     A/C     B/R     Conmutación y protección.
+EE-0036    A/C     B/C     A/C     B/R     A/C     Conducción, no «acoplamiento».
+EE-0037    A/C     A/C     A/C     B/R     A/C     Restituir cableado, no plano.
+EE-0038    A/C     A/C     B/C     A/C     B/C     Referencia de giro/esquema.
+EE-0039    A/C     A/R     A/C     B/C     A/R     Estado de carga y medidas.
+EE-0040    A/C     B/C     A/C     B/R     A/R     Acta y localización de fuga.
+
+Se revisaron también las 100 opciones incorrectas. No se identificó una
+segunda alternativa marcada incorrecta que debiera aceptarse sin cambiar las
+hipótesis del caso. Sí hay distractores débiles o ajenos al mecanismo, por
+ejemplo cambios de PLC/motor sin relación con los registros, atribuciones
+universales a neutro/frecuencia y soluciones peligrosas evidentes. No todas
+las decisiones ofrecen tres hipótesis de diagnóstico igualmente plausibles.
+
+Distribución de las correctas: A=28, B=17, C=5. En los últimos cinco casos
+no hay ninguna C correcta. No es un error eléctrico, pero es un patrón
+aprovechable por posición. La opción más larga es incorrecta en los 50
+momentos de ES: evitar que la correcta fuese siempre la larga ha introducido
+otro indicio repetido. Revisar equilibrio y naturalidad de los distractores,
+sin rellenar texto ni alterar significados solo para satisfacer una métrica.
+
+7. SEGURIDAD: QUÉ CONSERVAR Y QUÉ CERRAR
+======================================
+
+Conservar sin rebajar:
+- Lecturas simuladas o previamente obtenidas por personal autorizado.
+- Sin intervención real del alumno ni medición de resistencia con tensión.
+- Sin megóhmetro sobre electrónica conectada.
+- Sin bypass de STOP, E-STOP, térmicos, RCD u otras protecciones.
+- PE no es neutro, retorno de mando ni fase intercambiable.
+- Reparación seguida de verificación, no «rearmar y producir».
+
+Cerrar antes de aprobar el material:
+- Estado seguro específico antes de inspección, desacoplamiento o retorno de
+  energía; incluir energías mecánicas, neumáticas y térmicas relevantes.
+- Que «verificar protección» no invite a crear un corto o un fallo real.
+- Que una tensión baja o cero en un par no se presente como autorización de
+  intervención ni prueba de ausencia de todas las energías peligrosas.
+- Que las mediciones y actas indiquen su alcance y no certifiquen funciones
+  de seguridad o cumplimiento normativo a partir de un único indicador.
+
+No se añaden secuencias LOTO, EPI, tensiones de ensayo, pares de apriete,
+tiempos de disparo ni límites de aislamiento no soportados por el diseño.
+
+8. REVISIÓN ES/EN
+================
+
+Se ha comprobado la conservación numérica en 260 pares de textos de etapas,
+evidencias y opciones actuales. No se han detectado cambios de cantidades,
+números de terminal o fórmulas numéricas por el separador decimal.
+
+La equivalencia numérica no basta para aprobar la traducción técnica:
+- EE-0036 mantiene en EN el mismo «coupling through the coil» que requiere
+  aclaración física en ES; traducir literalmente no corrige el concepto.
+- EE-0037 EN expresa restaurar el montaje conforme al plano, mientras el
+  «restituir plano» de ES es ambiguo. Armonizar la intención en ambos idiomas.
+- En ambas lenguas se debe distinguir no-load eléctrico de carga mecánica,
+  demanda de corriente de corriente entregada y punto de medida de referencia.
+- Evitar que «isolated model» en EE-0034 se entienda como una instalación cuya
+  ausencia de tensión se ha probado: un modelo idealizado y un ensayo con
+  potencia aislada no son la misma descripción.
+
+Dictamen: valores preservados; revisión semántica humana todavía necesaria.
+
+9. CORRECCIONES PROPUESTAS, SIN APLICAR
+=====================================
+
+Prioridad 1 — antes de cerrar el guion técnico o producir las imágenes:
+1) EE-0034: definir circuito/modelo y acta del polo; justificar o reformular
+   los valores aguas abajo sin inventar lecturas sustitutas.
+2) EE-0040: fijar alcance del ensayo y criterio aplicable; localizar circuito
+   frente a componente; vincular reparación y aceptación.
+3) EE-0031: definir curva/demanda/corriente y alimentación/umbral del módulo.
+4) EE-0035: representar conmutación y fallo; definir prueba de protección.
+5) EE-0039: definir estados y puntos; cerrar balance de caídas y daño térmico.
+
+Prioridad 2 — antes de revisión editorial final:
+6) EE-0032: limitar la conclusión de continuidad y cerrar el mantenimiento.
+7) EE-0033: especificar régimen, ajuste, dato mecánico y aceptación bajo carga.
+8) EE-0036: corregir mecanismo del potencial A2 y condiciones del instrumento.
+9) EE-0037: sustituir la expresión ambigua «restituir plano» por restauración
+   del cableado conforme al plano aprobado.
+10) EE-0038: documentar referencia de giro y conexión conforme a placa.
+
+Prioridad 3 — antes de usarlo como evaluación de criterio independiente:
+11) Separar dato y conclusión en los stages y revisar títulos reveladores.
+12) Mejorar plausibilidad/equilibrio de distractores y distribución de posiciones.
+13) Definir una política específica si se pretende evaluar competencia de
+    seguridad; el modelo de práctica actual no debe usarse como certificación.
+
+Los cambios corresponden principalmente a contenido y expediente de evidencia.
+No se ha demostrado que exijan un cambio del Engine.
+
+10. CRITERIOS DE CIERRE DEL SIGUIENTE PASE
+=======================================
+
+Un caso podrá pasar de esta revisión documental a aprobación técnica cuando:
+- El esquema y netlist tienen revisión, autor y coherencia con todas sus
+  tablas, textos y assets; cada punto de medida está identificado.
+- Las cifras proceden de un modelo resuelto o de un registro autorizado,
+  con hipótesis y condiciones visibles. Se evita completar huecos con números.
+- Cada causa tiene evidencia que discrimina alternativas al nivel de precisión
+  con el que se enuncia; circuito localizado no equivale a componente culpable.
+- Los datos necesarios preceden a la decisión y las conclusiones se revelan
+  en el momento debido.
+- La intervención tiene un límite seguro explícito y el cierre aporta
+  resultados frente a criterios de recuperación definidos.
+- Las dos lenguas conservan la misma interpretación y las imágenes no revelan
+  datos prematuros ni sustituyen la prueba de recuperación.
+
+11. VALIDACIÓN REALIZADA PARA ESTE DOCUMENTO
+==========================================
+
+Comando ejecutado en esta revisión:
+node --test scripts/tests/env004Content.test.mjs
+Resultado: 24 pruebas, 24 aprobadas, 0 fallos.
+
+Comprobaciones adicionales: inventario de diez paquetes; 50 decisiones
+editoriales; 150 opciones; cálculo de 6,7 A, sobrecorriente media del motor,
+caída total/residual en X4 y potencia de contacto; comparación numérica ES/EN.
+
+Las 545 pruebas de la implementación anterior son un antecedente de QA de
+software, no un nuevo resultado de ensayo eléctrico. No se repitió Browser QA
+para redactar este documento ni se atribuye a la revisión una certificación
+visual, normativa o de hardware. No se modificaron YAML, locales, Engine,
+assets ni CSS. No se hizo commit, push, merge ni deploy de esta revisión.
+
+12. FUENTES Y TRAZABILIDAD
+=========================
+
+Fuentes internas de autoridad:
+- AGENTS.md.
+- docs/03-governance/ENGINEERING-DIRECTOR-PLAYBOOK.md.
+- docs/02-standards/D2R-003-experience-design-standard.md.
+- docs/02-standards/D2R-STD-004-qa-standard.md.
+- Los diez paquetes bajo content/experiences/electrical/; en cada caso,
+  experience.yaml, locales/es.yaml, locales/en.yaml y
+  media-source/evidence-manifest.yaml.
+- docs/implementation/ENV-004/source-editorial-es.md y decision-trace.json,
+  contrastados como procedencia editorial; la versión ejecutable actual es
+  la indicada al comienzo de este documento.
+
+Fuentes externas primarias consultadas el 12 de noviembre de 2026:
+
+[S1] Health and Safety Executive, GS38, cuarta edición. Se utilizó su principio
+     de preferir comprobaciones sin tensión cuando sea posible. No se adopta
+     como legislación aplicable universal.
+https://www.hse.gov.uk/pubns/books/gs38.htm
+
+[S2] Phoenix Contact, ficha oficial QUINT4-PS/3AC/24DC/40, artículo 2908941,
+     datos de salida y reservas. Sustenta únicamente que corriente nominal,
+     reserva estática y reserva dinámica son magnitudes diferenciadas.
+     Este producto NO se identifica con PS1 ni se trasladan sus valores al caso.
+https://www.phoenixcontact.com/en-pc/products/power-supply-unit-quint4-ps-3ac-24dc-40-2908941
+
+[S3] Fluke, Dual Impedance Digital Multimeters. Sustenta la influencia de la
+     impedancia del instrumento y la diferencia con tensiones por acoplamiento
+     capacitivo. No constituye permiso para usar LoZ en cualquier circuito
+     electrónico ni una prueba de ausencia de tensión del sistema completo.
+https://www.fluke.com/en-au/learn/blog/digital-multimeters/dual-impedance-digital-multimeters
+
+[S4] Schneider Electric, Power-Style QED-2, Pre-energizing Checkout Procedure.
+     Se utilizó su advertencia específica de preparación de electrónica antes
+     del ensayo de aislamiento como ejemplo de dependencia del fabricante.
+     No se adoptan sus pasos, tensiones o umbrales como protocolo de EH1.
+https://productinfo.se.com/power_style_qed_2/80043-055-power-style-qed-2-switchboards-instruction-bulletin/English/80043-055-016_0000749711.xml/$/Section5-Pre-energizingCheckoutProc-FA29E5CA
+
+No se ha realizado un cotejo cláusula a cláusula de IEC 60204-1, IEC 60364,
+IEC 60947, IEC 61010, IEC 61557 o EN 50110-1, ni se dispone de las fichas de
+los equipos definitivos del caso. No se afirma cumplimiento de esas normas.
+
+FIN DEL DOCUMENTO

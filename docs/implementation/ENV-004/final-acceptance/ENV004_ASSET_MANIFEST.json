@@ -1,0 +1,1090 @@
+{
+  "format": "D2R ENV004 consolidated asset manifest",
+  "date": "2026-11-30",
+  "assets": [
+    {
+      "experience_id": "EE-0031",
+      "asset_id": "ART-001",
+      "file": "content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/assets/01-cabinet-layout.png",
+      "sha256": "f0dc9849f701a7641ff957d18a6839ebc9ce11c9635814da4a1a0aa2cfbe11b5",
+      "width": 1024,
+      "height": 1536,
+      "visible": true,
+      "bindings": [
+        "public.visual.cover_asset_id"
+      ],
+      "source_original": "assets/EE-0031_ASSET-01_Cabinet_Layout.png",
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0031",
+      "asset_id": "ART-002",
+      "file": "content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/assets/02-electrical-schematic.png",
+      "sha256": "ac8062ceb7faea580b3d5442b6c9860c55cfa6d06ce3ac72153f6a56a505af12",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "public.stages[STAGE-01-DIAGNOSIS].media_ids"
+      ],
+      "source_original": "assets/EE-0031_ASSET-02_Electrical_Schematic.png",
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0031",
+      "asset_id": "ART-003",
+      "file": "content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/assets/03-tia-diagnostic-buffer.png",
+      "sha256": "b5e4b3f8d177df301cf502fc367992d517b55c185340ec8af07a578c6b716ea3",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "public.evidence[EVID-01-RECORD].media_ids"
+      ],
+      "source_original": "assets/EE-0031_ASSET-03_TIA_Diagnostic_Buffer.png",
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0031",
+      "asset_id": "ART-004",
+      "file": "content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/assets/04-voltage-watch-comparison.png",
+      "sha256": "d38325bc6897becc0f38b31d502ecffc9516c919f9df281bd689a5de5f4d3cf4",
+      "width": 1774,
+      "height": 887,
+      "visible": true,
+      "bindings": [
+        "public.evidence[EVID-02-RECORD].media_ids"
+      ],
+      "source_original": "content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/media-source/final-acceptance/04-voltage-watch-comparison.png.original.png",
+      "source_original_sha256": "629b492e9fd448c53d799f7c6c80cf4b5330d14aa5e083a53a89e301ddc356da",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0031",
+      "asset_id": "ART-005",
+      "file": "content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/assets/05-current-watch-comparison.png",
+      "sha256": "164fcc384dcef478dc2b18115728ff8aca9221c021b9e83f6aaa7bdbc9d9ffeb",
+      "width": 1774,
+      "height": 887,
+      "visible": true,
+      "bindings": [
+        "public.evidence[EVID-03-RECORD].media_ids"
+      ],
+      "source_original": "assets/EE-0031_ASSET-05_Current_Watch_Comparison.png",
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0031",
+      "asset_id": "ART-006",
+      "file": "content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/assets/06-recovery-verification.png",
+      "sha256": "e5f191a3325956f791db89bb85a15fe39cd42019a7bb00bf0bb3b05893cc5054",
+      "width": 1774,
+      "height": 887,
+      "visible": true,
+      "bindings": [
+        "public.evidence[EVID-05-RECORD].media_ids + public.completion.media_ids"
+      ],
+      "source_original": "content/experiences/electrical/EE-0031-24vdc-supply-voltage-collapse/media-source/final-acceptance/06-recovery-verification.png.original.png",
+      "source_original_sha256": "51ebeb019f0391a007fc004532691c0716df0b0dc8bfbec3ee1e122625959534",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0032",
+      "asset_id": "ART-001",
+      "file": "content/experiences/electrical/EE-0032-contactor-does-not-energize/assets/01_disposicion_cuadro.png",
+      "sha256": "53b5f6d07ae62975e506c373e50a6b4daaf166dea50f5e6e1392f73bd47e1383",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0032",
+      "asset_id": "ART-002",
+      "file": "content/experiences/electrical/EE-0032-contactor-does-not-energize/assets/02_esquema_multifilar.png",
+      "sha256": "831347a7425c52e4e92ce4d8d44c598d5c09aa1b519e0f365a3a0dba54cb6424",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0032",
+      "asset_id": "ART-003",
+      "file": "content/experiences/electrical/EE-0032-contactor-does-not-energize/assets/03_tension_S1_14.png",
+      "sha256": "bbe533e780c660e96be66a80d73cf117469f37276e91c32df7a65738318dc160",
+      "width": 1774,
+      "height": 887,
+      "visible": true,
+      "bindings": [],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0032",
+      "asset_id": "ART-004",
+      "file": "content/experiences/electrical/EE-0032-contactor-does-not-energize/assets/04_continuidad_S1.png",
+      "sha256": "7d4daeeb9eb754bdf65844062f929b057129229f21481c3c08d6601e28e951a5",
+      "width": 1774,
+      "height": 887,
+      "visible": true,
+      "bindings": [],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0032",
+      "asset_id": "ART-005",
+      "file": "content/experiences/electrical/EE-0032-contactor-does-not-energize/assets/05_tension_bobina_KM1.png",
+      "sha256": "ca1acc18d39358a2a4016b1b380421f44e22bcae6c55d7ce06facbc2d982dcba",
+      "width": 1774,
+      "height": 887,
+      "visible": true,
+      "bindings": [],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0033",
+      "asset_id": "ART-001",
+      "file": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset01_Cuadro.png",
+      "sha256": "ebf3a0b4f92282149fac11cce92f105196b54f4f65f6ef43cd599495ec897095",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0033",
+      "asset_id": "ART-002",
+      "file": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset02_Esquema.png",
+      "sha256": "6dca37476441b5a61b6ede3fc887fd398ce039ed5e63e0c4087d485fe8a57191",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0033",
+      "asset_id": "ART-003",
+      "file": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset03_Pinza_5_6A.png",
+      "sha256": "7e7902bd08a19156ba5b6096f4e7bf35c3cf86558020c90742665d1c3a261823",
+      "width": 1535,
+      "height": 1024,
+      "visible": true,
+      "bindings": [],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0033",
+      "asset_id": "ART-004",
+      "file": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset04_Termico_F2.png",
+      "sha256": "dca9635a102ea9b49cf41de5d14749da0d1a381cecb9e8f8b4c4b4dcc92b1e55",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0033",
+      "asset_id": "ART-005",
+      "file": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset05_Continuidad_95_96.png",
+      "sha256": "1a146237185dd1aa5a001f2aac23f3e8de87c67e05acad228d1ee811a0a36129",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0033",
+      "asset_id": "ART-006",
+      "file": "content/experiences/electrical/EE-0033-motor-overload-trip/assets/EE0033_Asset06_Rodillo_R1.png",
+      "sha256": "c131bd40529829d818988b4fc16e887495ab5376977166cf2ad592c364078199",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0034",
+      "asset_id": "ART-001",
+      "file": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-01.png",
+      "sha256": "017caf1fa770773613808b9cee2e9698a33d11bf151049191a88c449e26cfe41",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "cover"
+      ],
+      "source_original": "content/experiences/electrical/EE-0034-single-phase-loss/media-source/originals/EE-0034_ASSET-01.png",
+      "source_original_sha256": "017caf1fa770773613808b9cee2e9698a33d11bf151049191a88c449e26cfe41",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0034",
+      "asset_id": "ART-002",
+      "file": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-02.png",
+      "sha256": "de3a3773759b3e88cdf2e7b1726b9ac51df6950502e84d723eb0bdfbb60559a6",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "STAGE-01-DIAGNOSIS"
+      ],
+      "source_original": "content/experiences/electrical/EE-0034-single-phase-loss/media-source/originals/EE-0034_ASSET-02.png",
+      "source_original_sha256": "de3a3773759b3e88cdf2e7b1726b9ac51df6950502e84d723eb0bdfbb60559a6",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0034",
+      "asset_id": "ART-003",
+      "file": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-03.png",
+      "sha256": "dccc1b130ad67a113a5c6887a965344f0bcf14deebd94eac59c2a5b165f877d7",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0034-single-phase-loss/media-source/originals/EE-0034_ASSET-03.png",
+      "source_original_sha256": "2ace746bdafd82ccc5a0ec18dec37b9be1839c7e741d1d3516f4c97ba2fbe3e3",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0034",
+      "asset_id": "ART-004",
+      "file": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-04.png",
+      "sha256": "e24dd15838751792de6fdbb73f4a8e5ad4f843c01f4d29eb3be20d0b41d6bf23",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-02-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0034-single-phase-loss/media-source/originals/EE-0034_ASSET-04.png",
+      "source_original_sha256": "f227a8c20d83d95fa3b1791187a8e5c8dd93a252fcd977fb6693e149854eb5b1",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0034",
+      "asset_id": "ART-005",
+      "file": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-05.png",
+      "sha256": "5aeef5f961033eaa5f799e33d3662cf5c2538e616ed8e84c0bb18be47b539c47",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-04-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0034-single-phase-loss/media-source/originals/EE-0034_ASSET-05.png",
+      "source_original_sha256": "0b1e3e46735c0f6285c16fb4b00d699f747c6916c65805b50879f87724cfdef2",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0034",
+      "asset_id": "ART-006",
+      "file": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-06.png",
+      "sha256": "7158df6df37112efdac553e6b5b3562d8b9774b7baa472e90360db072bb5ec4e",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-05-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0034-single-phase-loss/media-source/originals/EE-0034_ASSET-06.png",
+      "source_original_sha256": "9032de1cf2eea2a949ad949eef3851cb9081136305fb615f96f4d6b22496f4e2",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0035",
+      "asset_id": "ART-001",
+      "file": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/assets/EE-0035_ART-001_cuadro.png",
+      "sha256": "36a4a0151ec9376040c5fa7a2a757bddf27300f0d2198da86b00a6f54485010e",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "cover"
+      ],
+      "source_original": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/media-source/originals/EE-0035_ART-001_cuadro.png",
+      "source_original_sha256": "36a4a0151ec9376040c5fa7a2a757bddf27300f0d2198da86b00a6f54485010e",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0035",
+      "asset_id": "ART-002",
+      "file": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/assets/EE-0035_ART-002_esquema.png",
+      "sha256": "3448d9e4bedf4861c8f5f594729836a2fd9fad0733896f9599bc088b754c489a",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "STAGE-01-DIAGNOSIS"
+      ],
+      "source_original": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/media-source/originals/EE-0035_ART-002_esquema.png",
+      "source_original_sha256": "62015c51b5991369be8871be0bb89663e92c52191c4d03a3e7328ecb12f94630",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0035",
+      "asset_id": "ART-003",
+      "file": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/assets/EE-0035_ART-003_disparo.png",
+      "sha256": "2fdcd8a3c9954829fc70a6abfc1f4377eee2ef4e216daf6eb2de5f9db3b8a895",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/media-source/originals/EE-0035_ART-003_disparo.png",
+      "source_original_sha256": "2fdcd8a3c9954829fc70a6abfc1f4377eee2ef4e216daf6eb2de5f9db3b8a895",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0035",
+      "asset_id": "ART-004",
+      "file": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/assets/EE-0035_ART-004_tension.png",
+      "sha256": "c1bdb3ba286167f2eb79515a0813fcd457298ddd49b6cd6b1ec5ea41abd69d46",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/media-source/originals/EE-0035_ART-004_tension.png",
+      "source_original_sha256": "c1bdb3ba286167f2eb79515a0813fcd457298ddd49b6cd6b1ec5ea41abd69d46",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0035",
+      "asset_id": "ART-005",
+      "file": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/assets/EE-0035_ART-005_bobina.png",
+      "sha256": "845af1ad8908d6eeea2c1662a11a41c388805a6ddb8d06113fcad240fb4731ac",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-03-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/media-source/originals/EE-0035_ART-005_bobina.png",
+      "source_original_sha256": "e7001447022846943162e28b9dcbfad255c58b845541015d2676cb793fc216e4",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0035",
+      "asset_id": "ART-006",
+      "file": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/assets/EE-0035_ART-006_cortocircuito.png",
+      "sha256": "9522ad460d9094308e6478ca311fc6b0c26b5005a1c92ee7f67fa7c441dcb9a5",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "STAGE-04-DIAGNOSIS"
+      ],
+      "source_original": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/media-source/originals/EE-0035_ART-006_cortocircuito.png",
+      "source_original_sha256": "9522ad460d9094308e6478ca311fc6b0c26b5005a1c92ee7f67fa7c441dcb9a5",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0035",
+      "asset_id": "ART-007",
+      "file": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/assets/EE-0035_ART-007_rearme.png",
+      "sha256": "072706615448e47e2534f34dbff90dd801d243b1fa596ec87a1d05f659fbe9c0",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-05-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0035-auxiliary-circuit-protection-trip/media-source/originals/EE-0035_ART-007_rearme.png",
+      "source_original_sha256": "072706615448e47e2534f34dbff90dd801d243b1fa596ec87a1d05f659fbe9c0",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0036",
+      "asset_id": "ART-001",
+      "file": "content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_01_cuadro_electrico.png",
+      "sha256": "597d99f69e6ce9ca405ca5035cb780bb68e0a503bbf58b16b50adf383354516d",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "cover"
+      ],
+      "source_original": "content/experiences/electrical/EE-0036-open-return-conductor/media-source/originals/EE-0036_01_cuadro_electrico.png",
+      "source_original_sha256": "597d99f69e6ce9ca405ca5035cb780bb68e0a503bbf58b16b50adf383354516d",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0036",
+      "asset_id": "ART-002",
+      "file": "content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_02_esquema_electrico.png",
+      "sha256": "484e0d9e327a8d6a122eac39f9908c3526c087e3fe067d3e13fc19159e537780",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "STAGE-01-DIAGNOSIS"
+      ],
+      "source_original": "content/experiences/electrical/EE-0036-open-return-conductor/media-source/originals/EE-0036_02_esquema_electrico.png",
+      "source_original_sha256": "46f9ac3081e3e3c7fde00316498c8110e2017e7b1ea52e606c7a8a59e125bff5",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0036",
+      "asset_id": "ART-003",
+      "file": "content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_03_watch_table.png",
+      "sha256": "33d3f67b1f4fd0547da3a4db2815149bd0962bcc4a0fd5d9fc0433d870531cb7",
+      "width": 1711,
+      "height": 919,
+      "visible": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0036-open-return-conductor/media-source/originals/EE-0036_03_watch_table.png",
+      "source_original_sha256": "33d3f67b1f4fd0547da3a4db2815149bd0962bcc4a0fd5d9fc0433d870531cb7",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0036",
+      "asset_id": "ART-004",
+      "file": "content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_04_mediciones_tension.png",
+      "sha256": "0ef35f137ea5aaef0196827e7c9052157ab5e704f9699ffe82e1ffc802004e8f",
+      "width": 2172,
+      "height": 724,
+      "visible": true,
+      "bindings": [
+        "EVID-02-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0036-open-return-conductor/media-source/originals/EE-0036_04_mediciones_tension.png",
+      "source_original_sha256": "f4b2d3eef92ab9bb58e87f1362cff25430f2a12ccdc970a76361f255e223ddf3",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0036",
+      "asset_id": "ART-005",
+      "file": "content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_05_continuidad_retorno.png",
+      "sha256": "183eb4d779d9e5d63724e9525498d04032b0ef6361f442d9a00f8a3c4bfc7410",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-03-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0036-open-return-conductor/media-source/originals/EE-0036_05_continuidad_retorno.png",
+      "source_original_sha256": "319bd632a2e292a66c11fac08d7c2bd3a76de2c62380f7036f05fb25d50ba718",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0036",
+      "asset_id": "ART-006",
+      "file": "content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_06_causa_raiz.png",
+      "sha256": "dcace6e60cea3f843405238c9b445dcfa3350fe3d2905193ac4f32017983dc2e",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-04-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0036-open-return-conductor/media-source/originals/EE-0036_06_causa_raiz.png",
+      "source_original_sha256": "9b006d834df7ba917dbcf4bec050c8baaf9a2ed13ca8a2b5f43c38774678fd22",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0036",
+      "asset_id": "ART-007",
+      "file": "content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_07_verificacion_reparacion.png",
+      "sha256": "392a2b213adf4f3ae09c18892156a635127e0455b9c07de7e976febd5aa4b5e8",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-05-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0036-open-return-conductor/media-source/originals/EE-0036_07_verificacion_reparacion.png",
+      "source_original_sha256": "af25c8c16b9bc4d810fe26699f0400ea1d1db64849729faef190dbc9fbdc3db9",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0037",
+      "asset_id": "ART-001",
+      "file": "content/experiences/electrical/EE-0037-incorrect-no-nc-contact/assets/EE-0037_ART-001.png",
+      "sha256": "e335b16761e78bc8662a1082566fff742c65df93b8a4656e10ffd62efbe92e12",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "cover"
+      ],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0037",
+      "asset_id": "ART-002",
+      "file": "content/experiences/electrical/EE-0037-incorrect-no-nc-contact/assets/EE-0037_ART-002.png",
+      "sha256": "6b0cce2683c75dc81d4195e41a0c52974450dfbcb70231b9b41f6e12e809e584",
+      "width": 1600,
+      "height": 1000,
+      "visible": true,
+      "bindings": [
+        "STAGE-01-DIAGNOSIS"
+      ],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0037",
+      "asset_id": "ART-003",
+      "file": "content/experiences/electrical/EE-0037-incorrect-no-nc-contact/assets/EE-0037_ART-003.png",
+      "sha256": "f76a591184e6d7543533662abae87f14ae34953d43288b025518fdc73909573a",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0037",
+      "asset_id": "ART-004",
+      "file": "content/experiences/electrical/EE-0037-incorrect-no-nc-contact/assets/EE-0037_ART-004.png",
+      "sha256": "c4c3859c5df1094d739cc46012ab23b68a772211e2865f19dd942f74d27195df",
+      "width": 1600,
+      "height": 1000,
+      "visible": true,
+      "bindings": [
+        "EVID-02-RECORD"
+      ],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0037",
+      "asset_id": "ART-005",
+      "file": "content/experiences/electrical/EE-0037-incorrect-no-nc-contact/assets/EE-0037_ART-005.png",
+      "sha256": "d144828ba28c263d11974f8bb7dd2c9ed6dd9600402566eda242fead497d4dbe",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-03-RECORD"
+      ],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0037",
+      "asset_id": "ART-006",
+      "file": "content/experiences/electrical/EE-0037-incorrect-no-nc-contact/assets/EE-0037_ART-006.png",
+      "sha256": "6f7fec7d2360c917e4cd3c4df7afe28bedad8ebe5fe4e0fc3cdf37b905c79b51",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-04-RECORD"
+      ],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0037",
+      "asset_id": "ART-007",
+      "file": "content/experiences/electrical/EE-0037-incorrect-no-nc-contact/assets/EE-0037_ART-007.png",
+      "sha256": "d892fe5032db7003c7d867af8463ea8b771872b0f6823ad7fb98d0a42e1d5e03",
+      "width": 1600,
+      "height": 1000,
+      "visible": true,
+      "bindings": [
+        "EVID-05-RECORD"
+      ],
+      "source_original": null,
+      "source_original_sha256": null,
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0038",
+      "asset_id": "ART-001",
+      "file": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/assets/EE-0038_ART-001.png",
+      "sha256": "9302d15ed30ba159ca08e256a07cfa486a97095a40b040fba8da5d9d933358ed",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "cover"
+      ],
+      "source_original": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/media-source/production/originals/new-original-conveyor-context.png",
+      "source_original_sha256": "9302d15ed30ba159ca08e256a07cfa486a97095a40b040fba8da5d9d933358ed",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0038",
+      "asset_id": "ART-002",
+      "file": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/assets/EE-0038_ART-002.png",
+      "sha256": "c862a34789ae572c8d866793aa199ff874b1ddae6c29a380efe1b4039de51dd4",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "STAGE-01-DIAGNOSIS"
+      ],
+      "source_original": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/media-source/production/originals/new-original-conveyor-context.png",
+      "source_original_sha256": "9302d15ed30ba159ca08e256a07cfa486a97095a40b040fba8da5d9d933358ed",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0038",
+      "asset_id": "ART-003",
+      "file": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/assets/EE-0038_ART-003.png",
+      "sha256": "905d77337a1ea1be6e4ea8a1c73ef1df0b2579fa084e11117fae11690a9ccad9",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/media-source/production/EE-0038_ART-003.svg",
+      "source_original_sha256": "f2e5b87e6dbd54d5b565814d367313b2ef6ee04587ce1447ce18ada522265384",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0038",
+      "asset_id": "ART-004",
+      "file": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/assets/EE-0038_ART-004.png",
+      "sha256": "dc2ccd2aa87a49f3aac98ce0b3968ffe8f35a0e455ef9d097de1283440dfc346",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-02-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/media-source/production/uploaded-originals/EE-0038_ART-004.png",
+      "source_original_sha256": "aaf20763b1c8983f7905ee73213b9f3c4555cc8a7a0c9fba0ec7948516dd53b0",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0038",
+      "asset_id": "ART-005",
+      "file": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/assets/EE-0038_ART-005.png",
+      "sha256": "4070f66bfe014ab87425667fd8bae31e99e2ab914c0a2984a63c22160e93598f",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-03-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/media-source/production/EE-0038_ART-005.svg",
+      "source_original_sha256": "97c98f09d05832eb5f3018c3e2730c23bc813371e5cb2da21aac31fac2eb9884",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0038",
+      "asset_id": "ART-006",
+      "file": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/assets/EE-0038_ART-006.png",
+      "sha256": "774b80a9667b7c52b815c0ed904c5005ec6cc67b6eb8990d7de3492199bda7be",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-04-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/media-source/production/uploaded-originals/EE-0038_ART-006.png",
+      "source_original_sha256": "12b176885723a9407c9c620680606b3079e67fc132bf95c3852fdfcd8164b75c",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0038",
+      "asset_id": "ART-007",
+      "file": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/assets/EE-0038_ART-007.png",
+      "sha256": "667bc3e1b0d8aab98b1b2a9ec826595ecb340e71ab20aeaed50d1cdf739f611a",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-05-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/media-source/production/EE-0038_ART-007.svg",
+      "source_original_sha256": "e36eec67ecb6a3a93dfea6ee1aeb5dcbe98a309297707b751b7c70c0ba7576f7",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-001",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-001.png",
+      "sha256": "6bcc12bf4111e9a18ea40fcd1856debe162981b30eef8a140354c7737a4d3924",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "cover"
+      ],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/uploaded-originals/EE-0039_ART-003.png",
+      "source_original_sha256": "eda55531ab75d04eb50b53feccc7ddefc9de57946378f78cb1cea8d92a7044f3",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-002",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-002.png",
+      "sha256": "b96feaa8360b8ddcf4f0b7985ddbd53cd69378e0a600a86c2980d2208d504388",
+      "width": 1520,
+      "height": 1000,
+      "visible": false,
+      "bindings": [],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/uploaded-originals/EE-0039_ART-002.png",
+      "source_original_sha256": "b96feaa8360b8ddcf4f0b7985ddbd53cd69378e0a600a86c2980d2208d504388",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-003",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-003.png",
+      "sha256": "eda55531ab75d04eb50b53feccc7ddefc9de57946378f78cb1cea8d92a7044f3",
+      "width": 1671,
+      "height": 941,
+      "visible": false,
+      "bindings": [],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/uploaded-originals/EE-0039_ART-003.png",
+      "source_original_sha256": "eda55531ab75d04eb50b53feccc7ddefc9de57946378f78cb1cea8d92a7044f3",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-004",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-004.png",
+      "sha256": "4caad18f7625ebf450ef5f8dcb5e98fa3d1f2e261e176362070cfe1f203b67c9",
+      "width": 1774,
+      "height": 887,
+      "visible": false,
+      "bindings": [],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/uploaded-originals/EE-0039_ART-004.png",
+      "source_original_sha256": "4caad18f7625ebf450ef5f8dcb5e98fa3d1f2e261e176362070cfe1f203b67c9",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-005",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-005.png",
+      "sha256": "ebf86e0141fce007a101f109a60971eed53740e10a4b493fa63db7a5b503a362",
+      "width": 1672,
+      "height": 941,
+      "visible": false,
+      "bindings": [],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/uploaded-originals/EE-0039_ART-005.png",
+      "source_original_sha256": "ebf86e0141fce007a101f109a60971eed53740e10a4b493fa63db7a5b503a362",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-006",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-006.png",
+      "sha256": "a5ec634c971f09c897e6bd25a98702426b5a3513a9704f0d77968e20dc908b36",
+      "width": 1671,
+      "height": 941,
+      "visible": false,
+      "bindings": [],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/uploaded-originals/EE-0039_ART-006.png",
+      "source_original_sha256": "a5ec634c971f09c897e6bd25a98702426b5a3513a9704f0d77968e20dc908b36",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-007",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-007.png",
+      "sha256": "d9a05a54d8d2129ccc893a58439b02f91d656623a66f116e443ba7433bfcdd0d",
+      "width": 1670,
+      "height": 941,
+      "visible": false,
+      "bindings": [],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/uploaded-originals/EE-0039_ART-007.png",
+      "source_original_sha256": "d9a05a54d8d2129ccc893a58439b02f91d656623a66f116e443ba7433bfcdd0d",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-008",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-008.png",
+      "sha256": "e2398cb3bacf7968a2fcfc3747370a06fb0ba6a8fc9d3db6ab4c5f9e8eab8468",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/EE-0039_ART-008.svg",
+      "source_original_sha256": "a2632b738560bf743bf757d8cd2d1c97d000293afef4458fbc76c1508f7dc7ed",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-009",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-009.png",
+      "sha256": "f90f445f137cd354e0dbd7e2b2c75baaaac02cfd84257907124aae0a37777088",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-02-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/EE-0039_ART-009.svg",
+      "source_original_sha256": "bf33eaa15b69243ca27028107c18ce010ec54dc7c6ed73442860b1087c1f176e",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-010",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-010.png",
+      "sha256": "90bf80ce875794aae6fae9d620e665a5059b8ac12f8232dc8dface60f56c7319",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-03-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/EE-0039_ART-010.svg",
+      "source_original_sha256": "1bb7bfbdc18e4d82db076129cfb5b466d67a9425c1c5b714351cea6b5372c0e0",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-011",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-011.png",
+      "sha256": "4cc88a5261d831ff8e8bec0aa57c5d183783cc8493d8baf1aaa1402ece29c4fe",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-04-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/EE-0039_ART-011.svg",
+      "source_original_sha256": "19d15a225299ef92742658e4108f3cc167618f77a585060f148b1c24bd0ea6fd",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0039",
+      "asset_id": "ART-012",
+      "file": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/assets/EE-0039_ART-012.png",
+      "sha256": "cd4cce5871ce017624c4753837704f0c0b3ed5f3fbe8f0c0590a8299c02fdae3",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-05-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0039-excessive-voltage-drop-at-terminal/media-source/production/EE-0039_ART-012.svg",
+      "source_original_sha256": "4fa53703fd1bb25988e60b9a9a95bcc6e592969a0b59877a6fc78e5c4d007ce4",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-001",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-001.png",
+      "sha256": "ad58157312372b3adeab9b64a331b8911c2b932cc3eb8113776858812da87cd9",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "cover"
+      ],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/uploaded-originals/EE-0040_ART-001.png",
+      "source_original_sha256": "e5db4a741e564c17ff2f06357f43ee7afe5680e2db6272916b6d811abde80c97",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-002",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-002.png",
+      "sha256": "c3a0fc48c1f663506a1e037cf52e7c00cf6098c8bb233494bb803f1a687adc60",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/EE-0040_ART-002.svg",
+      "source_original_sha256": "28f7bab5c5666060cf7fc321ab3da49a38a1335562b1354505445ed3d0a5a181",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-003",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-003.png",
+      "sha256": "375091972c8f5618cf212124ede4c4e29f99ea895c97b51a1de6d3e2bb5cb50d",
+      "width": 1670,
+      "height": 941,
+      "visible": false,
+      "bindings": [],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/uploaded-originals/EE-0040_ART-003.png",
+      "source_original_sha256": "375091972c8f5618cf212124ede4c4e29f99ea895c97b51a1de6d3e2bb5cb50d",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-004",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-004.png",
+      "sha256": "637c4827aa3e8d6eca20925b23ac6c616dd97142d020c2c4e3a7ebfc1bdc2ee3",
+      "width": 1672,
+      "height": 941,
+      "visible": false,
+      "bindings": [],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/uploaded-originals/EE-0040_ART-004.png",
+      "source_original_sha256": "637c4827aa3e8d6eca20925b23ac6c616dd97142d020c2c4e3a7ebfc1bdc2ee3",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-005",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-005.png",
+      "sha256": "9ff4f6e9f4d6b378f6b25a51775e9bf2f7cb1edc89d28468f6a05b73f1d0d075",
+      "width": 1672,
+      "height": 941,
+      "visible": true,
+      "bindings": [
+        "EVID-03-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/uploaded-originals/EE-0040_ART-005.png",
+      "source_original_sha256": "9ff4f6e9f4d6b378f6b25a51775e9bf2f7cb1edc89d28468f6a05b73f1d0d075",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-006",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-006.png",
+      "sha256": "fde859dede2a913f780b1b6f8023bd205c84cb135e7bd79f0f9754f1598a3af9",
+      "width": 1670,
+      "height": 941,
+      "visible": false,
+      "bindings": [],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/uploaded-originals/EE-0040_ART-006.png",
+      "source_original_sha256": "fde859dede2a913f780b1b6f8023bd205c84cb135e7bd79f0f9754f1598a3af9",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-007",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-007.png",
+      "sha256": "611bf59c683e003409e585d90f216e3f5c07fc5594e65376640590b9abae2a38",
+      "width": 1774,
+      "height": 887,
+      "visible": false,
+      "bindings": [],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/uploaded-originals/EE-0040_ART-007.png",
+      "source_original_sha256": "611bf59c683e003409e585d90f216e3f5c07fc5594e65376640590b9abae2a38",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-008",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-008.png",
+      "sha256": "79c9965ded3855b556f751edf92a19e6acb3185b502563c2188ba66aedf3adad",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/EE-0040_ART-008.svg",
+      "source_original_sha256": "bcd09c751bad3663507ec3b89d91cf223189ca4f5fe8cafcf1ec20e4c4d5d0ab",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-009",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-009.png",
+      "sha256": "641513a30ebd5cce19450687af873be5a3ff3a89f5f757639a7a6f429d640c0b",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-02-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/EE-0040_ART-009.svg",
+      "source_original_sha256": "9efc414d94e2b2871baa9b4190f8cb05695bc9e7baa11d69310540813a461c14",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-010",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-010.png",
+      "sha256": "f78a72987a12bbb837d1ac447b16b8c0275fcf3cd813c2314a5ea2887297afd9",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-03-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/EE-0040_ART-010.svg",
+      "source_original_sha256": "4d91a2173e6db7324c82c8b043928f36e2028d7430f5339aafbc9db1554cbe61",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-011",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-011.png",
+      "sha256": "179d724c7be275bb74f62cb2d0a8124c1386ad81473096dba6f2b8769d7e6c6c",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-04-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/EE-0040_ART-011.svg",
+      "source_original_sha256": "55305c8fd4f3b038cf4530afc2754b2ff81e2426ae367b9b1670f58e40b12ec8",
+      "publication_authorized": false
+    },
+    {
+      "experience_id": "EE-0040",
+      "asset_id": "ART-012",
+      "file": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/assets/EE-0040_ART-012.png",
+      "sha256": "e973ca4407586c04b3c7b031848f0c562d3996e82b4d741afb9c8693112cd8ac",
+      "width": 1536,
+      "height": 1024,
+      "visible": true,
+      "bindings": [
+        "EVID-05-RECORD"
+      ],
+      "source_original": "content/experiences/electrical/EE-0040-insulation-fault-to-protective-earth/media-source/production/EE-0040_ART-012.svg",
+      "source_original_sha256": "55b40ef5777fe9228b1812651d3386ba7c05457b41b543d9e2021ff54211f687",
+      "publication_authorized": false
+    }
+  ],
+  "sha256_algorithm": "SHA-256"
+}

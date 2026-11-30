@@ -10,10 +10,15 @@ industrial media library
 
 ## 1. Purpose
 
-The reusable asset library stores validated industrial media that may
-support multiple Notebook entries or Experiences.
+The reusable asset library indexes industrial media candidates and their
+review state. Only assets that pass the technical, semantic and rights
+review may support approved reuse across Notebook entries or Experiences.
 
-This integration creates the catalog authority only. Existing production binaries remain in their established Frontend, Notebook, ENV and Experience-owned locations until an explicitly approved asset migration establishes provenance and ownership.
+The catalog is metadata only. Existing production binaries remain in their established Frontend, Notebook, ENV and Experience-owned locations until an explicitly approved asset migration establishes provenance and ownership. Candidate registration does not migrate ownership, approve production use or establish missing rights.
+
+Current index: [catalog.yaml](catalog.yaml). Complete candidate records:
+[records/](records/README.md). Category coverage and outstanding acquisition
+needs: [category-inventory.yaml](category-inventory.yaml).
 
 ## 2. Preferred logical domains
 
@@ -58,7 +63,12 @@ Each reusable asset should have traceable metadata for:
 -   licensing/copyright notes;
 -   known Experience uses.
 
-Future machine-readable records use `catalog.yaml` and may declare `source_ids: []`. A source relationship establishes traceability only; it does not transfer rights, approve production use, or turn an external image into learner evidence.
+Machine-readable records use `catalog.yaml` and `records/AST-xxxxxx.yaml`.
+Each record names the repository-relative existing binary, its SHA-256,
+provenance evidence, inspection findings, restrictions and known uses.
+`source_ids: []` is valid when no Source Library relationship is established.
+A source relationship establishes traceability only; it does not transfer
+rights, approve production use, or turn an external image into learner evidence.
 
 ## 5. Naming
 
@@ -79,6 +89,15 @@ Do not make an Experience depend on an unstable external working path.
 ## 7. Validation
 
 An asset enters approved reuse only after technical and semantic review.
+Its provenance and rights must also support the proposed use. The initial
+six records are inspected candidate references; none is approved for reuse.
+One Notebook source has unresolved creation provenance. The software and
+instrument images are illustrative teaching resources, not verified real
+captures or approved instrument masters.
+
+`scripts/validate-source-library.mjs` checks `source_ids` against the Source
+Library. It does not validate asset-record hashes, source rights, equipment
+geometry, semantic compatibility or approval. Those checks remain separate.
 
 ## 8. Indexing
 

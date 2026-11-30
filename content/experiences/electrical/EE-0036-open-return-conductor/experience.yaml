@@ -103,7 +103,7 @@ public:
       id: "STAGE-04-DIAGNOSIS"
       phase: "investigation"
       title: "Confirmar la causa e intervenir con seguridad"
-      situation: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y acoplamiento a través de la bobina.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
+      situation: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
       evidence_ids:
         - "EVID-03-RECORD"
       decision_ids:
@@ -154,7 +154,7 @@ public:
       id: "EVID-03-RECORD"
       type: "diagnostic"
       source: "Registro didáctico simulado · D3"
-      content: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y acoplamiento a través de la bobina."
+      content: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia."
       reliability: "confirmed"
       revealed_by:
         - "DEC-03-A"
@@ -407,7 +407,7 @@ private:
       is_correct: true
       rationale: "Bajo orden: salida Q0.3=24 V, A1=24 V y A2=24 V, todos respecto a 0 V del cuadro; A1-A2=0 V. La bobina no recibe diferencia de potencial de 24 V. La referencia y el retorno deben investigarse antes de culpar al programa."
       classification: "strong"
-      consequence: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y acoplamiento a través de la bobina."
+      consequence: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia."
       evidence_revealed:
         - "EVID-03-RECORD"
       next_stage: "STAGE-04-DIAGNOSIS"
@@ -441,19 +441,19 @@ private:
       decision_id: "DEC-04-A"
       stage_id: "STAGE-04-DIAGNOSIS"
       is_correct: false
-      rationale: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y acoplamiento a través de la bobina."
+      rationale: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia."
       classification: "weak"
-      consequence: "La propuesta «Cambiar salida PLC.» no está sustentada por este registro.  Revisa: Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y acoplamiento a través de la bobina. Vuelve a elegir sin ejecutar la opción propuesta."
+      consequence: "La propuesta «Cambiar salida PLC.» no está sustentada por este registro.  Revisa: Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia. Vuelve a elegir sin ejecutar la opción propuesta."
       evidence_revealed: []
       next_stage: "STAGE-05-VERIFY-RECOVERY"
       score_effect: -5
       safety_effect: 0
-      retry_feedback: "La propuesta «Cambiar salida PLC.» no está sustentada por este registro.  Revisa: Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y acoplamiento a través de la bobina. Vuelve a elegir sin ejecutar la opción propuesta."
+      retry_feedback: "La propuesta «Cambiar salida PLC.» no está sustentada por este registro.  Revisa: Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia. Vuelve a elegir sin ejecutar la opción propuesta."
     -
       decision_id: "DEC-04-B"
       stage_id: "STAGE-04-DIAGNOSIS"
       is_correct: true
-      rationale: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y acoplamiento a través de la bobina."
+      rationale: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia."
       classification: "strong"
       consequence: "La causa está en el retorno 0 V entre X2:8 y barra 0 V: no hay circuito cerrado. Se repara y documenta el conductor bajo procedimiento autorizado; PE no puede utilizarse como retorno funcional."
       evidence_revealed:
@@ -465,14 +465,14 @@ private:
       decision_id: "DEC-04-C"
       stage_id: "STAGE-04-DIAGNOSIS"
       is_correct: false
-      rationale: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y acoplamiento a través de la bobina."
+      rationale: "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia."
       classification: "unsafe"
-      consequence: "La propuesta «Puentear a PE como retorno.» no está sustentada por este registro.  Revisa: Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y acoplamiento a través de la bobina. Vuelve a elegir sin ejecutar la opción propuesta."
+      consequence: "La propuesta «Puentear a PE como retorno.» no está sustentada por este registro.  Revisa: Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia. Vuelve a elegir sin ejecutar la opción propuesta."
       evidence_revealed: []
       next_stage: "STAGE-05-VERIFY-RECOVERY"
       score_effect: -5
       safety_effect: 0
-      retry_feedback: "La propuesta «Puentear a PE como retorno.» no está sustentada por este registro.  Revisa: Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y acoplamiento a través de la bobina. Vuelve a elegir sin ejecutar la opción propuesta."
+      retry_feedback: "La propuesta «Puentear a PE como retorno.» no está sustentada por este registro.  Revisa: Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia. Vuelve a elegir sin ejecutar la opción propuesta."
     -
       decision_id: "DEC-05-A"
       stage_id: "STAGE-05-VERIFY-RECOVERY"
@@ -549,4 +549,4 @@ private:
       - "Imágenes de evidencia pendientes: previsión editorial 6–7 por Experience; no se registran rutas ficticias."
       - "Traducción EN nueva, pendiente de revisión técnica humana."
       - "ICF-06 planned: los tres IDs COMP-EL-* son asociaciones provisionales de autoría, no competencias aprobadas ni certificación."
-      - "Escenario fuente completo: salida PLC Q0.3 activa, pero electroválvula -Y3 no conmuta. Cableado: Q0.3 → X2:7 → Y3:A1; Y3:A2 → X2:8 → 0V. Registro de prueba: salida Q0.3 24 V respecto a 0 V del cuadro, A1 24 V respecto a 0 V del cuadro, A2 24 V respecto a 0 V del cuadro por retorno abierto y acoplamiento a través de la bobina; A1-A2 = 0 V bajo orden. Con instalación aislada, continuidad entre X2:8 y retorno 0 V abierta."
+      - "Escenario fuente completo: salida PLC Q0.3 activa, pero electroválvula -Y3 no conmuta. Cableado: Q0.3 → X2:7 → Y3:A1; Y3:A2 → X2:8 → 0V. Registro de prueba: salida Q0.3 24 V respecto a 0 V del cuadro, A1 24 V respecto a 0 V del cuadro, A2 24 V respecto a 0 V del cuadro por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia; A1-A2 = 0 V bajo orden. Con instalación aislada, continuidad entre X2:8 y retorno 0 V abierta."

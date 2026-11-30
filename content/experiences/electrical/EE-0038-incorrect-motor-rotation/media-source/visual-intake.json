@@ -1,0 +1,314 @@
+{
+  "format": "D2R Experience media intake",
+  "editorial_id": "EE-0038",
+  "canonical_id": "EXP-ELECTRICAL-ROTATION-038",
+  "status": "DRAFT_INTEGRATED_PUBLICATION_BLOCKED_HUMAN_QA",
+  "supplied_assets": 7,
+  "runtime_registered_assets": 7,
+  "runtime_presented_assets": 7,
+  "publication_allowed": false,
+  "assets": [
+    {
+      "runtime_id": "ART-001",
+      "asset_id": "ART-001",
+      "source_id": "EE-0038_ART-001.png",
+      "canonical_file": "assets/EE-0038_ART-001.png",
+      "src": "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-001.png",
+      "sha256": "9302d15ed30ba159ca08e256a07cfa486a97095a40b040fba8da5d9d933358ed",
+      "width": 1536,
+      "height": 1024,
+      "type": "original_synthetic_context",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "cover"
+      ],
+      "didactic_role": "cover",
+      "evidence_id": null,
+      "generation_method": "Original ImageGen from text, no reference image",
+      "source": "Canonical EXP-EL-08; production/FICHA_TECNICA.md; per-asset-resource-search.json",
+      "qa_status": "AUTOMATED_AND_AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "New synthetic D2R illustration. No Notebook conveyor pixels or EE34 motor pixels in this asset; previous version retained only for audit.",
+      "proves": "Only the authored condition visible at its acquisition moment.",
+      "does_not_prove": "Actual measurements, manufacturer compliance, safe isolation in a real machine or physical recovery.",
+      "limitations": [
+        "No rated values, commercial model, winding bridge configuration or shaft viewpoint established.",
+        "Synthetic visuals are illustrative; human technical/rights review pending."
+      ],
+      "localization": {
+        "es": {
+          "alt": "Ilustración sintética original de un motor trifásico con caja cerrada junto a un transportador protegido.",
+          "caption": "Contexto industrial del caso M4; no muestra cableado, giro absoluto, avería ni un equipo real."
+        },
+        "en": {
+          "alt": "Original synthetic illustration of a closed-box three-phase motor beside a guarded conveyor.",
+          "caption": "Industrial context for M4; no wiring, absolute direction, fault or real equipment is shown."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-002",
+      "asset_id": "ART-002",
+      "source_id": "EE-0038_ART-002.png",
+      "canonical_file": "assets/EE-0038_ART-002.png",
+      "src": "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-002.png",
+      "sha256": "c862a34789ae572c8d866793aa199ff874b1ddae6c29a380efe1b4039de51dd4",
+      "width": 1536,
+      "height": 1024,
+      "type": "derived_synthetic_context",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "STAGE-01-DIAGNOSIS"
+      ],
+      "didactic_role": "STAGE-01-DIAGNOSIS",
+      "evidence_id": null,
+      "generation_method": "Pillow crop of original ART001 plus deterministic relative arrows",
+      "source": "Canonical EXP-EL-08; production/FICHA_TECNICA.md; per-asset-resource-search.json",
+      "qa_status": "AUTOMATED_AND_AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "New synthetic D2R illustration. No Notebook conveyor pixels or EE34 motor pixels in this asset; previous version retained only for audit.",
+      "proves": "Only the authored condition visible at its acquisition moment.",
+      "does_not_prove": "Actual measurements, manufacturer compliance, safe isolation in a real machine or physical recovery.",
+      "limitations": [
+        "No rated values, commercial model, winding bridge configuration or shaft viewpoint established.",
+        "Synthetic visuals are illustrative; human technical/rights review pending."
+      ],
+      "localization": {
+        "es": {
+          "alt": "Registro didáctico con motor genérico del contexto original: dirección observada opuesta a la prevista.",
+          "caption": "Flechas relativas; no representan el sentido físico de la cinta ni una vista determinada del eje."
+        },
+        "en": {
+          "alt": "Teaching record with the original generic motor context: observed direction opposite the intended one.",
+          "caption": "Relative arrows; they do not show physical belt travel or a specified shaft viewpoint."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-003",
+      "asset_id": "ART-003",
+      "source_id": "EE-0038_ART-003.png",
+      "canonical_file": "assets/EE-0038_ART-003.png",
+      "src": "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-003.png",
+      "sha256": "905d77337a1ea1be6e4ea8a1c73ef1df0b2579fa084e11117fae11690a9ccad9",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_svg",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "didactic_role": "EVID-01-RECORD",
+      "evidence_id": "EVID-01-RECORD",
+      "generation_method": "SVG/Inkscape from connections.json or functional-record.json",
+      "source": "Canonical EXP-EL-08; production/FICHA_TECNICA.md; per-asset-resource-search.json",
+      "qa_status": "AUTOMATED_AND_AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "Synthetic teaching artwork; original relationships and limitations in production; not an authentic field record.",
+      "proves": "Only the authored condition visible at its acquisition moment.",
+      "does_not_prove": "Actual measurements, manufacturer compliance, safe isolation in a real machine or physical recovery.",
+      "limitations": [
+        "No rated values, commercial model, winding bridge configuration or shaft viewpoint established.",
+        "Synthetic visuals are illustrative; human technical/rights review pending."
+      ],
+      "localization": {
+        "es": {
+          "alt": "Extracto aprobado de M4: L1 a U1, L2 a V1 y L3 a W1, con arranque directo.",
+          "caption": "Extracto funcional del plano tras D1; devanados, protecciones y mando fuera de la representación."
+        },
+        "en": {
+          "alt": "Approved M4 extract: L1 to U1, L2 to V1 and L3 to W1, with direct-on-line starting.",
+          "caption": "Functional drawing extract after D1; windings, protection and control are outside this view."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-004",
+      "asset_id": "ART-004",
+      "source_id": "EE-0038_ART-004.png",
+      "canonical_file": "assets/EE-0038_ART-004.png",
+      "src": "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-004.png",
+      "sha256": "dc2ccd2aa87a49f3aac98ce0b3968ffe8f35a0e455ef9d097de1283440dfc346",
+      "width": 1536,
+      "height": 1024,
+      "type": "synthetic_illustrative_terminal",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-02-RECORD"
+      ],
+      "didactic_role": "EVID-02-RECORD",
+      "evidence_id": "EVID-02-RECORD",
+      "generation_method": "last-resort ImageGen synthetic, localized deterministic conductor correction",
+      "source": "Canonical EXP-EL-08; production/FICHA_TECNICA.md; per-asset-resource-search.json",
+      "qa_status": "AUTOMATED_AND_AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "Synthetic teaching artwork; original relationships and limitations in production; not an authentic field record.",
+      "proves": "Only the authored condition visible at its acquisition moment.",
+      "does_not_prove": "Actual measurements, manufacturer compliance, safe isolation in a real machine or physical recovery.",
+      "limitations": [
+        "No rated values, commercial model, winding bridge configuration or shaft viewpoint established.",
+        "Synthetic visuals are illustrative; human technical/rights review pending."
+      ],
+      "localization": {
+        "es": {
+          "alt": "Ilustración de bornas aisladas M4: L2 negro en U1, L1 marrón en V1 y L3 gris en W1.",
+          "caption": "Recreación sintética del registro aislado tras D2; colores ilustrativos, identidades según ferrules. No acredita aislamiento real."
+        },
+        "en": {
+          "alt": "Synthetic isolated M4 terminals: black L2 at U1, brown L1 at V1 and grey L3 at W1.",
+          "caption": "Synthetic illustration of the isolated record after D2; wire colours are illustrative, identity follows ferrule labels. It does not certify real isolation."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-005",
+      "asset_id": "ART-005",
+      "source_id": "EE-0038_ART-005.png",
+      "canonical_file": "assets/EE-0038_ART-005.png",
+      "src": "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-005.png",
+      "sha256": "4070f66bfe014ab87425667fd8bae31e99e2ab914c0a2984a63c22160e93598f",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_svg",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-03-RECORD"
+      ],
+      "didactic_role": "EVID-03-RECORD",
+      "evidence_id": "EVID-03-RECORD",
+      "generation_method": "SVG/Inkscape from connections.json or functional-record.json",
+      "source": "Canonical EXP-EL-08; production/FICHA_TECNICA.md; per-asset-resource-search.json",
+      "qa_status": "AUTOMATED_AND_AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "Synthetic teaching artwork; original relationships and limitations in production; not an authentic field record.",
+      "proves": "Only the authored condition visible at its acquisition moment.",
+      "does_not_prove": "Actual measurements, manufacturer compliance, safe isolation in a real machine or physical recovery.",
+      "limitations": [
+        "No rated values, commercial model, winding bridge configuration or shaft viewpoint established.",
+        "Synthetic visuals are illustrative; human technical/rights review pending."
+      ],
+      "localization": {
+        "es": {
+          "alt": "Comparación M4: plano L1-U1, L2-V1, L3-W1; instalado L1-V1, L2-U1, L3-W1.",
+          "caption": "Permuta local en M4 confirmada por el registro del caso; no mide la secuencia del suministro aguas arriba."
+        },
+        "en": {
+          "alt": "M4 comparison: drawing L1-U1, L2-V1, L3-W1; installed L1-V1, L2-U1, L3-W1.",
+          "caption": "Local transposition at M4 confirmed by the authored record; no upstream supply phase sequence was measured."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-006",
+      "asset_id": "ART-006",
+      "source_id": "EE-0038_ART-006.png",
+      "canonical_file": "assets/EE-0038_ART-006.png",
+      "src": "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-006.png",
+      "sha256": "774b80a9667b7c52b815c0ed904c5005ec6cc67b6eb8990d7de3492199bda7be",
+      "width": 1536,
+      "height": 1024,
+      "type": "synthetic_illustrative_terminal",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-04-RECORD"
+      ],
+      "didactic_role": "EVID-04-RECORD",
+      "evidence_id": "EVID-04-RECORD",
+      "generation_method": "last-resort ImageGen synthetic, localized deterministic conductor correction",
+      "source": "Canonical EXP-EL-08; production/FICHA_TECNICA.md; per-asset-resource-search.json",
+      "qa_status": "AUTOMATED_AND_AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "Synthetic teaching artwork; original relationships and limitations in production; not an authentic field record.",
+      "proves": "Only the authored condition visible at its acquisition moment.",
+      "does_not_prove": "Actual measurements, manufacturer compliance, safe isolation in a real machine or physical recovery.",
+      "limitations": [
+        "No rated values, commercial model, winding bridge configuration or shaft viewpoint established.",
+        "Synthetic visuals are illustrative; human technical/rights review pending."
+      ],
+      "localization": {
+        "es": {
+          "alt": "Ilustración de bornas M4 corregidas: L1 marrón en U1, L2 negro en V1 y L3 gris en W1.",
+          "caption": "Corrección simulada tras D4, con L3 y bornas restantes conservadas. El conexionado por sí solo no verifica recuperación."
+        },
+        "en": {
+          "alt": "Synthetic corrected M4 terminals: brown L1 at U1, black L2 at V1 and grey L3 at W1.",
+          "caption": "Illustrated correction after D4, with L3 and other terminal features unchanged. Wiring alone does not verify recovery."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-007",
+      "asset_id": "ART-007",
+      "source_id": "EE-0038_ART-007.png",
+      "canonical_file": "assets/EE-0038_ART-007.png",
+      "src": "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-007.png",
+      "sha256": "667bc3e1b0d8aab98b1b2a9ec826595ecb340e71ab20aeaed50d1cdf739f611a",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_svg",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-05-RECORD"
+      ],
+      "didactic_role": "EVID-05-RECORD",
+      "evidence_id": "EVID-05-RECORD",
+      "generation_method": "SVG/Inkscape from connections.json or functional-record.json",
+      "source": "Canonical EXP-EL-08; production/FICHA_TECNICA.md; per-asset-resource-search.json",
+      "qa_status": "AUTOMATED_AND_AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "Synthetic teaching artwork; original relationships and limitations in production; not an authentic field record.",
+      "proves": "Only the authored condition visible at its acquisition moment.",
+      "does_not_prove": "Actual measurements, manufacturer compliance, safe isolation in a real machine or physical recovery.",
+      "limitations": [
+        "No rated values, commercial model, winding bridge configuration or shaft viewpoint established.",
+        "Synthetic visuals are illustrative; human technical/rights review pending."
+      ],
+      "localization": {
+        "es": {
+          "alt": "Registro didáctico final: sentido, carga, resguardos, enclavamientos y documentación verificados.",
+          "caption": "Cinco criterios del ensayo autorizado del caso simulado tras D5; no representa una prueba física ni mediciones reales."
+        },
+        "en": {
+          "alt": "Final teaching record: direction, load, guards, interlocks and documentation verified.",
+          "caption": "Five criteria from the simulated case authorized test after D5; neither a physical test nor real measurements."
+        }
+      }
+    }
+  ],
+  "bindings": {
+    "cover": "ART-001",
+    "STAGE-01-DIAGNOSIS": [
+      "ART-002"
+    ],
+    "EVID-01-RECORD": [
+      "ART-003"
+    ],
+    "EVID-02-RECORD": [
+      "ART-004"
+    ],
+    "EVID-03-RECORD": [
+      "ART-005"
+    ],
+    "EVID-04-RECORD": [
+      "ART-006"
+    ],
+    "EVID-05-RECORD": [
+      "ART-007"
+    ]
+  },
+  "uploaded_package": "production/uploaded-originals/MANIFEST.json",
+  "uploaded_package_assessment": "Six original supplied images retained but not bound: proposed ratings, winding links and absolute arrows do not follow canonical evidence. See upload-review.json.",
+  "no_engine_changes": true,
+  "issues": [
+    "Human technical and rights review pending.",
+    "Real external context candidates were metadata-only due owner-denied network grant.",
+    "Withdrawn Notebook associations remain historical text."
+  ]
+}

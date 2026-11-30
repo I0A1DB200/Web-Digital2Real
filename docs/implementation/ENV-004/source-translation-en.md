@@ -186,7 +186,7 @@ Block summary: safety, evidence and verification are parts of reasoning, not adm
 
 **D1:** A) Examine the permission sequence in the schematic and readings along the path. **Correcta:** localizes the interruption. B) Replace KM1. **Incorrecta:** coil supply has not been tested. C) Replace the motor. **Incorrecta:** does not explain the control fault.
 
-**D2:** A) STOP is open because it is called STOP. **Incorrecta:** NC is closed at rest. B) +24 V before and after S0 indicates functional continuity in that state. **Correcta.** C) The supply is at 0 V. **Incorrecta.**
+**D2:** A) STOP is open because it is called STOP. **Incorrecta:** NC is closed at rest. B) +24 V before and after S0 shows no drop in that state; it does not certify the contact under load. **Correcta.** C) The supply is at 0 V. **Incorrecta.**
 
 **D3:** A) F2 must have tripped. **Incorrecta:** +24 V is present downstream. B) The return is the only possible cause. **Incorrecta:** it has already been verified. C) The interruption is between F2 output and S1 output with START pressed. **Correcta.**
 
@@ -256,7 +256,7 @@ Block summary: safety, evidence and verification are parts of reasoning, not adm
 ## EXP-EL-06 · Open Return Conductor
 **ES:** An open conductor prevents valve activation. **Dificultad:** foundation-intermediate. **Notebook:** 01, 04, 18, 20, 21.
 
-**Escenario:** PLC output `Q0.3` is active, but solenoid valve `-Y3` does not switch. Wiring: `Q0.3 → X2:7 → Y3:A1`; `Y3:A2 → X2:8 → 0V`. Test record: Q0.3 output 24 V relative to cabinet 0 V; A1 24 V relative to cabinet 0 V; A2 24 V relative to cabinet 0 V due to the open return and coupling through the coil; A1-A2 = 0 V under command. With the installation isolated, continuity between X2:8 and the 0 V return is open.
+**Escenario:** PLC output `Q0.3` is active, but solenoid valve `-Y3` does not switch. Wiring: `Q0.3 → X2:7 → Y3:A1`; `Y3:A2 → X2:8 → 0V`. Test record: Q0.3 output 24 V relative to cabinet 0 V; A1 24 V relative to cabinet 0 V; A2 24 V relative to cabinet 0 V due to the open return and conduction through the coil with a high-impedance meter; A1-A2 = 0 V under command. With the installation isolated, continuity between X2:8 and the 0 V return is open.
 
 **Causa raíz:** interrupted 0 V return between X2:8 and the 0 V bar. The PLC commands, but there is no closed circuit.
 

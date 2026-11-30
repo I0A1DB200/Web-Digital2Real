@@ -1,7 +1,7 @@
 locale: "en"
 translations:
   title: "Voltage drop due to a defective connection"
-  summary: "24 VDC actuator -Y4 works without load but fails on actuation. PS2, distribution X4 and load Y4 are compared in the same state; supplied readings do not authorize live measurements. Text preview; visual evidence and technical review pending."
+  summary: "24 VDC actuator -Y4 works without load but fails on actuation. PS2, distribution X4 and load Y4 are compared in the same state; supplied readings do not authorize live measurements. Preview with teaching records; human technical review pending."
   scenario:
     initial_context: "24 VDC actuator -Y4 works without load but fails on actuation. PS2, distribution X4 and load Y4 are compared in the same state; supplied readings do not authorize live measurements."
     operational_state: "Only incident facts are known; records are disclosed by stage. Notebook — reading path in Engineering Notes: article-009 (NB-EL-01): Voltage, current, resistance and a closed circuit; article-012 (NB-EL-04): Multimeters, clamps and interpreting measurements; article-015 (NB-EL-07): Industrial 24 VDC power supplies; article-026 (NB-EL-18): Terminals, potentials and numbering; article-031 (NB-EL-23): Diagnosis by comparison and under load"
@@ -14,7 +14,7 @@ translations:
         - "Do not bypass STOP, E-STOP, overload relays, RCDs or other protection; do not use PE as a return."
         - "Do not measure resistance on energized circuits or connect an insulation tester to connected electronics."
         - "Intervention only by competent, authorized personnel under the applicable procedure; no LOTO sequences, PPE or regulatory thresholds are invented."
-        - "Text preview: evidence images and technical/editorial review pending; this is not approved material for real operation."
+        - "Preview with teaching records; technical/editorial review pending, not approved for real operation."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — reading path in Engineering Notes: article-009 (NB-EL-01): Voltage, current, resistance and a closed circuit; article-012 (NB-EL-04): Multimeters, clamps and interpreting measurements; article-015 (NB-EL-07): Industrial 24 VDC power supplies; article-026 (NB-EL-18): Terminals, potentials and numbering; article-031 (NB-EL-23): Diagnosis by comparison and under load"
@@ -31,7 +31,7 @@ translations:
       situation: "During the command PS2 maintains 24.1 V. Y4 records 23.9 V without load and 16.9 V under a 1.4 A load. A stable source and a drop at the load direct diagnosis towards distribution, not a source collapse.\n\nWhich interpretation or action is justified by the available evidence?"
     STAGE-03-DIAGNOSIS:
       title: "Compare hypotheses"
-      situation: "The authorized record locates a 6.8 V drop across X4:12 under load. This is abnormal for a connection intended to have low resistance and does not prove a program error. At 1.4 A it corresponds to approximately 4.9 Ω in that state; resistance is not assumed constant with temperature.\n\nWhich interpretation or action is justified by the available evidence?"
+      situation: "The authorized record locates a 6.8 V drop across X4:12 under load. This is abnormal for a connection intended to have low resistance and does not prove a program error. At 1.4 A it corresponds to approximately 4.9 Ω in that state; resistance is not assumed constant with temperature. The later inspection is interpreted only as an authored record: circuit de-energized and locked out, absence of voltage verified by authorized personnel under the applicable procedure.\n\nWhich interpretation or action is justified by the available evidence?"
     STAGE-04-DIAGNOSIS:
       title: "Confirm the cause and intervene safely"
       situation: "Inspection with the circuit isolated identifies tightening outside specification and thermal damage at X4:12. Localized drop and the report confirm high contact resistance. Repair must follow specification without removing the fuse or increasing the supply to 31 V.\n\nWhich interpretation or action is justified by the available evidence?"
@@ -100,8 +100,44 @@ translations:
     DEC-05-B: "The proposal “Close the case when 24 V is seen without load.” is not supported by this record.  Review: The deteriorated connection requires repair and investigation of its deterioration cause. A no-load reading or replacement of Y4 without evidence does not verify recovery. Protection is retained and a loaded comparison is prepared. Choose again without carrying out the proposed option."
     DEC-05-C: "The proposal “Replace Y4 without evidence.” is not supported by this record.  Review: The deteriorated connection requires repair and investigation of its deterioration cause. A no-load reading or replacement of Y4 without evidence does not verify recovery. Protection is retained and a loaded comparison is prepared. Choose again without carrying out the proposed option."
   visual:
-    educational_purpose: "Progressive textual evidence; images await supply and approval. The ENV cover is context only, never electrical proof."
-  assets: {}
+    educational_purpose: "Progressive teaching records; supplied originals with discrepancies remain hidden; human review pending."
+  assets:
+    ART-001:
+      alt: "Synthetic context of PS2, X4 and Y4 with no meter reading visible."
+      caption: "Crop of supplied ART-003; it establishes neither the fault nor a real measurement."
+    ART-002:
+      alt: "Supplied original ART-002 under technical review; not presented."
+      caption: "Retained for QA; lacks technical approval for learner display."
+    ART-003:
+      alt: "Supplied original ART-003 under technical review; not presented."
+      caption: "Retained for QA; lacks technical approval for learner display."
+    ART-004:
+      alt: "Supplied original ART-004 under technical review; not presented."
+      caption: "Retained for QA; lacks technical approval for learner display."
+    ART-005:
+      alt: "Supplied original ART-005 under technical review; not presented."
+      caption: "Retained for QA; lacks technical approval for learner display."
+    ART-006:
+      alt: "Supplied original ART-006 under technical review; not presented."
+      caption: "Retained for QA; lacks technical approval for learner display."
+    ART-007:
+      alt: "Supplied original ART-007 under technical review; not presented."
+      caption: "Retained for QA; lacks technical approval for learner display."
+    ART-008:
+      alt: "PS2 and Y4 comparison: 24.1 V, 23.9 V no load, 16.9 V loaded and 1.4 A."
+      caption: "Teaching graphic of authored values after D1; not an instrument capture."
+    ART-009:
+      alt: "Localized X4:12 record: 6.8 V at 1.4 A loaded, approximately 4.9 ohms in that state."
+      caption: "It does not assume constant resistance with temperature or a live learner measurement."
+    ART-010:
+      alt: "Isolated X4:12 inspection: tightness out of specification and thermal damage."
+      caption: "Simulated record acquired after D3; it does not certify real physical isolation."
+    ART-011:
+      alt: "X4:12 intervention plan: repair to specification, review cause and verify recovery."
+      caption: "After D4 recovery is still pending; no protection is removed and the supply is not raised."
+    ART-012:
+      alt: "Final record: stable loaded voltage, heating and terminal condition reviewed."
+      caption: "Teaching verification after D5 without an invented numeric tolerance or actual physical test."
   completion:
     title: "Technical debrief"
     summary: "high contact resistance at X4:12; at 1.4 A, a 6.8 V drop corresponds to an approximate equivalent resistance of 4.9 Ω in that state. Constant resistance with temperature is not assumed. After repairing the connection and reviewing its cause in the simulated case, voltage drop under load, a stable-voltage record, heating and terminal condition are verified to specification. No numerical tolerance is invented and the case is not closed based only on 24 V without load."

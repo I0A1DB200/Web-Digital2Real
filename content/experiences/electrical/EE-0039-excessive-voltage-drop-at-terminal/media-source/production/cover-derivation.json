@@ -1,0 +1,15 @@
+{
+  "parent": "EE-0039_ART-003.png",
+  "parent_sha256": "eda55531ab75d04eb50b53feccc7ddefc9de57946378f78cb1cea8d92a7044f3",
+  "crop_ltrb": [
+    570,
+    0,
+    1671,
+    941
+  ],
+  "method": "Pillow crop and resize; excludes early no-load meter reading",
+  "child": "EE-0039_ART-001.png",
+  "child_sha256": "6bcc12bf4111e9a18ea40fcd1856debe162981b30eef8a140354c7737a4d3924",
+  "classification": "synthetic user-supplied project illustration, not a field photograph",
+  "rights": "User-supplied; project reuse authorized. Original creator/licensing chain unverified, human rights review pending."
+}

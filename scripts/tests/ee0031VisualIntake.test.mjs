@@ -14,7 +14,7 @@ const intake=JSON.parse(await readFile(`${dir}/media-source/visual-intake.json`,
 const correction=JSON.parse(await readFile(`${dir}/media-source/visual-binding.json`,'utf8'));
 const incoming=JSON.parse(await readFile(`${dir}/media-source/EE0031_Codex/ASSET_MANIFEST.json`,'utf8'));
 
-test('EE-0031 preserves ZIP provenance and the explicitly authorized numeric edit', async()=>{
+test('EE-0031 preserves ZIP provenance across authorized edits and deterministic replacements', async()=>{
   assert.equal(incoming.assets.length,6);assert.equal(intake.assets.length,6);
   const actual=(await readdir(`${dir}/assets`)).filter(f=>f.endsWith('.png')).sort();
   assert.deepEqual(actual,intake.assets.map(a=>a.canonical_file.split('/').at(-1)).sort());
@@ -23,11 +23,16 @@ test('EE-0031 preserves ZIP provenance and the explicitly authorized numeric edi
     const source=incoming.assets.find(a=>a.id===asset.source_id);assert.ok(source);
     const bytes=await readFile(`${dir}/${asset.canonical_file}`);
     assert.equal(hash(bytes),asset.sha256);
-    assert.equal(asset.original_zip_sha256 ?? asset.sha256,source.sha256);
+    assert.equal(asset.original_zip_sha256 ?? asset.original_sha256 ?? asset.sha256,source.sha256);
+    if (asset.original_file) {
+      const original=await readFile(`${dir}/${asset.original_file}`);
+      assert.equal(hash(original),source.sha256);
+      assert.notEqual(hash(bytes),hash(original));
+    }
     if(asset.user_edit) assert.equal(asset.user_edit.outside_regions_pixels_identical,true);
     assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
     assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[asset.width,asset.height]);
-    assert.equal(asset.visual_approval,'user_visual_only');
+    assert.equal(asset.visual_approval,asset.original_file?'agent_visual_checked_human_pending':'user_visual_only');
     assert.equal(asset.runtime_registered,true);assert.equal(asset.runtime_presented,true);
     assert.ok(asset.proposed_runtime_src.startsWith('assets/EXP-ELECTRICAL-SUPPLY-031/'));
   }
@@ -51,9 +56,10 @@ test('EE-0031 received counts distinguish presence from blocked technical accept
   assert.equal(manifest.supplied_evidence_images,6);assert.equal(manifest.required_missing_minimum,0);
   assert.equal(manifest.runtime_registered_images,6);
   assert.equal(correction.publishable,false);
-  assert.equal(intake.status,'ORIGINALS_BOUND_USER_REQUEST_TECHNICAL_REVIEW_PENDING');
+  assert.equal(intake.status,'MIXED_ORIGINAL_AND_DETERMINISTIC_PREVIEW_HUMAN_REVIEW_PENDING');
   assert.equal(intake.new_visual_publication_allowed,false);
-  assert.deepEqual(intake.issues.filter(x=>x.status==='BLOCKING').map(x=>x.id),['B01','B02','B03','B04']);
+  assert.deepEqual(intake.issues.filter(x=>x.status==='BLOCKING').map(x=>x.id),['B04']);
+  assert.deepEqual(intake.issues.filter(x=>x.status==='RESOLVED_BY_DETERMINISTIC_REPLACEMENT').map(x=>x.id),['B02','B03']);
 });
 
 test('EE-0031 original recovery media can only follow final verification',async()=>{
@@ -72,7 +78,7 @@ test('EE-0031 original recovery media can only follow final verification',async(
   assert.deepEqual(source.public.completion.media_ids,['ART-006']);
 });
 
-for(const locale of ['es','en'])test(`EE-0031 ${locale} uses only original ZIP media and gates each result after its decision`,async()=>{
+for(const locale of ['es','en'])test(`EE-0031 ${locale} gates each result after its decision`,async()=>{
   const source=await yaml(`${dir}/experience.yaml`);
   const localeDoc=await yaml(`${dir}/locales/${locale}.yaml`);
   const artifact=packageExperience(resolveExperienceLocalization(source,localeDoc));

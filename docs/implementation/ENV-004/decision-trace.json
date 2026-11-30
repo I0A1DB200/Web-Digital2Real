@@ -254,8 +254,8 @@
     "stage_id": "STAGE-02-DIAGNOSIS",
     "decision_id": "DEC-02-B",
     "correct": true,
-    "action_es": "+24 V antes y después de S0 indica continuidad funcional en ese estado.",
-    "action_en": "+24 V before and after S0 indicates functional continuity in that state.",
+    "action_es": "+24 V antes y después de S0 no muestra caída en ese estado; no certifica el contacto bajo carga.",
+    "action_en": "+24 V before and after S0 shows no drop in that state; it does not certify the contact under load.",
     "editorial_feedback_es": "",
     "editorial_feedback_en": ""
   },

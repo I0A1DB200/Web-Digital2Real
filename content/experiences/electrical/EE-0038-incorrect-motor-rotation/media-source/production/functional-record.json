@@ -1,0 +1,13 @@
+{
+  "canonical_id": "EXP-ELECTRICAL-ROTATION-038",
+  "source_evidence": "EVID-05-RECORD",
+  "type": "authored_simulated_authorized_functional_record_not_field_measurement",
+  "checks": [
+    {"id":"direction","es":"Sentido","en":"Direction","confirmed_by_authored_record":true},
+    {"id":"load","es":"Carga","en":"Load","confirmed_by_authored_record":true},
+    {"id":"guards","es":"Resguardos","en":"Guards","confirmed_by_authored_record":true},
+    {"id":"interlocks","es":"Enclavamientos","en":"Interlocks","confirmed_by_authored_record":true},
+    {"id":"documentation","es":"Documentación","en":"Records","confirmed_by_authored_record":true}
+  ],
+  "limitations": "No operating values, test duration, absolute rotation viewpoint, safety category or actual field result is introduced."
+}

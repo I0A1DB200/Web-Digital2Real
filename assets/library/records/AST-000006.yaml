@@ -1,0 +1,103 @@
+schema_version: 1.0.0
+id: AST-000006
+title: EE-0037 deterministic START/STOP holding-circuit drawing method
+domain: electrical
+equipment:
+  type: functional_control_schematic
+  devices:
+  - S3 NC21-22
+  - START NO13-14
+  - KM3 auxiliaryNO13-14
+  - KM3 coilA1/A2
+  supply: Uc unspecified; not a numeric voltage
+classification: local_candidate_reference_only
+path_base: repository_root
+asset:
+  path: content/experiences/electrical/EE-0037-incorrect-no-nc-contact/assets/EE-0037_ART-002.png
+  sha256: 6b0cce2683c75dc81d4195e41a0c52974450dfbcb70231b9b41f6e12e809e584
+  role: existing_package_asset
+  mime: image/png
+  width: 1600
+  height: 1000
+  color_mode: RGBA
+source_ids: []
+provenance:
+  kind: d2r_deterministic_authored_technical_graphic
+  creator_identity: 'D2R production record: Codex deterministic SVG authoring and Inkscape export; human technical
+    acceptance pending'
+  source_metadata:
+  - path: content/experiences/electrical/EE-0037-incorrect-no-nc-contact/media-source/visual-intake.json
+    sha256: 376721393e31dd5e6bbcb81fdbb9524d42c1f2758014129b3d7633e0e3fc5018
+    role: existing_provenance_record
+  real_field_capture: false
+  note: Existing project resource indexed in place. No binary copied, migrated or newly acquired.
+  production_sources:
+  - path: content/experiences/electrical/EE-0037-incorrect-no-nc-contact/media-source/production/EE-0037_ART-002.svg
+    sha256: bf4acbe2adc1a725830346882605e13ea7adf697b443010bbcfb39114165bb13
+    role: vector_intermediate
+  - path: content/experiences/electrical/EE-0037-incorrect-no-nc-contact/media-source/production/connections.json
+    sha256: cb0ecbe0e9c01f1eaf46c680d03f34173f489e11648c736e1b6816d4810c3032
+    role: case_netlist
+  - path: content/experiences/electrical/EE-0037-incorrect-no-nc-contact/media-source/production/draw.py
+    sha256: e0034a7bfb3a3620c5a65e380afa4d210d528ef0c6b21ddc005fdf4026fdbb0d
+    role: historical_case_authoring_script
+  - path: content/experiences/electrical/EE-0037-incorrect-no-nc-contact/media-source/production/GENERATION_RECORD.md
+    sha256: d1e8cda4c1ae59e5d691a8f7df0ccfeacf586ae31df50132985a2efd5b380f9b
+    role: production_provenance_record
+rights:
+  license: null
+  copyright_holder: D2R project authorship recorded; no new open licence assigned
+  verification_state: project_authored_technical_graphic_no_external_pixel_source_claimed
+  user_authorized_project_reuse: true
+  authorization_scope: Reuse internal D2R drawing methods within this user-authorized project. No external image
+    licence or blanket production approval is granted by this metadata.
+  manufacturer_permission_asserted: false
+  public_redistribution_license_established: false
+  production_reuse_approved: false
+review:
+  state: candidate
+  agent_pixel_inspection: inspected
+  agent_inspected_at: '2026-11-28'
+  human_technical_review: pending
+  human_semantic_review: pending
+  human_rights_review: pending
+  approved_for_reuse: false
+  approved_by: null
+  approved_at: null
+allowed_roles:
+- internal_visual_reference
+potential_roles_after_review:
+- technical_schematic_method
+- deterministic_drawing_style
+- functional_extract_support
+semantic_limits:
+- Reuse drawing style and generic primitives; do not inherit S3/KM3 case data into unrelated Experiences.
+- This control schematic is not the EE-0038 motor power/phase-terminal circuit.
+- 'draw.py is historical and case-bound: absolute working paths, file copies and outputs; do not execute it for
+  a new case or treat it as a generic pure renderer.'
+- Source QA reports agent visual/automated checks with human approval pending; this index adds no certification.
+- A final learner asset is raster; SVG is an internal production intermediate.
+known_uses:
+- owner: EE-0037
+  runtime_asset: ART-002
+  role: STAGE-01-DIAGNOSIS
+  binding_authority: content/experiences/electrical/EE-0037-incorrect-no-nc-contact/experience.yaml
+variants: []
+reuse_requirements:
+- Confirm target-case compatibility, rights and technical geometry before production reuse.
+- Keep the current source unchanged; create a separate descendant only when needed.
+- Record descendant source hash, local edits, disclosure and QA; do not duplicate a binary solely for library
+  indexing.
+- Never describe illustrative or synthetic pixels as an authentic fault photograph or real measurement.
+pixels_show:
+- Functional control extract with S3NC21-22 upstream of parallel START and KM3 holding contacts, coilA1/A2 and
+  Uc return.
+- Technical annotations specify Uc unspecified; power and protection outside the extract; contacts at rest.
+proves:
+- The drawn authored control relationship and stated scope only; linked source/netlist records permit deterministic
+  review.
+does_not_prove:
+- As-built installation, commercial switch/model geometry, safe-stop performance, safety category, numerical coil
+  voltage or actual functional test results.
+earliest_disclosure: EE-0037 intended diagram is stage context beforeD1. A future different topology needs its
+  own canonical netlist and disclosure review.

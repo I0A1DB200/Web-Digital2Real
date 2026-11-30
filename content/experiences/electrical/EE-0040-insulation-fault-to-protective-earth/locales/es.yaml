@@ -1,7 +1,7 @@
 locale: "es"
 translations:
   title: "Defecto de aislamiento a masa"
-  summary: "Al activarse el calefactor -EH1 actúa -RCD1. No hay evidencia de sobrecorriente en el magnetotérmico asociado. Se interpreta un caso simulado; no se autoriza intervención energizada ni se anula RCD o PE. Los límites y tensión de ensayo dependen de equipo y norma; no hay umbral universal publicado. Preview textual; evidencias visuales y revisión técnica pendientes."
+  summary: "Al activarse el calefactor -EH1 actúa -RCD1. No hay evidencia de sobrecorriente en el magnetotérmico asociado. Se interpreta un caso simulado; no se autoriza intervención energizada ni se anula RCD o PE. Los límites y tensión de ensayo dependen de equipo y norma; no hay umbral universal publicado. Preview con registros didácticos; revisión técnica humana pendiente."
   scenario:
     initial_context: "Al activarse el calefactor -EH1 actúa -RCD1. No hay evidencia de sobrecorriente en el magnetotérmico asociado. Se interpreta un caso simulado; no se autoriza intervención energizada ni se anula RCD o PE. Los límites y tensión de ensayo dependen de equipo y norma; no hay umbral universal publicado."
     operational_state: "Solo se conocen los datos del incidente; los registros se revelan por etapas. Notebook — itinerario en Engineering Notes: article-017 (NB-EL-09): Diferenciales, aislamiento y PE; article-030 (NB-EL-22): Consignación y comprobación de ausencia de tensión; article-032 (NB-EL-24): Aislamiento y fugas; article-033 (NB-EL-25): Verificación, recurrencia y documentación"
@@ -14,7 +14,7 @@ translations:
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
         - "No medir resistencia en circuitos energizados ni aplicar megóhmetro a electrónica conectada."
         - "Intervención solo por personal competente y autorizado conforme al procedimiento aplicable; no se inventan secuencias LOTO, EPI ni umbrales normativos."
-        - "Preview textual: imágenes de evidencia y revisión técnica/editorial pendientes; no es material aprobado para operación real."
+        - "Preview con registros didácticos; revisión técnica/editorial pendiente, sin aprobación para operación real."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — itinerario en Engineering Notes: article-017 (NB-EL-09): Diferenciales, aislamiento y PE; article-030 (NB-EL-22): Consignación y comprobación de ausencia de tensión; article-032 (NB-EL-24): Aislamiento y fugas; article-033 (NB-EL-25): Verificación, recurrencia y documentación"
@@ -31,7 +31,7 @@ translations:
       situation: "El evento registrado corresponde al diferencial RCD1, no al magnetotérmico. Es compatible con corriente residual y requiere localizar el origen; no demuestra por sí solo sobrecarga térmica ni fallo PLC.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
     STAGE-03-DIAGNOSIS:
       title: "Contrastar hipótesis"
-      situation: "Los eventos se correlacionan con orden EH1 y se observa humedad en su caja de conexiones. La correlación prioriza circuito calefactor y aislamiento, sin confirmar aún el componente causal ni un neutro desconectado.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
+      situation: "Los eventos se correlacionan con orden EH1 y se observa humedad en su caja de conexiones. La correlación prioriza circuito calefactor y aislamiento, sin confirmar aún el componente causal ni un neutro desconectado. La inspección posterior se interpreta solo como registro del caso: circuito desenergizado, consignado y ausencia de tensión verificada por personal autorizado según el procedimiento aplicable.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
     STAGE-04-DIAGNOSIS:
       title: "Confirmar la causa e intervenir con seguridad"
       situation: "El acta de ensayo, realizado por personal autorizado tras consignación, desconexión de electrónica y preparación, registra resistencia anormalmente baja entre circuito EH1 y envolvente conectada a PE frente a límites aplicables al conjunto. No se publica tensión ni umbral universales; fabricante, equipo y norma deben fijarlos antes de publicación.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
@@ -100,8 +100,44 @@ translations:
     DEC-05-B: "La propuesta «Rearmar diferencial indefinidamente.» no está sustentada por este registro.  Revisa: Se confirma degradación de aislamiento en EH1 favorecida por humedad, con fuga a partes conectadas a PE. Se localiza y corrige el componente o conexión afectado, con secado o recambio apropiado y control de entrada de humedad. La reparación debe verificarse bajo protocolo autorizado. Vuelve a elegir sin ejecutar la opción propuesta."
     DEC-05-C: "La propuesta «Mantener PE desconectado.» no está sustentada por este registro.  Revisa: Se confirma degradación de aislamiento en EH1 favorecida por humedad, con fuga a partes conectadas a PE. Se localiza y corrige el componente o conexión afectado, con secado o recambio apropiado y control de entrada de humedad. La reparación debe verificarse bajo protocolo autorizado. Vuelve a elegir sin ejecutar la opción propuesta."
   visual:
-    educational_purpose: "Evidencia textual progresiva; imágenes pendientes de suministro y aprobación. La portada ENV es solo contexto, nunca prueba eléctrica."
-  assets: {}
+    educational_purpose: "Registros didácticos progresivos; originales aportados con discrepancias permanecen ocultos; revisión humana pendiente."
+  assets:
+    ART-001:
+      alt: "Contexto sintético del calefactor EH1 con caja de conexiones cerrada."
+      caption: "Recorte de la imagen aportada; los calibres del cuadro original quedan fuera de la portada. No documenta una instalación real."
+    ART-002:
+      alt: "Extracto funcional: L y N atraviesan RCD1 hacia EH1; PE se mantiene separado y unido a la envolvente."
+      caption: "Esquema didáctico limitado; no define valores, protecciones adicionales ni cableado ejecutable."
+    ART-003:
+      alt: "Recurso original ART-003 en revisión técnica; no se presenta."
+      caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+    ART-004:
+      alt: "Recurso original ART-004 en revisión técnica; no se presenta."
+      caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+    ART-005:
+      alt: "Ilustración sintética de humedad y deterioro en la caja de EH1 con PE conectado."
+      caption: "Referencia visual tras el registro aislado; la imagen no acredita ausencia de tensión ni resultado de ensayo."
+    ART-006:
+      alt: "Recurso original ART-006 en revisión técnica; no se presenta."
+      caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+    ART-007:
+      alt: "Recurso original ART-007 en revisión técnica; no se presenta."
+      caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+    ART-008:
+      alt: "Evento RCD1 al ordenar EH1; no se acredita disparo por sobrecorriente."
+      caption: "Registro didáctico tras D1; el disparo residual aún requiere localizar su origen."
+    ART-009:
+      alt: "Correlación entre orden EH1, disparo RCD1 y humedad observada."
+      caption: "Indicios tras D2; aún no prueban el componente causal ni un neutro desconectado."
+    ART-010:
+      alt: "Ensayo aislado EH1 a envolvente PE: aislamiento anormalmente bajo según criterio específico."
+      caption: "Acta didáctica tras D3; sin tensión de prueba ni umbral universal publicados."
+    ART-011:
+      alt: "Corrección del componente o conexión EH1 y control de entrada de humedad; verificación pendiente."
+      caption: "Intervención del caso después de D4; la reparación sola no establece recuperación."
+    ART-012:
+      alt: "Acta final: comprobaciones eléctricas repetidas, función de protección verificada y RCD/PE operativos."
+      caption: "Verificación cualitativa autorizada del caso simulado; sin valores normativos universales ni ensayo físico."
   completion:
     title: "Debrief técnico"
     summary: "degradación de aislamiento en EH1 favorecida por humedad, con fuga a partes conectadas a PE. El diferencial actúa; no se anula para mantener producción. Tras reparación autorizada y secado o recambio apropiado en el caso simulado, se repiten verificaciones eléctricas y de función de protección conforme al protocolo específico. RCD y PE siguen operativos; no se aceptan rearmes indefinidos. La selección final de tensión y criterio de aislamiento sigue pendiente de revisión de equipo y norma para producción."

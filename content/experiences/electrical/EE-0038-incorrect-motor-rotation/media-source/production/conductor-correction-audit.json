@@ -1,0 +1,42 @@
+{
+  "method": "deterministic localized Pillow edit",
+  "pillow_version": "12.3.0",
+  "source": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0038-incorrect-motor-rotation/assets/EE-0038_ART-004.png",
+  "source_sha256": "dc2ccd2aa87a49f3aac98ce0b3968ffe8f35a0e455ef9d097de1283440dfc346",
+  "source_mode": "RGB",
+  "output": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0038-incorrect-motor-rotation/assets/EE-0038_ART-006.png",
+  "output_sha256": "774b80a9667b7c52b815c0ed904c5005ec6cc67b6eb8990d7de3492199bda7be",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "outside_regions_unchanged": true,
+  "edits": [
+    {
+      "rect": [
+        438,
+        54,
+        701,
+        414
+      ],
+      "patch_source": {
+        "file": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0038-incorrect-motor-rotation/media-source/production/conductor-patch-1.png",
+        "sha256": "20077bcc749838605b5e2d765bfeab63307df2f05d15ec81e0300506ad6adc41"
+      }
+    },
+    {
+      "rect": [
+        708,
+        54,
+        975,
+        414
+      ],
+      "patch_source": {
+        "file": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0038-incorrect-motor-rotation/media-source/production/conductor-patch-2.png",
+        "sha256": "b281040ac129ff13e9b578903f58849c8cabc1954cc696decff9eab439e26464"
+      }
+    }
+  ],
+  "technical_approval": "not_inferred",
+  "rights_approval": "not_inferred"
+}

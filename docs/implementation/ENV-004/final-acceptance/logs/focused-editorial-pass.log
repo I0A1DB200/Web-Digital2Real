@@ -1,0 +1,31 @@
+✔ EE-0032 contains five traceable PNGs with the authorized S1 label edit and never invents Asset 06 (23.858432ms)
+✔ EE-0032 media integration preserves all stages, evidence, options and diagnosis semantics (2.860852ms)
+✔ EE-0032 binds voltage after D2 and isolated continuity only after the confirming D4 action (0.370237ms)
+✔ EE-0032 shows corrected ART-005 only after final verification and retains human review status (0.230435ms)
+✔ EE-0032 es retries, acquired-image order, final verification and reset preserve disclosure (27.043706ms)
+✔ EE-0032 en retries, acquired-image order, final verification and reset preserve disclosure (11.70295ms)
+✔ EE-0034: preserved original, corrected PNG and publication hold are traceable (73.058493ms)
+✔ EE-0034: options, evaluation, root cause and IDs survive authorized evidence corrections (0.617574ms)
+✔ EE-0034 es: timing, localized media and hidden-resource guards (2.496827ms)
+✔ EE-0034 en: timing, localized media and hidden-resource guards (1.74283ms)
+✔ EE-0035: preserved original, corrected PNG and publication hold are traceable (108.126608ms)
+✔ EE-0035: options, evaluation, root cause and IDs survive authorized evidence corrections (0.323253ms)
+✔ EE-0035 es: timing, localized media and hidden-resource guards (2.280413ms)
+✔ EE-0035 en: timing, localized media and hidden-resource guards (7.584521ms)
+✔ EE-0035: final SVG connectivity agrees with terminals and detects a bypass (2.20834ms)
+✔ EE-0036: preserved original, corrected PNG and publication hold are traceable (25.547382ms)
+✔ EE-0036: options, evaluation, root cause and IDs survive authorized evidence corrections (0.328921ms)
+✔ EE-0036 es: timing, localized media and hidden-resource guards (1.38769ms)
+✔ EE-0036 en: timing, localized media and hidden-resource guards (1.250524ms)
+✔ EE-0036: final SVG connectivity agrees with terminals and detects a bypass (6.634534ms)
+✔ EE-0034: explicit floating-star model reproduces the upstream source and calculates 400/200/200 (0.713011ms)
+✔ EE-0034: unbalanced windings and back EMF invalidate a universal 400/200/200 claim (0.366824ms)
+✔ EE-0034: pole readings require isolation and established mechanical test closure (0.279809ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 477.875292

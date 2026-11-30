@@ -1,6 +1,6 @@
 {
-  "status": "ORIGINALS_BOUND_PREVIEW_TECHNICAL_REVIEW_PENDING",
-  "authorization": "Restore the six ZIP originals, integrate into EE-0031 and delete generated replacements. Explicitly supersedes staging-only instructions; does not establish engineering correctness.",
+  "status": "MIXED_ORIGINAL_AND_DETERMINISTIC_PREVIEW_HUMAN_REVIEW_PENDING",
+  "authorization": "ART004/006 deterministic replacements after cross-case technical audit; user-supplied originals preserved. This does not grant publication.",
   "original_intake": "visual-intake.json",
   "runtime_registered_assets": 6,
   "publishable": false,
@@ -62,18 +62,18 @@
     {
       "id": "ART-004",
       "file": "assets/04-voltage-watch-comparison.png",
-      "sha256": "629b492e9fd448c53d799f7c6c80cf4b5330d14aa5e083a53a89e301ddc356da",
+      "sha256": "d38325bc6897becc0f38b31d502ecffc9516c919f9df281bd689a5de5f4d3cf4",
       "width": 1774,
       "height": 887,
-      "provenance": "Original user-supplied ZIP, byte-for-byte",
+      "provenance": "Deterministic replacement; supplied original archived in media-source/final-acceptance.",
       "localization": {
         "es": {
-          "alt": "Comparación simulada: órdenes FALSE/TRUE y voltímetro externo junto a ET 200SP con 24,21 V y 17,82 V.",
-          "caption": "La Watch Table vigila booleanos; el instrumento externo muestra la tensión. El punto de la imagen no acredita la tensión en PS1."
+          "alt": "Extracto de medida en los propios bornes de PS1: 24,2 V en reposo, 17,8 V en pico y 24,1 V al cesar la orden.",
+          "caption": "Registro didáctico de la misma referencia +24 V/0 V en PS1; no es una lectura física en vivo."
         },
         "en": {
-          "alt": "Simulated FALSE/TRUE commands compared with an external voltmeter beside ET 200SP reading 24.21 V and 17.82 V.",
-          "caption": "The Watch Table monitors booleans; an external instrument displays voltage. This image does not establish voltage at PS1."
+          "alt": "Measurement extract across PS1 output terminals: 24.2 V idle, 17.8 V at peak and 24.1 V after the command.",
+          "caption": "Teaching record using the same +24 V/0 V reference at PS1; not a live physical reading."
         }
       }
     },
@@ -98,18 +98,18 @@
     {
       "id": "ART-006",
       "file": "assets/06-recovery-verification.png",
-      "sha256": "51ebeb019f0391a007fc004532691c0716df0b0dc8bfbec3ee1e122625959534",
+      "sha256": "e5f191a3325956f791db89bb85a15fe39cd42019a7bb00bf0bb3b05893cc5054",
       "width": 1774,
       "height": 887,
-      "provenance": "Original user-supplied ZIP, byte-for-byte",
+      "provenance": "Deterministic replacement; supplied original archived in media-source/final-acceptance.",
       "localization": {
         "es": {
-          "alt": "Comparación de recuperación simulada con fuentes de 5 A y 10 A, corriente de 3,68 A y voltajes de 17,82 V y 24,21 V.",
-          "caption": "5 A / 10 A"
+          "alt": "Registro didáctico del peor arranque repetido: tensión PS1 dentro del diseño, E/S remota sin reinicios y protecciones conservadas.",
+          "caption": "Verificación del caso simulado tras solución aprobada; no afirma que una fuente de 10 A sea la solución seleccionada."
         },
         "en": {
-          "alt": "Proposed simulated recovery comparing 5 A and 10 A supplies at 3.68 A, with voltages of 17.82 V and 24.21 V.",
-          "caption": "5 A / 10 A"
+          "alt": "Teaching record of the repeated worst start: PS1 voltage within design, remote I/O without restarts and protections retained.",
+          "caption": "Simulated-case verification after the approved solution; it does not claim a 10 A supply was selected."
         }
       }
     }

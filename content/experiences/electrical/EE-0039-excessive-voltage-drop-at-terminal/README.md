@@ -1,3 +1,5 @@
+> EE-0039: doce recursos registrados; 6 visibles en preview y originales con defectos ocultos. Inventario vigente en media-source/visual-intake.json. Revisión técnica humana y publicación pendientes.
+
 # EE-0039 — Excessive Voltage Drop at Terminal
 
 Source editorial ID: EXP-EL-09. Technical ID: EXP-ELECTRICAL-DROP-039.

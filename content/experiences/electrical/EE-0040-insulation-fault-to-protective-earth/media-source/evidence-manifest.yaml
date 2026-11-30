@@ -1,13 +1,13 @@
 editorial_id: "EXP-EL-10"
 canonical_id: "EXP-ELECTRICAL-INSULATION-040"
-status: "pending_user_assets_and_technical_review"
+status: "draft_integrated_publication_blocked_human_qa"
 expected_asset_range:
   - 6
   - 7
-supplied_evidence_images: 0
-required_missing_minimum: 6
-optional_additional: 1
-notes: "E1–E4 are four narrative evidence families, not a four-image limit. Seven proposed slots, including optional synthesis; final approved selection may contain six. Intended paths below are specifications only, never runtime src references."
+supplied_evidence_images: 12
+required_missing_minimum: 0
+optional_additional: 0
+notes: "Originals retained; unsafe or inconsistent visuals registered hidden; authored records bound by acquisition. Human review pending."
 notebooks:
   -
     editorial_id: "NB-EL-09"
@@ -56,62 +56,70 @@ families:
     safety: "Simulated teaching case. Energized readings are records already obtained by authorized personnel. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
 slots:
   -
-    proposed_id: "01-CONTEXT"
-    family: "E1"
-    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/01-context.png"
-    stage_or_decision: "incident"
-    acceptance: "Context only; no electrical claims or root-cause clues."
-    status: "pending_not_registered"
-    expected_text_es: "Al activarse el calefactor -EH1 actúa -RCD1. No hay evidencia de sobrecorriente en el magnetotérmico asociado. Se interpreta un caso simulado; no se autoriza intervención energizada ni se anula RCD o PE. Los límites y tensión de ensayo dependen de equipo y norma; no hay umbral universal publicado."
+    asset_id: "ART-001"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-001.png"
+    stage_or_decision: "cover"
+    status: "draft_bound_human_qa_pending"
   -
-    proposed_id: "02-CIRCUIT"
-    family: "E1"
-    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/02-circuit.png"
-    stage_or_decision: "D1"
-    acceptance: "Verified schematic/netlist with source, return, protection and reference state."
-    status: "pending_not_registered"
-    expected_text_es: "Al activarse el calefactor -EH1 actúa -RCD1. No hay evidencia de sobrecorriente en el magnetotérmico asociado. Se interpreta un caso simulado; no se autoriza intervención energizada ni se anula RCD o PE. Los límites y tensión de ensayo dependen de equipo y norma; no hay umbral universal publicado."
+    asset_id: "ART-002"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-002.png"
+    stage_or_decision: "EVID-01-RECORD"
+    status: "draft_bound_human_qa_pending"
   -
-    proposed_id: "03-RECORD"
-    family: "E2"
-    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/03-record.png"
-    stage_or_decision: "after D1"
-    acceptance: "Records supporting the next question, with no future findings."
-    status: "pending_not_registered"
-    expected_text_es: "El evento registrado corresponde al diferencial RCD1, no al magnetotérmico. Es compatible con corriente residual y requiere localizar el origen; no demuestra por sí solo sobrecarga térmica ni fallo PLC."
+    asset_id: "ART-003"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-003.png"
+    stage_or_decision: "registered_hidden_qa_pending"
+    status: "registered_hidden_technical_qa"
   -
-    proposed_id: "04-COMPARISON"
-    family: "E3"
-    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/04-comparison.png"
-    stage_or_decision: "after D2"
-    acceptance: "Measurement comparison available before D3; conceal later isolated inspection."
-    status: "pending_not_registered"
-    expected_text_es: "Los eventos se correlacionan con orden EH1 y se observa humedad en su caja de conexiones. La correlación prioriza circuito calefactor y aislamiento, sin confirmar aún el componente causal ni un neutro desconectado."
+    asset_id: "ART-004"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-004.png"
+    stage_or_decision: "registered_hidden_qa_pending"
+    status: "registered_hidden_technical_qa"
   -
-    proposed_id: "05-INSPECTION"
-    family: "E3"
-    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/05-inspection.png"
-    stage_or_decision: "after D3"
-    acceptance: "Isolated inspection/test supporting D4; physical state must match the case."
-    status: "pending_not_registered"
-    expected_text_es: "El acta de ensayo, realizado por personal autorizado tras consignación, desconexión de electrónica y preparación, registra resistencia anormalmente baja entre circuito EH1 y envolvente conectada a PE frente a límites aplicables al conjunto. No se publica tensión ni umbral universales; fabricante, equipo y norma deben fijarlos antes de publicación."
+    asset_id: "ART-005"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-005.png"
+    stage_or_decision: "EVID-03-RECORD"
+    status: "draft_bound_human_qa_pending"
   -
-    proposed_id: "06-VERIFICATION"
-    family: "E4"
-    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/06-verification.png"
-    stage_or_decision: "after D5"
-    acceptance: "Approved post-repair verification record; no invented thresholds or values."
-    status: "pending_not_registered"
-    expected_text_es: "Tras reparación autorizada y secado o recambio apropiado en el caso simulado, se repiten verificaciones eléctricas y de función de protección conforme al protocolo específico. RCD y PE siguen operativos; no se aceptan rearmes indefinidos. La selección final de tensión y criterio de aislamiento sigue pendiente de revisión de equipo y norma para producción."
+    asset_id: "ART-006"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-006.png"
+    stage_or_decision: "registered_hidden_qa_pending"
+    status: "registered_hidden_technical_qa"
   -
-    proposed_id: "07-SYNTHESIS"
-    family: "E4"
-    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/07-synthesis.png"
-    stage_or_decision: "completion"
-    acceptance: "Optional final synthesis; does not establish recovery on its own."
-    status: "pending_not_registered"
-    expected_text_es: "Tras reparación autorizada y secado o recambio apropiado en el caso simulado, se repiten verificaciones eléctricas y de función de protección conforme al protocolo específico. RCD y PE siguen operativos; no se aceptan rearmes indefinidos. La selección final de tensión y criterio de aislamiento sigue pendiente de revisión de equipo y norma para producción."
+    asset_id: "ART-007"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-007.png"
+    stage_or_decision: "registered_hidden_qa_pending"
+    status: "registered_hidden_technical_qa"
+  -
+    asset_id: "ART-008"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-008.png"
+    stage_or_decision: "EVID-01-RECORD"
+    status: "draft_bound_human_qa_pending"
+  -
+    asset_id: "ART-009"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-009.png"
+    stage_or_decision: "EVID-02-RECORD"
+    status: "draft_bound_human_qa_pending"
+  -
+    asset_id: "ART-010"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-010.png"
+    stage_or_decision: "EVID-03-RECORD"
+    status: "draft_bound_human_qa_pending"
+  -
+    asset_id: "ART-011"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-011.png"
+    stage_or_decision: "EVID-04-RECORD"
+    status: "draft_bound_human_qa_pending"
+  -
+    asset_id: "ART-012"
+    intended_path: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-012.png"
+    stage_or_decision: "EVID-05-RECORD"
+    status: "draft_bound_human_qa_pending"
 risk_notes:
   - "All energized readings are simulated or previously obtained by authorized personnel."
   - "Confirm diagram against a verified netlist and source topology before registering any visual."
   - "Equipment, manufacturer, test voltage and applicable standard must define insulation criteria; no universal threshold is specified."
+
+asset_intake_manifest: "visual-intake.json"
+runtime_registered_images: 12
+runtime_presented_images: 8

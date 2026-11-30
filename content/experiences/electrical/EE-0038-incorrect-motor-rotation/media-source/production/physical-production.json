@@ -1,0 +1,33 @@
+{
+  "classification": "synthetic illustrative incoming-terminal extract, not a photograph of a real fault",
+  "fallback_reason": "No technically appropriate real U1/V1/W1 photograph with verified rights and pixels was available after repo/17 ZIP/manufacturer/Commons search. Remote context sources blocked; no bypass.",
+  "housing_reference": "motor-M4-crop.png",
+  "original_generation": "ImageGen generic illustrative incoming-terminal board; no commercial model asserted. Winding terminals/links and PE outside extract.",
+  "fault_model_source": "/workspace/generated_images/exec-6aa946c4-b673-4052-986d-18db7d2dee52.png",
+  "fault_sha256": "dc2ccd2aa87a49f3aac98ce0b3968ffe8f35a0e455ef9d097de1283440dfc346",
+  "corrected_model_proposal": "originals/corrected-model-proposal.png",
+  "corrected_proposal_sha256": "04661032d6f5dbbebb177b83f20cedb222347aee9cff1d0366ccc8d4a7a258ec",
+  "final_correction_method": "AI-adapted conductor patches composed deterministically into ART004. Exactly two rectangular regions may change; fixed board, terminals, nuts, right L3 and M4 remain pixel-exact outside them.",
+  "mapping_before": {
+    "L1": "V1",
+    "L2": "U1",
+    "L3": "W1"
+  },
+  "mapping_after": {
+    "L1": "U1",
+    "L2": "V1",
+    "L3": "W1"
+  },
+  "wire_identity": "Brown L1 and black L2 move together with their identifiers; grey L3 unchanged. Colors are illustrative, identity comes from ferrules.",
+  "review": "Agent visual inspected: three distinct ring lugs on clamped studs; no floating conductor, extra phase, Y/delta bridge, or invented numeric reading. Human technical approval pending.",
+  "correction_attempts": {
+    "initial_fault": 0,
+    "corrected_variant": 1
+  },
+  "does_not_prove": [
+    "Isolation in a real machine",
+    "A real commercial terminal geometry or winding connection",
+    "Actual recovery or a performed functional test"
+  ],
+  "publication_allowed": false
+}

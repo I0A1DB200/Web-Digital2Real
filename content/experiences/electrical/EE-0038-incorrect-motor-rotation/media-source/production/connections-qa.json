@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "approved_mapping": [
+    {
+      "from": "L1",
+      "to": "M4:U1"
+    },
+    {
+      "from": "L2",
+      "to": "M4:V1"
+    },
+    {
+      "from": "L3",
+      "to": "M4:W1"
+    }
+  ],
+  "installed_mapping": [
+    {
+      "from": "L1",
+      "to": "M4:V1"
+    },
+    {
+      "from": "L2",
+      "to": "M4:U1"
+    },
+    {
+      "from": "L3",
+      "to": "M4:W1"
+    }
+  ],
+  "restored_equals_approved": true,
+  "unique_phase_and_terminal_assignments": true,
+  "approved_svg_actual_geometry": "Three disjoint horizontal line-terminal paths with matching visible phase/terminal labels.",
+  "comparison_visible_labels_match_json": true,
+  "functional_record_exact_five_authored_criteria": true,
+  "no_PE_as_phase": true,
+  "no_Y_delta_or_ratings_added": true,
+  "all_raster_dimensions": [
+    1536,
+    1024
+  ]
+}

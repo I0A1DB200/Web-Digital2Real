@@ -236,7 +236,7 @@ Cada EXP contiene: **identidad y dificultad; escenario y síntomas; circuito bas
 
 **D1:** A) Examinar secuencia de permisos en esquema y valores por tramo. **Correcta:** permite localizar interrupción. B) Cambiar KM1. **Incorrecta:** no se ha probado alimentación de bobina. C) Cambiar motor. **Incorrecta:** no explica mando.
 
-**D2:** A) STOP está abierto porque se llama STOP. **Incorrecta:** NC cerrado en reposo. B) +24 V antes y después de S0 indica continuidad funcional en ese estado. **Correcta.** C) La fuente está a 0 V. **Incorrecta.**
+**D2:** A) STOP está abierto porque se llama STOP. **Incorrecta:** NC cerrado en reposo. B) +24 V antes y después de S0 no muestra caída en ese estado; no certifica el contacto bajo carga. **Correcta.** C) La fuente está a 0 V. **Incorrecta.**
 
 **D3:** A) F2 ha disparado necesariamente. **Incorrecta:** hay +24 V aguas abajo. B) El retorno es la única causa posible. **Incorrecta:** ya se verificó. C) La interrupción está entre salida de F2 y salida de S1, con START pulsado. **Correcta.**
 
@@ -306,7 +306,7 @@ Cada EXP contiene: **identidad y dificultad; escenario y síntomas; circuito bas
 ## EXP-EL-06 · Open Return Conductor
 **ES:** Un conductor interrumpido impide activar la válvula. **Dificultad:** básica-intermedia. **Notebook:** 01, 04, 18, 20, 21.
 
-**Escenario:** salida PLC `Q0.3` activa, pero electroválvula `-Y3` no conmuta. Cableado: `Q0.3 → X2:7 → Y3:A1`; `Y3:A2 → X2:8 → 0V`. Registro de prueba: salida Q0.3 24 V respecto a 0 V del cuadro, A1 24 V respecto a 0 V del cuadro, A2 24 V respecto a 0 V del cuadro por retorno abierto y acoplamiento a través de la bobina; **A1-A2 = 0 V** bajo orden. Con instalación aislada, continuidad entre X2:8 y retorno 0 V abierta.
+**Escenario:** salida PLC `Q0.3` activa, pero electroválvula `-Y3` no conmuta. Cableado: `Q0.3 → X2:7 → Y3:A1`; `Y3:A2 → X2:8 → 0V`. Registro de prueba: salida Q0.3 24 V respecto a 0 V del cuadro, A1 24 V respecto a 0 V del cuadro, A2 24 V respecto a 0 V del cuadro por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia; **A1-A2 = 0 V** bajo orden. Con instalación aislada, continuidad entre X2:8 y retorno 0 V abierta.
 
 **Causa raíz:** retorno 0 V interrumpido entre X2:8 y barra de 0 V. El PLC ordena, pero no hay circuito cerrado.
 

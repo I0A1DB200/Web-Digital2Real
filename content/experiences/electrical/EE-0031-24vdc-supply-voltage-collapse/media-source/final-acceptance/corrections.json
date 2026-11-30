@@ -1,0 +1,15 @@
+{
+  "reason": "ART004 original probes were at ET200SP but authored 17.8 V is at PS1; ART006 original assumed an unapproved 10 A source.",
+  "replacements": {
+    "ART-004": {
+      "sha256": "d38325bc6897becc0f38b31d502ecffc9516c919f9df281bd689a5de5f4d3cf4",
+      "original_sha256": "629b492e9fd448c53d799f7c6c80cf4b5330d14aa5e083a53a89e301ddc356da"
+    },
+    "ART-006": {
+      "sha256": "e5f191a3325956f791db89bb85a15fe39cd42019a7bb00bf0bb3b05893cc5054",
+      "original_sha256": "51ebeb019f0391a007fc004532691c0716df0b0dc8bfbec3ee1e122625959534"
+    }
+  },
+  "method": "Deterministic SVG then Inkscape raster; originals retained",
+  "publication_allowed": false
+}

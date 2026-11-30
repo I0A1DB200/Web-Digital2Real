@@ -161,11 +161,21 @@ export function withHardwareDesign(project, design) {
   }));
   const io = design.io.map(row => projectEntry(row.id, "channel", "hardware", row.tag, row.tag));
   const dossier = projectEntry("doc:hardware-design", "document", "project", "HW-R01 · Diseño de referencia", "HW-R01 · Reference design");
+  const requirement = projectEntry("req:hw-r01", "requirement", "project",
+    "HW-R01 · Asignación y capacidad", "HW-R01 · Allocation and capacity",
+    b("Requisito didáctico de diseño: canales y puertos únicos, con capacidad de reserva visible.",
+      "Educational design requirement: unique channel and port allocations with visible spare capacity."));
+  const test = projectEntry("test:hw-r01", "test", "project",
+    "QA-HW-R01 · Validación documental", "QA-HW-R01 · Design validation",
+    b("El validador comprueba direcciones, capacidad y topología. La verificación física queda pendiente.",
+      "The validator checks addresses, capacity and topology. Physical verification is pending."));
   const drawings = design.drawings.map(drawing => ({
     id: drawing.id, kind: "drawing", space: "project", title: drawing.title,
     links: [{ title: b("Abrir lámina SVG", "Open SVG drawing"), href: drawing.file }],
   }));
   const edges = [
+    [dossier.id, "describes", requirement.id],
+    [test.id, "verifies", requirement.id],
     ...design.drawings.flatMap(drawing => [
       [dossier.id, "describes", drawing.id],
       ...drawing.hardware.map(id => [drawing.id, "depicts", id]),
@@ -188,7 +198,7 @@ export function withHardwareDesign(project, design) {
       edges.push([item.id, "represents", item.scene]);
     }
   }
-  return { nodes: [...project.nodes.filter(node => !design.parts.some(item => item.id === node.id)), ...items, ...devices, ...netNodes, ...bankNodes, ...io, dossier, ...drawings], edges };
+  return { nodes: [...project.nodes.filter(node => !design.parts.some(item => item.id === node.id)), ...items, ...devices, ...netNodes, ...bankNodes, ...io, dossier, requirement, test, ...drawings], edges };
 }
 
 export function csv(rows) {

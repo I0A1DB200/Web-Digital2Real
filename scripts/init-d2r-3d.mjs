@@ -1,0 +1,25 @@
+import { cp, mkdir, writeFile } from "node:fs/promises";
+import { resolve, join, relative, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const target = process.argv[2];
+if (!target) throw new Error("Usage: node scripts/init-d2r-3d.mjs <new-directory>");
+const destination = resolve(target);
+await mkdir(destination);
+for (const key of ["requirements", "scene", "simulation", "hardware", "electrical", "pneumatic", "mechanical",
+  "plc/OB", "plc/FB", "plc/FC", "plc/DB", "plc/UDT", "plc/tags", "hmi", "networks",
+  "diagnostics", "documentation", "commissioning", "locales", "tests"]) {
+  await mkdir(join(destination, key), { recursive: true });
+}
+const template = join(root, "docs/templates/d2r-3d");
+await cp(join(template, "manifest.yaml"), join(destination, "manifest.yaml"));
+await cp(join(template, "README.md"), join(destination, "README.md"));
+const adapter = join(destination, "simulation/adapter.mjs");
+const framework = relative(dirname(adapter), join(root, "Frontend/simulators/framework/contract.js"));
+await writeFile(adapter, `import { createMachineAdapter } from ${JSON.stringify(framework.startsWith(".") ? framework : "./" + framework)};
+export const scaffold = manifest => createMachineAdapter(manifest, {
+  signals: [],
+  read: () => ({ time: null, sequence: null, values: {} }),
+});
+`, { flag: "wx" });

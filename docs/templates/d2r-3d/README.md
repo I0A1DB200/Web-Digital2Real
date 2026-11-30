@@ -1,0 +1,24 @@
+# D2R 3D Simulator Template
+
+Run `node scripts/init-d2r-3d.mjs <new-directory>` from the repository. Use
+`manifest.yaml` to plan scope, then create a runtime ES module manifest from
+confirmed capabilities. The runtime manifest is canonical after adoption.
+The scaffold shares the production contract without requiring changes to it.
+The repository's example fixture remains outside the browser publication root.
+
+| Directory | Source to populate |
+| --- | --- |
+| requirements | Stable requirement IDs and acceptance cases |
+| scene, simulation | Selectable objects, camera poses and read-only adapter |
+| hardware, electrical, pneumatic, mechanical, networks | Verified components and drawings with stated maturity |
+| plc, hmi | Canonical sources, conceptual names and evidence scope |
+| diagnostics | Signal provenance, sequence and observed events |
+| documentation, commissioning | Dossier 00–09 and test procedures |
+| locales, tests | ES/EN content and deterministic regressions |
+
+Pick the model from the evidence available. Record capabilities, provenance
+and limitations before mounting the shell. Use the existing Notebook and
+Experience Lab for knowledge and assessment. Run the validator and standard
+QA before proposing catalog registration. See the repository's
+`docs/00-blueprint/D2R-3D-BLUEPRINT.md` and
+`docs/02-standards/D2R-3D-QA-CHECKLIST.md`.

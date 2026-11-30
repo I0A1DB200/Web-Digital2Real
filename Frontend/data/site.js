@@ -74,6 +74,7 @@ function localizeSimulators(locale) {
     id,
     cover,
     htmlUrl,
+    locale,
     catalogEyebrow: locale === "es" ? "SIMULADORES INDEPENDIENTES" : "STANDALONE SIMULATORS",
     catalogTitle: locale === "es" ? "Simuladores 3D de ingeniería" : "3D Engineering Simulators",
     catalogDescription: locale === "es"

@@ -26,6 +26,11 @@ jobs:
         with:
           node-version: 24
 
+      - name: Validate 3D simulator contracts
+        run: |
+          node scripts/validate-d2r-3d.mjs
+          node --test scripts/tests/d2r3d.test.mjs
+
       - name: Generate browser publication artifacts
         run: |
           node scripts/package-notebook.mjs

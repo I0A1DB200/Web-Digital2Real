@@ -1,0 +1,16 @@
+id: example-machine
+version: 0.1.0
+blueprint: "1.0"
+model: state-machine
+languages: [es, en]
+maturity: M0
+spaces:
+  simulation: pending
+  hardware: pending
+  software: pending
+  diagnostics: pending
+  project: pending
+levels:
+  explore: pending
+  operate: pending
+  diagnose: pending

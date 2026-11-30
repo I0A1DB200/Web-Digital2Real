@@ -949,3 +949,10 @@ EE-0038 incorpora siete recursos progresivos: contexto D2R reutilizado, extracto
 ### 2026-11-30 — ENV-004: pase de aceptación de ingeniería
 
 EE-0031 sustituye dos imágenes técnicamente equívocas por registros deterministas con originales archivados; EE-0038 sustituye su portada y registro de dirección dependientes de Notebook por ilustración sintética original. Se precisan afirmaciones de S0 en EE-0032 y del retorno abierto en EE-0036 sin cambiar decisiones ni sus criterios. El empaquetado publish queda aislado de preview en `.build/`, con regresión de concurrencia. El expediente `docs/implementation/ENV-004/final-acceptance/` audita los 75 medios, 10 casos y la QA. Estado de publicación: bloqueado; sin commit, push, merge ni deploy en este pase.
+
+## 2026-11-30 — D2R 3D Blueprint V1.0 implementation
+
+- Added a common engineering shell, model adapter, signal registry and camera/viewer services to both 3D routes.
+- Preserved Inspection Cell state-machine operation and Cobot trace replay.
+- Pinned both views to Three.js 0.164.1 and made the Cobot SCL ZIP derive from the source browser's canonical inputs.
+- Added Blueprint governance, a simulator scaffold and an automated Pages validation gate.

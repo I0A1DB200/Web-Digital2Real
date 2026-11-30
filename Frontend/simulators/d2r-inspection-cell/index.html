@@ -57,7 +57,7 @@ body.technical-view .ux-icon:not(.active):not(.is-selected),body.technical-view 
 body.technical-view #sidepanel .section{color:#397d86}body.technical-view #sidepanel th{color:#587176;border-bottom-color:#c5d5d7}body.technical-view #sidepanel td{border-bottom-color:#d7e2e3}body.technical-view #sidepanel td:nth-child(2){color:#416870}body.technical-view #watchSelection{background:var(--d2r-panel-raised);border-color:var(--d2r-border);color:var(--d2r-text)}body.technical-view #pane-watch tbody tr.sensor-selected{background:#d7ecee;outline-color:#50aab4}
 body.technical-view #pane-watch .type-cell{color:#a85e31!important}body.technical-view #pane-watch .numeric-val{color:#315e66}
 body.technical-view .view-style-separator{background:#a7bec1}body.technical-view #technicalToggle.is-selected{background:var(--d2r-technical-accent);border-color:#50aab4;color:#17343a}
-</style></head><body><div id="ux-top"><span class="brand">D2R</span><div><strong>Inspection Cell</strong><small style="display:block">Engineering Lab · v1.0</small></div><span class="short" id="topState">● READY</span></div>
+</style><link rel="icon" href="../../assets/brand/favicon.svg?v=d2r-1"><link rel="stylesheet" href="../../styles/brand.css"><link rel="stylesheet" href="../framework/engineering.css"></head><body><div id="ux-top"><span class="brand">D2R</span><div><strong>Inspection Cell</strong><small style="display:block">Engineering Lab · v1.0</small></div><span class="short" id="topState">● READY</span></div>
 <div id="viewbar" aria-label="Vistas 3D y estilo visual">
 <button class="ux-icon active" data-focus="all" title="General" aria-label="Vista general">▣</button><button class="ux-icon" data-focus="feed" title="Alimentación" aria-label="Alimentación">▤</button><button class="ux-icon" data-focus="inspect" title="Inspección" aria-label="Inspección">◎</button><button class="ux-icon" data-focus="sort" title="Expulsión y descarga" aria-label="Clasificación">⇥</button><button class="ux-icon" data-focus="cab" title="Cuadro eléctrico" aria-label="Cuadro eléctrico">▥</button><span class="view-style-separator" aria-hidden="true"></span><button id="technicalToggle" class="ux-icon" title="Activar vista técnica" aria-label="Activar vista técnica" aria-pressed="false">TÉC</button></div>
 <div id="machine-hmi" aria-label="HMI de máquina simulada"><div class="ux-heading">HMI <span class="short">· AUTO</span></div><div class="hmi-buttons"><button id="hmiStart" title="Marcha automática"><b style="color:var(--d2r-ready);font-size:16px">▶</b><span>START</span></button><button id="hmiStop" title="Parada al finalizar pieza"><b style="color:var(--d2r-stop);font-size:16px">■</b><span>FIN DE PIEZA</span></button><button id="hmiReset" title="RESET HMI · reinicio de máquina, no Safety"><b style="font-size:17px">↺</b><span>RESET HMI</span></button><button id="hmiAuto" title="Cambiar AUTO / PIEZA" aria-pressed="true" class="is-selected"><b style="font-size:15px">⚙</b><span>AUTO</span></button><button id="hmiPause" title="Pausar simulación" aria-label="Pausar simulación"><b>⏸</b><span>PAUSA</span></button></div><div class="hmi-leds"><div><i id="ledReady" class="l on"></i>READY</div><div><i id="ledRun" class="l"></i>RUN</div><div><i id="ledFault" class="l"></i>FAULT</div><div><i id="ledSafe" class="l on"></i>SAFETY*</div></div><div class="hmi-counts"><div><b id="okNum" style="color:var(--d2r-ready)">0</b><small>OK</small></div><div><b id="nokNum" style="color:var(--d2r-stop)">0</b><small>NOK</small></div><div><b id="totalNum">0/7</b><small>TOTAL</small></div></div><div class="hmi-state" id="hmiState">Preparado</div><div id="hmiDetail" class="hmi-detail" aria-live="polite">Inspección simulada · OK → A · NOK → B</div></div>
@@ -79,7 +79,17 @@ body.technical-view .view-style-separator{background:#a7bec1}body.technical-view
 </div><p class="project-note">Son borradores didácticos, no documentos aprobados por un cliente. No se han seleccionado equipos, conectado una cámara ni ejecutado pruebas físicas; la Safety real requiere evaluación y validación competentes.</p></section></aside>
 <div id="documentOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="docOverlayTitle"><header id="documentToolbar"><div class="doc-shell-brand"><strong>D2R</strong><span id="docOverlayTitle">DOCUMENTOS · 00 BRIEF DEL CLIENTE</span></div><div class="doc-shell-actions"><button id="docBack" data-es="← SIMULADOR" data-en="← SIMULATOR" type="button" title="Volver al simulador">← SIMULADOR</button><div class="doc-language-switch" role="group" aria-label="Idioma del documento"><button id="docLangEs" type="button" aria-label="Español" aria-pressed="true" disabled>ES</button><button id="docLangEn" type="button" aria-label="English" aria-pressed="false" disabled>EN</button></div><button id="docPrint" data-es="IMPRIMIR / GUARDAR PDF" data-en="PRINT / SAVE PDF" type="button" title="Imprimir o guardar el documento en PDF" disabled>IMPRIMIR / GUARDAR PDF</button></div></header><iframe id="documentFrame" title="Brief del cliente y requisitos iniciales"></iframe></div>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
+import { createMachineAdapter, createTrace } from '../framework/contract.js';
+import { createCameraController } from '../framework/camera.js';
+import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer.js';
+import { mountEngineeringShell } from '../framework/shell.js';
+import { loadThree, showViewerError } from '../framework/three.js';
+import manifest from './manifest.js';
+import { mountCodeViewer } from '../framework/code-viewer.js';
+import { hardwareEntries } from '../framework/hardware.js';
+import { notebookLink, experienceLabLink } from '../framework/learning.js';
+try {
+const THREE = await loadThree();
 const scene=new THREE.Scene();scene.background=new THREE.Color('#101923');scene.fog=new THREE.Fog('#101923',15,35);
 const camera=new THREE.PerspectiveCamera(44,innerWidth/innerHeight,.08,100);camera.position.set(7.4,5.2,7.8);camera.lookAt(0,1.3,0);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -285,8 +295,8 @@ document.getElementById('numericRows').innerHTML=processRegistry.map(([label,id,
 for(const cell of document.querySelectorAll('[data-numeric]')) numericNodes[cell.dataset.numeric]=cell;
 const ioNodes=Object.fromEntries([...document.querySelectorAll('[data-io]')].map(el=>[el.dataset.io,el]));
 function publishSignals(next){Object.keys(io).forEach(k=>{io[k]=Boolean(next[k]);const e=ioNodes[k];e.innerHTML=`<span class="led ${io[k]?'on':''}"></span>${io[k]?1:0}`})}
-let activeAlarmFault=false;
-function alarm(msg,isFault=false){const el=document.getElementById('alarm');el.textContent=msg;activeAlarmFault=Boolean(isFault);el.classList.toggle('fault',activeAlarmFault)}
+let activeAlarmFault=false, currentEvent;
+function alarm(msg,isFault=false){currentEvent=msg;const el=document.getElementById('alarm');el.textContent=msg;activeAlarmFault=Boolean(isFault);el.classList.toggle('fault',activeAlarmFault)}
 // Sensor housings are mounted to profiles or the actuator body; locations remain illustrative, not validated CAD.
 const sensorMarkers={};
 const sensorLedGeometry=new THREE.SphereGeometry(.012,10,8);
@@ -360,14 +370,19 @@ document.querySelectorAll('#pane-watch tr[data-sensor]').forEach(row=>row.addEve
  selectedSensor=selectedSensor===id?null:id;
  document.querySelectorAll('#pane-watch tr[data-sensor]').forEach(r=>r.classList.toggle('sensor-selected',r.dataset.sensor===selectedSensor));
  document.getElementById('watchSelection').textContent=selectedSensor?'◎ '+selectedSensor+' · Sensor resaltado':'◎ Verde fijo = alimentación simulada · cian encendido = DI 1/pieza presente · cian apagado = DI 0.';
- if(selectedSensor){const pos=sensorMarkers[selectedSensor].group.getWorldPosition(new THREE.Vector3());target.copy(pos).add(new THREE.Vector3(0,.25,0));radius=Math.max(2.6,Math.min(radius,5.5));}
+ if(selectedSensor){const pos=sensorMarkers[selectedSensor].group.getWorldPosition(new THREE.Vector3());cameraController.focus(pos.add(new THREE.Vector3(0,.25,0)), Math.max(2.6, Math.min(cameraController.distance(), 5.5)));}
  updateBeacons();
 }));
 const poses={all:[7.4,5.2,7.8,0,1.4,0],feed:[-4.9,3.4,-4.6,-4.05,1.45,0],inspect:[-.8,3.55,3.5,-.65,1.5,0],sort:[6.1,3.6,-.8,1.25,1.35,.6],cab:[-5.9,3.35,5.8,-4.35,1.4,2.55]};
-const target=new THREE.Vector3(0,1.3,0);let theta=Math.atan2(camera.position.x-target.x,camera.position.z-target.z),phi=Math.acos((camera.position.y-target.y)/camera.position.distanceTo(target)),radius=camera.position.distanceTo(target);
-function setCamera(p){target.set(p[3],p[4],p[5]);camera.position.set(p[0],p[1],p[2]);const dd=new THREE.Vector3().subVectors(camera.position,target);radius=dd.length();theta=Math.atan2(dd.x,dd.z);phi=Math.acos(dd.y/radius)}
-document.querySelectorAll('[data-focus]').forEach(b=>b.addEventListener('click',()=>setCamera(poses[b.dataset.focus])));
-let dragging=false,px=0,py=0;renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;py=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointerup',()=>dragging=false);renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;theta-=(e.clientX-px)*.006;phi=Math.max(.14,Math.min(Math.PI/2-.04,phi-(e.clientY-py)*.006));px=e.clientX;py=e.clientY});renderer.domElement.addEventListener('wheel',e=>{radius=Math.max(2.0,Math.min(20,radius*(e.deltaY>0?1.09:.91)));e.preventDefault()},{passive:false});
+const cameraController = createCameraController(camera, renderer.domElement, new THREE.Vector3(), {
+  home: [[7.4,5.2,7.8],[0,1.3,0]], minRadius: 2, maxRadius: 20,
+  minElevation: .04, maxElevation: Math.PI / 2 - .14, direction: -1,
+  zoom: (radius, direction) => radius * (direction > 0 ? 1.09 : .91),
+});
+document.querySelectorAll('[data-focus]').forEach(button => button.addEventListener('click', () => {
+  const pose = poses[button.dataset.focus];
+  cameraController.setPose(pose.slice(0, 3), pose.slice(3));
+}));
 let automaticMode=true;let running=false,paused=false,betweenCycles=0,stopAfterCycle=false,mode='OK',phase=0,elapsed=0,okCount=0,nokCount=0;
 // Lote didáctico predefinido: la calidad es propiedad de cada pieza, NO una orden del alumno.
 // La cámara publica su clasificación al finalizar la captura.
@@ -515,5 +530,108 @@ function refreshUX(){
 }
 
 
-reset();const time=new THREE.Clock();function animate(){requestAnimationFrame(animate);update(Math.min(time.getDelta(),.04));const x=target.x+radius*Math.sin(phi)*Math.sin(theta),y=target.y+radius*Math.cos(phi),z=target.z+radius*Math.sin(phi)*Math.cos(theta);camera.position.set(x,y,z);camera.lookAt(target);publishNumerics();syncFeederVisual();updateActuatorRods();renderer.render(scene,camera);refreshUX()}animate();window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight)});
+const sensorEntities = Object.keys(sensorMarkers).map(id => '3d:' + id);
+const adapter = createMachineAdapter(manifest, {
+  signals: [
+    ...Object.values(registry).flat().map(([name, id]) => ({ id, name, type: 'BOOL', origin: 'simulated' })),
+    ...processRegistry.map(([name, id, type, unit]) => ({ id, name, type, unit, origin: 'derived' })),
+  ],
+  entities: sensorEntities,
+  references: Object.keys(sensorMarkers).map(id => [id, '3d:' + id]),
+  commands: {
+    start: runAutomatic,
+    finishPart: () => document.getElementById('hmiStop').click(),
+    resetSimulation: reset,
+    resetHmi: () => document.getElementById('hmiReset').click(),
+  },
+  read: () => ({
+    time: { value: Math.round(modelTime * 1000), unit: 'ms SIM' },
+    sequence: running && betweenCycles <= 0 ? phases[phase]?.id : null,
+    event: { es: currentEvent },
+    values: { ...io, ...processValues() },
+  }),
+});
+const trace = createTrace();
+const documentEntries = [...document.querySelectorAll('[data-document-link]')].map(link => ({
+  title: { es: link.dataset.titleEs, en: link.dataset.titleEn },
+  action: {
+    title: { es: 'Abrir documento', en: 'Open document' },
+    run: language => { setReaderLanguage(language); link.click(); },
+  },
+}));
+const sensors = Object.entries(sensorMarkers).map(([id]) => ({
+  id: '3d:' + id, category: 'sensors', title: id, status: 'partial',
+  action: {
+    title: { es: 'Localizar en 3D', en: 'Locate in 3D' },
+    run: () => document.querySelector(`#pane-watch tr[data-sensor="${id}"]`)?.click(),
+  },
+}));
+const referenceCode = {
+  title: { es: 'Esquema SCL didáctico', en: 'Educational SCL sketch' },
+  description: { es: 'Fragmento del expediente 06 sin evidencia de compilación.', en: 'Excerpt from document 06 without compilation evidence.' },
+  async render(host, language) {
+    const path = language === 'en' ? '06-PROGRAMMING-HMI-VISION.en.md' : '06-PROGRAMACION-HMI-VISION.md';
+    const response = await fetch('docs/engineering/' + path).catch(() => null);
+    const text = response?.ok ? await response.text() : '';
+    const source = text.match(/```text\n(.*?)```/s)?.[1];
+    if (source) mountCodeViewer(host, { sources: { 'sequence-sketch.txt': source }, language });
+    else host.append(language === 'en' ? 'Source unavailable' : 'Fuente no disponible');
+  },
+};
+mountEngineeringShell(adapter, { trace, viewportControls: [
+  { title: { es: 'Vista general', en: 'Home view' }, run: () => document.querySelector('[data-focus="all"]').click() },
+  { title: { es: 'Vista técnica', en: 'Technical view' }, pressed: () => technicalView, run: () => applyVisualStyle(!technicalView) },
+], content: {
+  simulation: [
+    { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
+    { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
+  ],
+  hardware: hardwareEntries(sensors, [documentEntries[2], documentEntries[3], documentEntries[4]]),
+  software: [documentEntries[5], documentEntries[6], referenceCode],
+  project: [...documentEntries,
+    { title: { es: '08 · Mantenimiento y diagnóstico', en: '08 · Maintenance & troubleshooting' }, status: 'pending' },
+    { title: { es: '09 · Entrega', en: '09 · Project handover' }, status: 'pending' },
+  ],
+}});
+reset();
+const time = new THREE.Clock();
+let modelTime = 0;
+let frameId;
+let lastSample = -1;
+function animate() {
+  frameId = requestAnimationFrame(animate);
+  const delta = Math.min(time.getDelta(), .04);
+  if (running && !paused) modelTime += delta;
+  update(delta);
+  publishNumerics();
+  syncFeederVisual();
+  updateActuatorRods();
+  renderer.render(scene, camera);
+  refreshUX();
+  const tick = Math.floor(modelTime * 10);
+  if (tick !== lastSample) {
+    lastSample = tick;
+    trace.record(adapter.read());
+  }
+}
+const stopPicking = selectComponent({
+  three: THREE, canvas: renderer.domElement, camera,
+  components: Object.fromEntries(Object.entries(sensorMarkers).map(([id, marker]) => [id, marker.group])),
+  select: id => document.querySelector(`#pane-watch tr[data-sensor="${id}"]`)?.click(),
+});
+const stopResize = resizeViewer(renderer, camera, document.documentElement);
+manageViewer(renderer, scene, () => {
+  cancelAnimationFrame(frameId);
+  stopResize();
+  stopPicking();
+  cameraController.dispose();
+  pmrem.dispose();
+  studioEnvironment.dispose();
+  studio.traverse(object => { object.geometry?.dispose(); object.material?.dispose(); });
+});
+animate();
+} catch (error) {
+  showViewerError();
+  console.error(error);
+}
 </script></body></html>

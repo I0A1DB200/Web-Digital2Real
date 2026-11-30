@@ -168,3 +168,62 @@ No se creó PR, se aplicó push, se integró en main ni se desplegó.
 
 El Blueprint completo sigue abierto. El código queda listo para revisión
 local con un baseline reproducible y los requisitos pendientes explícitos.
+
+## Fase II · Compleción de ingeniería
+
+**Base:** `3324f0f`. **Implementación:** `670e4af`. Se verificó el árbol
+limpio y se reprodujeron los 612 resultados de la base antes de editar.
+Se conservaron el runtime nominal de Inspection Cell y la traza original
+de Cobot. El estándar maestro V1.0 sigue siendo la referencia.
+
+### Matriz de requisitos
+
+| Área | Inspection Cell | Cobot Palletizing | Cobertura y límite |
+| --- | --- | --- | --- |
+| Núcleo, navegación y espacios | COMPLETE | COMPLETE | Cinco espacios y marcos de selección y diagnóstico comunes |
+| Hardware Explorer | PARTIAL | PARTIAL | Fichas contextualizadas. Referencias comerciales exactas, bastidor, módulos y canalización física pendientes |
+| Device Configuration y Devices & Networks | PARTIAL | PARTIAL | Inventario lógico del adaptador. Sin topología, direcciones ni configuración física verificada |
+| PLC Explorer | PARTIAL | PARTIAL | Inspection añade un FC SCL de referencia y conserva el fragmento conceptual. Cobot conserva 24 fuentes. Sin proyecto TIA compilado ni fuentes de las categorías no documentadas |
+| Diagnóstico nominal | PARTIAL | PARTIAL | Watch, monitor de secuencia, traza, eventos y calidad desde el adaptador. Sin alarmas físicas, histórico industrial ni pruebas de comunicación |
+| Dossier 00–09 | PARTIAL | PARTIAL | Inspection amplía mantenimiento y entrega. Cobot incorpora un layout conceptual y conserva el expediente ES/EN. Planos de instalación y validación física pendientes |
+| Trazabilidad tipada | PARTIAL | PARTIAL | Navegación bidireccional entre fichas, señales, objetos, fuentes, planos, documentos, requisitos y pruebas seleccionados. No existe cobertura de cableado ni de todos los componentes |
+| Notebook | COMPLETE | COMPLETE | Enlaces a notas existentes sobre velocidad de cinta y diseño con UDT, respectivamente |
+| Engineering Experiences | COMPLETE en el alcance pertinente | COMPLETE en el alcance pertinente | Práctica de detección fotoeléctrica intermitente en ENV-001. La práctica es independiente de ambas máquinas y se abre en el motor existente |
+| Plantilla y validador | COMPLETE | COMPLETE | Proyecto mínimo con grafo generado fuera de Frontend. Validador de orígenes, relaciones, capítulos, fuentes y destinos generados |
+| Compilación TIA y hardware, FAT/SAT, Safety física | BLOCKED | BLOCKED | Sin proyecto verificable, banco físico ni evidencia de aceptación |
+| Averías en Operate y motor de evaluación paralelo | NOT APPLICABLE | NOT APPLICABLE | Fuera del contrato nominal |
+
+### Decisiones y procedencia
+
+- Inspection conserva los dueños de datos existentes. El FC de referencia
+  expresa la decisión de salida para un resultado válido. Se distribuye como
+  ejemplo didáctico, separado del runtime JavaScript.
+- Cobot conserva los nombres y valores V1.9. La asociación entre
+  `DI_BoxSensor` y `FB_CellControl` documenta la interfaz de referencia.
+  La ausencia del valor histórico se conserva como desconocida.
+- Los catálogos oficiales confirman las familias de producto. La selección
+  de referencia comercial y configuración de la máquina queda pendiente.
+  [S7-1200](https://sieportal.siemens.com/en-ww/products-services/10252036?tree=CatalogTree)
+  [S7-1500](https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf)
+  [UR10e](https://www.universal-robots.com/manuals/EN/HTML/SW10_6/Content/prod-usr-man/preface/preface_UR10e_en.htm)
+
+### Pruebas, madurez y publicación
+
+La suite ampliada ejecutó 615 pruebas con 615 superadas. Se regeneraron
+Notebook y el catálogo preview y se ejecutó el validador. Se inicializó
+un tercer proyecto fuera del catálogo y se validó su contrato sin modificar
+el núcleo. Los resultados de navegador y las capturas están en
+`evidence/phase2/`.
+
+Ambas máquinas quedan en **M1**. Falta suficiencia de ingeniería para
+M2, especialmente configuración de dispositivos, documentación técnica
+de Cobot y trazabilidad de los elementos principales aún sin evidencia.
+Para M3 se añaden a estos pendientes la revisión de publicación y las
+verificaciones aplicables de seguridad y aceptación del Blueprint.
+
+| Estado | Inspection Cell | Cobot |
+| --- | --- | --- |
+| Implementado | Ampliación Fase II | Ampliación Fase II |
+| Validado | Regresión nominal y herramientas de alcance documentado | Regresión de traza y herramientas de alcance documentado |
+| Integrado | Pendiente | Pendiente |
+| Desplegado | Pendiente | Pendiente |

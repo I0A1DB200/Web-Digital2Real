@@ -102,7 +102,7 @@ with sync_playwright() as p:
                     page.locator('#download-all').click()
                 handle.value.save_as(str(out / 'D2R-cobot-SCL.zip'))
             else:
-                page.get_by_role('searchbox', name='Search within source').wait_for()
+                page.get_by_role('searchbox', name='Search within source').first.wait_for()
                 page.get_by_role('button', name='Open document').first.click()
                 page.locator('#documentOverlay').wait_for()
                 assert 'PLC architecture' in page.locator('#docOverlayTitle').inner_text()

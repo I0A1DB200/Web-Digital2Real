@@ -27,3 +27,11 @@ comprobó mediante `unzip -t`.
 
 Las capturas son evidencia de simulación web. No acreditan validación de
 TIA Portal, instalaciones, seguridad funcional ni FAT/SAT.
+
+## Fase II
+
+Ejecutar los generadores de Notebook y Experience antes del validador.
+Usar `python docs/implementation/d2r-3d-v1/phase2_qa.py http://127.0.0.1:8765 /tmp/d2r-3d-phase2`
+para reproducir las diez capturas, abrir el Notebook y la Experience
+desde el simulador, descargar ambas fuentes y comprobar navegación, foco
+y etiquetas ES/EN. El ensayo nominal se reproduce con `browser_qa.py`.

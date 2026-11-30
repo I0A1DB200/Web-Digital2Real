@@ -1,0 +1,22 @@
+{
+  "d2r-inspection-cell": {
+    "drawings": 7,
+    "chapters": 10,
+    "functional_terminals": 14,
+    "svg_zoom_pan_print_frame": true,
+    "zip": true,
+    "bidirectional_terminal": true,
+    "spanish_mobile_keyboard": true,
+    "page_errors": []
+  },
+  "cobot": {
+    "drawings": 7,
+    "chapters": 10,
+    "functional_terminals": 7,
+    "svg_zoom_pan_print_frame": true,
+    "zip": true,
+    "bidirectional_terminal": true,
+    "spanish_mobile_keyboard": true,
+    "page_errors": []
+  }
+}

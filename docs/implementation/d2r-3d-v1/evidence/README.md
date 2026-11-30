@@ -67,3 +67,18 @@ Se comprobaron las descargas de navegador por nombre, conteo, CRC e
 igualdad byte a byte de las 24 fuentes históricas dentro de ambos ZIP
 Cobot. Los CSV archivados usan LF. El ZIP contiene los CSV originales.
 Las capturas de Chromium corresponden al explorador y al visor, no a TIA.
+
+## Fases V–VI
+
+Con el servidor local y Playwright/Chromium:
+
+```sh
+python docs/implementation/d2r-3d-v1/phase56_qa.py http://127.0.0.1:8765 /tmp/d2r-3d-phase56
+python docs/implementation/d2r-3d-v1/browser_qa.py /tmp/d2r-3d-phase56-nominal http://127.0.0.1:8765
+```
+
+La prueba descargó los SVG y ZIP desde ambos simuladores, comprobó los
+XML y CRC, y ejercitó zoom, desplazamiento, impresión SVG en iframe,
+enlaces bidireccionales y vista ES móvil. El diálogo y la impresora nativos
+no forman parte del ensayo headless. Los paquetes se construyen a partir
+de fichas y fuentes canónicas y no contienen material de evaluación.

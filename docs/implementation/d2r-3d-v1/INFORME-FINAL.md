@@ -492,3 +492,162 @@ base `79c9a4d` e implementación `f806155`. El workflow read-only está
 disponible en Checks. Los conflictos heredados con #18 y #20 permanecen
 en ambos HTML y Pages. La Fase IV conserva los controles de seguridad,
 mantiene el borrador y no integra ni despliega.
+
+## Fases V–VI · Expediente de ingeniería ENG-R01
+
+### A. Resumen ejecutivo
+
+ENG-R01 consolida las revisiones canónicas HW-R01 y SW-R01 en un expediente
+ES/EN por máquina. El visor común genera láminas vectoriales, bornas
+funcionales, requisitos, protocolos y paquetes de entrega. El proceso
+industrial del navegador, la traza V1.9 y las fuentes PLC conservan su
+autoridad y sus versiones.
+
+### B. Inventario de planos
+
+Cada máquina dispone de siete láminas ENG-R01. Los prefijos IC y CB
+identifican Inspection Cell y Cobot Palletizing respectivamente.
+Cada lámina incluye título bilingüe, disciplina, número de hoja,
+revisión, estado de diseño, leyenda, limitaciones y referencias.
+
+| Lámina | Disciplina | Inspection Cell | Cobot Palletizing |
+| --- | --- | --- | --- |
+| E01 | Eléctrica | Acometida, ramales de potencia y control, interfaces | Acometida, controlador UR, variador y rama 24 V |
+| E02 | Eléctrica | 11 DI integradas | 5 DI SM 521 |
+| E03 | Eléctrica | 3 DQ integradas | 2 DQ SM 522 |
+| S01 | Safety conceptual | Cinta, expulsor, presión y rearme | Envolvente, acceso y carga suspendida |
+| P01 | Fluido | Preparación, alimentador y C02 | Vacío, ventosas, confirmación y liberación |
+| M01 | Mecánica | Alimentación, visión, derivación y salidas A/B | Cinta, PICK, transferencia y seis depósitos |
+| N01 | Redes | 192.168.31.0/24, PLC, HMI, Cognex candidato y switch | 192.168.32.0/24, PLC, UR10e candidato y switch |
+
+### C. Diseño eléctrico
+
+E01 separa alimentación de potencia y control, seccionamiento, PE,
+protecciones conceptuales y acondicionamiento de interfaces. Los mapas
+E02/E03 derivan dirección, banco, tag, borna funcional y asignación desde
+HW-R01 y SW-R01. Las etiquetas X-I y X-Q son convenciones D2R, con enlace
+al canal y al tag. Se preservan las capacidades. No se asignan pinouts,
+secciones de cable, protecciones calibradas ni bornes de fabricante
+cuando el equipo final o su documentación específica quedan pendientes.
+
+### D. Neumática y vacío
+
+Inspection representa preparación, supervisión, reparto funcional a dos
+válvulas 5/2, escapes y cilindros de doble efecto. Los 6 bar siguen siendo
+una hipótesis de estudio. Quedan pendientes carrera, fuerza disponible,
+caudal, retención y descarga de energías. Cobot representa mando, ventosas,
+vacuostato y condiciones de liberación. La presencia de confirmación de
+vacío en la traza no aporta medidas de presión, carga, fugas o fuerza.
+
+### E. Mecánica y F. Topologías
+
+El layout de Inspection distingue las rutas A/B, los captadores y la zona
+de mantenimiento. El de Cobot identifica PICK, transferencia y el
+patrón didáctico 3 × 2. La escala, las tolerancias y las envolventes serán objeto de
+verificación en el diseño físico. Las topologías derivan IP, interfaces,
+puertos, enlaces e intercambios lógicos. Ambas redes siguen propuestas.
+Los diagramas mantienen separados el estado web, vision/robot lógico
+y comunicaciones verificadas físicamente.
+
+### G. Expedientes
+
+Los dos expedientes reúnen capítulos 00–09 en ES/EN. Inspection conserva
+el lector y los enlaces a su dossier anterior. Cobot amplía los capítulos
+con una descripción específica de replay, interfaces, riesgos, puesta en
+marcha, diagnóstico y entrega. Cada capítulo incluye procedencia,
+revisión, objetivo, alcance y referencias. Se añade un registro de
+revisiones, decisiones y riesgos, con dependencias HW → SW → ENG →
+verificación. Las notas pertinentes de Notebook se enlazan desde las
+secciones de arquitectura o mantenimiento.
+
+### H. Requisitos y I. Cobertura
+
+Cada máquina incorpora cinco requisitos didácticos ENG-R01. El registro
+exporta justificación, prioridad, criterio de aceptación, elementos de
+diseño y software, verificación y estado. Se distinguen enlaces directos a
+ENG-R01, enlaces de revisiones anteriores y elementos sin enlace definido.
+
+| Tipo | Inspection directo / total | Cobot directo / total |
+| --- | ---: | ---: |
+| Requisitos | 6 / 8 | 6 / 8 |
+| Componentes | 18 / 18 | 12 / 13 |
+| Canales | 14 / 14 | 7 / 7 |
+| Tags | 14 / 36 | 7 / 52 |
+| Bloques | 3 / 14 | 4 / 28 |
+| Planos | 7 / 10 | 8 / 10 |
+| Objetos 3D | 5 / 7 | 3 / 4 |
+| Pruebas | 7 / 10 | 7 / 10 |
+
+Los denominadores incluyen los objetos históricos de HW-R01 y SW-R01.
+La cobertura parcial corresponde a relaciones indirectas entre el
+expediente y las revisiones previas. El tipo histórico UDT_RobotPriorityControl de Cobot queda
+sin arco; sigue disponible en el explorador y no se añadió una relación
+ficticia. Las relaciones exportadas conservan tipo y procedencia.
+
+### J. Aceptación y K. Descargas
+
+Cada máquina tiene siete protocolos. Las pruebas documental, estática y
+web registran el alcance observado. Simulación PLC, FAT física, SAT y
+Safety siguen pendientes con procedimiento, precondiciones y criterio
+esperado definidos. Los ZIP ENG-R01 contienen láminas SVG ES/EN,
+capítulos, matrices, protocolos, registro de proyecto, BOM, I/O, red,
+rack y el paquete de fuentes SW-R01 sin duplicar sus archivos históricos.
+
+### L. Framework
+
+Un solo visor ofrece disciplina, búsqueda, zoom, desplazamiento,
+descarga SVG e impresión aislada. Se integra en Hardware y Project
+Engineering. Desde las referencias de plano se puede saltar a hardware,
+bornas, canales, tags, señales, bloques, documentos y objetos 3D que
+existen. La navegación inversa preserva y revela el destino. La plantilla
+genera un tercer dossier con el mismo modelo, validador y exportación.
+
+### M. Pruebas y evidencias
+
+El ensayo de referencia reprodujo 622 pruebas. La suite ENG-R01
+superó 624/624 pruebas, con cobertura de paridad, grafo, terminales,
+láminas, contenido ZIP y estados de protocolos. Chromium prueba ambos espacios, navegación a
+borna y canal en ambos sentidos, zoom, desplazamiento, SVG, XML y CRC,
+contenido vectorial del iframe de impresión, ES móvil y foco de teclado.
+El ensayo headless inspecciona la vista de impresión sin dialogar con
+una impresora. La regresión nominal confirmó siete fases y 4 OK/3 NOK
+en Inspection, mandos y reinicio, y 204 scans y seis cajas en Cobot.
+Las pruebas estáticas preservaron las 42 órdenes y los inventarios PLC.
+`evidence/phase56/` reúne capturas, paquetes y resultados.
+
+### N. Cumplimiento
+
+| Área | Inicio | Resultado didáctico |
+| --- | --- | --- |
+| Planos | Láminas conceptuales sueltas | Siete láminas versionadas por máquina y visor compartido |
+| Documentación | Expedientes parcial o históricamente separados | Diez capítulos localizados por máquina con registros y paquete |
+| Referencias | Grafo de HW y SW | Trazabilidad ampliada con bornas, planos, requisitos y protocolos |
+| Validación industrial | Pendiente | Procedimientos definidos, validación física pendiente |
+
+### O. Madurez y P. Riesgos
+
+Ambas máquinas continúan en **M1**. El expediente está diseñado,
+documentado e implementado dentro del alcance didáctico. La evaluación
+M2 completa sigue pendiente de Diagnose contextual, cierre de cobertura
+aplicable y revisión integral de publicación. No se acredita
+dimensionamiento definitivo, TIA, Safety ni aceptación física.
+
+### Q. Conciliación de #18, #20 y #22
+
+La comparación sin integración identificó tres conflictos en ambos
+cruces. Son el workflow Pages y los HTML de Inspection y Cobot. En la
+fase final, preservar primero las comprobaciones de credenciales,
+permisos mínimos, acciones fijadas, reglas de filtrado de artefacto y
+condiciones explícitas de publicación de #18/#20. Conciliar en una rama
+de integración con el cargador local Three.js y las entradas de
+simulador de #22. Ensayar una publicación local filtrada, cotejar
+la huella de Three.js y la licencia MIT y ejecutar suites y pruebas de navegador con los controles
+combinados. La gestión del backend de #20 queda fuera de ENG-R01.
+
+### R. Contrato final y S. Git
+
+Pendientes: Experiences de diagnóstico específicas, cierre de cobertura
+que resulte aplicable, conciliación y criterios de publicación. Rama
+`feat/d2r-3d-blueprint-v1`, base `071349e`, implementación `bfa3094`,
+[PR borrador #22](https://github.com/I0A1DB200/Web-Digital2Real/pull/22)
+y workflow read-only en Checks. Integración y despliegue pendientes.

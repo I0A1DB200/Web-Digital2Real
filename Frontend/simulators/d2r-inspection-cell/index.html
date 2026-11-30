@@ -90,6 +90,9 @@ import { hardwareDesign } from './hardware-design.js';
 import swSources from './sw-sources.js';
 import swSpec from './sw-project.js';
 import { makeSoftwareProject, softwareTools, withSoftwareProject } from '../framework/software.js';
+import engSpec from './eng-spec.js';
+import { engineeringGraph } from '../framework/engineering.js';
+import { dossierTool, drawingTool, makeEngineeringDossier, withEngineeringDossier } from '../framework/engineering-dossier.js';
 import { withHardwareDesign } from '../framework/hardware-design.js';
 import referenceSources from './sources.js';
 import { projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
@@ -589,7 +592,11 @@ const referenceCode = {
 };
 const softwareDesign = makeSoftwareProject({ design: hardwareDesign, sources: swSources,
   historical: referenceSources, spec: swSpec, signals: adapter.signalDefinitions });
-const project = withSoftwareProject(withHardwareDesign(baseProject, hardwareDesign), softwareDesign);
+const engDossier = makeEngineeringDossier(engSpec, hardwareDesign, softwareDesign);
+const project = withEngineeringDossier(withSoftwareProject(withHardwareDesign(baseProject, hardwareDesign), softwareDesign), engDossier);
+const engGraph = engineeringGraph(project, adapter.signalIds, adapter.entityIds);
+const engNodeIds = new Set([...engDossier.chapters, ...engDossier.drawings, ...engDossier.tests,
+  ...engDossier.requirements, ...engDossier.terminals].map(entry => entry.id));
 const contentBySpace = projectContent(project);
 mountEngineeringShell(adapter, { trace, project, viewportControls: [
   { title: { es: 'Vista general', en: 'Home view' }, run: () => document.querySelector('[data-focus="all"]').click() },
@@ -600,12 +607,12 @@ mountEngineeringShell(adapter, { trace, project, viewportControls: [
     { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
     { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
   ],
-  hardware: [...hardwareTools(hardwareDesign), ...hardwareEntries([...sensors, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [documentEntries[2], documentEntries[3], documentEntries[4]])],
+  hardware: [drawingTool(engDossier), ...hardwareTools(hardwareDesign), ...hardwareEntries([...sensors, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [documentEntries[2], documentEntries[3], documentEntries[4]])],
   software: [softwareTools(softwareDesign),documentEntries[5], documentEntries[6], ...contentBySpace.software.filter(entry => entry.kind === 'notebook'), {
     ...referenceCode,
   }, { ...plcExplorer(referenceSources, plcGroups, { adapter, initial: 'functions' }), id: 'plc:sequence' }],
-  project: [hardwareDossier(hardwareDesign), ...documentEntries, ...contentBySpace.project.filter(entry =>
-    entry.id !== 'doc:hardware-design' && !documentEntries.some(document => document.id === entry.id))],
+  project: [dossierTool(engDossier, documentEntries, project, engGraph), drawingTool(engDossier), hardwareDossier(hardwareDesign), ...contentBySpace.project.filter(entry =>
+    entry.id !== 'doc:hardware-design' && !engNodeIds.has(entry.id))],
 }});
 reset();
 const time = new THREE.Clock();

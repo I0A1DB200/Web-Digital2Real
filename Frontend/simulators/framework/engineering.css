@@ -143,3 +143,26 @@ canvas {
   overflow: auto;
   padding: .5rem;
 }
+
+[data-d2r-shell] .d2r-drawing-viewport {
+  overflow: auto;
+  max-block-size: 25rem;
+  margin-block: .6rem;
+  border: 1px solid #9aabb8;
+  background: #f7fafc;
+}
+
+[data-d2r-shell] .d2r-drawing-viewport img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+.d2r-print-frame {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+}

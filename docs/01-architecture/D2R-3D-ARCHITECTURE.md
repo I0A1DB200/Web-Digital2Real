@@ -49,3 +49,12 @@ architecture, source views and interface exports. HW-R01 is the only source
 for proposed physical addresses. The machine adapter owns runtime values.
 OB, DB and boundary bindings describe an uncommissioned PLC project. Neither
 the JavaScript model nor the trace replay invokes the SCL.
+
+## Engineering dossier
+
+ENG-R01 derives drawings, terminal references, chapter links and deliverable
+packages from the hardware and software records. The machine contributes
+discipline geometry and technical context. The common viewer renders the
+SVG and initializes the same relation-based navigation in Hardware and
+Project Engineering. The package generator serializes this model without
+copying a second set of authored channel or tag records.

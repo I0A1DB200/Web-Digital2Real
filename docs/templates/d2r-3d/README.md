@@ -39,3 +39,9 @@ The initializer generates a synthetic software project in
 OB1 call, dependencies and tag bindings before adding the common software
 view. Keep historical and newly authored source packages separately
 downloadable when the project has a historical PLC baseline.
+
+The initializer creates the ENG-R01 dossier fixture in
+`documentation/engineering-project.mjs`. Replace the study drawings,
+requirements and seven protocol categories with the project's real scope.
+The viewer and ZIP consume the same records. Keep proposals and observed
+results separately labeled and check the typed graph before publication.

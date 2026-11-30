@@ -49,3 +49,11 @@ canonical declarations. Keep proposed channel maps separate from runtime
 signals, and leave internal and unknown addresses empty. A parser is evidence
 for its declared structural checks only. Record compilation, PLC simulation,
 field communication and hardware verification separately.
+
+## Drawings and acceptance protocols
+
+Use a stable ID, project, discipline, bilingual title, sheet number, revision,
+legend, limitations and canonical source for each vector drawing. Mark study
+terminals separately from manufacturer pinouts. Each test record carries the
+requirement, procedure, tool, scope and status. Keep simulation PLC, physical
+FAT/SAT and safety pending until matching evidence exists.

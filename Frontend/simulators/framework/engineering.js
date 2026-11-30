@@ -3,6 +3,10 @@ import { mountCodeViewer, download, sourceArchive } from "./code-viewer.js";
 
 export const bilingual = (es, en) => ({ es, en });
 const relationTypes = {
+  documents: ["document", ["document", "requirement", "drawing", "software", "test", "signal"]],
+  shows: ["drawing", ["hardware", "channel", "plctag", "terminal", "software", "signal", "scene", "device", "document"]],
+  labelsChannel: ["terminal", ["channel", "plctag"]],
+  specifiedBy: ["requirement", ["requirement", "hardware", "drawing", "software", "signal", "document"]],
   dependsOn: ["software", "software"],
   declaresTag: ["software", "plctag"],
   boundTo: ["plctag", "channel"],
@@ -43,7 +47,9 @@ export function engineeringGraph(project, signals, scene) {
     }
     return [from, to];
   });
-  return { byId, related: createReferences(edges, [...byId.keys()]) };
+  const provenance = new Map(project.edges.map(([a, meaning, z, source]) =>
+    [[a, z].sort().join("|"), { meaning, source }]));
+  return { byId, relation: (a, z) => provenance.get([a, z].sort().join("|")), related: createReferences(edges, [...byId.keys()]) };
 }
 
 export function projectEntry(id, kind, space, es, en, description, options = {}) {

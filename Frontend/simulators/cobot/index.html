@@ -74,6 +74,9 @@ import { hardwareDesign } from './hardware-design.js';
 import swSources from './sw-sources.js';
 import swSpec from './sw-project.js';
 import { makeSoftwareProject, softwareTools, withSoftwareProject } from '../framework/software.js';
+import engSpec from './eng-spec.js';
+import { engineeringGraph } from '../framework/engineering.js';
+import { dossierTool, drawingTool, makeEngineeringDossier, withEngineeringDossier } from '../framework/engineering-dossier.js';
 import { withHardwareDesign } from '../framework/hardware-design.js';
 import { projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
 import { hardwareEntries, hardwareTools, hardwareDossier } from '../framework/hardware.js';
@@ -579,7 +582,11 @@ const hardware = [
 }));
 const softwareDesign = makeSoftwareProject({ design: hardwareDesign, sources: swSources,
   historical: SOURCES, spec: swSpec, signals: adapter.signalDefinitions });
-const project = withSoftwareProject(withHardwareDesign(baseProject, hardwareDesign), softwareDesign);
+const engDossier = makeEngineeringDossier(engSpec, hardwareDesign, softwareDesign);
+const project = withEngineeringDossier(withSoftwareProject(withHardwareDesign(baseProject, hardwareDesign), softwareDesign), engDossier);
+const engGraph = engineeringGraph(project, adapter.signalIds, adapter.entityIds);
+const engNodeIds = new Set([...engDossier.chapters, ...engDossier.drawings, ...engDossier.tests,
+  ...engDossier.requirements, ...engDossier.terminals].map(entry => entry.id));
 const contentBySpace = projectContent(project);
 mountEngineeringShell(adapter, { trace, project, viewportControls: [
   { title: { es: 'Vista general', en: 'Home view' }, run: () => $('home-camera').click() },
@@ -595,7 +602,7 @@ mountEngineeringShell(adapter, { trace, project, viewportControls: [
     { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
     { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
   ],
-  hardware: [...hardwareTools(hardwareDesign), ...hardwareEntries([...hardware, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [open('Referencias robóticas', 'Robot references', 'robot')])],
+  hardware: [drawingTool(engDossier), ...hardwareTools(hardwareDesign), ...hardwareEntries([...hardware, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [open('Referencias robóticas', 'Robot references', 'robot')])],
   software: [softwareTools(softwareDesign),
     ...contentBySpace.software.filter(entry => entry.kind === 'notebook'),
     { ...plcExplorer(SOURCES, plcGroups, { adapter, initialFile: 'blocks/FB_CellControl.scl' }), id: 'plc:cell-control' },
@@ -603,7 +610,8 @@ mountEngineeringShell(adapter, { trace, project, viewportControls: [
     open('Funciones FC', 'FC functions', 'functions'),
     open('Tipos UDT', 'UDT data types', 'types'),
   ],
-  project: [hardwareDossier(hardwareDesign), ...contentBySpace.project.filter(entry => entry.id !== 'doc:hardware-design'), open('Arquitectura de la célula', 'Cell architecture', 'about')],
+  project: [dossierTool(engDossier, [], project, engGraph), drawingTool(engDossier), hardwareDossier(hardwareDesign), ...contentBySpace.project.filter(entry =>
+    entry.id !== 'doc:hardware-design' && !engNodeIds.has(entry.id))],
 }});
 function captureScan() { trace.record(adapter.read()); }
 init();

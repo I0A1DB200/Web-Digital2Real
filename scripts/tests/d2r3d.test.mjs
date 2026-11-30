@@ -208,3 +208,62 @@ test("third machine generates PLC hierarchy, tag map and package through the com
   assert.deepEqual(validateSoftwareProject(project), []);
   assert.match(softwareArchiveFiles(project)["plc-tags.en.csv"], /DI_Fixture.*%I0\.0/);
 });
+
+test("ENG-R01 drawings derive each DI/DQ allocation and preserve pending physical protocols", async () => {
+  const { makeEngineeringDossier, withEngineeringDossier, validateEngineeringDossier, dossierFiles, traceCoverage } =
+    await import("../../Frontend/simulators/framework/engineering-dossier.js");
+  const { makeSoftwareProject, withSoftwareProject } = await import("../../Frontend/simulators/framework/software.js");
+  const { withHardwareDesign } = await import("../../Frontend/simulators/framework/hardware-design.js");
+  const { engineeringGraph } = await import("../../Frontend/simulators/framework/engineering.js");
+  for (const [cell, count, key] of [["d2r-inspection-cell", 14, "IC"], ["cobot", 7, "CB"]]) {
+    const root = new URL(`../../Frontend/simulators/${cell}/`, import.meta.url);
+    const { hardwareDesign: hardware } = await import(new URL("hardware-design.js", root));
+    const { project: initial } = await import(new URL("project.js", root));
+    const { default: sources } = await import(new URL("sw-sources.js", root));
+    const { default: swSpec } = await import(new URL("sw-project.js", root));
+    const { default: spec } = await import(new URL("eng-spec.js", root));
+    const html = await readFile(new URL("index.html", root), "utf8");
+    const signalPattern = cell === "cobot" ? /\btag:'([^']+)'/g : /\['[^']*','((?:DI_|DO_|DB_|Vision|Inspection|Safety)[^']*)'(?:,|\])/g;
+    const scenePattern = cell === "cobot" ? /registerVisualTarget\('([^']+)'/g : /sensorBeacon\('([^']+)'/g;
+    const signals = [...html.matchAll(signalPattern)].map(match => match[1]);
+    const scene = [...html.matchAll(scenePattern)].map(match => "3d:" + match[1]);
+    const software = makeSoftwareProject({ design: hardware, sources, historical: {}, spec: swSpec,
+      signals: signals.map(id => ({ id, type: "BOOL", origin: "unknown" })) });
+    const dossier = makeEngineeringDossier(spec, hardware, software);
+    const integrated = withEngineeringDossier(withSoftwareProject(withHardwareDesign(initial, hardware), software), dossier);
+    assert.deepEqual(validateEngineeringDossier(dossier, integrated, signals, scene), []);
+    const graph = engineeringGraph(integrated, signals, scene);
+    assert.equal(dossier.terminals.length, count);
+    const pairs = dossier.drawings.filter(sheet => ["E02", "E03"].includes(sheet.suffix)).flatMap(sheet =>
+      sheet.groups.flatMap(row => row.refs.filter(id => id.startsWith("terminal:"))));
+    assert.equal(new Set(pairs).size, count);
+    for (const terminal of dossier.terminals) {
+      assert.ok(graph.related(terminal.channel).includes(terminal.id));
+      assert.equal(graph.relation(terminal.id, terminal.tagId).source, "SW-R01 / ENG-R01");
+    }
+    assert.equal(dossier.tests.filter(test => test.type.startsWith("physical") && test.status === "pending").length, 2);
+    const coverage = traceCoverage(integrated, graph, dossier);
+    const files = dossierFiles(dossier, graph, coverage);
+    assert.equal(Object.keys(files).filter(path => /^drawings\//.test(path)).length, 14);
+    assert.equal(Object.keys(files).filter(path => /^dossier\//.test(path)).length, 20);
+    assert.match(files[`drawings/en/${key}-E02.svg`], /Preliminary educational design/);
+    assert.match(files[`drawings/es/${key}-N01.svg`], /192\.168\.3[12]\.0\/24/);
+    assert.match(files["register/en/protocols.csv"], /Physical FAT.*pending/);
+    assert.ok(files["software/ob/OB1.scl"]);
+  }
+});
+
+test("template dossier uses the same drawing, trace and download services", async () => {
+  const { hardwareDesign } = await import("../../docs/templates/d2r-3d/hardware-design.mjs");
+  const { buildSoftwareProject } = await import("../../docs/templates/d2r-3d/software-project.mjs");
+  const { buildEngineeringDossier } = await import("../../docs/templates/d2r-3d/engineering-project.mjs");
+  const { withEngineeringDossier, validateEngineeringDossier } =
+    await import("../../Frontend/simulators/framework/engineering-dossier.js");
+  const { withSoftwareProject } = await import("../../Frontend/simulators/framework/software.js");
+  const { withHardwareDesign } = await import("../../Frontend/simulators/framework/hardware-design.js");
+  const software = buildSoftwareProject(hardwareDesign);
+  const dossier = buildEngineeringDossier(hardwareDesign, software);
+  const baseline = { nodes: [], edges: [] };
+  const complete = withEngineeringDossier(withSoftwareProject(withHardwareDesign(baseline, hardwareDesign), software), dossier);
+  assert.deepEqual(validateEngineeringDossier(dossier, complete, [], []), []);
+});

@@ -4,6 +4,7 @@ export default {
   blueprint: "1.0",
   hardwareRevision: "HW-R01",
   softwareRevision: "SW-R01",
+  engineeringRevision: "ENG-R01",
   model: "trace-replay",
   languages: ["es", "en"],
   spaces: { simulation: "available", hardware: "partial", software: "partial", diagnostics: "partial", project: "partial" },

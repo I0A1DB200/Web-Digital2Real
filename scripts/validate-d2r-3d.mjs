@@ -1,3 +1,7 @@
+import { makeEngineeringDossier, validateEngineeringDossier, withEngineeringDossier } from "../Frontend/simulators/framework/engineering-dossier.js";
+import { engRevision } from "../Frontend/simulators/framework/engineering-drawings.js";
+import inspectionEng from "../Frontend/simulators/d2r-inspection-cell/eng-spec.js";
+import cobotEng from "../Frontend/simulators/cobot/eng-spec.js";
 import { makeSoftwareProject, validateSoftwareProject, withSoftwareProject } from "../Frontend/simulators/framework/software.js";
 import inspectionSW from "../Frontend/simulators/d2r-inspection-cell/sw-sources.js";
 import cobotSW from "../Frontend/simulators/cobot/sw-sources.js";
@@ -27,6 +31,7 @@ const digest = createHash("sha256").update(await readFile(new URL("three.module.
 if (digest !== "6c2bfdf07626404916f34aef8cf57992926d849526bc6eb4556da96a3ba4e78c") errors.push("Three.js checksum mismatch");
 await access(new URL("LICENSE.md", vendor));
 const catalog = JSON.parse(await readFile(new URL("../generated/experience-engine/catalog.json", root), "utf8"));
+const engineering = { "d2r-inspection-cell": inspectionEng, cobot: cobotEng };
 const software = { "d2r-inspection-cell": [inspectionSW, inspectionSpec], cobot: [cobotSW, cobotSpec] };
 const projects = [["d2r-inspection-cell", inspection, inspectionProject, inspectionSources, 1, inspectionHardware], ["cobot", cobot, cobotProject, cobotSources, 24, cobotHardware]];
 for (const [path, manifest, project, sources, sourceCount, design] of projects) {
@@ -47,7 +52,12 @@ for (const [path, manifest, project, sources, sourceCount, design] of projects) 
     const sw = makeSoftwareProject({ design, sources: swSources, historical: sources, spec, signals: signalDefinitions });
     if (manifest.softwareRevision !== sw.revision) errors.push(`${path}: software revision mismatch`);
     errors.push(...validateSoftwareProject(sw).map(error => `${path}: ${error}`));
-    engineeringGraph(withSoftwareProject(withHardwareDesign(project, design), sw), signals, scene);
+    const baseline = withSoftwareProject(withHardwareDesign(project, design), sw);
+    engineeringGraph(baseline, signals, scene);
+    const dossier = makeEngineeringDossier(engineering[path], design, sw);
+    if (manifest.engineeringRevision !== engRevision) errors.push(`${path}: engineering revision mismatch`);
+    errors.push(...validateEngineeringDossier(dossier, withEngineeringDossier(baseline, dossier), signals, scene)
+      .map(error => `${path}: ${error}`));
   } catch (error) {
     errors.push(`${path}: ${error.message}`);
   }
@@ -95,5 +105,5 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`D2R 3D: 2 simulator manifests, hardware and software projects and references validated (Three.js ${threeVersion})`);
+  console.log(`D2R 3D: 2 simulator manifests, hardware, software and engineering dossiers validated (Three.js ${threeVersion})`);
 }

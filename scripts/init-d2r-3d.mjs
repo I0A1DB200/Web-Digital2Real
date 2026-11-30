@@ -38,3 +38,7 @@ await mkdir(dirname(software));
 const softwareTemplate = await readFile(join(template, "software-project.mjs"), "utf8");
 const softwareFramework = relative(dirname(software), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
 await writeFile(software, softwareTemplate.replaceAll("../../../Frontend/simulators/framework", softwareFramework), { flag: "wx" });
+const dossier = join(destination, "documentation/engineering-project.mjs");
+const dossierTemplate = await readFile(join(template, "engineering-project.mjs"), "utf8");
+const dossierFramework = relative(dirname(dossier), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
+await writeFile(dossier, dossierTemplate.replaceAll("../../../Frontend/simulators/framework", dossierFramework), { flag: "wx" });

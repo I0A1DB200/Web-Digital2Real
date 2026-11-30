@@ -186,6 +186,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         render();
         const destination = body.querySelector(`[data-engineering-entity="${CSS.escape(target)}"]`);
         if (destination) {
+          if (destination.tagName === "DETAILS") destination.open = true;
           for (let parent = destination.parentElement; parent && parent !== body; parent = parent.parentElement) {
             if (parent.tagName === "DETAILS") parent.open = true;
           }
@@ -195,6 +196,8 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         }
       });
       link.dataset.engineeringRef = target;
+      const relation = graph?.relation(id, target);
+      if (relation?.source) link.title = relation.meaning + " · " + relation.source;
       host.append(link);
     }
   }

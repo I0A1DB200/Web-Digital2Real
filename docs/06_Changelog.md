@@ -976,3 +976,10 @@ EE-0031 sustituye dos imágenes técnicamente equívocas por registros determini
   exports.
 - Kept the seven-phase JavaScript model, Cobot V1.9 replay and its 24 historical
   sources as independent baselines.
+
+## 2026-11-30 — D2R 3D Phases V–VI
+
+- Added the common ENG-R01 drawing explorer, functional terminals, bilingual
+  project dossiers, requirements, acceptance protocols and trace coverage.
+- Generated SVG and dossier packages from HW-R01, SW-R01 and the project record
+  without changing the industrial model or frozen trace.

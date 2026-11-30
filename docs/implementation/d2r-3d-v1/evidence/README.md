@@ -50,3 +50,6 @@ filas, dirección propuesta, interfaz eléctrica y procedencia. Las capturas
 incluyen exploración, BOM, configuración, topología, fichas, mapa de E/S,
 Watch, navegación y foco de escena, y pantalla móvil ES. Todas representan
 datos de diseño o del simulador según la etiqueta del visor.
+
+Las copias versionadas de los CSV usan finales de línea LF para revisión Git.
+La descarga del navegador conserva CRLF y UTF-8 con marca de orden de bytes.

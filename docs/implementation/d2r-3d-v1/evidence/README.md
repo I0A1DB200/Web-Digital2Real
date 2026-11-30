@@ -35,3 +35,18 @@ Usar `python docs/implementation/d2r-3d-v1/phase2_qa.py http://127.0.0.1:8765 /t
 para reproducir las diez capturas, abrir el Notebook y la Experience
 desde el simulador, descargar ambas fuentes y comprobar navegación, foco
 y etiquetas ES/EN. El ensayo nominal se reproduce con `browser_qa.py`.
+
+## Fase III
+
+Con el mismo servidor local, ejecutar:
+
+```sh
+python docs/implementation/d2r-3d-v1/phase3_qa.py http://127.0.0.1:8765 /tmp/d2r-3d-phase3
+python docs/implementation/d2r-3d-v1/phase3_scene_qa.py http://127.0.0.1:8765 /tmp/d2r-3d-phase3
+```
+
+Los CSV se descargaron desde Chromium y se verificaron contra número de
+filas, dirección propuesta, interfaz eléctrica y procedencia. Las capturas
+incluyen exploración, BOM, configuración, topología, fichas, mapa de E/S,
+Watch, navegación y foco de escena, y pantalla móvil ES. Todas representan
+datos de diseño o del simulador según la etiqueta del visor.

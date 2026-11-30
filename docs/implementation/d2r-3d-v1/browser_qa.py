@@ -81,7 +81,7 @@ with sync_playwright() as p:
             page.reload()
             page.locator('canvas').first.wait_for()
         if page.locator('[data-d2r-shell]').count():
-            page.locator('[data-d2r-shell] summary').click()
+            page.locator('[data-d2r-shell] > summary').click()
             page.locator('[data-engineering-space=diagnostics]').click()
             assert page.locator('[data-d2r-panel]').is_visible()
             page.locator('[data-d2r-lang=en]').click()

@@ -22,7 +22,7 @@ with sync_playwright() as p:
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(base + "simulators/" + machine + "/?lang=en")
         expect(page.locator("canvas").first).to_be_visible(timeout=30000)
-        page.locator("[data-d2r-shell] summary").click()
+        page.locator("[data-d2r-shell] > summary").click()
         panel = page.locator("[data-d2r-panel]")
         for space in ["simulation", "hardware", "software", "diagnostics", "project"]:
             page.locator(f"[data-engineering-space={space}]").click()
@@ -32,8 +32,7 @@ with sync_playwright() as p:
         row = panel.locator(f'[data-engineering-entity="{signal}"]')
         if machine == "cobot":
             expect(row).to_contain_text("Unavailable")
-        expected_title = "Pick photoeye" if machine == "cobot" else "Part detection at vision station"
-        row.get_by_role("button", name=expected_title, exact=True).click()
+        row.locator(f'[data-engineering-ref="{component}"]').click()
         hardware = panel.locator(f'[data-engineering-entity="{component}"]')
         expect(hardware).to_be_focused()
         hardware.get_by_role("button", name=signal, exact=True).click()
@@ -63,7 +62,7 @@ with sync_playwright() as p:
         page.locator("[data-d2r-lang=es]").click()
         expect(panel.get_by_role("heading", name="Diagnóstico", exact=True)).to_be_visible()
         page.keyboard.press("Escape")
-        expect(page.locator("[data-d2r-shell] summary")).to_be_focused()
+        expect(page.locator("[data-d2r-shell] > summary")).to_be_focused()
         assert not errors, errors
         results[machine] = {
             "spaces": 5, "graph_roundtrip_focus": True, "source_zip": True,

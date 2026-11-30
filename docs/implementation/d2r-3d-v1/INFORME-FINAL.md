@@ -236,3 +236,141 @@ contra `main`. Las comprobaciones locales y la regresión de navegador se
 completaron. El workflow `D2R 3D contract QA` vuelve a verificar los catálogos
 y contratos en el PR con permiso de lectura. Su ejecución remota se consulta
 en la pestaña Checks del PR. Integración y despliegue siguen pendientes.
+
+## Fase III · Diseño de hardware HW-R01
+
+### A. Resumen ejecutivo
+
+Se implementó una referencia didáctica versionada para cada máquina con
+un contrato compartido, inventario, configuración PLC, mapa de canales,
+red privada y fichas ES/EN. Se diseñaron las asignaciones sin cambiar el
+modelo nominal ni la traza. La directiva sobre hechos de fabricante y
+decisiones D2R queda incorporada al Blueprint y al contrato de contenido.
+
+### B. Inspection Cell
+
+CPU 1214C DC/DC/DC con E/S integrada, HMI KTP700 Basic PN y red de
+célula en estrella para PLC, panel y candidato Cognex In-Sight 2800.
+Las fotocélulas PNP son candidatas para presencia y posicionamiento.
+C02, alimentador, electroválvulas, preparación de aire y accionamiento
+se justifican a nivel de concepto o familia. El variador se manda por
+una interfaz discreta propuesta. La HMI web y la visión por estados
+simulados conservan su comportamiento.
+
+### C. Cobot Palletizing
+
+CPU 1515-2 PN con SM 521 y SM 522 centrales, SMC candidata y
+UR10e/e-Series como referencia. El PLC controla E/S estándar de cinta,
+presencia y vacío. El enlace PROFINET propuesto lleva el intercambio lógico
+de movimiento, sin offsets ni firmware/GSDML fijados. La traza V1.9
+permanece en su función de replay. La fotocélula, el vacuostato, el drive,
+la herramienta y el palé quedan vinculados a los registros que aplican.
+
+### D. BOM y E. Configuraciones PLC
+
+| Máquina | Inventario | Referencias principales | Configuración |
+| --- | ---: | --- | --- |
+| Inspection | 18 partidas | CPU 6ES7214-1AG40-0XB0, HMI 6AV2123-2GB03-0AX0, XB005 6GK5005-0BA00-1AB2 | CPU en posición didáctica 1. 14 DI, 10 DQ, 2 AI libres y sin expansión inicial |
+| Cobot | 13 partidas | CPU 6ES7515-2AM02-0AB0, SM 521 6ES7521-1BH10-0AA0, SM 522 6ES7522-1BH10-0AA0, UR10e | Posiciones 1/2/3 para CPU, DI y DQ respectivamente. 16 DI y 16 DQ centrales |
+
+Las fichas distinguen Conceptual, Proposed, Specified y Validated.
+Los modelos con código seleccionado tienen ficha oficial asociada.
+Se exportan CSV desde los módulos canónicos; las descargas verificadas
+constan en las evidencias.
+
+### F. E/S y G. Redes
+
+| Máquina | DI asignadas / libres | DQ asignadas / libres | Subred didáctica | Puertos del switch |
+| --- | --- | --- | --- | --- |
+| Inspection | 11 / 3 | 3 / 7 | 192.168.31.0/24 | 3 / 5 |
+| Cobot | 5 / 11 | 2 / 14 | 192.168.32.0/24 | 2 / 5 |
+
+Las DI y DQ comienzan en el byte cero de sus espacios separados. Las bobinas y accionamientos se mandan mediante interfaces interpuestas
+pendientes de verificación eléctrica. La red de Inspection distingue el intercambio de
+visión y la comunicación HMI. La de Cobot distingue PROFINET funcional
+y la interfaz lógica del replay. Las IP son propuestas sin gateway ni
+datos de planta. Los tags ausentes del replay conservan calidad desconocida.
+Las nuevas realimentaciones del diseño carecen de valores runtime.
+
+### H. Justificación e I. Fuentes oficiales
+
+El criterio de selección es cubrir E/S discreta con reserva, separar
+cargas de potencia de la alimentación de control y usar protocolos de
+referencia documentados. HW-R01 registra fecha y versión de catálogo
+por componente. Algunas variantes mecánicas, ópticas y eléctricas quedan
+en selección de familia o concepto por falta de entradas de cálculo.
+
+- **Inspection:** catálogo S7-1200 y referencia de panel con PROFINET.
+  [CPU 1214C](https://mall.industry.siemens.com/tstcloud/Api/Catalog/ExportInformation?catalogItemId=S7_1200&lang=en)
+  · [KTP700 Basic](https://sieportal.siemens.com/en-bg/products-services/detail/6AV2123-2GB03-0AX0?tree=CatalogTree)
+  · [Cognex In-Sight 2800](https://support.cognex.com/en/products/in-sight-2800)
+- **Cobot:** manual de CPU, fichas de E/S, especificación UR10e y guía
+  PROFINET e-Series. [CPU 1515-2 PN](https://support.industry.siemens.com/cs/attachments/109767406/s71500_cpu1515_2_pn_manual_en-US_en-US.pdf)
+  · [SM 521](https://sieportal.siemens.com/en-gb/products-services/detail/6ES75211BH100AA0)
+  · [SM 522](https://sieportal.siemens.com/en-gb/products-services/detail/6ES75221BH100AA0)
+  · [UR10e](https://www.universal-robots.com/manuals/EN/HTML/SW10_8/Content/prod-usr-man/complianceUR10e/H_g5_sections/appendix_g5/tech_spec_sheet.htm)
+  · [Guía PROFINET](https://www.universal-robots.com/articles/ur/interface-communication/profinet-how-to-guide-e-series/)
+- **Componentes comunes:** [XB005](https://sieportal.siemens.com/en-us/products-services/detail/6GK5005-0BA00-1AB2)
+  · [SITOP PSU100L](https://sieportal.siemens.com/en-in/products-services/detail/6EP1333-1LB00)
+  · [Fotocélula SICK](https://www.sick.com/media/pdf/0/50/950/dataSheet_WTB4S-3P2234VS10_1058488_en.pdf)
+
+### J. Dimensionamiento
+
+La reserva de E/S y puertos se verificó por recuento. Para estudio, el
+SITOP de 5 A se analiza con un presupuesto de corriente continua del
+80 % (4 A), que exige comprobar simultaneidad, picos, caída de tensión
+y grupos de salida. Las láminas tratan la distribución eléctrica y el
+circuito de campo a nivel funcional. El expediente contiene métodos de
+fuerza de cilindro y vacío. Faltan masa, carrera, caudal, par, inercia,
+placas de carga, tolerancias, ambiente y datos de instalación. Estas
+asignaciones no constituyen dimensionamiento definitivo.
+
+### K. Trazabilidad y L. Framework
+
+El grafo conecta hardware con posición de rack, banco, estación, canal,
+tags del adaptador, objeto 3D, bloque de referencia cuando aplica,
+lámina, expediente, requisito y ensayo documental. Hay navegación en
+ambos sentidos entre los destinos aplicables. El hardware ausente de
+la escena no recibe geometría ficticia. La plantilla genera un tercer
+diseño sintético que pasa el mismo validador y ejercicio de exportación.
+
+### M. Pruebas y N. Evidencias
+
+Se reprodujo primero la base de 615 pruebas. La suite ampliada superó
+618 de 618. El validador cubre inventario,
+capacidades, canales, referencias, puertos, subred y alcance de señales.
+Chromium verificó BOM e I/O exportados, las fichas, el foco de referencias,
+la selección real en la escena y ES/EN con viewport móvil. El ensayo
+nominal preservó las siete fases, los recuentos 4 OK/3 NOK y los mandos de
+Inspection, y el replay de 204 scans, 42 órdenes y seis cajas de Cobot.
+Los resultados, capturas y CSV comprobados se guardan en `evidence/phase3/`.
+
+### O. Matriz inicial y final
+
+| Área | Inicio de Fase III | Resultado en ambas máquinas |
+| --- | --- | --- |
+| Selección y BOM | Fichas parciales | Implementadas y verificadas como referencia; variantes físicas abiertas |
+| Dispositivo y E/S | Inventario lógico | Configuración HW-R01 y canales de diseño con capacidad verificada |
+| Red | Sin plan concreto | Subred, estaciones, asignación de puertos y roles propuestos y verificados documentalmente |
+| Trazabilidad | Señal y objetos parciales | Posiciones, canales, red, fichas, planos y expedientes relacionados |
+| Expediente | Arquitecturas preliminares | Revisión ES/EN y cuatro láminas conceptuales |
+| Safety y aceptación | Abiertas | Riesgos y enfoque documentados; validación física pendiente |
+
+### P. Riesgos y Q. Madurez
+
+Ambos simuladores continúan en **M1**. HW-R01 está diseñado, documentado,
+implementado en la interfaz y verificado en su alcance documental y web.
+La integración física, TIA, Safety, FAT/SAT y la liberación para construcción
+quedan pendientes. La madurez de selección de un componente es independiente
+de la madurez global del simulador.
+
+### R. Git, PR y CI
+
+Rama `feat/d2r-3d-blueprint-v1`, [PR borrador #22](https://github.com/I0A1DB200/Web-Digital2Real/pull/22).
+Cambios de diseño `1afdab3`, requisitos y pruebas `8a4226d`, intercambio
+lógico `9dfb44b` y dossier de evidencias en la misma rama. La comprobación
+read-only del contrato se ejecuta en los Checks del PR. La revisión de
+compatibilidad con #18 y #20 detectó tres conflictos heredados en la
+simulación de integración (workflow Pages y ambos HTML). Fase III no
+modifica workflows, proveedor Three.js ni archivos de Backend. No se
+integraron ramas ni se desplegó.

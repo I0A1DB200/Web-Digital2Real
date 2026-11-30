@@ -11,7 +11,7 @@ with sync_playwright() as p:
         card.click()
         viewer = page.frame_locator('.simulator-viewer__frame')
         viewer.locator('[data-d2r-shell][lang=en]').wait_for(timeout=45000)
-        assert viewer.locator('[data-d2r-shell] summary').inner_text() == 'Engineering'
+        assert viewer.locator('[data-d2r-shell] > summary').inner_text() == 'Engineering'
         page.locator('.simulator-viewer__close').click()
         assert card.evaluate('(el) => el === document.activeElement')
     print('PASS: both catalog routes, parent locale ES/EN protocol (EN), focus return')

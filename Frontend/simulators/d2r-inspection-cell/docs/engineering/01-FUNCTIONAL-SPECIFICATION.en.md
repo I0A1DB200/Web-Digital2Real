@@ -1,5 +1,8 @@
 # 01 · Functional specification
 
+> **Revision HW-R01.** This chapter retains the original model and physical acceptance requirements. The D2R reference design in [Project Engineering](../../index.html) supplies the proposed component selection, PLC allocation and network. The draft does not supersede physical verification or change the runtime.
+
+
 **Version:** 0.3 · teaching specification approved by D2R
 **Status:** document approval for the teaching case · several SIM criteria remain pending as listed in §10 and §11; not real-machine approval
 **Objective:** define how the cell case should operate, which interfaces it exchanges, and how acceptance will be demonstrated without confusing the simulator with physical machinery.

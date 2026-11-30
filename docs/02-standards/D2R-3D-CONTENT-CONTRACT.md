@@ -30,3 +30,13 @@ evidence. Tag conceptual drawings and distinguish simulated tests from
 physical FAT/SAT. Give each document, requirement, component, PLC block,
 signal, scene object, test and Experience a stable ID when linked. Register
 relations in the shared graph, with validation for missing targets and duplicates.
+
+## Hardware reference revisions
+
+Keep BOM, rack/module configuration, channel assignment and network topology
+in one versioned project design. An IP or channel assignment is a D2R decision
+until verified against a commissioned project. Use private training addressing.
+Keep the adapter as the source of runtime values. A new I/O design row cannot
+publish a new value, and an absent trace value stays unknown. A network design
+does not publish connection status. Export the BOM and I/O from the canonical
+design and carry hardware, scene, signal, PLC and document IDs into both exports.

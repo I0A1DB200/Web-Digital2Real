@@ -30,3 +30,13 @@ light-intensity conventions were migrated to the corresponding r164 APIs.
 Breaking adapter changes require an increment of the Blueprint compatibility
 version, an audit of registered consumers and baseline QA before migration.
 The same governance applies to version changes of the Three.js loader.
+
+## Hardware reference design
+
+A machine supplies its versioned hardware-design module. The common
+`hardware-design.js` contract validates entities, slots, address ranges,
+channel capacities, I/O directions, network stations, ports and links.
+`hardware.js` renders and exports the same records. The project graph
+merges design entities with adapter signal and scene IDs. Proposed I/O
+never writes to the model or fills a gap in replay. `HW-R01` replaces
+the earlier placeholder device and network inventories for both machines.

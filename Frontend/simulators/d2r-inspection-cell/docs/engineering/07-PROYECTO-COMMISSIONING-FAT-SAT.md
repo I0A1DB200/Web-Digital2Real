@@ -1,5 +1,8 @@
 # 07 · Gestión del proyecto y commissioning
 
+> **Revisión HW-R01.** Este capítulo conserva el modelo de origen y los requisitos de aceptación física. El diseño de referencia D2R en [Ingeniería de proyecto](../../index.html) aporta la selección, la asignación PLC y la red propuestas. El diseño mantiene el runtime y requiere verificación física.
+
+
 **Estado:** plan de trabajo didáctico v0.3 validado para uso didáctico · sin pruebas físicas ejecutadas
 **Objetivo:** ordenar entregables, revisiones y pruebas desde el brief hasta la aceptación de una instalación real.
 

@@ -3,6 +3,12 @@ import { mountCodeViewer, download, sourceArchive } from "./code-viewer.js";
 
 export const bilingual = (es, en) => ({ es, en });
 const relationTypes = {
+  hosts: ["device", "hardware"],
+  allocates: ["device", "channel"],
+  terminates: ["hardware", "channel"],
+  maps: ["channel", "signal"],
+  locates: ["channel", "scene"],
+  referencedBy: ["channel", "software"],
   represents: ["hardware", "scene"],
   observes: ["hardware", "signal"],
   describes: ["document", ["hardware", "requirement", "drawing", "software", "signal"]],
@@ -122,15 +128,3 @@ export const plcGroups = {
   watch: bilingual("Tablas Watch", "Watch tables"),
   device: bilingual("Programación de dispositivos", "Device programming"),
 };
-
-export function deviceEngineering(adapter) {
-  const info = (es, en, description) => ({ title: bilingual(es, en), description, status: "partial" });
-  return [
-    info("Configuración de dispositivos", "Device configuration",
-      bilingual(`Inventario lógico: ${adapter.signalIds.length} señales. Bastidor, módulos y direcciones físicas pendientes.`,
-        `Logical inventory: ${adapter.signalIds.length} signals. Rack, modules and physical addressing are pending.`)),
-    info("Dispositivos y redes", "Devices and networks",
-      bilingual("El simulador consume datos del adaptador local. Topología de planta, protocolo, nodos e IP sin verificar.",
-        "The simulator reads from its local adapter. Plant topology, protocol, nodes and IP addresses are unverified.")),
-  ];
-}

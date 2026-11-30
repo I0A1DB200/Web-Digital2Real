@@ -962,3 +962,9 @@ EE-0031 sustituye dos imágenes técnicamente equívocas por registros determini
 - Added typed cross-references and keyboard navigation between the 3D engineering spaces, including signal provenance and hardware associations.
 - Added the shared PLC explorer, canonical source downloads, logical device inventory and contextual links to Notebook and Experience Engine.
 - Extended both project dossiers and the template. Updated the Pages validation gate to check generated learning destinations, graph integrity and source inventories.
+
+## 2026-11-30 — D2R 3D Phase III
+
+- Added two bilingual HW-R01 reference designs with BOM, CPU and rack selections, design-channel allocation, private network plans and conceptual drawings.
+- Shared configuration, topology, I/O and BOM tooling now uses the project design records. CSV exports and typed references preserve the boundary between design and runtime.
+- Made the distinction between manufacturer facts and documented D2R design decisions part of the Blueprint.

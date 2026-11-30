@@ -96,3 +96,47 @@ test("Notebook source links round-trip through the product route", async () => {
   assert.deepEqual(parseRoute(formatRoute(route)), route);
   assert.deepEqual(parseRoute("#engineering-notes/note/a/b"), { view: "engineering-notes" });
 });
+
+test("hardware reference designs retain explicit design capacity and provenance", async () => {
+  const { hardwareDesign: ic } = await import("../../Frontend/simulators/d2r-inspection-cell/hardware-design.js");
+  const { hardwareDesign: cb } = await import("../../Frontend/simulators/cobot/hardware-design.js");
+  const { capacity, ioAddress, validateHardwareDesign } = await import("../../Frontend/simulators/framework/hardware-design.js");
+  for (const [design, counts] of [[ic, [[11, 3, 14], [3, 7, 10]]], [cb, [[5, 11, 16], [2, 14, 16]]]]) {
+    const options = {
+      signals: design.io.flatMap(row => row.signal ? [row.signal] : []),
+      scene: [...design.parts, ...design.io].flatMap(row => row.scene ? [row.scene] : []),
+      blocks: ["plc:cell-control"],
+    };
+    assert.deepEqual(validateHardwareDesign(design, options), []);
+    assert.deepEqual(design.banks.map(bank => Object.values(capacity(design, bank))), counts);
+    const invalid = structuredClone(design);
+    invalid.io[1].channel = invalid.io[0].channel;
+    invalid.network.nodes[1].ip = invalid.network.nodes[0].ip;
+    invalid.network.links[1].zPort = invalid.network.links[0].zPort;
+    assert.match(validateHardwareDesign(invalid, options).join("\n"), /Duplicate I\/O address\nDuplicate design IP\nInvalid or repeated network port/);
+  }
+  assert.equal(ioAddress(ic.banks[0], 10), "%I1.2");
+  assert.equal(cb.io.find(row => row.signal === "DI_BoxSensor").origin, "unknown");
+  assert.equal(ic.io.find(row => row.tag === "DI_DriveReady").signal, null);
+});
+
+test("BOM and I/O CSV use canonical records and quote cell content safely", async () => {
+  const { hardwareDesign } = await import("../../Frontend/simulators/cobot/hardware-design.js");
+  const { hardwareCSV } = await import("../../Frontend/simulators/framework/hardware.js");
+  const { csv } = await import("../../Frontend/simulators/framework/hardware-design.js");
+  assert.match(hardwareCSV(hardwareDesign, "bom", "es"), /6ES7515-2AM02-0AB0/);
+  assert.match(hardwareCSV(hardwareDesign, "io", "en"), /DI_BoxSensor.*%I0\.0.*Absent from trace/);
+  assert.equal(csv([["=2+2", 'a"b']]), "\ufeff\"'=2+2\",\"a\"\"b\"\r\n");
+});
+
+test("third simulator hardware fixture uses the common validator, graph and export", async () => {
+  const { hardwareDesign } = await import("../../docs/templates/d2r-3d/hardware-design.mjs");
+  const { validateHardwareDesign, withHardwareDesign } = await import("../../Frontend/simulators/framework/hardware-design.js");
+  const { engineeringGraph } = await import("../../Frontend/simulators/framework/engineering.js");
+  const { hardwareCSV } = await import("../../Frontend/simulators/framework/hardware.js");
+  assert.deepEqual(validateHardwareDesign(hardwareDesign), []);
+  const template = withHardwareDesign({ nodes: [], edges: [] }, hardwareDesign);
+  const graph = engineeringGraph(template, [], []);
+  assert.ok(graph.related("io:fixture").includes("hw:fixture"));
+  assert.match(hardwareCSV(hardwareDesign, "io", "en", graph.related), /DI_Fixture.*%I0\.0.*Design only/);
+});

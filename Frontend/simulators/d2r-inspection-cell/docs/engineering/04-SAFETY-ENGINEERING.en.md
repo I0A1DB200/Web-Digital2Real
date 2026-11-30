@@ -1,5 +1,8 @@
 # 04 · Safety Engineering
 
+> **Revision HW-R01.** This chapter retains the original model and physical acceptance requirements. The D2R reference design in [Project Engineering](../../index.html) supplies the proposed component selection, PLC allocation and network. The draft does not supersede physical verification or change the runtime.
+
+
 **Status:** working framework v0.3 approved for teaching use · approved risk assessment pending
 **Objective:** define the work required to specify, implement, and validate safety functions for a real machine.
 

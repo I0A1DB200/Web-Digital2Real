@@ -107,3 +107,33 @@ canvas {
 .d2r-code-token { color: #a8dcff; }
 .d2r-code-comment { color: #a8c8b3; }
 .d2r-code-match { outline: 1px solid currentColor; }
+
+[data-d2r-shell] .d2r-hardware-scroll {
+  max-height: 19rem;
+  overflow: auto;
+  margin-block: .5rem;
+}
+
+[data-d2r-shell] .d2r-hardware-scroll table {
+  display: table;
+  max-height: none;
+}
+
+[data-d2r-shell] .d2r-hardware-scroll th {
+  white-space: nowrap;
+}
+
+[data-d2r-shell] article details {
+  border-block: 1px solid var(--line, #516175);
+  margin-block: .4rem;
+}
+
+[data-d2r-shell] dt {
+  font-weight: 650;
+}
+
+[data-d2r-shell] dd {
+  margin-inline-start: 0;
+  margin-block-end: .55rem;
+  overflow-wrap: anywhere;
+}

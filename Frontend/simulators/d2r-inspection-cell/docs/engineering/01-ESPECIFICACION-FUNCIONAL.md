@@ -1,5 +1,8 @@
 # 01 · Especificación funcional
 
+> **Revisión HW-R01.** Este capítulo conserva el modelo de origen y los requisitos de aceptación física. El diseño de referencia D2R en [Ingeniería de proyecto](../../index.html) aporta la selección, la asignación PLC y la red propuestas. El diseño mantiene el runtime y requiere verificación física.
+
+
 **Versión:** 0.3 · especificación didáctica aprobada por D2R
 **Estado:** aprobación documental para el caso didáctico · varios criterios SIM siguen pendientes según §10 y §11; no es aprobación de máquina real
 **Objetivo:** definir cómo debe operar el caso de la célula, qué interfaces intercambia y cómo se demostrará la aceptación, sin confundir el simulador con una máquina física.

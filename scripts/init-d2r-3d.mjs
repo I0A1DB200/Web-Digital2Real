@@ -1,4 +1,4 @@
-import { cp, mkdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve, join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -29,3 +29,7 @@ await writeFile(project, `import { engineeringGraph } from ${JSON.stringify(grap
 export const project = { nodes: [], edges: [] };
 export const validateProject = adapter => engineeringGraph(project, adapter.signalIds, adapter.entityIds);
 `, { flag: "wx" });
+const hardware = join(destination, "hardware/design.mjs");
+const hardwareTemplate = await readFile(join(template, "hardware-design.mjs"), "utf8");
+const hardwareFramework = relative(dirname(hardware), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
+await writeFile(hardware, hardwareTemplate.replaceAll("../../../Frontend/simulators/framework", hardwareFramework), { flag: "wx" });

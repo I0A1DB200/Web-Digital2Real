@@ -1,5 +1,8 @@
 # 00 · Client brief and initial requirements
 
+> **Revision HW-R01.** This chapter retains the original model and physical acceptance requirements. The D2R reference design in [Project Engineering](../../index.html) supplies the proposed component selection, PLC allocation and network. The draft does not supersede physical verification or change the runtime.
+
+
 **Version:** 0.2 · teaching baseline approved by D2R
 **Case:** D2R Inspection Cell · fictional client
 **Source used to describe the simulator:** [functional prototype](../../index.html)

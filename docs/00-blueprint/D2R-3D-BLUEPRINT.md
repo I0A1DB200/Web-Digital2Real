@@ -24,3 +24,21 @@ engineering maturity states, separate from Explore, Operate and Diagnose.
 M3 requires evidence for all applicable release controls, bilingual content,
 technical review and explicit publication approval. A simulation result
 establishes only what was observed in the model under test.
+
+## Factual evidence and D2R engineering decisions
+
+Manufacturer ratings, order numbers, electrical capabilities, compatibility,
+certifications, measurements and test results require traceable evidence.
+Record the official source, document edition or catalog revision, and access date.
+
+D2R may design reference hardware selections, PLC and network configurations,
+IP plans, I/O allocations, cabinet layouts, conceptual electrical and pneumatic
+circuits, parameters, test protocols and educational requirements. Record the
+rationale, assumptions, affected requirements, revision and selection maturity
+for each decision. Mark drawings intended for study as conceptual and require
+additional engineering and verification before installation or construction.
+
+Use Conceptual, Proposed, Specified and Validated for individual selections.
+Specified identifies a selected reference supported by documentation.
+Validated additionally requires named evidence and a defined scope.
+These statuses are independent of simulator maturity and physical commissioning.

@@ -1,5 +1,8 @@
 # 03 · Componentes, hardware y mapa de E/S
 
+> **Revisión HW-R01.** Este capítulo conserva el modelo de origen y los requisitos de aceptación física. El diseño de referencia D2R en [Ingeniería de proyecto](../../index.html) aporta la selección, la asignación PLC y la red propuestas. El diseño mantiene el runtime y requiere verificación física.
+
+
 **Versión:** 0.4 · tags cotejados con el prototipo
 **Estado:** revisión D2R validada para uso didáctico · selección física y direcciones pendientes
 **Objetivo:** traducir las funciones de la célula a una lista trazable de señales y equipos candidatos, sin confundir el Watch del simulador con una configuración PLC.

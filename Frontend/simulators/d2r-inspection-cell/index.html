@@ -85,11 +85,13 @@ import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer
 import { mountEngineeringShell } from '../framework/shell.js';
 import { loadThree, showViewerError } from '../framework/three.js';
 import manifest from './manifest.js';
-import { project } from './project.js';
+import { project as baseProject } from './project.js';
+import { hardwareDesign } from './hardware-design.js';
+import { withHardwareDesign } from '../framework/hardware-design.js';
 import referenceSources from './sources.js';
-import { deviceEngineering, projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
+import { projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
 import { mountCodeViewer } from '../framework/code-viewer.js';
-import { hardwareEntries } from '../framework/hardware.js';
+import { hardwareEntries, hardwareTools, hardwareDossier } from '../framework/hardware.js';
 import { notebookLink, experienceLabLink } from '../framework/learning.js';
 try {
 const THREE = await loadThree();
@@ -582,6 +584,7 @@ const referenceCode = {
     else host.append(language === 'en' ? 'Source unavailable' : 'Fuente no disponible');
   },
 };
+const project = withHardwareDesign(baseProject, hardwareDesign);
 const contentBySpace = projectContent(project);
 mountEngineeringShell(adapter, { trace, project, viewportControls: [
   { title: { es: 'Vista general', en: 'Home view' }, run: () => document.querySelector('[data-focus="all"]').click() },
@@ -592,12 +595,12 @@ mountEngineeringShell(adapter, { trace, project, viewportControls: [
     { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
     { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
   ],
-  hardware: hardwareEntries([...sensors, ...contentBySpace.hardware], [...deviceEngineering(adapter), documentEntries[2], documentEntries[3], documentEntries[4]]),
+  hardware: [...hardwareTools(hardwareDesign), ...hardwareEntries([...sensors, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [documentEntries[2], documentEntries[3], documentEntries[4]])],
   software: [documentEntries[5], documentEntries[6], ...contentBySpace.software.filter(entry => entry.kind === 'notebook'), {
     ...referenceCode,
   }, { ...plcExplorer(referenceSources, plcGroups, { adapter, initial: 'functions' }), id: 'plc:sequence' }],
-  project: [...documentEntries, ...contentBySpace.project.filter(entry =>
-    !documentEntries.some(document => document.id === entry.id))],
+  project: [hardwareDossier(hardwareDesign), ...documentEntries, ...contentBySpace.project.filter(entry =>
+    entry.id !== 'doc:hardware-design' && !documentEntries.some(document => document.id === entry.id))],
 }});
 reset();
 const time = new THREE.Clock();

@@ -1,3 +1,4 @@
+import { hardwareCard } from "./hardware.js";
 import { engineeringGraph } from "./engineering.js";
 import { levels, spaces } from "./contract.js";
 import { localeStorage, readLocale } from "../../data/locale.js";
@@ -180,16 +181,21 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     for (const target of references(id)) {
       const entity = graph?.byId.get(target);
       const label = localized(entity?.title, language) ?? target;
-      host.append(button(label, () => {
+      const link = button(label, () => {
         active = entity?.space ?? (adapter.signalIds.includes(target) ? "diagnostics" : "hardware");
         render();
         const destination = body.querySelector(`[data-engineering-entity="${CSS.escape(target)}"]`);
         if (destination) {
+          for (let parent = destination.parentElement; parent && parent !== body; parent = parent.parentElement) {
+            if (parent.tagName === "DETAILS") parent.open = true;
+          }
           destination.tabIndex = -1;
           destination.focus({ preventScroll: true });
           destination.scrollIntoView({ block: "nearest" });
         }
-      }));
+      });
+      link.dataset.engineeringRef = target;
+      host.append(link);
     }
   }
 
@@ -210,7 +216,8 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       close.click();
       item.action.run(language);
     }));
-    if (item.render) item.render(entry, language);
+    if (item.hardware) hardwareCard(entry, item.hardware, language);
+    if (item.render) item.render(entry, language, { references, appendReferences });
     for (const child of item.items ?? []) appendEntry(entry, child);
     if (item.id) appendReferences(entry, item.id);
     host.append(entry);

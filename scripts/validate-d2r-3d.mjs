@@ -5,6 +5,9 @@ import { threeVersion } from "../Frontend/simulators/framework/three.js";
 import inspection from "../Frontend/simulators/d2r-inspection-cell/manifest.js";
 import cobot from "../Frontend/simulators/cobot/manifest.js";
 
+import { validateHardwareDesign, withHardwareDesign } from "../Frontend/simulators/framework/hardware-design.js";
+import { hardwareDesign as inspectionHardware } from "../Frontend/simulators/d2r-inspection-cell/hardware-design.js";
+import { hardwareDesign as cobotHardware } from "../Frontend/simulators/cobot/hardware-design.js";
 import { engineeringGraph } from "../Frontend/simulators/framework/engineering.js";
 import { project as inspectionProject } from "../Frontend/simulators/d2r-inspection-cell/project.js";
 import { project as cobotProject } from "../Frontend/simulators/cobot/project.js";
@@ -19,16 +22,21 @@ const digest = createHash("sha256").update(await readFile(new URL("three.module.
 if (digest !== "6c2bfdf07626404916f34aef8cf57992926d849526bc6eb4556da96a3ba4e78c") errors.push("Three.js checksum mismatch");
 await access(new URL("LICENSE.md", vendor));
 const catalog = JSON.parse(await readFile(new URL("../generated/experience-engine/catalog.json", root), "utf8"));
-const projects = [["d2r-inspection-cell", inspection, inspectionProject, inspectionSources, 1], ["cobot", cobot, cobotProject, cobotSources, 24]];
-for (const [path, manifest, project, sources, sourceCount] of projects) {
+const projects = [["d2r-inspection-cell", inspection, inspectionProject, inspectionSources, 1, inspectionHardware], ["cobot", cobot, cobotProject, cobotSources, 24, cobotHardware]];
+for (const [path, manifest, project, sources, sourceCount, design] of projects) {
   errors.push(...validateManifest(manifest).map(error => `${path}: ${error}`));
+  if (manifest.hardwareRevision !== design.revision) errors.push(`${path}: hardware revision mismatch`);
   const html = await readFile(new URL(`${path}/index.html`, root), "utf8");
   const signalPattern = manifest.model === "trace-replay" ? /\btag:'([^']+)'/g :
     /\['[^']*','((?:DI_|DO_|DB_|Vision|Inspection|Safety)[^']*)'(?:,|\])/g;
   const scenePattern = manifest.model === "trace-replay" ? /registerVisualTarget\('([^']+)'/g : /sensorBeacon\('([^']+)'/g;
   const ids = pattern => [...html.matchAll(pattern)].map(match => match[1]);
   try {
-    engineeringGraph(project, ids(signalPattern), ids(scenePattern).map(id => "3d:" + id));
+    const signals = ids(signalPattern);
+    const scene = ids(scenePattern).map(id => "3d:" + id);
+    const blocks = project.nodes.filter(node => node.kind === "software").map(node => node.id);
+    errors.push(...validateHardwareDesign(design, { signals, scene, blocks }).map(error => `${path}: ${error}`));
+    engineeringGraph(withHardwareDesign(project, design), signals, scene);
   } catch (error) {
     errors.push(`${path}: ${error.message}`);
   }
@@ -39,7 +47,7 @@ for (const [path, manifest, project, sources, sourceCount] of projects) {
   for (let chapter = 0; chapter < 10; chapter++) {
     if (!chapters.has(`doc:${String(chapter).padStart(2, "0")}`)) errors.push(`${path}: missing dossier chapter ${chapter}`);
   }
-  for (const { links = [] } of project.nodes) {
+  for (const { links = [] } of withHardwareDesign(project, design).nodes) {
     for (const { href, title } of links) {
       if (!title?.es || !title?.en) errors.push(`${path}: missing bilingual link title`);
       const note = href.match(/#engineering-notes\/note\/(.+)$/);
@@ -76,5 +84,5 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`D2R 3D: 2 simulator manifests and local references validated (Three.js ${threeVersion})`);
+  console.log(`D2R 3D: 2 simulator manifests, hardware designs and references validated (Three.js ${threeVersion})`);
 }

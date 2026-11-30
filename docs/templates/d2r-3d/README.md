@@ -27,3 +27,9 @@ QA before proposing catalog registration. See the repository's
 Validate the generated project graph with `validateProject(adapter)`. The
 shared shell accepts the exported `project` alongside content and trace.
 Keep runtime signal IDs and object IDs owned by the adapter.
+
+The initializer copies the synthetic `hardware/design.mjs` fixture.
+Replace its declared design entries with the project's selections and
+official references. Attach the design to the engineering graph and use
+the shared Hardware Explorer, Configuration, Devices & Networks and I/O
+views. Keep fixture values and addresses out of production machines.

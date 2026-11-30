@@ -16,3 +16,9 @@ and package generators. The Pages build gates publication on the automated
 3D contract checks. Technical acceptance and maturity advancement require
 separate review. Store reproducible browser evidence for each machine.
 Document incomplete areas at their actual maturity.
+
+For hardware reference revisions, check official-source provenance,
+capacity arithmetic, signal directions, unique addresses, network reachability,
+bidirectional reference navigation and CSV contents. Distinguish these
+checks from electrical integration, TIA compilation, Safety validation and
+physical FAT/SAT.

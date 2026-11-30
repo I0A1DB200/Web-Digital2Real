@@ -1,5 +1,8 @@
 # 05 · PLC architecture: OB, FC, FB, DB, UDT, and tags
 
+> **Revision HW-R01.** This chapter retains the original model and physical acceptance requirements. The D2R reference design in [Project Engineering](../../index.html) supplies the proposed component selection, PLC allocation and network. The draft does not supersede physical verification or change the runtime.
+
+
 **Status:** teaching proposal v0.3 approved for teaching use · TIA Portal to be confirmed
 **Objective:** organize responsibilities and data ownership so the program is readable, testable, and extensible.
 

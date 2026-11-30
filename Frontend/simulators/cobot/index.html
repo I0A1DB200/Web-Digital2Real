@@ -69,9 +69,11 @@ import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer
 import { mountEngineeringShell } from '../framework/shell.js';
 import { loadThree, showViewerError } from '../framework/three.js';
 import manifest from './manifest.js';
-import { project } from './project.js';
-import { deviceEngineering, projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
-import { hardwareEntries } from '../framework/hardware.js';
+import { project as baseProject } from './project.js';
+import { hardwareDesign } from './hardware-design.js';
+import { withHardwareDesign } from '../framework/hardware-design.js';
+import { projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
+import { hardwareEntries, hardwareTools, hardwareDossier } from '../framework/hardware.js';
 import { notebookLink, experienceLabLink } from '../framework/learning.js';
 import SOURCES from './sources.js';
 import { download, mountCodeViewer, sourceArchive } from '../framework/code-viewer.js';
@@ -562,7 +564,17 @@ const hardware = [
   { id: '3d:conveyor', category: 'actuators', title: { es: 'Cinta transportadora', en: 'Conveyor' }, status: 'partial' },
   { category: 'control', title: { es: 'Controlador (S7-1515)', en: 'Controller (S7-1515)' }, status: 'partial' },
   { category: 'networks', title: { es: 'Configuración y redes', en: 'Device configuration and networks' }, status: 'pending' },
-];
+].map(item => ({
+  ...item,
+  ...(item.id ? { action: {
+    title: { es: 'Localizar en escena', en: 'Locate in scene' },
+    run: () => {
+      const target = watchEntries.find(entry => '3d:' + entry.visual === item.id);
+      if (target) selectWatchTag(target.tag);
+    },
+  }} : {}),
+}));
+const project = withHardwareDesign(baseProject, hardwareDesign);
 const contentBySpace = projectContent(project);
 mountEngineeringShell(adapter, { trace, project, viewportControls: [
   { title: { es: 'Vista general', en: 'Home view' }, run: () => $('home-camera').click() },
@@ -578,7 +590,7 @@ mountEngineeringShell(adapter, { trace, project, viewportControls: [
     { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
     { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
   ],
-  hardware: hardwareEntries([...hardware, ...contentBySpace.hardware], [...deviceEngineering(adapter), open('Referencias robóticas', 'Robot references', 'robot')]),
+  hardware: [...hardwareTools(hardwareDesign), ...hardwareEntries([...hardware, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [open('Referencias robóticas', 'Robot references', 'robot')])],
   software: [
     ...contentBySpace.software.filter(entry => entry.kind !== 'software'),
     { ...plcExplorer(SOURCES, plcGroups, { adapter, initialFile: 'blocks/FB_CellControl.scl' }), id: 'plc:cell-control' },
@@ -586,7 +598,7 @@ mountEngineeringShell(adapter, { trace, project, viewportControls: [
     open('Funciones FC', 'FC functions', 'functions'),
     open('Tipos UDT', 'UDT data types', 'types'),
   ],
-  project: [...contentBySpace.project, open('Arquitectura de la célula', 'Cell architecture', 'about')],
+  project: [hardwareDossier(hardwareDesign), ...contentBySpace.project.filter(entry => entry.id !== 'doc:hardware-design'), open('Arquitectura de la célula', 'Cell architecture', 'about')],
 }});
 function captureScan() { trace.record(adapter.read()); }
 init();

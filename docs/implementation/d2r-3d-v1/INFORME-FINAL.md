@@ -789,7 +789,7 @@ La regresión valida las siete fases, AUTO/PIEZA, FIN DE PIEZA, RESET y el
 lote 4 OK/3 NOK. En Cobot verifica 204 scans, seis cajas, reinicio y
 recuperación del contexto WebGL. Chromium recorrió reintento, evidencia,
 resolución, reinicio y contexto sin pérdida de progreso en los seis
-casos. La rama de trabajo supera 638 pruebas y el motor recorre ambos idiomas por caso.
+casos. La rama de trabajo supera 638 pruebas y la integración supera 640 localmente. El motor recorre ambos idiomas por caso.
 [Capturas y resultados](evidence/phase78/)
 
 ### N. Seguridad y propiedad intelectual

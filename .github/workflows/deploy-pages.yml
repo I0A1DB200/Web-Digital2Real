@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -41,8 +41,16 @@ jobs:
           node scripts/package-notebook.mjs
           node scripts/package-experience-engine.mjs --mode=preview
 
+      - name: Set up media QA dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends inkscape fonts-dejavu-core python3-venv
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/d2r-media-qa"
+          "$RUNNER_TEMP/d2r-media-qa/bin/python" -m pip install --only-binary=:all: --require-hashes --no-deps -r scripts/ci/requirements-media-qa.txt
+
       - name: Validate static application and content contracts
         run: |
+          export PATH="$RUNNER_TEMP/d2r-media-qa/bin:$PATH"
           find scripts experience-engine Frontend -type f \( -name '*.test.js' -o -name '*.test.mjs' \) -print0 | xargs -0 node --test
 
       - name: Validate release eligibility and generate publication projection

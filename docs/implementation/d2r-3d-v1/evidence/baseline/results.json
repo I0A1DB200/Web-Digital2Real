@@ -1,0 +1,25 @@
+{
+  "d2r-inspection-cell": {
+    "http": 200,
+    "errors": [],
+    "first_piece": "1 OK, 0 NOK",
+    "phases": [
+      "FEED",
+      "TRAVEL_VISION",
+      "INSPECT",
+      "TRAVEL_SORT",
+      "SORT_STOP",
+      "DISCHARGE",
+      "PUSH_RETRACT"
+    ],
+    "batch": "4 OK, 3 NOK",
+    "http_errors": []
+  },
+  "cobot": {
+    "http": 200,
+    "errors": [],
+    "scans": 204,
+    "end": "6 / 6",
+    "http_errors": []
+  }
+}

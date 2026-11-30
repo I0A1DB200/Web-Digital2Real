@@ -34,6 +34,7 @@ const digest = createHash("sha256").update(await readFile(new URL("three.module.
 if (digest !== "6c2bfdf07626404916f34aef8cf57992926d849526bc6eb4556da96a3ba4e78c") errors.push("Three.js checksum mismatch");
 await access(new URL("LICENSE.md", vendor));
 const publish = process.argv.includes("--mode=publish");
+const releaseSite = process.argv.includes("--mode=release-site");
 const catalog = JSON.parse(await readFile(new URL(publish ? "../../.build/experience-engine-publish/catalog.json" :
   "../generated/experience-engine/catalog.json", root), "utf8"));
 const referenceCatalog = publish ? JSON.parse(await readFile(new URL("../generated/experience-engine/catalog.json", root), "utf8")) : catalog;
@@ -81,7 +82,7 @@ for (const [path, manifest, project, sources, sourceCount, design] of projects) 
           !scenarioRoute(item).endsWith(item.id)) errors.push(`${path}: invalid DIAG-R01 case ${item.id}`);
       const projected = catalog.experiences.find(candidate => candidate.id === item.experience);
       const eligible = source.metadata.status === "published" && source.technical_validation.status === "pass";
-      if (Boolean(projected) !== (publish ? eligible : true)) errors.push(`${path}: incorrect case eligibility ${item.id}`);
+      if (Boolean(projected) !== (publish || releaseSite ? eligible : true)) errors.push(`${path}: incorrect case eligibility ${item.id}`);
       if (projected && (projected.access !== "free" || !projected.locales?.es || !projected.locales?.en)) {
         errors.push(`${path}: incompatible projected case ${item.id}`);
       }

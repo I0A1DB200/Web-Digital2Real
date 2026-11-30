@@ -374,3 +374,121 @@ compatibilidad con #18 y #20 detectó tres conflictos heredados en la
 simulación de integración (workflow Pages y ambos HTML). Fase III no
 modifica workflows, proveedor Three.js ni archivos de Backend. No se
 integraron ramas ni se desplegó.
+
+## Fase IV · Software PLC SW-R01
+
+### A. Resumen y B. Arquitectura
+
+Ambas máquinas ofrecen un proyecto PLC de referencia en el explorador
+compartido. Las declaraciones canónicas generan la arquitectura de
+dependencias, las interfaces, el orden de importación y las descargas.
+HW-R01 aporta direcciones propuestas; el adaptador conserva la autoridad
+sobre los valores del simulador. El árbol del proyecto incluye OB, FB, FC,
+DB y UDT con código de solo lectura, navegación, búsqueda, copia y fuente
+individual. El proyecto conduce también a la CPU, la estación de red y
+los tags; los Watch existentes conservan las lecturas nominales.
+
+### C. Inspection Cell y D. Cobot Palletizing
+
+Inspection utiliza OB1 → DB de instancia → FB_ICCell; un DB global
+separa campo, parámetros, mandos, visión y salidas. El FB concentra la
+secuencia por su tamaño; dos FC encapsulan validación de parámetros y
+clasificación. Sus siete casos mantienen las fases de estudio y añaden
+confirmaciones físicas como decisiones SW-R01. Los modos AUTO/PIEZA,
+FIN DE PIEZA, RESET HMI, contadores y alarmas de proceso están documentados.
+La secuencia del navegador usa sus tiempos y su lote JavaScript.
+
+Cobot conserva los 24 archivos históricos y añade OB1, DB_CBCell y
+DB_CBProject. El OB genera las conexiones a partir de la interfaz de
+FB_CellControl. El DB declara mandos HMI, campo, entradas del adaptador,
+parámetros, tabla de posiciones, resultados y alarmas. CommissioningEnable
+inhibe el permiso de proceso y la habilitación al arrancar. La adaptación
+UR y la asignación de campo permanecen fuera del wrapper. FB_RobotAdapterSim
+se conserva como fuente histórica de banco y no se llama desde OB1.
+El replay conserva la traza V1.9 y sigue siendo independiente.
+
+### E. Inventario de fuentes
+
+| Máquina | OB | FB | FC | DB | UDT | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Inspection | 1 | 1 | 2 | 2 | 7 | 13 |
+| Cobot | 1 | 8 | 3 | 2 | 13 | 27 |
+
+Se conservó el FC de clasificación de Inspection. Para Cobot se verificó
+la huella SHA-256 de las 24 fuentes originales y la igualdad byte a byte
+de sus entradas en los ZIP histórico y SW-R01.
+
+### F. PLC–visión y PLC–robot
+
+- **Visión:** el contrato lógico espera Ready activo, con Busy y Done despejados antes
+  del disparo. Clasifica con Done, Valid y OK, retiene Ack hasta que Done
+  baja y separa fallo del equipo, resultado inválido y timeout. Busy,
+  Fault y Ack son ampliaciones didácticas. El pulso es una abstracción de
+  PLC; Cognex, GSDML, correlación temporal y mapa físico siguen abiertos.
+- **Robot:** la traza registra por ID submit, accepted, done y clear_result.
+  Un mismo scan puede contener el cierre de una orden y el alta de la
+  siguiente. Se verificó ese orden para las 42 órdenes. Los documentos
+  distinguen aceptación, ejecución, término y liberación por ID, así como
+  alarmas y ack de la interfaz histórica. No se reconstruyeron bits
+  ausentes, ni se asignaron offsets PROFINET o telegramas de UR.
+
+### G. HW-R01 y H. Trazabilidad
+
+Los 14 canales de Inspection y 7 de Cobot tienen vínculo simbólico de tipo
+BOOL con su DB. Se exportan dirección propuesta, interfaz, bloque, canal,
+hardware y procedencia. Los tags internos y los datos no mapeados quedan
+sin dirección. El grafo común vincula OB, instancias, UDT, tags, canales,
+señales, geometrías y expedientes; incorpora el requisito SW-R01 y la
+prueba estática. La fixture de una tercera máquina usa el mismo contrato.
+
+### I. Descargas
+
+Los ZIP por máquina incluyen fuentes, dos README de importación, orden
+por dependencias, arquitectura, interfaces y CSV ES/EN. El paquete Cobot
+histórico de 24 entradas sigue separado. TIA Portal V18 es el objetivo
+didáctico inicial pendiente de compatibilidad con CPU y firmware.
+Las declaraciones UDT/DB requieren el formato de fuente externa que
+admita la versión elegida. Los ZIP son paquetes de fuentes.
+
+### J. Pruebas y K. Evidencias
+
+La baseline reprodujo 618/618 y la suite ampliada pasó 622/622. El
+validador comprueba declaraciones, terminadores, dependencias, llamadas
+locales, interfaz OB1, tipos de la frontera y cobertura de HW-R01 dentro
+del subconjunto declarado. Chromium comprobó ambos exploradores,
+navegación OB/FB/FC/DB/UDT, copia real, descarga individual, CRC y
+contenido ZIP, CSV y navegación tag↔canal. Las capturas y resultados
+están en `evidence/phase4/`. Las pruebas de modelo nominal se ejecutan
+independientemente de la validación estática SCL. La regresión final
+confirmó siete fases, 4 OK y 3 NOK, modo de pieza y ambos reinicios en
+Inspection. En Cobot confirmó 204 scans, seis cajas, reset y lectura
+desconocida; la prueba de eventos confirmó las 42 órdenes.
+
+### L. Matriz
+
+| Área | Inspection | Cobot |
+| --- | --- | --- |
+| Proyecto, llamadas e interfaces | Implementado y verificado estáticamente | Implementado y verificado estáticamente |
+| Tags, referencias, descargas y ES/EN | Implementado y validado en Chromium | Implementado y validado en Chromium |
+| Frontera de dispositivo | Contrato lógico didáctico; adaptación pendiente | Contrato histórico y propuesta lógica; adaptación pendiente |
+| TIA, simulación PLC y hardware | Pendientes | Pendientes |
+| Integración en main y despliegue | Pendientes | Pendientes |
+
+### M. Alcance y N. Riesgos
+
+La comprobación de estructura no ejecuta ni compila SCL. No hay un
+proyecto TIA comisionado ni pruebas en PLCSIM, hardware, Safety, FAT o SAT.
+Antes de conexión quedan por comprobar firmware, direccionamiento real,
+timeouts, retención y reconciliación de órdenes y las condiciones de
+energía segura. La supervisión y los permisos de proceso no constituyen
+una función de seguridad certificada.
+
+### O. Madurez y P. Git
+
+Ambas máquinas mantienen **M1**. SW-R01 está diseñado, implementado en
+el explorador y verificado en el alcance documentado. Rama
+`feat/d2r-3d-blueprint-v1`, [PR borrador #22](https://github.com/I0A1DB200/Web-Digital2Real/pull/22),
+base `79c9a4d` e implementación `f806155`. El workflow read-only está
+disponible en Checks. Los conflictos heredados con #18 y #20 permanecen
+en ambos HTML y Pages. La Fase IV conserva los controles de seguridad,
+mantiene el borrador y no integra ni despliega.

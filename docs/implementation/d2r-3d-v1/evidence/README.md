@@ -53,3 +53,17 @@ datos de diseño o del simulador según la etiqueta del visor.
 
 Las copias versionadas de los CSV usan finales de línea LF para revisión Git.
 La descarga del navegador conserva CRLF y UTF-8 con marca de orden de bytes.
+
+## Fase IV
+
+Con el mismo servidor local y las dependencias Playwright/Chromium:
+
+```sh
+python docs/implementation/d2r-3d-v1/phase4_qa.py http://127.0.0.1:8765 /tmp/d2r-3d-phase4
+python docs/implementation/d2r-3d-v1/browser_qa.py /tmp/d2r-3d-phase4-nominal http://127.0.0.1:8765
+```
+
+Se comprobaron las descargas de navegador por nombre, conteo, CRC e
+igualdad byte a byte de las 24 fuentes históricas dentro de ambos ZIP
+Cobot. Los CSV archivados usan LF. El ZIP contiene los CSV originales.
+Las capturas de Chromium corresponden al explorador y al visor, no a TIA.

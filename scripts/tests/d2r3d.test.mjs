@@ -103,7 +103,8 @@ test("hardware reference designs retain explicit design capacity and provenance"
   const { capacity, ioAddress, validateHardwareDesign } = await import("../../Frontend/simulators/framework/hardware-design.js");
   for (const [design, counts] of [[ic, [[11, 3, 14], [3, 7, 10]]], [cb, [[5, 11, 16], [2, 14, 16]]]]) {
     const options = {
-      signals: design.io.flatMap(row => row.signal ? [row.signal] : []),
+      signals: [...design.io.flatMap(row => row.signal ? [row.signal] : []),
+        ...design.network.exchanges.flatMap(exchange => exchange.signals)],
       scene: [...design.parts, ...design.io].flatMap(row => row.scene ? [row.scene] : []),
       blocks: ["plc:cell-control"],
     };

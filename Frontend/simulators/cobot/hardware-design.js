@@ -121,6 +121,10 @@ export const hardwareDesign = {
     ],
     links: [viaSwitch("cpu", 1, b("PROFINET IO, lado PLC", "PROFINET IO, PLC side")),
       viaSwitch("robot", 2, b("PROFINET IO, lado robot", "PROFINET IO, robot side"))],
+    exchanges: [
+      { from: "hw:cpu", to: "hw:robot", signals: ["DB_CommandId", "TargetPosition"], role: b("Solicitud de movimiento", "Motion request") },
+      { from: "hw:robot", to: "hw:cpu", signals: ["RobotPhase", "DB_ResultId"], role: b("Confirmaciones lógicas", "Logical acknowledgments") },
+    ],
     logical: b("La interfaz lógica del replay conserva CommandId, destino, fase y resultado. GSDML, registros de usuario, confirmaciones y watchdog físicos por verificar; sin offsets asignados.",
       "The logical replay contract retains command ID, target, phase and result. Physical GSDML, user registers, acknowledgments and watchdog are unverified; no offsets assigned."),
     guide: official("e-Series PROFINET · Universal Robots", "https://www.universal-robots.com/articles/ur/interface-communication/profinet-how-to-guide-e-series/", "e-Series · guide 20596"),

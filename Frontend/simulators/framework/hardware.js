@@ -188,6 +188,11 @@ export function hardwareTools(design) {
         ]), lang, tools.appendReferences, { entity: true });
         table(detail, lang === "es" ? "Enlaces propuestos" : "Proposed links", ["from", "to", "role"],
           design.network.links.map(link => [null, [`${name(link.a)} / ${link.aPort}`, `${name(link.z)} / ${link.zPort}`, link.role[lang]]]), lang);
+        if (design.network.exchanges?.length) {
+          table(detail, lang === "es" ? "Intercambio lógico sin offsets" : "Logical exchange without offsets",
+            ["from", "to", "role", "signal"], design.network.exchanges.map(exchange =>
+              [null, [name(exchange.from), name(exchange.to), exchange.role[lang], exchange.signals.join(", ")]]), lang);
+        }
         detail.append(element("p", design.network.logical[lang]));
         if (design.network.guide) detail.append(sourceLink(design.network.guide));
       }

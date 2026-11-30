@@ -133,6 +133,11 @@ export const hardwareDesign = {
     ],
     links: [viaSwitch("cpu", 1, b("Control y HMI", "Control and HMI")), viaSwitch("vision", 2, b("PROFINET IO", "PROFINET IO")),
       viaSwitch("hmi", 3, b("Ethernet · conexión S7", "Ethernet · S7 connection"))],
+    exchanges: [
+      { from: "hw:cpu", to: "hw:vision", signals: ["DO_VisionTrigger"], role: b("Disparo PLC → cámara", "PLC-to-camera trigger") },
+      { from: "hw:vision", to: "hw:cpu", signals: ["VisionReady", "InspectionDone", "InspectionValid", "VisionOK"],
+        role: b("Estado y resultado de cámara", "Camera state and result") },
+    ],
     logical: b("Trigger, Ready, Done, Valid y OK son tags simulados. Para visión por red, definir disparo/ACK, asociación de pieza y diagnóstico con GSDML. Sin offsets asignados.",
       "Trigger, Ready, Done, Valid and OK are simulated tags. For networked vision, define trigger/ACK, part association and diagnostics against GSDML. No offsets assigned."),
   },

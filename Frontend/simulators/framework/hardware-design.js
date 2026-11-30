@@ -115,6 +115,11 @@ export function validateHardwareDesign(design, { signals = [], scene = [], block
   const { subnet, nodes, links } = design.network;
   const prefix = subnet.match(/^(192\.168\.\d{1,3})\.0\/24$/)?.[1];
   check(!!prefix && Number(prefix.split(".").at(-1)) <= 255, "Expected a private /24 network");
+  for (const exchange of design.network.exchanges ?? []) {
+    check(exchange.from !== exchange.to && [exchange.from, exchange.to].every(id => nodes.some(node => node.hw === id)) &&
+      bi(exchange.role) && exchange.signals.length > 0 && exchange.signals.every(id => signals.includes(id)),
+    "Invalid logical network exchange");
+  }
   const assignedIps = nodes.filter(node => node.ip).map(node => node.ip);
   check(assignedIps.length === new Set(assignedIps).size, "Duplicate design IP");
   const stationIds = new Set(nodes.map(node => node.hw));

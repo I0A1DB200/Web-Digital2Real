@@ -2,7 +2,7 @@
 
 **Versión:** 0.2 · base didáctica aprobada por D2R
 **Caso:** D2R Inspection Cell · cliente ficticio
-**Fuente para describir el simulador:** [prototipo funcional](../../D2R-3D-001_Prototipo_Funcional_v11.html)
+**Fuente para describir el simulador:** [prototipo funcional](../../index.html)
 
 > **Importante:** no existe un cliente real ni un brief firmado. D2R aprobó este caso ficticio y sus decisiones para uso didáctico. Los valores marcados como **supuesto didáctico** siguen sin ser datos medidos, una compra aprobada ni una especificación de una instalación real; deberán sustituirse si se reciben datos auténticos de cliente o emplazamiento.
 

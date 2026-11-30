@@ -1,6 +1,6 @@
 # Expediente de ingeniería · D2R Inspection Cell
 
-Este expediente convierte la célula del simulador en un caso didáctico trazable, desde el brief hasta la puesta en marcha. El punto de partida es el [prototipo actual](../../D2R-3D-001_Prototipo_Funcional_v11.html); no representa todavía un proyecto de cliente aprobado ni una instalación física.
+Este expediente convierte la célula del simulador en un caso didáctico trazable, desde el brief hasta la puesta en marcha. El punto de partida es el [prototipo actual](../../index.html); no representa todavía un proyecto de cliente aprobado ni una instalación física.
 
 ## Ruta de documentos
 

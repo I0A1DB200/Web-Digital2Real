@@ -843,7 +843,7 @@ incluye dos prácticas del conjunto general y cero casos DIAG. La
 proyección compatible de Pages mantiene el catálogo previo de 40 y
 excluye los seis archivos de casos DIAG. Se verificó localmente el árbol de
 publicación y sus restricciones. En los PRs se construye el artefacto
-sin subida ni despliegue público. [Proyección Pages](evidence/phase78/release-site.log)
+sin subida ni despliegue público. [Proyección Pages](evidence/phase78/phase78-release-site.log)
 
 ### T. Recomendación de aceptación
 

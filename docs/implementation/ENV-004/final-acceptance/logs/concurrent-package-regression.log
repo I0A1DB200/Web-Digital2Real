@@ -1,0 +1,19 @@
+✔ evidence-only media packages in both locales and missing physical files fail without replacing the package (4254.538662ms)
+✔ ENV-002 is authored as a V2 field instrumentation environment (600.093198ms)
+✔ preview packages every eligible canonical Experience (1662.314102ms)
+✔ published browser files contain no reserved runtime data or authoring document (1421.411574ms)
+✔ packaging is deterministic and removes obsolete browser artifacts (3083.743699ms)
+✔ a validation failure preserves the previous generated package (1222.029016ms)
+✔ publish excludes technical-review experiences while preview includes them (2030.045726ms)
+✔ concurrent preview and publish builds keep separate complete catalogs (2086.773579ms)
+✔ Theory packaging copies only media referenced by canonical sections (1996.944325ms)
+✔ catalog modes enforce the complete approved publication-state boundary (13627.842805ms)
+✔ duplicate identifiers fail and no legacy fallback is used (1120.411507ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33225.450561

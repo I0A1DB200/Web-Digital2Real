@@ -198,7 +198,7 @@ public:
     -
       id: "DEC-02-B"
       stage_id: "STAGE-02-DIAGNOSIS"
-      action: "+24 V antes y después de S0 indica continuidad funcional en ese estado."
+      action: "+24 V antes y después de S0 no muestra caída en ese estado; no certifica el contacto bajo carga."
     -
       id: "DEC-02-C"
       stage_id: "STAGE-02-DIAGNOSIS"
@@ -279,7 +279,7 @@ public:
     summary: "contacto de marcha -S1 no cierra pese a accionamiento mecánico. No confundir con bobina defectuosa: no recibe tensión nominal. Tras sustitución autorizada de S1, el registro simulado verifica marcha, paro, auto-mantenimiento y protección. El mando se restablece sin puentear STOP ni protección; el ruido de bobina no se usa como criterio de cierre."
     process:
       - "Examinar secuencia de permisos en esquema y valores por tramo."
-      - "+24 V antes y después de S0 indica continuidad funcional en ese estado."
+      - "+24 V antes y después de S0 no muestra caída en ese estado; no certifica el contacto bajo carga."
       - "La interrupción está entre salida de F2 y salida de S1, con START pulsado."
       - "Confirmar con ensayo aislado y documentación el fallo de cierre de S1."
       - "Tras sustitución autorizada de S1, verificar marcha, paro, auto-mantenimiento y protección."
@@ -525,7 +525,7 @@ private:
     fault_summary: "contacto de marcha -S1 no cierra pese a accionamiento mecánico. No confundir con bobina defectuosa: no recibe tensión nominal."
     correct_reasoning:
       - "Examinar secuencia de permisos en esquema y valores por tramo."
-      - "+24 V antes y después de S0 indica continuidad funcional en ese estado."
+      - "+24 V antes y después de S0 no muestra caída en ese estado; no certifica el contacto bajo carga."
       - "La interrupción está entre salida de F2 y salida de S1, con START pulsado."
       - "Confirmar con ensayo aislado y documentación el fallo de cierre de S1."
       - "Tras sustitución autorizada de S1, verificar marcha, paro, auto-mantenimiento y protección."

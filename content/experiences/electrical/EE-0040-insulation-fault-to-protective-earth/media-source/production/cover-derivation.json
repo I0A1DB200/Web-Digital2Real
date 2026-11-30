@@ -1,0 +1,14 @@
+{
+  "parent": "uploaded-originals/EE-0040_ART-001.png",
+  "parent_sha256": "e5db4a741e564c17ff2f06357f43ee7afe5680e2db6272916b6d811abde80c97",
+  "crop_ltrb": [
+    838,
+    0,
+    1671,
+    941
+  ],
+  "method": "Pillow crop and resize; cabinet ratings excluded from cover",
+  "child": "assets/EE-0040_ART-001.png",
+  "child_sha256": "ad58157312372b3adeab9b64a331b8911c2b932cc3eb8113776858812da87cd9",
+  "publication_allowed": false
+}

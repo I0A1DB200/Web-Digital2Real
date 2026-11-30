@@ -1,7 +1,7 @@
 locale: "en"
 translations:
   title: "Motor rotates in the wrong direction"
-  summary: "After -M4 is replaced on a conveyor, the three-phase motor rotates opposite to the intended direction. Drive type and documentation must be confirmed. Any actual correction requires lockout, competent personnel and mechanical-risk verification; no energized operation is proposed. Text preview; visual evidence and technical review pending."
+  summary: "After -M4 is replaced on a conveyor, the three-phase motor rotates opposite to the intended direction. Drive type and documentation must be confirmed. Any actual correction requires lockout, competent personnel and mechanical-risk verification; no energized operation is proposed. Teaching preview with synthetic media; human technical review pending."
   scenario:
     initial_context: "After -M4 is replaced on a conveyor, the three-phase motor rotates opposite to the intended direction. Drive type and documentation must be confirmed. Any actual correction requires lockout, competent personnel and mechanical-risk verification; no energized operation is proposed."
     operational_state: "Only incident facts are known; records are disclosed by stage. Notebook — reading path in Engineering Notes: article-014 (NB-EL-06): Single-phase and three-phase supplies; article-022 (NB-EL-14): Three-phase motors, nameplates and overload relays; article-024 (NB-EL-16): Symbols and conventions; article-025 (NB-EL-17): Designations and cross-references; article-026 (NB-EL-18): Terminals, potentials and numbering; article-033 (NB-EL-25): Verification, recurrence and documentation"
@@ -14,7 +14,7 @@ translations:
         - "Do not bypass STOP, E-STOP, overload relays, RCDs or other protection; do not use PE as a return."
         - "Do not measure resistance on energized circuits or connect an insulation tester to connected electronics."
         - "Intervention only by competent, authorized personnel under the applicable procedure; no LOTO sequences, PPE or regulatory thresholds are invented."
-        - "Text preview: evidence images and technical/editorial review pending; this is not approved material for real operation."
+        - "Preview with synthetic media; technical/editorial review pending, not approved for real operation."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — reading path in Engineering Notes: article-014 (NB-EL-06): Single-phase and three-phase supplies; article-022 (NB-EL-14): Three-phase motors, nameplates and overload relays; article-024 (NB-EL-16): Symbols and conventions; article-025 (NB-EL-17): Designations and cross-references; article-026 (NB-EL-18): Terminals, potentials and numbering; article-033 (NB-EL-25): Verification, recurrence and documentation"
@@ -28,7 +28,7 @@ translations:
       situation: "After -M4 is replaced on a conveyor, the three-phase motor rotates opposite to the intended direction. Drive type and documentation must be confirmed. Any actual correction requires lockout, competent personnel and mechanical-risk verification; no energized operation is proposed.\n\nWhich interpretation or action is justified by the available evidence?"
     STAGE-02-DIAGNOSIS:
       title: "Interpret the first record"
-      situation: "M4 has direct-on-line starting without a drive. The approved terminal drawing specifies L1→U1, L2→V1, L3→W1. Interchanging two phases can reverse rotation in this system; it is not automatically attributed to PLC or neutral.\n\nWhich interpretation or action is justified by the available evidence?"
+      situation: "M4 has direct-on-line starting without a drive. The approved terminal drawing specifies L1→U1, L2→V1, L3→W1. Interchanging two phases can reverse rotation in this system; it is not automatically attributed to PLC or neutral. Before interpreting the invasive inspection: installation de-energized and locked out, absence of voltage verified and stored energy controlled by authorized personnel under the applicable procedure. No real operation is performed.\n\nWhich interpretation or action is justified by the available evidence?"
     STAGE-03-DIAGNOSIS:
       title: "Compare hypotheses"
       situation: "Isolated inspection records L1→V1, L2→U1, L3→W1 versus drawing L1→U1, L2→V1, L3→W1. L1/L2 are interchanged relative to the validated installation; there is no evidence of a frequency change or a necessary internal motor fault.\n\nWhich interpretation or action is justified by the available evidence?"
@@ -100,8 +100,29 @@ translations:
     DEC-05-A: "The proposal “Checking no-load rotation without protection is sufficient.” is not supported by this record.  Review: Terminals have been restored to the drawing in the scenario's authorized intervention. This correction alone does not establish recovery: direction, load, guards, interlocks and documentation still require an authorized test. Choose again without carrying out the proposed option."
     DEC-05-C: "The proposal “Keep reverse rotation because the motor operates.” is not supported by this record.  Review: Terminals have been restored to the drawing in the scenario's authorized intervention. This correction alone does not establish recovery: direction, load, guards, interlocks and documentation still require an authorized test. Choose again without carrying out the proposed option."
   visual:
-    educational_purpose: "Progressive textual evidence; images await supply and approval. The ENV cover is context only, never electrical proof."
-  assets: {}
+    educational_purpose: "Progressive synthetic visuals; human review pending. Cover is context, not electrical proof."
+  assets:
+    ART-001:
+      alt: "Original synthetic illustration of a closed-box three-phase motor beside a guarded conveyor."
+      caption: "Industrial context for M4; no wiring, absolute direction, fault or real equipment is shown."
+    ART-002:
+      alt: "Teaching record with the original generic motor context: observed direction opposite the intended one."
+      caption: "Relative arrows; they do not show physical belt travel or a specified shaft viewpoint."
+    ART-003:
+      alt: "Approved M4 extract: L1 to U1, L2 to V1 and L3 to W1, with direct-on-line starting."
+      caption: "Functional drawing extract after D1; windings, protection and control are outside this view."
+    ART-004:
+      alt: "Synthetic isolated M4 terminals: black L2 at U1, brown L1 at V1 and grey L3 at W1."
+      caption: "Synthetic illustration of the isolated record after D2; wire colours are illustrative, identity follows ferrule labels. It does not certify real isolation."
+    ART-005:
+      alt: "M4 comparison: drawing L1-U1, L2-V1, L3-W1; installed L1-V1, L2-U1, L3-W1."
+      caption: "Local transposition at M4 confirmed by the authored record; no upstream supply phase sequence was measured."
+    ART-006:
+      alt: "Synthetic corrected M4 terminals: brown L1 at U1, black L2 at V1 and grey L3 at W1."
+      caption: "Illustrated correction after D4, with L3 and other terminal features unchanged. Wiring alone does not verify recovery."
+    ART-007:
+      alt: "Final teaching record: direction, load, guards, interlocks and documentation verified."
+      caption: "Five criteria from the simulated case authorized test after D5; neither a physical test nor real measurements."
   completion:
     title: "Technical debrief"
     summary: "two phases were interchanged at the motor terminals during replacement. Actual correction requires lockout, competent personnel and verification of mechanical risks; no energized operation is proposed. The simulated case's authorized test confirms intended direction, load, guards, interlocks and documentation. Operation without protection is not allowed, and reverse rotation is not accepted merely because the motor runs."

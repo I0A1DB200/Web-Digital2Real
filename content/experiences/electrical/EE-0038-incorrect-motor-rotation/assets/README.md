@@ -1,0 +1,1 @@
+EE-0038: siete PNG didácticos de producción. Procedencia, relaciones y límites: ../media-source/production/ y ../media-source/visual-intake.json. Disponibilidad en preview no equivale a aprobación ni publicación.

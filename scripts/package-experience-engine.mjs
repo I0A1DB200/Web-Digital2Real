@@ -32,14 +32,21 @@ export async function packageExperienceEngine({
 
   const root = path.resolve(repositoryRoot);
   const frontendRoot = path.join(root, "Frontend");
-  const targetRoot = path.join(frontendRoot, "generated", "experience-engine");
-  const temporaryRoot = path.join(frontendRoot, "generated", ".experience-engine-build");
+  // Publish is an audit artifact; the site deploy workflow explicitly packages
+  // preview into Frontend/generated/experience-engine. Keep concurrent audits
+  // from replacing the live preview catalog while tests or reviewers read it.
+  const targetRoot = mode === "publish"
+    ? path.join(root, ".build", "experience-engine-publish")
+    : path.join(frontendRoot, "generated", "experience-engine");
+  const temporaryRoot = mode === "publish"
+    ? path.join(root, ".build", ".experience-engine-publish-build")
+    : path.join(frontendRoot, "generated", ".experience-engine-build");
   const playerSource = path.join(root, "experience-engine", "player", "experiencePlayer.js");
   const evaluatorSource = path.join(root, "experience-engine", "evaluation", "experienceEvaluator.js");
   const experienceRoot = path.join(root, "content", "experiences");
   const environmentRoot = path.join(root, "content", "environments");
-  assertInside(frontendRoot, targetRoot);
-  assertInside(frontendRoot, temporaryRoot);
+  assertInside(mode === "publish" ? root : frontendRoot, targetRoot);
+  assertInside(mode === "publish" ? root : frontendRoot, temporaryRoot);
   await access(playerSource);
   await access(evaluatorSource);
 

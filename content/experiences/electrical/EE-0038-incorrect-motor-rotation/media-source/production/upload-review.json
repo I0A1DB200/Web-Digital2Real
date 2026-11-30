@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "073e2257ccf369d634f30269715630d888d72141f4c54f22f74bea450b32837c",
+  "hashes_match_supplied_manifest": true,
+  "stored_originals": "production/uploaded-originals",
+  "technical_status": "PENDING; not adopted as user-authoritative instructions",
+  "selected_for_runtime": [],
+  "reasons": {
+    "ART-001": "Alternative cover available; existing project reuse selected.",
+    "ART-002": "Adds 400 V/4 kW and protection ratings absent from canonical case; winding and control topology unverified.",
+    "ART-003": "Absolute belt arrow lacks an authored shaft viewpoint or direction; relative record selected.",
+    "ART-004": "Invents winding bridge configuration; physical mapping alone partly consistent.",
+    "ART-005": "Invents winding bridge configuration; corrected variant otherwise partly consistent.",
+    "ART-006": "Absolute belt arrow and static image do not evidence all five final test criteria."
+  },
+  "publication_allowed": false
+}

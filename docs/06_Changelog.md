@@ -942,3 +942,10 @@ Lab navigation uses validated hash routes for catalog/ENV/preview/Experience/The
 ### 2026-11-26 — Focus outline and Lab entry-scroll correction
 
 Remove the initial automatic headline focus and native outlines on programmatically focused headings/main, preserving keyboard focus indicators on controls. Primary Lab navigation starts at page top, including repeated navbar activation. Preview-to-Experience preserves viewport position; simulator promotion visibility is consistent across internal ENV routes to avoid upstream reflow. Cancel outgoing smooth scrolling and restore positions at the rendering-frame boundary, retaining Back/Forward session continuity. No Player, Notebook, ENV, Experience content, logo or icon changes.
+### 2026-11-30 — EE-0038 a EE-0040: integración visual local y QA
+
+EE-0038 incorpora siete recursos progresivos: contexto D2R reutilizado, extractos deterministas y bornas sintéticas con permuta local corregida. EE-0039 y EE-0040 conservan los paquetes originales, registran doce recursos cada una y muestran solo los seis y ocho recursos compatibles con el caso; los demás permanecen ocultos por QA. Se añade inventario de candidatos reutilizables y herramientas deterministas de media. Las tres Experiences siguen en `technical_review`/`pending`, sin publicación autorizada. Informe: `docs/implementation/ENV-004/EE-0038-0040_Informe_Implementacion_QA.txt`.
+
+### 2026-11-30 — ENV-004: pase de aceptación de ingeniería
+
+EE-0031 sustituye dos imágenes técnicamente equívocas por registros deterministas con originales archivados; EE-0038 sustituye su portada y registro de dirección dependientes de Notebook por ilustración sintética original. Se precisan afirmaciones de S0 en EE-0032 y del retorno abierto en EE-0036 sin cambiar decisiones ni sus criterios. El empaquetado publish queda aislado de preview en `.build/`, con regresión de concurrencia. El expediente `docs/implementation/ENV-004/final-acceptance/` audita los 75 medios, 10 casos y la QA. Estado de publicación: bloqueado; sin commit, push, merge ni deploy en este pase.

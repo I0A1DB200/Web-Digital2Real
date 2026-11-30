@@ -1,0 +1,236 @@
+version: 1.0.0
+inspected_at: '2026-11-28'
+scope: Metadata inventory for six inspected local candidate references, not an exhaustive count of every binary
+  in the repository.
+missing_meaning: not_qualified_in_inventory means no qualified base was registered in this pass; it does not claim
+  no potentially useful asset exists elsewhere in the repository or previous ZIPs.
+approved_reusable_assets: 0
+remote_sources: Commons candidates are recorded in the EE-0038 research report only. No external originals were
+  downloaded or indexed here.
+publication: No record in this inventory grants publication or new cross-Experience production approval.
+categories:
+- id: plc
+  label: PLC
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: di
+  label: Digital input modules
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: dq
+  label: Digital output modules
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: ai
+  label: Analog input modules
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: aq
+  label: Analog output modules
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: power-supply
+  label: Power supplies
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: protection
+  label: Protective devices
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: contactor
+  label: Contactors
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: thermal-overload
+  label: Thermal overload relays
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: terminal-block
+  label: Terminal blocks
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: sensor
+  label: Sensors
+  inventory_state: context_composite_only
+  candidate_ids:
+  - AST-000002
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: A photoelectric sensor is visible in the unresolved-provenance conveyor cover; this does
+    not qualify a standalone sensor master. Establish provenance/rights and optical/model fidelity first.
+- id: solenoid-valve
+  label: Solenoid valves
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: drive
+  label: Variable-frequency drives
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: motor
+  label: Motors
+  inventory_state: candidate_pending_review
+  candidate_ids:
+  - AST-000001
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: Only synthetic closed motor body/cabinet indexed. Acquire or qualify an authorized real
+    motor and incoming-terminal base; no winding links or ratings inferred.
+- id: multimeter
+  label: Digital multimeter
+  inventory_state: synthetic_composite_pending_review
+  candidate_ids:
+  - AST-000004
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: Qualify model/range/CAT/mode/complete lead geometry and rights before reusable master
+    status; displayed teaching values are not measurements.
+- id: clamp-meter
+  label: Clamp meter
+  inventory_state: synthetic_composite_pending_review
+  candidate_ids:
+  - AST-000003
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: Qualify conductor identity, clamp geometry, DC/AC mode and peak method plus rights; no
+    approved real base yet.
+- id: oscilloscope
+  label: Oscilloscope
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: continuity-tester
+  label: Continuity tester
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: pressure-gauge
+  label: Pressure gauge
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: industrial-diagnostics
+  label: Industrial diagnostic instruments
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified independent base indexed in this pass. Search existing package originals
+    first, establish creation/rights, inspect pixels and technical geometry, then record a genuine candidate;
+    do not create an approved placeholder.
+- id: watch-table
+  label: PLC Watch Tables
+  inventory_state: synthetic_software_reference_only
+  candidate_ids:
+  - AST-000005
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: Obtain or identify an authorized real interface capture with version/source rights; preserve
+    original shell and localize only necessary target data in a separate derivative.
+- id: hmi-scada
+  label: HMI/SCADA and vendor diagnostic interfaces
+  inventory_state: not_qualified_in_inventory
+  candidate_ids: []
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: No qualified real WinCC/AVEVA/STARTDRIVE/STARTER/STEP7/PROFINET/VFD/vision/robot capture
+    indexed. Existing synthetic UI appearances do not supply genuine capture provenance or software-image adaptation
+    rights.
+- id: control-cabinet
+  label: Control cabinets
+  inventory_state: synthetic_composite_pending_review
+  candidate_ids:
+  - AST-000001
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: Full EE-0034 cabinet is indexed only as a pending reference; geometry, device models,
+    ratings, wiring and use-specific timing need review before any broader reuse.
+- id: electrical-schematic
+  label: Electrical schematics
+  inventory_state: deterministic_method_pending_human_review
+  candidate_ids:
+  - AST-000006
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: Reuse the documented drawing method; independently review each target canonical netlist,
+    scope, ratings and disclosure. Existing case script is not a generic executable renderer.
+- id: conveyor
+  label: Conveyors and mechanical context
+  inventory_state: provenance_unknown
+  candidate_ids:
+  - AST-000002
+  approved_reusable_assets: 0
+  real_authorized_base_qualified: false
+  remaining_requirement: Resolve original image author/creation/rights and target relevance. No claim about motor,
+    rotation or guarding may be derived from the cover.

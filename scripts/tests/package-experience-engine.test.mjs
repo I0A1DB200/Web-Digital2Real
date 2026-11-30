@@ -479,6 +479,30 @@ test("publish excludes technical-review experiences while preview includes them"
   assert.deepEqual(publish.environments, []);
 });
 
+test("concurrent preview and publish builds keep separate complete catalogs", async t => {
+  const root = await createRepository();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const [preview, publish] = await Promise.all([
+    packageExperienceEngine({ repositoryRoot: root, mode: "preview" }),
+    packageExperienceEngine({ repositoryRoot: root, mode: "publish" })
+  ]);
+  assert.equal(preview.output, "Frontend/generated/experience-engine");
+  assert.equal(publish.output, ".build/experience-engine-publish");
+  const previewCatalog = await readJson(path.join(root, preview.output, "catalog.json"));
+  const publishCatalog = await readJson(path.join(root, publish.output, "catalog.json"));
+  assert.equal(previewCatalog.mode, "preview");
+  assert.equal(publishCatalog.mode, "publish");
+  assert.ok(previewCatalog.environments.some(item => item.id === "ENV-004"));
+  assert.equal(publishCatalog.environments.length, 0);
+  assert.ok(previewCatalog.experiences.some(item => item.id === "EXP-ELECTRICAL-ROTATION-038"));
+  assert.ok(publishCatalog.experiences.every(item => !item.id.startsWith("EXP-ELECTRICAL-")));
+  for (const item of previewCatalog.experiences) {
+    for (const file of Object.values(item.locales ?? {})) {
+      await access(path.join(root, preview.output, file));
+    }
+  }
+});
+
 test("Theory packaging copies only media referenced by canonical sections", async t => {
   const root = await createRepository();
   t.after(() => rm(root, { recursive: true, force: true }));

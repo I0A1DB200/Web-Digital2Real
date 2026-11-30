@@ -1,0 +1,439 @@
+{
+  "format": "D2R Experience media intake",
+  "editorial_id": "EE-0040",
+  "canonical_id": "EXP-ELECTRICAL-INSULATION-040",
+  "status": "DRAFT_INTEGRATED_PUBLICATION_BLOCKED_HUMAN_QA",
+  "supplied_assets": 12,
+  "runtime_registered_assets": 12,
+  "runtime_presented_assets": 8,
+  "publication_allowed": false,
+  "assets": [
+    {
+      "runtime_id": "ART-001",
+      "asset_id": "ART-001",
+      "source_id": "EE-0040_ART-001.png",
+      "canonical_file": "assets/EE-0040_ART-001.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-001.png",
+      "sha256": "ad58157312372b3adeab9b64a331b8911c2b932cc3eb8113776858812da87cd9",
+      "width": 1536,
+      "height": 1024,
+      "type": "derived_context",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "cover"
+      ],
+      "didactic_role": "cover",
+      "evidence_id": null,
+      "generation_method": "Pillow crop of supplied synthetic closed EH1 context",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "Derivative of user-supplied synthetic ART001; full original retained in production/uploaded-originals.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Contexto sintético del calefactor EH1 con caja de conexiones cerrada.",
+          "caption": "Recorte de la imagen aportada; los calibres del cuadro original quedan fuera de la portada. No documenta una instalación real."
+        },
+        "en": {
+          "alt": "Synthetic context of heater EH1 with its connection box closed.",
+          "caption": "Crop of the supplied image; original cabinet ratings are outside the cover. This does not document a real installation."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-002",
+      "asset_id": "ART-002",
+      "source_id": "EE-0040_ART-002.png",
+      "canonical_file": "assets/EE-0040_ART-002.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-002.png",
+      "sha256": "c3a0fc48c1f663506a1e037cf52e7c00cf6098c8bb233494bb803f1a687adc60",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_record",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "didactic_role": "EVID-01-RECORD",
+      "evidence_id": "EVID-01-RECORD",
+      "generation_method": "deterministic SVG/Inkscape",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Extracto funcional: L y N atraviesan RCD1 hacia EH1; PE se mantiene separado y unido a la envolvente.",
+          "caption": "Esquema didáctico limitado; no define valores, protecciones adicionales ni cableado ejecutable."
+        },
+        "en": {
+          "alt": "Functional extract: L and N pass through RCD1 toward EH1; PE remains separate and bonded to the enclosure.",
+          "caption": "Bounded teaching extract; it defines no ratings, extra protection or executable wiring."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-003",
+      "asset_id": "ART-003",
+      "source_id": "EE-0040_ART-003.png",
+      "canonical_file": "assets/EE-0040_ART-003.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-003.png",
+      "sha256": "375091972c8f5618cf212124ede4c4e29f99ea895c97b51a1de6d3e2bb5cb50d",
+      "width": 1670,
+      "height": 941,
+      "type": "uploaded_synthetic_original",
+      "runtime_registered": true,
+      "runtime_presented": false,
+      "bindings": [],
+      "didactic_role": "registered_hidden_qa_pending",
+      "evidence_id": null,
+      "generation_method": "supplied unmodified",
+      "qa_status": "BLOCKED_NOT_PRESENTED",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "No claim; learner display blocked.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Recurso original ART-003 en revisión técnica; no se presenta.",
+          "caption": "Conservado para QA; carece de aprobación técnica para mostrarse."
+        },
+        "en": {
+          "alt": "Supplied original ART-003 under technical review; not presented.",
+          "caption": "Retained for QA; lacks technical approval for learner display."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-004",
+      "asset_id": "ART-004",
+      "source_id": "EE-0040_ART-004.png",
+      "canonical_file": "assets/EE-0040_ART-004.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-004.png",
+      "sha256": "637c4827aa3e8d6eca20925b23ac6c616dd97142d020c2c4e3a7ebfc1bdc2ee3",
+      "width": 1672,
+      "height": 941,
+      "type": "uploaded_synthetic_original",
+      "runtime_registered": true,
+      "runtime_presented": false,
+      "bindings": [],
+      "didactic_role": "registered_hidden_qa_pending",
+      "evidence_id": null,
+      "generation_method": "supplied unmodified",
+      "qa_status": "BLOCKED_NOT_PRESENTED",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "No claim; learner display blocked.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Recurso original ART-004 en revisión técnica; no se presenta.",
+          "caption": "Conservado para QA; carece de aprobación técnica para mostrarse."
+        },
+        "en": {
+          "alt": "Supplied original ART-004 under technical review; not presented.",
+          "caption": "Retained for QA; lacks technical approval for learner display."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-005",
+      "asset_id": "ART-005",
+      "source_id": "EE-0040_ART-005.png",
+      "canonical_file": "assets/EE-0040_ART-005.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-005.png",
+      "sha256": "9ff4f6e9f4d6b378f6b25a51775e9bf2f7cb1edc89d28468f6a05b73f1d0d075",
+      "width": 1672,
+      "height": 941,
+      "type": "uploaded_synthetic_original",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-03-RECORD"
+      ],
+      "didactic_role": "EVID-03-RECORD",
+      "evidence_id": "EVID-03-RECORD",
+      "generation_method": "supplied unmodified",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Ilustración sintética de humedad y deterioro en la caja de EH1 con PE conectado.",
+          "caption": "Referencia visual tras el registro aislado; la imagen no acredita ausencia de tensión ni resultado de ensayo."
+        },
+        "en": {
+          "alt": "Synthetic illustration of moisture and deterioration at the EH1 box with PE connected.",
+          "caption": "Visual reference after the isolated record; the image proves neither absence of voltage nor a test result."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-006",
+      "asset_id": "ART-006",
+      "source_id": "EE-0040_ART-006.png",
+      "canonical_file": "assets/EE-0040_ART-006.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-006.png",
+      "sha256": "fde859dede2a913f780b1b6f8023bd205c84cb135e7bd79f0f9754f1598a3af9",
+      "width": 1670,
+      "height": 941,
+      "type": "uploaded_synthetic_original",
+      "runtime_registered": true,
+      "runtime_presented": false,
+      "bindings": [],
+      "didactic_role": "registered_hidden_qa_pending",
+      "evidence_id": null,
+      "generation_method": "supplied unmodified",
+      "qa_status": "BLOCKED_NOT_PRESENTED",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "No claim; learner display blocked.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Recurso original ART-006 en revisión técnica; no se presenta.",
+          "caption": "Conservado para QA; carece de aprobación técnica para mostrarse."
+        },
+        "en": {
+          "alt": "Supplied original ART-006 under technical review; not presented.",
+          "caption": "Retained for QA; lacks technical approval for learner display."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-007",
+      "asset_id": "ART-007",
+      "source_id": "EE-0040_ART-007.png",
+      "canonical_file": "assets/EE-0040_ART-007.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-007.png",
+      "sha256": "611bf59c683e003409e585d90f216e3f5c07fc5594e65376640590b9abae2a38",
+      "width": 1774,
+      "height": 887,
+      "type": "uploaded_synthetic_original",
+      "runtime_registered": true,
+      "runtime_presented": false,
+      "bindings": [],
+      "didactic_role": "registered_hidden_qa_pending",
+      "evidence_id": null,
+      "generation_method": "supplied unmodified",
+      "qa_status": "BLOCKED_NOT_PRESENTED",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "No claim; learner display blocked.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Recurso original ART-007 en revisión técnica; no se presenta.",
+          "caption": "Conservado para QA; carece de aprobación técnica para mostrarse."
+        },
+        "en": {
+          "alt": "Supplied original ART-007 under technical review; not presented.",
+          "caption": "Retained for QA; lacks technical approval for learner display."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-008",
+      "asset_id": "ART-008",
+      "source_id": "EE-0040_ART-008.png",
+      "canonical_file": "assets/EE-0040_ART-008.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-008.png",
+      "sha256": "79c9965ded3855b556f751edf92a19e6acb3185b502563c2188ba66aedf3adad",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_record",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-01-RECORD"
+      ],
+      "didactic_role": "EVID-01-RECORD",
+      "evidence_id": "EVID-01-RECORD",
+      "generation_method": "deterministic SVG/Inkscape",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Evento RCD1 al ordenar EH1; no se acredita disparo por sobrecorriente.",
+          "caption": "Registro didáctico tras D1; el disparo residual aún requiere localizar su origen."
+        },
+        "en": {
+          "alt": "RCD1 event when EH1 is commanded; no overcurrent trip is established.",
+          "caption": "Teaching record after D1; the residual trip still needs its origin localized."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-009",
+      "asset_id": "ART-009",
+      "source_id": "EE-0040_ART-009.png",
+      "canonical_file": "assets/EE-0040_ART-009.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-009.png",
+      "sha256": "641513a30ebd5cce19450687af873be5a3ff3a89f5f757639a7a6f429d640c0b",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_record",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-02-RECORD"
+      ],
+      "didactic_role": "EVID-02-RECORD",
+      "evidence_id": "EVID-02-RECORD",
+      "generation_method": "deterministic SVG/Inkscape",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Correlación entre orden EH1, disparo RCD1 y humedad observada.",
+          "caption": "Indicios tras D2; aún no prueban el componente causal ni un neutro desconectado."
+        },
+        "en": {
+          "alt": "Correlation between EH1 command, RCD1 trip and observed moisture.",
+          "caption": "Clues after D2; they do not yet prove the faulty component or a disconnected neutral."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-010",
+      "asset_id": "ART-010",
+      "source_id": "EE-0040_ART-010.png",
+      "canonical_file": "assets/EE-0040_ART-010.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-010.png",
+      "sha256": "f78a72987a12bbb837d1ac447b16b8c0275fcf3cd813c2314a5ea2887297afd9",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_record",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-03-RECORD"
+      ],
+      "didactic_role": "EVID-03-RECORD",
+      "evidence_id": "EVID-03-RECORD",
+      "generation_method": "deterministic SVG/Inkscape",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Ensayo aislado EH1 a envolvente PE: aislamiento anormalmente bajo según criterio específico.",
+          "caption": "Acta didáctica tras D3; sin tensión de prueba ni umbral universal publicados."
+        },
+        "en": {
+          "alt": "Isolated EH1 to PE enclosure test: abnormally low insulation against an equipment-specific criterion.",
+          "caption": "Teaching record after D3; no test voltage or universal threshold is published."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-011",
+      "asset_id": "ART-011",
+      "source_id": "EE-0040_ART-011.png",
+      "canonical_file": "assets/EE-0040_ART-011.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-011.png",
+      "sha256": "179d724c7be275bb74f62cb2d0a8124c1386ad81473096dba6f2b8769d7e6c6c",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_record",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-04-RECORD"
+      ],
+      "didactic_role": "EVID-04-RECORD",
+      "evidence_id": "EVID-04-RECORD",
+      "generation_method": "deterministic SVG/Inkscape",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Corrección del componente o conexión EH1 y control de entrada de humedad; verificación pendiente.",
+          "caption": "Intervención del caso después de D4; la reparación sola no establece recuperación."
+        },
+        "en": {
+          "alt": "EH1 component or connection corrected and moisture ingress controlled; verification pending.",
+          "caption": "Scenario intervention after D4; repair alone does not establish recovery."
+        }
+      }
+    },
+    {
+      "runtime_id": "ART-012",
+      "asset_id": "ART-012",
+      "source_id": "EE-0040_ART-012.png",
+      "canonical_file": "assets/EE-0040_ART-012.png",
+      "src": "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-012.png",
+      "sha256": "e973ca4407586c04b3c7b031848f0c562d3996e82b4d741afb9c8693112cd8ac",
+      "width": 1536,
+      "height": 1024,
+      "type": "deterministic_record",
+      "runtime_registered": true,
+      "runtime_presented": true,
+      "bindings": [
+        "EVID-05-RECORD"
+      ],
+      "didactic_role": "EVID-05-RECORD",
+      "evidence_id": "EVID-05-RECORD",
+      "generation_method": "deterministic SVG/Inkscape",
+      "qa_status": "AGENT_VISUAL_CHECKED_HUMAN_PENDING",
+      "technical_status": "HUMAN_REVIEW_PENDING",
+      "provenance": "User-provided synthetic original or local derived teaching graphic; not authentic field evidence.",
+      "proves": "Only the authored case fact at its earned disclosure time.",
+      "does_not_prove": "Authentic readings, commercial compliance, safe isolation or physical recovery.",
+      "localization": {
+        "es": {
+          "alt": "Acta final: comprobaciones eléctricas repetidas, función de protección verificada y RCD/PE operativos.",
+          "caption": "Verificación cualitativa autorizada del caso simulado; sin valores normativos universales ni ensayo físico."
+        },
+        "en": {
+          "alt": "Final record: electrical checks repeated, protection function verified and RCD/PE in service.",
+          "caption": "Authorized qualitative verification in the simulated case; no universal threshold or physical test."
+        }
+      }
+    }
+  ],
+  "bindings": {
+    "cover": "ART-001",
+    "EVID-01-RECORD": [
+      "ART-002",
+      "ART-008"
+    ],
+    "EVID-02-RECORD": [
+      "ART-009"
+    ],
+    "EVID-03-RECORD": [
+      "ART-005",
+      "ART-010"
+    ],
+    "EVID-04-RECORD": [
+      "ART-011"
+    ],
+    "EVID-05-RECORD": [
+      "ART-012"
+    ]
+  },
+  "no_engine_changes": true,
+  "uploaded_package_assessment": "Originals preserved unchanged; only selected context or isolated physical reference displayed. Defective readings/states hidden.",
+  "issues": [
+    "Human technical review and source-rights verification pending.",
+    "Incomplete or contradictory original assets blocked from learner display.",
+    "Historical Notebook references to withdrawn notes preserved."
+  ]
+}

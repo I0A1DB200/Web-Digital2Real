@@ -295,7 +295,11 @@
     "evaluation_invariants_sha256": "c0bf53ed808e9fd9353fb0f2f412e08b4b3743ffb041161f07bfdc08ae5cb18b",
     "decisions_sha256": "2e46e361617df35bb153a17297efe92d9ab0ccddd969d9fa470057eae2c5430f",
     "root_cause_sha256": "d9f7bbfc03641fd194fb0c4c5785eded1fca29394df6b4bfa4f991dfc365c755",
-    "evidence_content_changes": {},
+    "evidence_content_changes": {
+      "es": {
+        "EVID-03-RECORD": "Con instalación aislada y ausencia de tensión verificada, el ensayo registra circuito abierto entre X2:8 y barra 0 V. El acta localiza el retorno interrumpido. Los 24 V en A2 se explican en este caso por retorno abierto y conducción a través de la bobina con el instrumento de alta impedancia."
+      }
+    },
     "binding_changes": {
       "cover": "ART-001",
       "STAGE-01-DIAGNOSIS": [
@@ -325,5 +329,11 @@
     "request": "push, merge y deploy",
     "scope": "Publish the current preview via the existing GitHub Pages workflow. Keep technical_review/pending, hidden EE-0034 ART-004/005 and all technical review limits.",
     "technical_approval_granted": false
+  },
+  "editorial_clarification_2026_11_30": {
+    "scope": "Physical wording of open return across ES/EN text, evidence and feedback; no voltage, option identity, evaluation invariant or root-cause change",
+    "previous_phrase_es": "acoplamiento a través de la bobina",
+    "replacement_phrase_es": "conducción a través de la bobina con el instrumento de alta impedancia",
+    "publication_allowed": false
   }
 }

@@ -1,7 +1,7 @@
 locale: "es"
 translations:
   title: "El motor gira en sentido contrario"
-  summary: "Tras sustituir -M4 en un transportador, el motor trifásico gira en sentido contrario al previsto. Se requiere confirmar accionamiento y documentación. Cualquier corrección real exige consignación, personal competente y verificación de riesgos mecánicos; no se propone maniobra en tensión. Preview textual; evidencias visuales y revisión técnica pendientes."
+  summary: "Tras sustituir -M4 en un transportador, el motor trifásico gira en sentido contrario al previsto. Se requiere confirmar accionamiento y documentación. Cualquier corrección real exige consignación, personal competente y verificación de riesgos mecánicos; no se propone maniobra en tensión. Preview didáctico con recursos sintéticos; revisión técnica humana pendiente."
   scenario:
     initial_context: "Tras sustituir -M4 en un transportador, el motor trifásico gira en sentido contrario al previsto. Se requiere confirmar accionamiento y documentación. Cualquier corrección real exige consignación, personal competente y verificación de riesgos mecánicos; no se propone maniobra en tensión."
     operational_state: "Solo se conocen los datos del incidente; los registros se revelan por etapas. Notebook — itinerario en Engineering Notes: article-014 (NB-EL-06): Alimentación monofásica y trifásica; article-022 (NB-EL-14): Motores trifásicos, placa y relé de sobrecarga; article-024 (NB-EL-16): Símbolos y convenciones; article-025 (NB-EL-17): Designación y referencias cruzadas; article-026 (NB-EL-18): Borneros, potenciales y numeración; article-033 (NB-EL-25): Verificación, recurrencia y documentación"
@@ -14,7 +14,7 @@ translations:
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
         - "No medir resistencia en circuitos energizados ni aplicar megóhmetro a electrónica conectada."
         - "Intervención solo por personal competente y autorizado conforme al procedimiento aplicable; no se inventan secuencias LOTO, EPI ni umbrales normativos."
-        - "Preview textual: imágenes de evidencia y revisión técnica/editorial pendientes; no es material aprobado para operación real."
+        - "Preview con recursos sintéticos; revisión técnica/editorial pendiente, sin aprobación para operación real."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — itinerario en Engineering Notes: article-014 (NB-EL-06): Alimentación monofásica y trifásica; article-022 (NB-EL-14): Motores trifásicos, placa y relé de sobrecarga; article-024 (NB-EL-16): Símbolos y convenciones; article-025 (NB-EL-17): Designación y referencias cruzadas; article-026 (NB-EL-18): Borneros, potenciales y numeración; article-033 (NB-EL-25): Verificación, recurrencia y documentación"
@@ -28,7 +28,7 @@ translations:
       situation: "Tras sustituir -M4 en un transportador, el motor trifásico gira en sentido contrario al previsto. Se requiere confirmar accionamiento y documentación. Cualquier corrección real exige consignación, personal competente y verificación de riesgos mecánicos; no se propone maniobra en tensión.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
     STAGE-02-DIAGNOSIS:
       title: "Interpretar el primer registro"
-      situation: "M4 tiene arranque directo sin variador. El plano de bornes aprobado indica L1→U1, L2→V1, L3→W1. En este sistema, una permuta de dos fases puede invertir el giro; no se atribuye automáticamente a PLC o neutro.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
+      situation: "M4 tiene arranque directo sin variador. El plano de bornes aprobado indica L1→U1, L2→V1, L3→W1. En este sistema, una permuta de dos fases puede invertir el giro; no se atribuye automáticamente a PLC o neutro. Antes de interpretar la inspección invasiva: instalación desenergizada y consignada, ausencia de tensión verificada y energía almacenada controlada por personal autorizado conforme al procedimiento aplicable. No se realiza maniobra real.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
     STAGE-03-DIAGNOSIS:
       title: "Contrastar hipótesis"
       situation: "La inspección aislada registra L1→V1, L2→U1, L3→W1 frente al plano L1→U1, L2→V1, L3→W1. Se observa permuta L1/L2 respecto al montaje validado, no evidencia de cambio de frecuencia o fallo interno obligatorio del motor.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
@@ -100,8 +100,29 @@ translations:
     DEC-05-A: "La propuesta «Basta comprobar giro en vacío sin protecciones.» no está sustentada por este registro.  Revisa: Los terminales se han restituido según plano en la intervención autorizada del escenario. Esta corrección por sí sola no establece recuperación: queda verificar sentido, carga, resguardos, enclavamientos y documentación en prueba autorizada. Vuelve a elegir sin ejecutar la opción propuesta."
     DEC-05-C: "La propuesta «Mantener giro inverso porque el motor funciona.» no está sustentada por este registro.  Revisa: Los terminales se han restituido según plano en la intervención autorizada del escenario. Esta corrección por sí sola no establece recuperación: queda verificar sentido, carga, resguardos, enclavamientos y documentación en prueba autorizada. Vuelve a elegir sin ejecutar la opción propuesta."
   visual:
-    educational_purpose: "Evidencia textual progresiva; imágenes pendientes de suministro y aprobación. La portada ENV es solo contexto, nunca prueba eléctrica."
-  assets: {}
+    educational_purpose: "Recursos sintéticos progresivos; revisión humana pendiente. La portada es contexto, no prueba eléctrica."
+  assets:
+    ART-001:
+      alt: "Ilustración sintética original de un motor trifásico con caja cerrada junto a un transportador protegido."
+      caption: "Contexto industrial del caso M4; no muestra cableado, giro absoluto, avería ni un equipo real."
+    ART-002:
+      alt: "Registro didáctico con motor genérico del contexto original: dirección observada opuesta a la prevista."
+      caption: "Flechas relativas; no representan el sentido físico de la cinta ni una vista determinada del eje."
+    ART-003:
+      alt: "Extracto aprobado de M4: L1 a U1, L2 a V1 y L3 a W1, con arranque directo."
+      caption: "Extracto funcional del plano tras D1; devanados, protecciones y mando fuera de la representación."
+    ART-004:
+      alt: "Ilustración de bornas aisladas M4: L2 negro en U1, L1 marrón en V1 y L3 gris en W1."
+      caption: "Recreación sintética del registro aislado tras D2; colores ilustrativos, identidades según ferrules. No acredita aislamiento real."
+    ART-005:
+      alt: "Comparación M4: plano L1-U1, L2-V1, L3-W1; instalado L1-V1, L2-U1, L3-W1."
+      caption: "Permuta local en M4 confirmada por el registro del caso; no mide la secuencia del suministro aguas arriba."
+    ART-006:
+      alt: "Ilustración de bornas M4 corregidas: L1 marrón en U1, L2 negro en V1 y L3 gris en W1."
+      caption: "Corrección simulada tras D4, con L3 y bornas restantes conservadas. El conexionado por sí solo no verifica recuperación."
+    ART-007:
+      alt: "Registro didáctico final: sentido, carga, resguardos, enclavamientos y documentación verificados."
+      caption: "Cinco criterios del ensayo autorizado del caso simulado tras D5; no representa una prueba física ni mediciones reales."
   completion:
     title: "Debrief técnico"
     summary: "intercambio de dos fases en terminales del motor durante la sustitución. La corrección real solo se ejecuta con consignación, personal competente y verificación de riesgos mecánicos; no se propone una maniobra en tensión. La prueba autorizada del caso simulado confirma sentido previsto, carga, resguardos, enclavamientos y documentación. No se opera sin protecciones ni se acepta giro inverso solo porque el motor funcione."

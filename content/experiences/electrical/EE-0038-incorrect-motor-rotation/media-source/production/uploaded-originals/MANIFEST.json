@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ART-001",
+    "file": "ASSETS/EE-0038_ART-001.png",
+    "sha256": "987cd49ea48dbcf4f9ebb7f83e02db27d928d4e95801501afd78b6c10625266e",
+    "role": "cover",
+    "technical_qa": "pending",
+    "visual_qa": "approved_in_chat"
+  },
+  {
+    "id": "ART-002",
+    "file": "ASSETS/EE-0038_ART-002.png",
+    "sha256": "8f4ff3deec047628da5fba31a9826957de222c51cff20a19f2476826ed1598c9",
+    "role": "E1",
+    "technical_qa": "pending",
+    "visual_qa": "approved_in_chat"
+  },
+  {
+    "id": "ART-003",
+    "file": "ASSETS/EE-0038_ART-003.png",
+    "sha256": "ddd3d15c586a4ad95f12ceaf32f9250e0ca1a3fab20ae015b33b77ea55bcf7e4",
+    "role": "E2",
+    "technical_qa": "pending",
+    "visual_qa": "approved_in_chat"
+  },
+  {
+    "id": "ART-004",
+    "file": "ASSETS/EE-0038_ART-004.png",
+    "sha256": "aaf20763b1c8983f7905ee73213b9f3c4555cc8a7a0c9fba0ec7948516dd53b0",
+    "role": "E3",
+    "technical_qa": "pending",
+    "visual_qa": "approved_in_chat"
+  },
+  {
+    "id": "ART-005",
+    "file": "ASSETS/EE-0038_ART-005.png",
+    "sha256": "10af9428fa0011cf584dc4bddd4c051cfeba48fe65a37936bcb23efaeafabf46",
+    "role": "post-D4",
+    "technical_qa": "pending",
+    "visual_qa": "approved_in_chat"
+  },
+  {
+    "id": "ART-006",
+    "file": "ASSETS/EE-0038_ART-006.png",
+    "sha256": "12b176885723a9407c9c620680606b3079e67fc132bf95c3852fdfcd8164b75c",
+    "role": "E4",
+    "technical_qa": "pending",
+    "visual_qa": "pending_explicit"
+  }
+]

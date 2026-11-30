@@ -1,0 +1,1 @@
+EE-0039: doce PNG registrados; recursos originales preservados en ../media-source/production/uploaded-originals. 6 visibles en preview. Inventario y estado por recurso: ../media-source/visual-intake.json.

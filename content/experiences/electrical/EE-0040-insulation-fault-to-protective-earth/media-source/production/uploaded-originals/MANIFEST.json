@@ -1,0 +1,49 @@
+{
+  "technical_review": "pending",
+  "publish": false,
+  "missing": [
+    "ART-002"
+  ],
+  "files": [
+    {
+      "path": "assets/EE-0040_ART-001.png",
+      "sha256": "e5db4a741e564c17ff2f06357f43ee7afe5680e2db6272916b6d811abde80c97"
+    },
+    {
+      "path": "assets/EE-0040_ART-003.png",
+      "sha256": "375091972c8f5618cf212124ede4c4e29f99ea895c97b51a1de6d3e2bb5cb50d"
+    },
+    {
+      "path": "assets/EE-0040_ART-004.png",
+      "sha256": "637c4827aa3e8d6eca20925b23ac6c616dd97142d020c2c4e3a7ebfc1bdc2ee3"
+    },
+    {
+      "path": "assets/EE-0040_ART-005.png",
+      "sha256": "9ff4f6e9f4d6b378f6b25a51775e9bf2f7cb1edc89d28468f6a05b73f1d0d075"
+    },
+    {
+      "path": "assets/EE-0040_ART-006.png",
+      "sha256": "fde859dede2a913f780b1b6f8023bd205c84cb135e7bd79f0f9754f1598a3af9"
+    },
+    {
+      "path": "assets/EE-0040_ART-007.png",
+      "sha256": "611bf59c683e003409e585d90f216e3f5c07fc5594e65376640590b9abae2a38"
+    },
+    {
+      "path": "FUENTE_CANONICA.md",
+      "sha256": "b8a59efcf147d2a62a0eea65b1779573ae91610ab7638a0d513dba28f8bf74a6"
+    },
+    {
+      "path": "FICHA_TECNICA.md",
+      "sha256": "3850ac003712c5c4d841c954e7e56da862956c23f04678e8fb1aef35b8ae4edf"
+    },
+    {
+      "path": "QA_PENDIENTE.md",
+      "sha256": "2d10ddb3ee6e60a7584e67afc939fdfde0c12f0fd2e45a127e674708747e89a4"
+    },
+    {
+      "path": "CODEX_PROMPT.md",
+      "sha256": "9cccaaad1aa5c7d89ae73321920a6c4841fb9ea2d7850ef1c32fd9434b22cf76"
+    }
+  ]
+}

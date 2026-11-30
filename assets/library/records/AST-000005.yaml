@@ -1,0 +1,88 @@
+schema_version: 1.0.0
+id: AST-000005
+title: EE-0036 synthetic TIA V17-style Watch Table reference
+domain: hmi-scada
+equipment:
+  type: watch_table_illustration
+  depicted_software: Siemens TIA Portal V17-style
+  depicted_plc: CPU1214C DC/DC/DC
+  interface_language: es
+  protocol: not_established_by_image
+classification: local_candidate_reference_only
+path_base: repository_root
+asset:
+  path: content/experiences/electrical/EE-0036-open-return-conductor/assets/EE-0036_03_watch_table.png
+  sha256: 33d3f67b1f4fd0547da3a4db2815149bd0962bcc4a0fd5d9fc0433d870531cb7
+  role: existing_package_asset
+  mime: image/png
+  width: 1711
+  height: 919
+  color_mode: RGB
+source_ids: []
+provenance:
+  kind: user_supplied_synthetic_software_illustration
+  creator_identity: not_independently_established
+  source_metadata:
+  - path: content/experiences/electrical/EE-0036-open-return-conductor/media-source/visual-intake.json
+    sha256: 7bf5b84ea07c1c1a4a0bc3bae6ab16d8d6b18e8bae4ba0c7cf7a2a365d61bb7f
+    role: existing_provenance_record
+  real_field_capture: false
+  note: Existing project resource indexed in place. No binary copied, migrated or newly acquired.
+  source_archive_label: EE0036_Codex.zip
+rights:
+  license: null
+  copyright_holder: not_independently_established
+  verification_state: not_independently_established
+  user_authorized_project_reuse: true
+  authorization_scope: Current user asks to reuse existing D2R assets before creating new media. This authorizes
+    project work; it does not certify prior ownership, third-party rights, manufacturer permission or a reusable
+    licence.
+  manufacturer_permission_asserted: false
+  public_redistribution_license_established: false
+  production_reuse_approved: false
+review:
+  state: candidate
+  agent_pixel_inspection: inspected
+  agent_inspected_at: '2026-11-28'
+  human_technical_review: pending
+  human_semantic_review: pending
+  human_rights_review: pending
+  approved_for_reuse: false
+  approved_by: null
+  approved_at: null
+allowed_roles:
+- internal_visual_reference
+potential_roles_after_review:
+- software_layout_reference
+- localized_table_value_edit_reference
+semantic_limits:
+- No verified actual authorized Watch Table capture has been established by this record.
+- Source metadata explicitly classifies it as a synthetic original; do not call it a real-interface base.
+- Any future authentic licensed capture should preserve original shell and edit only necessary data locally; this
+  synthetic illustration does not satisfy that acquisition requirement.
+- No generic manufacturer screenshot-modification or commercial-redistribution licence is asserted.
+- Displayed outputs/addresses/project name, online indicators and RUN belong to the depicted case, not a universal
+  template.
+- Observation must not be confused with forcing; this asset does not authorize control writes.
+known_uses:
+- owner: EE-0036
+  runtime_asset: ART-003
+  role: EVID-01-RECORD
+  binding_authority: content/experiences/electrical/EE-0036-open-return-conductor/experience.yaml
+variants: []
+reuse_requirements:
+- Confirm target-case compatibility, rights and technical geometry before production reuse.
+- Keep the current source unchanged; create a separate descendant only when needed.
+- Record descendant source hash, local edits, disclosure and QA; do not duplicate a binary solely for library
+  indexing.
+- Never describe illustrative or synthetic pixels as an authentic fault photograph or real measurement.
+pixels_show:
+- TIA Portal V17-style application shell, Spanish project tree D2R_ENV3,PLC_1,Watch_Table_1 and online/RUN graphics.
+- Y3_Command at%Q0.3=True, Q0.1 at%Q0.1=True and Q0.2 at%Q0.2=False; Bool types and force/modify controls shown.
+proves:
+- The authored Boolean-command illustration only.
+does_not_prove:
+- Authentic Siemens UI fidelity or actual capture provenance, real PLC connection/RUN, physical output voltage,
+  load current, output energization, actuator motion or safe use of force controls.
+earliest_disclosure: EE-0036 EVID-01-RECORD after the software-observation action. Values and displayed states
+  must follow the target-case evidence authority in any descendant.

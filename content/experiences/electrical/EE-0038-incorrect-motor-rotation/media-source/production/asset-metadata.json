@@ -1,0 +1,112 @@
+{
+  "canonical_id": "EXP-ELECTRICAL-ROTATION-038",
+  "status": "DETERMINISTIC_MODEL_AND_RASTER_CHECKED_HUMAN_REVIEW_PENDING",
+  "tools": [
+    "scripts/media-tools.py render-svg",
+    "Inkscape",
+    "Python standard library",
+    "Pillow for raster inspection only"
+  ],
+  "rights": "Original D2R-authored deterministic composition from canonical case facts; no external image copied. User authorized this creation. No manufacturer approval or compliance certification asserted.",
+  "font": "DejaVu Sans rendered from installed system font; no font binaries bundled.",
+  "connections_source": "connections.json",
+  "record_source": "functional-record.json",
+  "assets": [
+    {
+      "id": "ART-003",
+      "source_svg": "EE-0038_ART-003.svg",
+      "runtime_png": "EE-0038_ART-003.png",
+      "sha256_svg": "f2e5b87e6dbd54d5b565814d367313b2ef6ee04587ce1447ce18ada522265384",
+      "sha256_png": "905d77337a1ea1be6e4ea8a1c73ef1df0b2579fa084e11117fae11690a9ccad9",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "evidence_id": "EVID-01-RECORD",
+      "earliest_disclosure": "after DEC-01-A",
+      "localization": {
+        "es": {
+          "alt": "Extracto de bornes M4: L1 a U1, L2 a V1 y L3 a W1 en el plano aprobado; arranque directo.",
+          "caption": "Extracto funcional del plano de bornes, no plano ejecutable. El resto del circuito y la conexión de los devanados quedan fuera de esta representación."
+        },
+        "en": {
+          "alt": "M4 terminal extract: L1 to U1, L2 to V1 and L3 to W1 in the approved drawing; direct-on-line starting.",
+          "caption": "Functional terminal-drawing extract, not an executable installation drawing. The rest of the circuit and winding configuration are outside this representation."
+        }
+      },
+      "method": "deterministic SVG rasterized by Inkscape",
+      "automated_qa": "PASS",
+      "agent_visual_qa": "PENDING",
+      "human_technical_approval": "PENDING",
+      "limitations": [
+        "Illustrative bounded extract, not a complete executable drawing.",
+        "No voltage, frequency, current, motor rating, brand/model or winding bridge configuration is established.",
+        "No absolute CW/CCW viewpoint, live-work authorization or authentic field record is asserted."
+      ]
+    },
+    {
+      "id": "ART-005",
+      "source_svg": "EE-0038_ART-005.svg",
+      "runtime_png": "EE-0038_ART-005.png",
+      "sha256_svg": "97c98f09d05832eb5f3018c3e2730c23bc813371e5cb2da21aac31fac2eb9884",
+      "sha256_png": "4070f66bfe014ab87425667fd8bae31e99e2ab914c0a2984a63c22160e93598f",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "evidence_id": "EVID-03-RECORD",
+      "earliest_disclosure": "after DEC-03-B",
+      "localization": {
+        "es": {
+          "alt": "Comparación de M4: plano L1-U1, L2-V1, L3-W1; instalado L1-V1, L2-U1, L3-W1. Permuta local de L1 y L2.",
+          "caption": "La comparación del registro aislado con el plano confirma la permuta local de dos conductores en M4; no es una medida de secuencia del suministro aguas arriba."
+        },
+        "en": {
+          "alt": "M4 comparison: drawing L1-U1, L2-V1, L3-W1; installed L1-V1, L2-U1, L3-W1. Local L1 and L2 transposition.",
+          "caption": "Comparing the isolated record with the drawing confirms the local interchange of two conductors at M4; this is not an upstream supply phase-sequence measurement."
+        }
+      },
+      "method": "deterministic SVG rasterized by Inkscape",
+      "automated_qa": "PASS",
+      "agent_visual_qa": "PENDING",
+      "human_technical_approval": "PENDING",
+      "limitations": [
+        "Illustrative bounded extract, not a complete executable drawing.",
+        "No voltage, frequency, current, motor rating, brand/model or winding bridge configuration is established.",
+        "No absolute CW/CCW viewpoint, live-work authorization or authentic field record is asserted."
+      ]
+    },
+    {
+      "id": "ART-007",
+      "source_svg": "EE-0038_ART-007.svg",
+      "runtime_png": "EE-0038_ART-007.png",
+      "sha256_svg": "e36eec67ecb6a3a93dfea6ee1aeb5dcbe98a309297707b751b7c70c0ba7576f7",
+      "sha256_png": "667bc3e1b0d8aab98b1b2a9ec826595ecb340e71ab20aeaed50d1cdf739f611a",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "evidence_id": "EVID-05-RECORD",
+      "earliest_disclosure": "after DEC-05-B",
+      "localization": {
+        "es": {
+          "alt": "Registro didáctico de M4 con sentido, carga, resguardos, enclavamientos y documentación verificados tras la corrección.",
+          "caption": "Síntesis del registro funcional autorizado del caso simulado. Los indicadores representan los cinco criterios canónicos; no son mediciones ni resultados de un ensayo físico."
+        },
+        "en": {
+          "alt": "M4 authored record with direction, load, guards, interlocks and documentation verified after correction.",
+          "caption": "Summary of the authorized functional record in the simulated case. Indicators represent its five authored criteria; they are not measurements or results of a physical test."
+        }
+      },
+      "method": "deterministic SVG rasterized by Inkscape",
+      "automated_qa": "PASS",
+      "agent_visual_qa": "PENDING",
+      "human_technical_approval": "PENDING",
+      "limitations": [
+        "Illustrative bounded extract, not a complete executable drawing.",
+        "No voltage, frequency, current, motor rating, brand/model or winding bridge configuration is established.",
+        "No absolute CW/CCW viewpoint, live-work authorization or authentic field record is asserted."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "policy": "REAL ASSET FIRST",
+  "canonical_master_written_before_production": true,
+  "external_pixel_access": "403; two normal network requests returned no settings changed, latest owner did not approve. Chat permission did not enable environment. No bypass.",
+  "search": {
+    "D2R_repo_and_ZIPs": "17 ZIPs and 17 local pixel assets; synthetic artwork, no qualified real motor-terminal photograph",
+    "manufacturers": "Technical ABB guide consulted; no photo-specific reuse license established",
+    "public_licensed": "Commons photos explicitly licensed identified; not acquired/pixel-inspected. No imported third-party binary."
+  },
+  "asset_decisions": {
+    "ART-001": "reuse D2R conveyor crop and motor crop; deterministic M2→M4",
+    "ART-002": "reuse edited motor crop plus deterministic relative direction record",
+    "ART-003": "new deterministic wiring SVG from canonical connections",
+    "ART-004": "last-resort synthetic generic incoming-terminal closeup because no qualified physical base; reference blue motor housing only. Clearly illustrative, technical human review pending",
+    "ART-005": "new deterministic approved/installed comparison",
+    "ART-006": "adapt ART004 same board; change only local conductor mapping. Publication still pending",
+    "ART-007": "new deterministic authored verification record"
+  },
+  "approval": "Local production authorized by user; no human technical or rights approval inferred.",
+  "publication_allowed": false
+}

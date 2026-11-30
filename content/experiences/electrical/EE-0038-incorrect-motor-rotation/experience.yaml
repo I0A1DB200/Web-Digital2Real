@@ -31,7 +31,7 @@ capability_references:
 public:
   slug: "incorrect-motor-rotation"
   title: "El motor gira en sentido contrario"
-  summary: "Tras sustituir -M4 en un transportador, el motor trifásico gira en sentido contrario al previsto. Se requiere confirmar accionamiento y documentación. Cualquier corrección real exige consignación, personal competente y verificación de riesgos mecánicos; no se propone maniobra en tensión. Preview textual; evidencias visuales y revisión técnica pendientes."
+  summary: "Tras sustituir -M4 en un transportador, el motor trifásico gira en sentido contrario al previsto. Se requiere confirmar accionamiento y documentación. Cualquier corrección real exige consignación, personal competente y verificación de riesgos mecánicos; no se propone maniobra en tensión. Preview didáctico con recursos sintéticos; revisión técnica humana pendiente."
   estimated_duration: 20
   scenario:
     initial_context: "Tras sustituir -M4 en un transportador, el motor trifásico gira en sentido contrario al previsto. Se requiere confirmar accionamiento y documentación. Cualquier corrección real exige consignación, personal competente y verificación de riesgos mecánicos; no se propone maniobra en tensión."
@@ -45,7 +45,7 @@ public:
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
         - "No medir resistencia en circuitos energizados ni aplicar megóhmetro a electrónica conectada."
         - "Intervención solo por personal competente y autorizado conforme al procedimiento aplicable; no se inventan secuencias LOTO, EPI ni umbrales normativos."
-        - "Preview textual: imágenes de evidencia y revisión técnica/editorial pendientes; no es material aprobado para operación real."
+        - "Preview con recursos sintéticos; revisión técnica/editorial pendiente, sin aprobación para operación real."
   learning_objectives:
     -
       id: "OBJ-TRACE-CIRCUIT"
@@ -74,12 +74,12 @@ public:
         - "DEC-01-A"
         - "DEC-01-B"
         - "DEC-01-C"
-      media_ids: []
+      media_ids: ["ART-002"]
     -
       id: "STAGE-02-DIAGNOSIS"
       phase: "investigation"
       title: "Interpretar el primer registro"
-      situation: "M4 tiene arranque directo sin variador. El plano de bornes aprobado indica L1→U1, L2→V1, L3→W1. En este sistema, una permuta de dos fases puede invertir el giro; no se atribuye automáticamente a PLC o neutro.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
+      situation: "M4 tiene arranque directo sin variador. El plano de bornes aprobado indica L1→U1, L2→V1, L3→W1. En este sistema, una permuta de dos fases puede invertir el giro; no se atribuye automáticamente a PLC o neutro. Antes de interpretar la inspección invasiva: instalación desenergizada y consignada, ausencia de tensión verificada y energía almacenada controlada por personal autorizado conforme al procedimiento aplicable. No se realiza maniobra real.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
       evidence_ids:
         - "EVID-01-RECORD"
       decision_ids:
@@ -140,7 +140,7 @@ public:
       reliability: "confirmed"
       revealed_by:
         - "DEC-01-A"
-      media_ids: []
+      media_ids: ["ART-003"]
     -
       id: "EVID-02-RECORD"
       type: "diagnostic"
@@ -149,7 +149,7 @@ public:
       reliability: "confirmed"
       revealed_by:
         - "DEC-02-A"
-      media_ids: []
+      media_ids: ["ART-004"]
     -
       id: "EVID-03-RECORD"
       type: "diagnostic"
@@ -158,7 +158,7 @@ public:
       reliability: "confirmed"
       revealed_by:
         - "DEC-03-B"
-      media_ids: []
+      media_ids: ["ART-005"]
     -
       id: "EVID-04-RECORD"
       type: "diagnostic"
@@ -167,7 +167,7 @@ public:
       reliability: "confirmed"
       revealed_by:
         - "DEC-04-A"
-      media_ids: []
+      media_ids: ["ART-006"]
     -
       id: "EVID-05-RECORD"
       type: "functional_test"
@@ -176,7 +176,7 @@ public:
       reliability: "confirmed"
       revealed_by:
         - "DEC-05-B"
-      media_ids: []
+      media_ids: ["ART-007"]
   decisions:
     -
       id: "DEC-01-A"
@@ -239,9 +239,52 @@ public:
       stage_id: "STAGE-05-VERIFY-RECOVERY"
       action: "Mantener giro inverso porque el motor funciona."
   visual:
-    educational_purpose: "Evidencia textual progresiva; imágenes pendientes de suministro y aprobación. La portada ENV es solo contexto, nunca prueba eléctrica."
-    representation: "planned"
-    assets: []
+    educational_purpose: "Recursos sintéticos progresivos; revisión humana pendiente. La portada es contexto, no prueba eléctrica."
+    representation: "available"
+    cover_asset_id: "ART-001"
+    assets:
+      - id: "ART-001"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-001.png"
+        alt: "Ilustración sintética original de un motor trifásico con caja cerrada junto a un transportador protegido."
+        caption: "Contexto industrial del caso M4; no muestra cableado, giro absoluto, avería ni un equipo real."
+        purpose: "catalog_cover"
+      - id: "ART-002"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-002.png"
+        alt: "Registro didáctico con motor genérico del contexto original: dirección observada opuesta a la prevista."
+        caption: "Flechas relativas; no representan el sentido físico de la cinta ni una vista determinada del eje."
+        purpose: "evidence"
+      - id: "ART-003"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-003.png"
+        alt: "Extracto aprobado de M4: L1 a U1, L2 a V1 y L3 a W1, con arranque directo."
+        caption: "Extracto funcional del plano tras D1; devanados, protecciones y mando fuera de la representación."
+        purpose: "evidence"
+      - id: "ART-004"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-004.png"
+        alt: "Ilustración de bornas aisladas M4: L2 negro en U1, L1 marrón en V1 y L3 gris en W1."
+        caption: "Recreación sintética del registro aislado tras D2; colores ilustrativos, identidades según ferrules. No acredita aislamiento real."
+        purpose: "evidence"
+      - id: "ART-005"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-005.png"
+        alt: "Comparación M4: plano L1-U1, L2-V1, L3-W1; instalado L1-V1, L2-U1, L3-W1."
+        caption: "Permuta local en M4 confirmada por el registro del caso; no mide la secuencia del suministro aguas arriba."
+        purpose: "evidence"
+      - id: "ART-006"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-006.png"
+        alt: "Ilustración de bornas M4 corregidas: L1 marrón en U1, L2 negro en V1 y L3 gris en W1."
+        caption: "Corrección simulada tras D4, con L3 y bornas restantes conservadas. El conexionado por sí solo no verifica recuperación."
+        purpose: "evidence"
+      - id: "ART-007"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-ROTATION-038/EE-0038_ART-007.png"
+        alt: "Registro didáctico final: sentido, carga, resguardos, enclavamientos y documentación verificados."
+        caption: "Cinco criterios del ensayo autorizado del caso simulado tras D5; no representa una prueba física ni mediciones reales."
+        purpose: "evidence"
   completion:
     title: "Debrief técnico"
     summary: "intercambio de dos fases en terminales del motor durante la sustitución. La corrección real solo se ejecuta con consignación, personal competente y verificación de riesgos mecánicos; no se propone una maniobra en tensión. La prueba autorizada del caso simulado confirma sentido previsto, carga, resguardos, enclavamientos y documentación. No se opera sin protecciones ni se acepta giro inverso solo porque el motor funcione."
@@ -503,7 +546,7 @@ private:
     status: "pending"
     evidence:
       - "Fuente: ENV-004_Master_Content_ES.md, propuesta editorial v1.0; datos didácticos simulados."
-      - "Imágenes de evidencia pendientes: previsión editorial 6–7 por Experience; no se registran rutas ficticias."
+      - "Siete recursos didácticos registrados; procedencia y QA en media-source/production. Aprobación técnica humana y derechos pendientes."
       - "Traducción EN nueva, pendiente de revisión técnica humana."
       - "ICF-06 planned: los tres IDs COMP-EL-* son asociaciones provisionales de autoría, no competencias aprobadas ni certificación."
       - "Escenario fuente completo: tras sustituir un motor trifásico -M4 en un transportador, gira en sentido contrario al previsto. El motor es de arranque directo sin variador. El esquema de bornes aprobado documenta L1→U1, L2→V1, L3→W1; la inspección aislada del cableado encuentra L1→V1, L2→U1, L3→W1. La secuencia de fases aplicada al motor está invertida respecto al montaje validado."

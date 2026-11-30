@@ -1,0 +1,75 @@
+EE-0038 — REVISIÓN TÉCNICA READ-ONLY
+Clasificación: EXPERIENCE / CONTENT / INTENTIONAL REUSE.
+Estado de esta revisión: análisis de fuentes y recomendaciones; no aprobación técnica humana ni ensayo de campo.
+
+1. AUTORIDAD INSPECCIONADA
+AGENTS.md; Engineering Director Playbook; Engineering OS Architecture; D2R-003 Experience Design; D2R-STD-002 media/evidence; D2R-STD-003 asset governance; D2R-STD-004 QA.
+Fuente: docs/implementation/ENV-004/source-editorial-es.md, líneas344–361 (EXP-EL-08).
+Autoría: content/experiences/electrical/EE-0038-incorrect-motor-rotation/experience.yaml y locales/en.yaml.
+Plan multimedia histórico: media-source/evidence-manifest.yaml; se considera planificación, subordinada a la adquisición canónica.
+
+2. HECHOS CANÓNICOS
+ID EXP-ELECTRICAL-ROTATION-038 / editorial EE-0038; ENV-004 hotspot8.
+Título ES: El motor gira en sentido contrario. EN: Motor rotates in the wrong direction.
+Motor trifásico -M4 sustituido en un transportador; giro contrario al previsto.
+Tras D1: arranque directo sin variador; plano aprobado L1→U1,L2→V1,L3→W1.
+Tras D2: inspección aislada encuentra L1→V1,L2→U1,L3→W1.
+Tras D3: comparación confirma dos fases intercambiadas al sustituir M4, localmente respecto al montaje aprobado.
+Tras D4: terminales restituidos bajo procedimiento autorizado; todavía no hay recuperación funcional demostrada.
+Tras D5: registro autorizado del caso confirma sentido previsto, carga, resguardos, enclavamientos y documentación.
+Todo es autoría didáctica simulada, no medidas ni fotografías de una avería real.
+
+3. CAMINO CORRECTO Y REVELACIÓN
+DEC-01-A: confirmar accionamiento y documentación. Revela EVID-01 (DOL sin variador + mapa aprobado).
+DEC-02-A: intercambiar dos fases puede invertir giro en este arranque directo. Revela EVID-02 (inspección aislada y mapa instalado erróneo).
+DEC-03-B: esquema y conexión real muestran permuta L1/L2. Revela EVID-03 (confirmación y planificación segura).
+DEC-04-A: reconfigurar terminales según plano tras aislamiento. Revela EVID-04 (reparación realizada, recuperación aún por comprobar).
+DEC-05-B: verificar sentido/carga/resguardos/enclavamientos/documentación. Revela EVID-05 y autoriza cierre del caso.
+Path A,A,B,A,B; índices navegador0,0,1,0,1.
+
+No adelantar DOL ni el mapa aprobado al stage1: son EVID-01 despuésD1. El slot histórico02-CIRCUIT marcadoD1 no justifica mostrarlo antes de adquirir documentación. Sí se puede mostrar desde stage1 el síntoma de giro opuesto, ya contenido en el incidente.
+El mapa erróneo NO debe retrasarse artificialmente hastaD4: el SSOT lo revela trasD2. Respetar esto aun si el prompt/paquete antiguo sugiere otra cuota o secuencia.
+
+4. SEGURIDAD VISIBLE
+Antes de adquirir la inspección aislada trasD2 debe constar el prerrequisito visible (stage2, no solamentestage3): registro simulado de instalación aislada con ausencia de tensión verificada y riesgos mecánicos controlados bajo procedimiento aplicable; el alumno no ejecuta maniobras.
+No inventar pasosLOTO, EPI, pares de apriete ni límites. Nunca recomendar cambiar fases energizado, desactivar protección o permutarPE. La foto de bornes abiertos es una representación de inspección aislada, no prueba de aislamiento.
+En el contexto de dirección/recuperación, conservar resguardos y cubrir bornes; evitar ejes, ventiladores o rodillos peligrosos expuestos en una escena presentada como operativa.
+
+5. DATOS NO ESTABLECIDOS
+No tensión, frecuencia, intensidad, potencia, velocidad/RPM, fabricante/modelo instalado, placa, parámetros de protección, referencia de contactor, PLC/E/S, HMI, WatchTable o instrumento. No añadir400V/50Hz ni direccionesPLC.
+No está definido el conexionadoY/Δ o los puentesU2/V2/W2. DOL no implica automáticamente estrella o triángulo. Un extracto físico puede limitarse a los terminales de líneaU1/V1/W1 y declarar el resto fuera de encuadre.
+No está definido el lado de observación del eje, la direcciónCW/CCW, la orientación izquierda/derecha de la banda ni la relación de un reductor. Mostrar únicamente previsto versus opuesto desde una referencia común, o identificar cualquier orientación espacial como convención ilustrativa.
+No hay comprobación canónica de secuencia de fases aguas arriba. La permuta es local en bornesM4 respecto al plano; no afirmar inversión del suministro global ni usar un indicador de fases colocado aguas arriba para demostrar el defecto local.
+No se ha probado por estos datos una ausencia de fase, defecto del PLC, frecuencia60Hz o avería interna obligatoria del motor. La recuperación del caso no es una certificación de salud completa del motor.
+
+6. ESQUEMA / FOTO DE TERMINALES
+Extracto previsto: L1→M4:U1;L2→M4:V1;L3→M4:W1.
+Extracto encontrado: L1→M4:V1;L2→M4:U1;L3→M4:W1.
+Restaurado: mismo mapa previsto. PE separado, continuo e inalterado; jamás actúa como fase o retorno de mando.
+Si se dibuja el mapa encontrado, el cruceL1/L2 NO es una unión: conductores independientes, salto/gap y ningún punto de conexión en la intersección.
+Un primer plano fotográfico debe mantener el mismo bloque y orientación entre pre/post; ferrulas/etiquetas identificanL1/L2/L3, no inferencia por color. No inventar puentes de devanado ni placa comercial.
+Se puede verificar la relación de permutación de forma determinista: previsto[0,1,2] tiene paridad+1, encontrado[1,0,2] tieneparidad−1; restaurado vuelve+1. Esta es relación relativa, no asignación deCWabsoluto ni medición.
+
+7. PLAN DE SIETE ASSETS RECOMENDADO
+ART001: contexto motorM4/transportador, caja cerrada, sin fallo visible. Cover.
+ART002: dirección prevista versus observada opuesta desde la misma referencia, basada en contexto físico reutilizado y anotación mínima. Stage1 (solo síntoma ya conocido).
+ART003: extracto documental previsto de bornes/DOL, determinista. EVID01 despuésD1.
+ART004: foto autorizada/adaptada de inspección aislada, etiquetas muestranL1→V1,L2→U1,L3→W1. EVID02 despuésD2.
+ART005: comparación del mapa previsto y encontrado que confirma permuta local; preferir foto anterior con anotación mínima o tabla técnica sin envoltorio editorial. EVID03 despuésD3.
+ART006: variante física del mismo bloque conL1→U1,L2→V1,L3→W1,PEinalterado. EVID04 despuésD4; no afirma aún recuperación.
+ART007: registro final didáctico de verificación de los cinco criterios, apoyado en contexto cerrado/reutilizado; no lectura inventada de pantalla/instrumento. EVID05 despuésD5.
+Puede ajustarse numeración/número si la biblioteca y el QA justifican otra disposición. Lo obligatorio es adquisición y utilidad de la información, no cuota.
+
+8. FUENTES TÉCNICAS PRIMARIAS CONSULTADAS
+A. ABB, Low Voltage Motors Motor Guide, July2019, sección3.3 Direction of rotation, p22. URL: https://library.e.abb.com/public/1fd380f8ca8b4934ae3fa609d764fd33/21043_ABB_Motor_Guide_REV_D.pdf
+El extracto oficial indexado indica que permutar dos de los tres conductores del motor cambia la dirección y define el punto de vistaD-end para su ejemplo. El PDF completo no se descargó/inspeccionó: el conector informa tamaño34,615,633bytes demasiado grande. Usar como referencia factual, no copiar la figura ni atribuir licencia de imagen.
+B. ABB, Low Voltage Motors Manual3GZF500730-85 RevG07-2016, sección4.10,p9. URL: https://library.e.abb.com/public/cc86b1e29b794453ae6ca2fd4ea5b945/Standard_Manual_Low_Voltage_EN%20rev%20G%20web.pdf
+Extracto primario indexado: dirección según vista del extremo de accionamiento; invertir dos conexiones de alimentación cambia giro; el tipo de conexiónY/Δ depende de placa. Apertura delPDFsinconsulta firmada no accesible por el conector; no se afirma inspección completa de figura3.
+C. SEW-EURODRIVE, Definition of the motor direction of rotation, ECR roller drive/ECGgearmotor/ECCcontroller, edición10/2025. URL: https://download.sew-eurodrive.com/download/html/33350825/en-US/19343862027.html
+HTMLoficial leído: en ESAfamilia la definición usa la vista desde la salida de cable. Esto demuestra que la referencia visual depende del equipo. No usarla como regla delM4genérico ni como fuente de bornes/as-built.
+Ninguna de estas consultas establece autorización para reutilizar comercialmente sus gráficos. Solo verifican principios; derechos de los assets se resuelven por separado bajo la política del usuario.
+
+9. ESTADO / BLOQUEOS
+No contradicción bloqueante en la causa canónica. Hay límites que bloquean piezas concretas si se proponen: modelo/ratings comerciales sin fuente, Y/Δ inventado, prueba de secuencia aguasarriba, vistaCW/CCWsinconvención, fotografía que anticipeD1/D2o pretenda probar recuperación por sí sola.
+Todas las referenciasNotebookarticle014,022,024,025,026,033están retiradas del catálogo tras la limpieza anterior. Son deuda editorial textual preexistente, no motivo para cambiar el YAML de otrasExperiences ni recrear esasnotas. Mantener esta limitación explícita.
+Aprobación técnica humana, derechos de cada base reutilizada y publicación siguen siendo gates separados. No hay autorización de commit/push/merge/deploy para esta nueva producción por inferir aprobaciones de trabajos anteriores.

@@ -1,7 +1,7 @@
 locale: "en"
 translations:
   title: "Insulation fault to exposed conductive parts"
-  summary: "Activating heater -EH1 trips -RCD1. There is no overcurrent evidence at the associated circuit breaker. A simulated case is interpreted; energized intervention is not authorized and RCD or PE must not be bypassed. Test limits and voltage depend on equipment and standard; no universal threshold is published. Text preview; visual evidence and technical review pending."
+  summary: "Activating heater -EH1 trips -RCD1. There is no overcurrent evidence at the associated circuit breaker. A simulated case is interpreted; energized intervention is not authorized and RCD or PE must not be bypassed. Test limits and voltage depend on equipment and standard; no universal threshold is published. Preview with teaching records; human technical review pending."
   scenario:
     initial_context: "Activating heater -EH1 trips -RCD1. There is no overcurrent evidence at the associated circuit breaker. A simulated case is interpreted; energized intervention is not authorized and RCD or PE must not be bypassed. Test limits and voltage depend on equipment and standard; no universal threshold is published."
     operational_state: "Only incident facts are known; records are disclosed by stage. Notebook — reading path in Engineering Notes: article-017 (NB-EL-09): RCDs, insulation and PE; article-030 (NB-EL-22): Isolation, lockout and proving absence of voltage; article-032 (NB-EL-24): Insulation and leakage; article-033 (NB-EL-25): Verification, recurrence and documentation"
@@ -14,7 +14,7 @@ translations:
         - "Do not bypass STOP, E-STOP, overload relays, RCDs or other protection; do not use PE as a return."
         - "Do not measure resistance on energized circuits or connect an insulation tester to connected electronics."
         - "Intervention only by competent, authorized personnel under the applicable procedure; no LOTO sequences, PPE or regulatory thresholds are invented."
-        - "Text preview: evidence images and technical/editorial review pending; this is not approved material for real operation."
+        - "Preview with teaching records; technical/editorial review pending, not approved for real operation."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — reading path in Engineering Notes: article-017 (NB-EL-09): RCDs, insulation and PE; article-030 (NB-EL-22): Isolation, lockout and proving absence of voltage; article-032 (NB-EL-24): Insulation and leakage; article-033 (NB-EL-25): Verification, recurrence and documentation"
@@ -31,7 +31,7 @@ translations:
       situation: "The recorded event belongs to RCD1, not the circuit breaker. It is consistent with residual current and requires locating the origin; it does not itself prove thermal overload or PLC failure.\n\nWhich interpretation or action is justified by the available evidence?"
     STAGE-03-DIAGNOSIS:
       title: "Compare hypotheses"
-      situation: "Events correlate with the EH1 command and moisture is observed in its terminal box. Correlation prioritizes the heater circuit and insulation without yet confirming the causal component or a disconnected neutral.\n\nWhich interpretation or action is justified by the available evidence?"
+      situation: "Events correlate with the EH1 command and moisture is observed in its terminal box. Correlation prioritizes the heater circuit and insulation without yet confirming the causal component or a disconnected neutral. The later inspection is interpreted only as an authored record: circuit de-energized and locked out, absence of voltage verified by authorized personnel under the applicable procedure.\n\nWhich interpretation or action is justified by the available evidence?"
     STAGE-04-DIAGNOSIS:
       title: "Confirm the cause and intervene safely"
       situation: "The test report, produced by authorized personnel after lockout, electronics disconnection and preparation, records abnormally low resistance between EH1's circuit and its PE-connected enclosure against the limits applicable to the assembly. No universal test voltage or threshold is published; manufacturer, equipment and standard must establish them before publication.\n\nWhich interpretation or action is justified by the available evidence?"
@@ -100,8 +100,44 @@ translations:
     DEC-05-B: "The proposal “Reset the RCD indefinitely.” is not supported by this record.  Review: Moisture-assisted insulation degradation in EH1 with leakage to PE-connected parts is confirmed. The affected component or connection is located and corrected, with appropriate drying or replacement and moisture-ingress control. Repair requires verification under an authorized protocol. Choose again without carrying out the proposed option."
     DEC-05-C: "The proposal “Leave PE disconnected.” is not supported by this record.  Review: Moisture-assisted insulation degradation in EH1 with leakage to PE-connected parts is confirmed. The affected component or connection is located and corrected, with appropriate drying or replacement and moisture-ingress control. Repair requires verification under an authorized protocol. Choose again without carrying out the proposed option."
   visual:
-    educational_purpose: "Progressive textual evidence; images await supply and approval. The ENV cover is context only, never electrical proof."
-  assets: {}
+    educational_purpose: "Progressive teaching records; supplied originals with discrepancies remain hidden; human review pending."
+  assets:
+    ART-001:
+      alt: "Synthetic context of heater EH1 with its connection box closed."
+      caption: "Crop of the supplied image; original cabinet ratings are outside the cover. This does not document a real installation."
+    ART-002:
+      alt: "Functional extract: L and N pass through RCD1 toward EH1; PE remains separate and bonded to the enclosure."
+      caption: "Bounded teaching extract; it defines no ratings, extra protection or executable wiring."
+    ART-003:
+      alt: "Supplied original ART-003 under technical review; not presented."
+      caption: "Retained for QA; lacks technical approval for learner display."
+    ART-004:
+      alt: "Supplied original ART-004 under technical review; not presented."
+      caption: "Retained for QA; lacks technical approval for learner display."
+    ART-005:
+      alt: "Synthetic illustration of moisture and deterioration at the EH1 box with PE connected."
+      caption: "Visual reference after the isolated record; the image proves neither absence of voltage nor a test result."
+    ART-006:
+      alt: "Supplied original ART-006 under technical review; not presented."
+      caption: "Retained for QA; lacks technical approval for learner display."
+    ART-007:
+      alt: "Supplied original ART-007 under technical review; not presented."
+      caption: "Retained for QA; lacks technical approval for learner display."
+    ART-008:
+      alt: "RCD1 event when EH1 is commanded; no overcurrent trip is established."
+      caption: "Teaching record after D1; the residual trip still needs its origin localized."
+    ART-009:
+      alt: "Correlation between EH1 command, RCD1 trip and observed moisture."
+      caption: "Clues after D2; they do not yet prove the faulty component or a disconnected neutral."
+    ART-010:
+      alt: "Isolated EH1 to PE enclosure test: abnormally low insulation against an equipment-specific criterion."
+      caption: "Teaching record after D3; no test voltage or universal threshold is published."
+    ART-011:
+      alt: "EH1 component or connection corrected and moisture ingress controlled; verification pending."
+      caption: "Scenario intervention after D4; repair alone does not establish recovery."
+    ART-012:
+      alt: "Final record: electrical checks repeated, protection function verified and RCD/PE in service."
+      caption: "Authorized qualitative verification in the simulated case; no universal threshold or physical test."
   completion:
     title: "Technical debrief"
     summary: "moisture-assisted insulation degradation in EH1, with leakage to PE-connected parts. The RCD operates; it must not be bypassed to maintain production. After authorized repair and appropriate drying or replacement in the simulated case, electrical and protection-function checks are repeated under the specific protocol. RCD and PE remain operational; indefinite resetting is not accepted. Final insulation-test voltage and criterion selection remain pending equipment and standards review for production."

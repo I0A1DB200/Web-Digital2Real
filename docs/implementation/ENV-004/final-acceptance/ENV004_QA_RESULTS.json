@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-30",
+  "branch": "work-ee0038-real-asset-first",
+  "final_suite": {
+    "command": "node --test",
+    "tests": 606,
+    "passed": 606,
+    "failed": 0,
+    "log": "logs/full-tests-pass.log"
+  },
+  "initial_failures_preserved": [
+    "logs/full-tests-initial-fail.log",
+    "logs/full-tests-editorial-hash-fail.log"
+  ],
+  "concurrent_build_regression": {
+    "tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "log": "logs/concurrent-package-regression.log"
+  },
+  "source_library": {
+    "passed": true,
+    "source_records": 65,
+    "authority_organizations": 7,
+    "log": "logs/source-library-validation.log"
+  },
+  "browser": {
+    "engine": "Playwright/Chromium",
+    "flows": 40,
+    "widths": [
+      1440,
+      390
+    ],
+    "locales": [
+      "es",
+      "en"
+    ],
+    "experiences": 10,
+    "wrong_retries": 400,
+    "registered_image_loads": 75,
+    "console_errors": 0,
+    "http_errors": 0,
+    "result": "ENV004_BROWSER_QA.json",
+    "screenshots": "screenshots/"
+  },
+  "media_integrity": {
+    "assets": 75,
+    "visible": 65,
+    "hidden": 10,
+    "hashes_dimensions_locales_validated": true
+  },
+  "build": {
+    "preview": {
+      "mode": "preview",
+      "experiences": 40,
+      "environments": 4,
+      "env004_experiences": 10,
+      "log": "logs/preview-build-final.log"
+    },
+    "publish": {
+      "mode": "publish",
+      "experiences": 2,
+      "environments": 0,
+      "env004_experiences": 0,
+      "log": "logs/publish-build.log"
+    }
+  },
+  "publication_recommendation": "NO-GO"
+}

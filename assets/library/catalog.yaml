@@ -1,2 +1,26 @@
-version: "1.0.0"
-assets: []
+version: "1.1.0"
+assets:
+  -
+    id: "AST-000001"
+    path: "records/AST-000001.yaml"
+    source_ids: []
+  -
+    id: "AST-000002"
+    path: "records/AST-000002.yaml"
+    source_ids: []
+  -
+    id: "AST-000003"
+    path: "records/AST-000003.yaml"
+    source_ids: []
+  -
+    id: "AST-000004"
+    path: "records/AST-000004.yaml"
+    source_ids: []
+  -
+    id: "AST-000005"
+    path: "records/AST-000005.yaml"
+    source_ids: []
+  -
+    id: "AST-000006"
+    path: "records/AST-000006.yaml"
+    source_ids: []

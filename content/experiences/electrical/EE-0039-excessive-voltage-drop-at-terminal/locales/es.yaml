@@ -1,7 +1,7 @@
 locale: "es"
 translations:
   title: "Caída de tensión por conexión defectuosa"
-  summary: "El actuador 24 VDC -Y4 funciona en vacío pero falla al accionar. Se comparan fuente PS2, distribución X4 y carga Y4 en el mismo estado; las lecturas aportadas no autorizan medidas en vivo. Preview textual; evidencias visuales y revisión técnica pendientes."
+  summary: "El actuador 24 VDC -Y4 funciona en vacío pero falla al accionar. Se comparan fuente PS2, distribución X4 y carga Y4 en el mismo estado; las lecturas aportadas no autorizan medidas en vivo. Preview con registros didácticos; revisión técnica humana pendiente."
   scenario:
     initial_context: "El actuador 24 VDC -Y4 funciona en vacío pero falla al accionar. Se comparan fuente PS2, distribución X4 y carga Y4 en el mismo estado; las lecturas aportadas no autorizan medidas en vivo."
     operational_state: "Solo se conocen los datos del incidente; los registros se revelan por etapas. Notebook — itinerario en Engineering Notes: article-009 (NB-EL-01): Tensión, corriente, resistencia y circuito cerrado; article-012 (NB-EL-04): Multímetro, pinza y lectura de medidas; article-015 (NB-EL-07): Fuentes industriales de 24 VDC; article-026 (NB-EL-18): Borneros, potenciales y numeración; article-031 (NB-EL-23): Diagnóstico por comparación y bajo carga"
@@ -14,7 +14,7 @@ translations:
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
         - "No medir resistencia en circuitos energizados ni aplicar megóhmetro a electrónica conectada."
         - "Intervención solo por personal competente y autorizado conforme al procedimiento aplicable; no se inventan secuencias LOTO, EPI ni umbrales normativos."
-        - "Preview textual: imágenes de evidencia y revisión técnica/editorial pendientes; no es material aprobado para operación real."
+        - "Preview con registros didácticos; revisión técnica/editorial pendiente, sin aprobación para operación real."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — itinerario en Engineering Notes: article-009 (NB-EL-01): Tensión, corriente, resistencia y circuito cerrado; article-012 (NB-EL-04): Multímetro, pinza y lectura de medidas; article-015 (NB-EL-07): Fuentes industriales de 24 VDC; article-026 (NB-EL-18): Borneros, potenciales y numeración; article-031 (NB-EL-23): Diagnóstico por comparación y bajo carga"
@@ -31,7 +31,7 @@ translations:
       situation: "Durante orden PS2 mantiene 24,1 V. En Y4 se registran 23,9 V sin carga y 16,9 V bajo carga de 1,4 A. Una fuente estable y caída en la carga dirigen el diagnóstico a distribución, no a caída en origen.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
     STAGE-03-DIAGNOSIS:
       title: "Contrastar hipótesis"
-      situation: "El registro autorizado localiza una caída de 6,8 V a través de X4:12 bajo carga. Es anómala para una conexión prevista de baja resistencia y no prueba error de programa. A 1,4 A equivale aproximadamente a 4,9 Ω en ese estado; no se supone resistencia constante con temperatura.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
+      situation: "El registro autorizado localiza una caída de 6,8 V a través de X4:12 bajo carga. Es anómala para una conexión prevista de baja resistencia y no prueba error de programa. A 1,4 A equivale aproximadamente a 4,9 Ω en ese estado; no se supone resistencia constante con temperatura. La inspección posterior se interpreta solo como registro del caso: circuito desenergizado, consignado y ausencia de tensión verificada por personal autorizado según el procedimiento aplicable.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
     STAGE-04-DIAGNOSIS:
       title: "Confirmar la causa e intervenir con seguridad"
       situation: "La inspección con circuito aislado identifica apriete fuera de especificación y daño térmico en X4:12. La caída localizada y el acta confirman resistencia de contacto elevada. Se debe reparar según especificación sin retirar fusible ni subir fuente a 31 V.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
@@ -100,8 +100,44 @@ translations:
     DEC-05-B: "La propuesta «Cerrar caso al ver 24 V en vacío.» no está sustentada por este registro.  Revisa: La conexión deteriorada requiere reparación y revisión de la causa de deterioro. Una lectura en vacío o una sustitución de Y4 sin prueba no verifica la recuperación. Se conserva protección y se prepara comparación bajo carga. Vuelve a elegir sin ejecutar la opción propuesta."
     DEC-05-C: "La propuesta «Sustituir Y4 sin prueba.» no está sustentada por este registro.  Revisa: La conexión deteriorada requiere reparación y revisión de la causa de deterioro. Una lectura en vacío o una sustitución de Y4 sin prueba no verifica la recuperación. Se conserva protección y se prepara comparación bajo carga. Vuelve a elegir sin ejecutar la opción propuesta."
   visual:
-    educational_purpose: "Evidencia textual progresiva; imágenes pendientes de suministro y aprobación. La portada ENV es solo contexto, nunca prueba eléctrica."
-  assets: {}
+    educational_purpose: "Registros didácticos progresivos; originales aportados con discrepancias permanecen ocultos; revisión humana pendiente."
+  assets:
+    ART-001:
+      alt: "Contexto sintético de PS2, X4 y Y4, sin lectura de instrumento visible."
+      caption: "Recorte del asset aportado ART-003; no acredita el defecto ni una medida real."
+    ART-002:
+      alt: "Recurso original ART-002 en revisión técnica; no se presenta."
+      caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+    ART-003:
+      alt: "Recurso original ART-003 en revisión técnica; no se presenta."
+      caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+    ART-004:
+      alt: "Recurso original ART-004 en revisión técnica; no se presenta."
+      caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+    ART-005:
+      alt: "Recurso original ART-005 en revisión técnica; no se presenta."
+      caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+    ART-006:
+      alt: "Recurso original ART-006 en revisión técnica; no se presenta."
+      caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+    ART-007:
+      alt: "Recurso original ART-007 en revisión técnica; no se presenta."
+      caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+    ART-008:
+      alt: "Comparación de fuente PS2 y carga Y4: 24,1 V, 23,9 V en vacío, 16,9 V bajo carga y 1,4 A."
+      caption: "Registro didáctico de valores canónicos después de D1; no es captura de un instrumento."
+    ART-009:
+      alt: "Registro localizado en X4:12: 6,8 V bajo carga de 1,4 A, equivalentes aproximadamente a 4,9 ohmios en ese estado."
+      caption: "No supone resistencia constante con temperatura ni medida en vivo del alumno."
+    ART-010:
+      alt: "Inspección aislada X4:12: apriete fuera de especificación y daño térmico."
+      caption: "Registro simulado adquirido después de D3; no prueba aislamiento físico real."
+    ART-011:
+      alt: "Plan de intervención X4:12: reparar según especificación, revisar causa y verificar recuperación."
+      caption: "Después de D4 la recuperación sigue pendiente; no se eliminan protecciones ni se eleva la fuente."
+    ART-012:
+      alt: "Registro final: tensión estable bajo carga, calentamiento y estado del borne revisados."
+      caption: "Verificación didáctica posterior a D5 sin tolerancia numérica inventada ni ensayo físico real."
   completion:
     title: "Debrief técnico"
     summary: "resistencia de contacto elevada en X4:12; a 1,4 A, una caída de 6,8 V corresponde a resistencia equivalente aproximada de 4,9 Ω en ese estado. No se presume resistencia constante con temperatura. Tras reparar la conexión y revisar su causa en el caso simulado, se verifica caída de tensión bajo carga, registro de tensión estable, calentamiento y estado del borne según especificación. No se inventa una tolerancia numérica ni se cierra con solo 24 V en vacío."

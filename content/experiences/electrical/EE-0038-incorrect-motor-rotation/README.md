@@ -1,3 +1,5 @@
+> EE-0038: siete recursos de producción vinculados en preview; seis originales aportados conservados y evaluados, sin vincular. Inventario vigente en media-source/visual-intake.json. Revisión técnica humana y publicación pendientes.
+
 # EE-0038 — Incorrect Motor Rotation
 
 Source editorial ID: EXP-EL-08. Technical ID: EXP-ELECTRICAL-ROTATION-038.

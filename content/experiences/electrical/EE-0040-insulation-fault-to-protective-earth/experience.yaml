@@ -31,7 +31,7 @@ capability_references:
 public:
   slug: "insulation-fault-to-protective-earth"
   title: "Defecto de aislamiento a masa"
-  summary: "Al activarse el calefactor -EH1 actúa -RCD1. No hay evidencia de sobrecorriente en el magnetotérmico asociado. Se interpreta un caso simulado; no se autoriza intervención energizada ni se anula RCD o PE. Los límites y tensión de ensayo dependen de equipo y norma; no hay umbral universal publicado. Preview textual; evidencias visuales y revisión técnica pendientes."
+  summary: "Al activarse el calefactor -EH1 actúa -RCD1. No hay evidencia de sobrecorriente en el magnetotérmico asociado. Se interpreta un caso simulado; no se autoriza intervención energizada ni se anula RCD o PE. Los límites y tensión de ensayo dependen de equipo y norma; no hay umbral universal publicado. Preview con registros didácticos; revisión técnica humana pendiente."
   estimated_duration: 20
   scenario:
     initial_context: "Al activarse el calefactor -EH1 actúa -RCD1. No hay evidencia de sobrecorriente en el magnetotérmico asociado. Se interpreta un caso simulado; no se autoriza intervención energizada ni se anula RCD o PE. Los límites y tensión de ensayo dependen de equipo y norma; no hay umbral universal publicado."
@@ -45,7 +45,7 @@ public:
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
         - "No medir resistencia en circuitos energizados ni aplicar megóhmetro a electrónica conectada."
         - "Intervención solo por personal competente y autorizado conforme al procedimiento aplicable; no se inventan secuencias LOTO, EPI ni umbrales normativos."
-        - "Preview textual: imágenes de evidencia y revisión técnica/editorial pendientes; no es material aprobado para operación real."
+        - "Preview con registros didácticos; revisión técnica/editorial pendiente, sin aprobación para operación real."
   learning_objectives:
     -
       id: "OBJ-TRACE-CIRCUIT"
@@ -91,7 +91,7 @@ public:
       id: "STAGE-03-DIAGNOSIS"
       phase: "investigation"
       title: "Contrastar hipótesis"
-      situation: "Los eventos se correlacionan con orden EH1 y se observa humedad en su caja de conexiones. La correlación prioriza circuito calefactor y aislamiento, sin confirmar aún el componente causal ni un neutro desconectado.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
+      situation: "Los eventos se correlacionan con orden EH1 y se observa humedad en su caja de conexiones. La correlación prioriza circuito calefactor y aislamiento, sin confirmar aún el componente causal ni un neutro desconectado. La inspección posterior se interpreta solo como registro del caso: circuito desenergizado, consignado y ausencia de tensión verificada por personal autorizado según el procedimiento aplicable.\n\n¿Qué interpretación o acción está justificada con la evidencia disponible?"
       evidence_ids:
         - "EVID-02-RECORD"
       decision_ids:
@@ -140,7 +140,7 @@ public:
       reliability: "confirmed"
       revealed_by:
         - "DEC-01-A"
-      media_ids: []
+      media_ids: ["ART-002", "ART-008"]
     -
       id: "EVID-02-RECORD"
       type: "diagnostic"
@@ -149,7 +149,7 @@ public:
       reliability: "confirmed"
       revealed_by:
         - "DEC-02-B"
-      media_ids: []
+      media_ids: ["ART-009"]
     -
       id: "EVID-03-RECORD"
       type: "diagnostic"
@@ -158,7 +158,7 @@ public:
       reliability: "confirmed"
       revealed_by:
         - "DEC-03-A"
-      media_ids: []
+      media_ids: ["ART-005", "ART-010"]
     -
       id: "EVID-04-RECORD"
       type: "diagnostic"
@@ -167,7 +167,7 @@ public:
       reliability: "confirmed"
       revealed_by:
         - "DEC-04-B"
-      media_ids: []
+      media_ids: ["ART-011"]
     -
       id: "EVID-05-RECORD"
       type: "functional_test"
@@ -176,7 +176,7 @@ public:
       reliability: "confirmed"
       revealed_by:
         - "DEC-05-A"
-      media_ids: []
+      media_ids: ["ART-012"]
   decisions:
     -
       id: "DEC-01-A"
@@ -239,9 +239,82 @@ public:
       stage_id: "STAGE-05-VERIFY-RECOVERY"
       action: "Mantener PE desconectado."
   visual:
-    educational_purpose: "Evidencia textual progresiva; imágenes pendientes de suministro y aprobación. La portada ENV es solo contexto, nunca prueba eléctrica."
-    representation: "planned"
-    assets: []
+    educational_purpose: "Registros didácticos progresivos; originales aportados con discrepancias permanecen ocultos; revisión humana pendiente."
+    representation: "available"
+    cover_asset_id: "ART-001"
+    assets:
+      - id: "ART-001"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-001.png"
+        alt: "Contexto sintético del calefactor EH1 con caja de conexiones cerrada."
+        caption: "Recorte de la imagen aportada; los calibres del cuadro original quedan fuera de la portada. No documenta una instalación real."
+        purpose: "catalog_cover"
+      - id: "ART-002"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-002.png"
+        alt: "Extracto funcional: L y N atraviesan RCD1 hacia EH1; PE se mantiene separado y unido a la envolvente."
+        caption: "Esquema didáctico limitado; no define valores, protecciones adicionales ni cableado ejecutable."
+        purpose: "evidence"
+      - id: "ART-003"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-003.png"
+        alt: "Recurso original ART-003 en revisión técnica; no se presenta."
+        caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+        purpose: "evidence"
+      - id: "ART-004"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-004.png"
+        alt: "Recurso original ART-004 en revisión técnica; no se presenta."
+        caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+        purpose: "evidence"
+      - id: "ART-005"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-005.png"
+        alt: "Ilustración sintética de humedad y deterioro en la caja de EH1 con PE conectado."
+        caption: "Referencia visual tras el registro aislado; la imagen no acredita ausencia de tensión ni resultado de ensayo."
+        purpose: "evidence"
+      - id: "ART-006"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-006.png"
+        alt: "Recurso original ART-006 en revisión técnica; no se presenta."
+        caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+        purpose: "evidence"
+      - id: "ART-007"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-007.png"
+        alt: "Recurso original ART-007 en revisión técnica; no se presenta."
+        caption: "Conservado para QA; carece de aprobación técnica para mostrarse."
+        purpose: "evidence"
+      - id: "ART-008"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-008.png"
+        alt: "Evento RCD1 al ordenar EH1; no se acredita disparo por sobrecorriente."
+        caption: "Registro didáctico tras D1; el disparo residual aún requiere localizar su origen."
+        purpose: "evidence"
+      - id: "ART-009"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-009.png"
+        alt: "Correlación entre orden EH1, disparo RCD1 y humedad observada."
+        caption: "Indicios tras D2; aún no prueban el componente causal ni un neutro desconectado."
+        purpose: "evidence"
+      - id: "ART-010"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-010.png"
+        alt: "Ensayo aislado EH1 a envolvente PE: aislamiento anormalmente bajo según criterio específico."
+        caption: "Acta didáctica tras D3; sin tensión de prueba ni umbral universal publicados."
+        purpose: "evidence"
+      - id: "ART-011"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-011.png"
+        alt: "Corrección del componente o conexión EH1 y control de entrada de humedad; verificación pendiente."
+        caption: "Intervención del caso después de D4; la reparación sola no establece recuperación."
+        purpose: "evidence"
+      - id: "ART-012"
+        type: "image"
+        src: "assets/EXP-ELECTRICAL-INSULATION-040/EE-0040_ART-012.png"
+        alt: "Acta final: comprobaciones eléctricas repetidas, función de protección verificada y RCD/PE operativos."
+        caption: "Verificación cualitativa autorizada del caso simulado; sin valores normativos universales ni ensayo físico."
+        purpose: "evidence"
   completion:
     title: "Debrief técnico"
     summary: "degradación de aislamiento en EH1 favorecida por humedad, con fuga a partes conectadas a PE. El diferencial actúa; no se anula para mantener producción. Tras reparación autorizada y secado o recambio apropiado en el caso simulado, se repiten verificaciones eléctricas y de función de protección conforme al protocolo específico. RCD y PE siguen operativos; no se aceptan rearmes indefinidos. La selección final de tensión y criterio de aislamiento sigue pendiente de revisión de equipo y norma para producción."
@@ -503,7 +576,7 @@ private:
     status: "pending"
     evidence:
       - "Fuente: ENV-004_Master_Content_ES.md, propuesta editorial v1.0; datos didácticos simulados."
-      - "Imágenes de evidencia pendientes: previsión editorial 6–7 por Experience; no se registran rutas ficticias."
+      - "Doce recursos registrados, 8 visibles y originales defectuosos ocultos; QA y procedencia en media-source/production. Revisión humana pendiente."
       - "Traducción EN nueva, pendiente de revisión técnica humana."
       - "ICF-06 planned: los tres IDs COMP-EL-* son asociaciones provisionales de autoría, no competencias aprobadas ni certificación."
       - "Escenario fuente completo: al activarse la resistencia calefactora -EH1 de una máquina, actúa el diferencial -RCD1. No hay evidencia de sobrecorriente en la protección magnetotérmica asociada. Se observa humedad en la caja de conexiones. Tras consignación, desconexión de electrónica y preparación por personal autorizado, un ensayo de aislamiento apropiado registra resistencia anormalmente baja entre el circuito de EH1 y su envolvente conectada a PE, en comparación con límites aplicables al conjunto. La prueba se documenta sin publicar tensión ni umbral universales, pues dependen de equipo y norma."

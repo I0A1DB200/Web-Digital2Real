@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "06050d73be8702d13f1e41c7e59010f5adabb34a0b2b34119c00d10375074daf",
+  "manifest_hashes_verified": true,
+  "stored_originals": "production/uploaded-originals",
+  "registered": 12,
+  "visible": 6,
+  "hidden": [
+    "ART-002",
+    "ART-003",
+    "ART-004",
+    "ART-005",
+    "ART-006",
+    "ART-007"
+  ],
+  "publication_allowed": false,
+  "limitations": "See supplied QA_README/QA_PENDIENTE preserved with originals. Hidden assets not used as evidence; local deterministic records reflect canonical text only."
+}

@@ -1,0 +1,1 @@
+EE-0040 / EXP-EL-10 / ENV-004. Depósito T-01 de lavado: aplicación visual aprobada, no dato canónico. ART001 contexto, ART002 E1 (original no recuperado), ART003 contexto disparo, ART004 E2, ART005/006 E3, ART007 E4 contextual. Notebook 09, 22, 24, 25. E3/E4 requieren actas cualitativas simuladas identificadas.

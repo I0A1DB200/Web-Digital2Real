@@ -1,0 +1,102 @@
+schema_version: 1.0.0
+id: AST-000001
+title: Closed blue motor body in EE-0034 synthetic cabinet
+domain: electrical
+equipment:
+  type: three_phase_motor_illustration
+  visible_tag: M2
+  manufacturer: not_established_for_motor
+  model: not_established
+classification: local_candidate_reference_only
+path_base: repository_root
+asset:
+  path: content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-01.png
+  sha256: 017caf1fa770773613808b9cee2e9698a33d11bf151049191a88c449e26cfe41
+  role: existing_package_asset
+  mime: image/png
+  width: 1536
+  height: 1024
+  color_mode: RGB
+source_ids: []
+provenance:
+  kind: user_supplied_synthetic_illustration
+  creator_identity: not_independently_established
+  source_metadata:
+  - path: content/experiences/electrical/EE-0034-single-phase-loss/media-source/visual-intake.json
+    sha256: da1d1f3a6180b36989c8eb09c7489a056e7a40ca429a09ea7e8649d7c31b5036
+    role: existing_provenance_record
+  real_field_capture: false
+  note: Existing project resource indexed in place. No binary copied, migrated or newly acquired.
+  source_archive_label: EE0034_Codex.zip
+rights:
+  license: null
+  copyright_holder: not_independently_established
+  verification_state: not_independently_established
+  user_authorized_project_reuse: true
+  authorization_scope: Current user asks to reuse existing D2R assets before creating new media. This authorizes
+    project work; it does not certify prior ownership, third-party rights, manufacturer permission or a reusable
+    licence.
+  manufacturer_permission_asserted: false
+  public_redistribution_license_established: false
+  production_reuse_approved: false
+review:
+  state: candidate
+  agent_pixel_inspection: inspected
+  agent_inspected_at: '2026-11-28'
+  human_technical_review: pending
+  human_semantic_review: pending
+  human_rights_review: pending
+  approved_for_reuse: false
+  approved_by: null
+  approved_at: null
+allowed_roles:
+- internal_visual_reference
+potential_roles_after_review:
+- motor_context_crop
+- localized_label_edit_base
+semantic_limits:
+- Do not inherit EE-0034 cabinet model names, settings or auxiliary topology into another Experience.
+- Not a physical motor-terminal observation and not a real photograph.
+- The conservative crop is398x320; it cannot provide new physical detail through enlargement.
+- Full-image exposed shaft must not imply safe guarded operation.
+known_uses:
+- owner: EE-0034
+  runtime_asset: ART-001
+  role: cover
+  binding_authority: content/experiences/electrical/EE-0034-single-phase-loss/experience.yaml
+variants: []
+reuse_requirements:
+- Confirm target-case compatibility, rights and technical geometry before production reuse.
+- Keep the current source unchanged; create a separate descendant only when needed.
+- Record descendant source hash, local edits, disclosure and QA; do not duplicate a binary solely for library
+  indexing.
+- Never describe illustrative or synthetic pixels as an authentic fault photograph or real measurement.
+pixels_show:
+- Synthetic cabinet containing Q2, KM2, F2 and auxiliaries; blue motor with closed M2 terminal box at bottom-right.
+- Motor terminal connections and motor nameplate are not visible; shaft is exposed in the full image.
+proves:
+- The depicted teaching-image appearance and printed component identifiers only.
+does_not_prove:
+- Installed M4 identity, conveyor coupling, correct incoming connections, motor ratings, winding links, direction,
+  isolation, guards or recovery.
+earliest_disclosure: Full image belongs to EE-0034 incident context. Any descendant in another case needs its
+  own disclosure review; a closed-body crop can be context only.
+adaptation_regions:
+- kind: candidate_crop
+  coordinate_system: source_pixels_xyxy_exclusive
+  rect:
+  - 1000
+  - 704
+  - 1398
+  - 1024
+  purpose: Closed box and body only, avoiding exposed shaft and unrelated cabinet.
+  status: proposal_not_approved
+- kind: localized_label
+  coordinate_system: source_pixels_xyxy_exclusive
+  rect:
+  - 1097
+  - 744
+  - 1195
+  - 800
+  purpose: M2 label region; any replacement tag must match a separately reviewed target case.
+  status: proposal_not_approved

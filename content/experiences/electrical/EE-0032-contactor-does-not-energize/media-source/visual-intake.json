@@ -238,7 +238,7 @@
     }
   ],
   "semantic_sha256": {
-    "decisions": "bc1445b06532932965cf9f57cf33eee8afc510cfa5d085f98fc78c26abb3d3d9"
+    "decisions": "4f119ad887e68530064105064318dcc713a6811c7c495f8c924f19dda8dcaa02"
   },
   "private_decision_logic_sha256": "71887668f18016c67effa55999faf549b3d66a2dedf24d470041d4456d57b52d",
   "fault_model_sha256": "df549d84b993ba8a53d6a24964f2108c32549630059824e498cc429b557eb364",
@@ -249,16 +249,28 @@
     "es": {
       "stages": "3a8ca283a142b2b6b377a23ceef197ef821a2fc92fe9d6d8d4f9f72e5eacd41a",
       "evidence": "217028933c1659b32d4b565db31f4ab1c35da9b01bb3388c9b4dd113e3148d83",
-      "decisions": "31ec8516cbd54c6cfd0e61488d69b52a1d2a0cf3e01078e5da15e6df37b529ee",
+      "decisions": "de38ade24eb885379c8b3b7b28095630fa12a6c335896a6edb8142d31d93fdd1",
       "retry_feedback": "dc2c13f821a2bbc24c61f26e821e6c5d210d82a0546f50d65dfbc9a0fe088fff",
-      "completion": "410b5eedaaa2357ceb76705415e0721812325fb697d9483f97dbd8b0cabe9d77"
+      "completion": "38159d1a90cb6a9ae4af637ec5a75729a7d8da8db91eab0680bcec3eb7a23178"
     },
     "en": {
       "stages": "eb5dfdcfed7bbda36f513c3edd9d0ae92bac58e7ee6c84e3a7ca0f06df602298",
       "evidence": "f8dea126c748b76ce4c0bee8f637096daedd8b33965ac28204121af5b00ad42e",
-      "decisions": "d5f0fe1b4aa7272bd3db297612f087956dc8f606985265553773e5fc0ad947ee",
+      "decisions": "f66ef9ace2f514055378c4d1f10668a51dedfadbfa9d77b410d1f2d75905f4fe",
       "retry_feedback": "4fd8c396d687cdc6c28f40152234c20f44f04a459a622fad51ba5e335d320873",
-      "completion": "6486c03578b707d6e9134b34aa1d74695401040850a70f558d41199e16373a6b"
+      "completion": "a79e6ea6b750ab4e4cd740942bd89109d56fb710cb2d23230144d29db5dd80bf"
     }
+  },
+  "editorial_clarification_2026_11_30": {
+    "scope": "DEC-02-B action text only, ES/EN; no option identity or correct/incorrect change",
+    "previous_sha256": {
+      "decisions": "bc1445b06532932965cf9f57cf33eee8afc510cfa5d085f98fc78c26abb3d3d9",
+      "locales": {
+        "es": "31ec8516cbd54c6cfd0e61488d69b52a1d2a0cf3e01078e5da15e6df37b529ee",
+        "en": "d5f0fe1b4aa7272bd3db297612f087956dc8f606985265553773e5fc0ad947ee"
+      }
+    },
+    "reason": "Equal voltage readings across S0 in this state do not certify contact conduction under load.",
+    "publication_allowed": false
   }
 }

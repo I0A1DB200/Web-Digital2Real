@@ -68,7 +68,7 @@ translations:
     DEC-02-A:
       action: "STOP is open because it is called STOP. The pushbutton's functional name is used to infer electrical state, instead of comparing its NC contact with readings before and after S0."
     DEC-02-B:
-      action: "+24 V before and after S0 indicates functional continuity in that state."
+      action: "+24 V before and after S0 shows no drop in that state; it does not certify the contact under load."
     DEC-02-C:
       action: "The supply is at 0 V."
     DEC-03-A:
@@ -123,7 +123,7 @@ translations:
     summary: "start contact -S1 fails to close despite mechanical actuation. Do not confuse it with a defective coil: the coil does not receive rated voltage. After authorized S1 replacement, the simulated record verifies start, stop, seal-in and protection. Control is restored without bypassing STOP or protection; coil noise is not used as the closure criterion."
     process:
       - "Examine the permission sequence in the schematic and readings along the path."
-      - "+24 V before and after S0 indicates functional continuity in that state."
+      - "+24 V before and after S0 shows no drop in that state; it does not certify the contact under load."
       - "The interruption is between F2 output and S1 output with START pressed."
       - "Confirm S1's failure to close using an isolated test and documentation."
       - "After authorized S1 replacement, verify start, stop, seal-in and protection."

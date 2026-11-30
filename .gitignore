@@ -12,6 +12,7 @@ validation-*.png
 # Generated Experience Engine publication artifacts
 Frontend/generated/experience-engine/
 Frontend/generated/.experience-engine-build/
+.build/
 
 # Generated Notebook publication artifacts
 Frontend/generated/notebooks/

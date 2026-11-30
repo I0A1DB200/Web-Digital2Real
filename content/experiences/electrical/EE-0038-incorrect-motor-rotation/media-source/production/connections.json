@@ -1,0 +1,11 @@
+{
+  "canonical_id": "EXP-ELECTRICAL-ROTATION-038",
+  "source": "content/experiences/electrical/EE-0038-incorrect-motor-rotation/experience.yaml",
+  "scope": "Illustrative line-terminal extract only; no upstream protection, winding links, voltage or manufacturer model asserted.",
+  "approved": [{"from":"L1","to":"M4:U1"},{"from":"L2","to":"M4:V1"},{"from":"L3","to":"M4:W1"}],
+  "installed_isolated": [{"from":"L1","to":"M4:V1"},{"from":"L2","to":"M4:U1"},{"from":"L3","to":"M4:W1"}],
+  "restored": [{"from":"L1","to":"M4:U1"},{"from":"L2","to":"M4:V1"},{"from":"L3","to":"M4:W1"}],
+  "drive_type": "direct-on-line, no frequency inverter",
+  "pe": "Not represented in this bounded phase-termination extract; must never be treated as a phase or interchangeable conductor.",
+  "absolute_rotation": "Not assigned; only reversal relative to the validated installation is established."
+}

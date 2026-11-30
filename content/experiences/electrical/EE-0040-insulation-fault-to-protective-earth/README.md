@@ -1,3 +1,5 @@
+> EE-0040: doce recursos registrados; 8 visibles en preview y originales con defectos ocultos. Inventario vigente en media-source/visual-intake.json. Revisión técnica humana y publicación pendientes.
+
 # EE-0040 — Insulation Fault to Protective Earth
 
 Source editorial ID: EXP-EL-10. Technical ID: EXP-ELECTRICAL-INSULATION-040.

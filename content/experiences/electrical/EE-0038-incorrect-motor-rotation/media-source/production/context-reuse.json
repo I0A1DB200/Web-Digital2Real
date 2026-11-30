@@ -1,0 +1,42 @@
+{
+  "sources": [
+    {
+      "source": "content/experiences/electrical/EE-0034-single-phase-loss/assets/EE-0034_ASSET-01.png",
+      "source_sha256": "017caf1fa770773613808b9cee2e9698a33d11bf151049191a88c449e26cfe41",
+      "crop_box_ltrb": [
+        1000,
+        704,
+        1398,
+        1024
+      ],
+      "derived_file": "media-source/production/originals/motor-M2-crop.png",
+      "derived_sha256": "8edd7d7d76abea54ecd22364b63f6602db3ce5ae0e62e6930ab75f497b36c73b",
+      "classification": "existing D2R synthetic artwork; not a real industrial photograph",
+      "rights": "User authorizes project-local adaptation; original third-party chain not independently established. Human rights review pending."
+    },
+    {
+      "source": "Frontend/assets/images/notebook/article-001-conveyor-speed.png",
+      "source_sha256": "54509ed62b910155d6118f275da32a5eb4417051e7e6f7daccfa10b636c9c7e8",
+      "crop_box_ltrb": [
+        0,
+        0,
+        986,
+        941
+      ],
+      "derived_file": "media-source/production/originals/conveyor-crop.png",
+      "derived_sha256": "e457df37e913c76db61412055d5074e4b3926932f97ef9b235a701aa4a3918c1",
+      "classification": "existing D2R synthetic artwork; not a real industrial photograph",
+      "rights": "User authorizes project-local adaptation; original third-party chain not independently established. Human rights review pending."
+    }
+  ],
+  "outputs": [
+    "assets/EE-0038_ART-001.png",
+    "assets/EE-0038_ART-002.png"
+  ],
+  "method": "Pillow crop and panel composition; label-only edit audited separately. Source files remain intact.",
+  "limits": [
+    "Composite does not establish actual physical installation or its operating/guard state.",
+    "Arrows show only the relative opposition stated by the incident; no CW/CCW or belt travel direction is asserted.",
+    "No new photographed scene was generated."
+  ]
+}

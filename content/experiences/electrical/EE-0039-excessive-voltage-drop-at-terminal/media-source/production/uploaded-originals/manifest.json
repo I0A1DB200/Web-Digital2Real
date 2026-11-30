@@ -1,0 +1,49 @@
+{
+  "experience": "EE-0039",
+  "missing": [
+    "ART-001"
+  ],
+  "status": "technical_review",
+  "files": [
+    {
+      "name": "CODEX_PROMPT.md",
+      "sha256": "5306db6773346cd6772b192f663762c7bdbddc425072afdd2d466a2cadbc9fa9"
+    },
+    {
+      "name": "EE-0039_ART-002.png",
+      "sha256": "b96feaa8360b8ddcf4f0b7985ddbd53cd69378e0a600a86c2980d2208d504388"
+    },
+    {
+      "name": "EE-0039_ART-002.svg",
+      "sha256": "67a3939449e57075fc92896bc51c4bcb6e93bd45f5e3057ade2bff06510c3c17"
+    },
+    {
+      "name": "EE-0039_ART-003.png",
+      "sha256": "eda55531ab75d04eb50b53feccc7ddefc9de57946378f78cb1cea8d92a7044f3"
+    },
+    {
+      "name": "EE-0039_ART-004.png",
+      "sha256": "4caad18f7625ebf450ef5f8dcb5e98fa3d1f2e261e176362070cfe1f203b67c9"
+    },
+    {
+      "name": "EE-0039_ART-005.png",
+      "sha256": "ebf86e0141fce007a101f109a60971eed53740e10a4b493fa63db7a5b503a362"
+    },
+    {
+      "name": "EE-0039_ART-006.png",
+      "sha256": "a5ec634c971f09c897e6bd25a98702426b5a3513a9704f0d77968e20dc908b36"
+    },
+    {
+      "name": "EE-0039_ART-007.png",
+      "sha256": "d9a05a54d8d2129ccc893a58439b02f91d656623a66f116e443ba7433bfcdd0d"
+    },
+    {
+      "name": "QA_README.md",
+      "sha256": "abcc0b66215d96d23b3e96201eec522c568c2e12d15430c14e4f656be2e20eb2"
+    },
+    {
+      "name": "SOURCE_EXP-EL-09.md",
+      "sha256": "6e9e66c7811bdfeb64b1836517dd347f033e83098a9f71213abe286727c4effd"
+    }
+  ]
+}

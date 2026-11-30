@@ -1,0 +1,32 @@
+{
+  "method": "deterministic localized Pillow edit",
+  "pillow_version": "12.3.0",
+  "source": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0038-incorrect-motor-rotation/media-source/production/originals/motor-M2-crop.png",
+  "source_sha256": "8edd7d7d76abea54ecd22364b63f6602db3ce5ae0e62e6930ab75f497b36c73b",
+  "source_mode": "RGB",
+  "output": "/workspace/Web-Digital2Real/content/experiences/electrical/EE-0038-incorrect-motor-rotation/media-source/production/motor-M4-crop.png",
+  "output_sha256": "0e8513c0eec3adbdcff26d8c08405333da3ad5a04d3952893a4465469d033415",
+  "dimensions": [
+    398,
+    320
+  ],
+  "outside_regions_unchanged": true,
+  "edits": [
+    {
+      "rect": [
+        102,
+        44,
+        190,
+        89
+      ],
+      "text": "M4",
+      "font": {
+        "file": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "sha256": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890",
+        "size": 36
+      }
+    }
+  ],
+  "technical_approval": "not_inferred",
+  "rights_approval": "not_inferred"
+}

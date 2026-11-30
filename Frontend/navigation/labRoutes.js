@@ -1,3 +1,4 @@
+import { findScenario } from "../simulators/framework/diagnostic-scenarios.js";
 const segment = value => encodeURIComponent(value);
 const lab = Object.freeze({ view: 'experience-lab' });
 
@@ -13,6 +14,7 @@ export function parseRoute(hash = '') {
   if (['engineering-notes', 'about'].includes(view) && parts.length === 1) return { view };
   if (view !== 'experience-lab') return { view: 'engineering-notes' };
   if (parts.length === 1) return { ...lab };
+  if (env === 'scenario' && parts.length === 3 && findScenario(environmentId)) return { ...lab, scenarioId: environmentId };
   if (env !== 'env' || !environmentId || !/^[\w-]+$/u.test(environmentId)) return { ...lab };
   const parent = { ...lab, environmentId };
   if (parts.length === 3) return parent;
@@ -27,6 +29,7 @@ export function formatRoute(route) {
   if (route.view === 'engineering-notes' && route.note) return `#engineering-notes/note/${segment(route.note)}`;
   if (route.view !== 'experience-lab') return `#${route.view === 'about' ? 'about' : 'engineering-notes'}`;
   let hash = '#experience-lab';
+  if (route.scenarioId && findScenario(route.scenarioId)) return `${hash}/scenario/${segment(route.scenarioId)}`;
   if (!route.environmentId) return hash;
   hash += `/env/${segment(route.environmentId)}`;
   if (route.experienceId) return `${hash}/experience/${segment(route.experienceId)}`;

@@ -1,3 +1,4 @@
+import { findScenario, scenarios, simulatorContext } from "../../../simulators/framework/diagnostic-scenarios.js";
 import { experienceUiCopy, supportedLocale, localeStorage, readLocale, saveLocale } from "./experienceLocale.js";
 import { createEnvironmentNavigator } from "./environmentNavigator.js";
 import { createEnvironmentProgressStore } from "./environmentProgressStore.js";
@@ -191,6 +192,11 @@ export function createExperienceWorkspace({
     if (!catalog || destroyed) return { view: "experience-lab" };
     if (switchingLanguage) { ++requestRevision; switchingLanguage = false; }
     const base = { view: "experience-lab" };
+    const scenario = findScenario(route.scenarioId);
+    if (scenario && catalog.experiences.some(item => item.id === scenario.experience && item.access === "free")) {
+      await openExperience(scenario.experience);
+      return { ...base, scenarioId: scenario.id };
+    }
     const environment = catalog.environments.find(env => env.id === route.environmentId);
     const id = route.experienceId ?? route.previewId;
     const item = catalog.experiences.find(item => item.id === id);
@@ -299,6 +305,17 @@ export function createExperienceWorkspace({
       onRestart: restartExperience,
       onClose: closeExperience
     });
+    const scenario = scenarios.find(item => item.experience === activeExperienceId);
+    if (scenario) {
+      const language = state.experience.language;
+      const link = documentRef.createElement("a");
+      link.className = "experience-simulator-context";
+      link.textContent = language === "en" ? "Open read-only 3D context" : "Abrir contexto 3D de solo lectura";
+      link.href = simulatorContext(scenario, language);
+      link.target = "_blank";
+      link.rel = "noopener";
+      presentation.prepend(link);
+    }
     presentation.setAttribute("lang", state.experience.language);
     show(presentation);
     if (state.interaction === "result" || focusContent) {

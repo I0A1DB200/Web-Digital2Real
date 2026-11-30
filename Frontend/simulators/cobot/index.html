@@ -66,6 +66,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 import { createMachineAdapter, createTrace } from '../framework/contract.js';
 import { createCameraController } from '../framework/camera.js';
 import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer.js';
+import { diagnoseTool, diagnosticAssignments, withDiagnosticCases } from '../framework/diagnostics.js';
+import { diagnosticContext } from './diag-project.js';
 import { mountEngineeringShell } from '../framework/shell.js';
 import { loadThree, showViewerError } from '../framework/three.js';
 import manifest from './manifest.js';
@@ -555,6 +557,21 @@ const adapter = createMachineAdapter(manifest, {
   }),
 });
 const trace = createTrace();
+let recordedDiagnosticSamples;
+function diagnosticSamples() {
+  recordedDiagnosticSamples ??= TRACE.map((row, index) => {
+    const values = { ...readSignals(row), ...readProcessValues(row, index) };
+    return {
+      time: { value: row.scan, unit: 'scan' },
+      event: row.robot_events,
+      signals: adapter.signalDefinitions.map(signal => {
+        const value = signal.origin === 'unknown' ? null : values[signal.id] ?? null;
+        return { ...signal, value, quality: value == null ? 'unknown' : 'available' };
+      }),
+    };
+  });
+  return recordedDiagnosticSamples;
+}
 const open = (es, en, view) => ({
   title: { es, en },
   action: { title: { es: 'Abrir explorador', en: 'Open explorer' }, run: language => {
@@ -583,12 +600,12 @@ const hardware = [
 const softwareDesign = makeSoftwareProject({ design: hardwareDesign, sources: swSources,
   historical: SOURCES, spec: swSpec, signals: adapter.signalDefinitions });
 const engDossier = makeEngineeringDossier(engSpec, hardwareDesign, softwareDesign);
-const project = withEngineeringDossier(withSoftwareProject(withHardwareDesign(baseProject, hardwareDesign), softwareDesign), engDossier);
+const project = withDiagnosticCases(withEngineeringDossier(withSoftwareProject(withHardwareDesign(baseProject, hardwareDesign), softwareDesign), engDossier), 'CB');
 const engGraph = engineeringGraph(project, adapter.signalIds, adapter.entityIds);
 const engNodeIds = new Set([...engDossier.chapters, ...engDossier.drawings, ...engDossier.tests,
   ...engDossier.requirements, ...engDossier.terminals].map(entry => entry.id));
 const contentBySpace = projectContent(project);
-mountEngineeringShell(adapter, { trace, project, viewportControls: [
+mountEngineeringShell(adapter, { trace, project, diagnostic: { ...diagnosticContext, samples: diagnosticSamples, addresses: diagnosticAssignments(hardwareDesign) }, viewportControls: [
   { title: { es: 'Vista general', en: 'Home view' }, run: () => $('home-camera').click() },
   { title: { es: 'Vista técnica', en: 'Technical view' }, pressed: () => technicalView, run: () => {
     if (!threeReady) return;
@@ -597,7 +614,7 @@ mountEngineeringShell(adapter, { trace, project, viewportControls: [
     scene.fog = technicalView ? null : industrialFog;
   }},
 ], content: {
-  diagnostics: contentBySpace.diagnostics,
+  diagnostics: [diagnoseTool('CB'), ...contentBySpace.diagnostics.filter(entry => entry.id !== 'doc:diag-r01' && entry.kind !== 'scenario')],
   simulation: [
     { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
     { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },

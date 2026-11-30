@@ -1,0 +1,78 @@
+locale: "en"
+translations:
+  title: "Sequence held at result release"
+  summary: "Motion completed, but the scenario holds the result and the next transition does not occur."
+  scenario:
+    initial_context: "Motion completed, but the scenario holds the result and the next transition does not occur."
+    operational_state: "Independent DIAG-R01 training snapshot."
+    initiating_event: "Motion completed, but the scenario holds the result and the next transition does not occur."
+    learner_role: "Automation technician"
+    safety_context:
+      safe_state: "Use read-only evidence and authorized training interventions. Physical work requires competent personnel and controlled energies."
+      intervention_constraints: ["Keep safeguards and interlocks in service.", "Use the isolated scenario; preserve the nominal model."]
+  learning_objectives:
+    OBJ-01:
+      description: "Use the evidence to locate the fault boundary."
+    OBJ-02:
+      description: "Verify recovery independently."
+  stages:
+    STAGE-01:
+      title: "Investigate the symptom"
+      situation: "Motion completed, but the scenario holds the result and the next transition does not occur."
+    STAGE-02:
+      title: "Test a hypothesis"
+      situation: "Move 42 completed and position is confirmed in this case; result 42 remains held."
+    STAGE-03:
+      title: "Choose a justified intervention"
+      situation: "The consumer retains ID 41. The transition does not release result 42 without a matching acknowledgment."
+    STAGE-04:
+      title: "Verify recovery"
+      situation: "The authorized training intervention is recorded; functional recovery still requires a check."
+  evidence:
+    EVID-01:
+      source: "DIAG-R01 educational evidence"
+      content: "Motion completed, but the scenario holds the result and the next transition does not occur."
+    EVID-02:
+      source: "DIAG-R01 educational evidence"
+      content: "Move 42 completed and position is confirmed in this case; result 42 remains held."
+    EVID-03:
+      source: "DIAG-R01 educational evidence"
+      content: "The consumer retains ID 41. The transition does not release result 42 without a matching acknowledgment."
+    EVID-04:
+      source: "DIAG-R01 educational evidence"
+      content: "The authorized training intervention is recorded; functional recovery still requires a check."
+    EVID-05:
+      source: "DIAG-R01 educational evidence"
+      content: "Result 42 is consumed once, released, and a new request can be processed."
+  decisions:
+    DEC-01-1:
+      action: "Use the summary state to document the stop and review the preceding sequence transition before consulting the inputs."
+    DEC-01-2:
+      action: "Order completion, consumption and release events by ID and distinguish position from logical result."
+    DEC-02-1:
+      action: "Compare the consumed identifier and release request with the retained result."
+    DEC-02-2:
+      action: "Treat the first observation as confirmation and compare the elapsed time against the previous nominal cycle instead."
+    DEC-03-1:
+      action: "Defer the targeted correction and request a new baseline of the upstream process before addressing the finding."
+    DEC-03-2:
+      action: "Restore authorized reconciliation of the consumer and retained result on the logical bench."
+    DEC-04-1:
+      action: "Verify one consumption of result 42 and release before the next request; do not repeat completed motion."
+    DEC-04-2:
+      action: "Close after recording the intervention and document the expected sequence from the design without testing another cycle."
+  retry_feedback:
+    DEC-01-1: "Motion completed, but the scenario holds the result and the next transition does not occur. Compare both sides of the relevant boundary."
+    DEC-02-2: "Move 42 completed and position is confirmed in this case; result 42 remains held. Select a check that distinguishes the remaining causes."
+    DEC-03-1: "The consumer retains ID 41. The transition does not release result 42 without a matching acknowledgment. Select a response that addresses this finding."
+    DEC-04-2: "An action alone does not verify recovery. Check the observable result in a new transaction."
+  visual:
+    educational_purpose: "Use engineering context and evidence."
+  assets: {}
+  completion:
+    title: "Technical debrief"
+    summary: "Result 42 is consumed once, released, and a new request can be processed."
+    process: ["Order completion, consumption and release events by ID and distinguish position from logical result.", "Compare the consumed identifier and release request with the retained result.", "Restore authorized reconciliation of the consumer and retained result on the logical bench.", "Verify one consumption of result 42 and release before the next request; do not repeat completed motion."]
+    lesson: "The consumer retains ID 41. The transition does not release result 42 without a matching acknowledgment."
+    avoided_errors: ["Use only the summary state and postpone checking the contributing signals.", "Treat the first observation as confirmation and skip the comparison.", "Defer the targeted correction and close from the existing evidence.", "Close after the recorded intervention without correlating the next cycle."]
+    industrial_value: ["Use the evidence to locate the fault boundary.", "Verify recovery independently."]

@@ -1,0 +1,78 @@
+locale: "es"
+translations:
+  title: "Expulsor sin confirmación"
+  summary: "DISCHARGE ordena la salida A, pero C02 no confirma extensión."
+  scenario:
+    initial_context: "DISCHARGE ordena la salida A, pero C02 no confirma extensión."
+    operational_state: "Instantánea didáctica independiente DIAG-R01."
+    initiating_event: "DISCHARGE ordena la salida A, pero C02 no confirma extensión."
+    learner_role: "Técnico de automatización"
+    safety_context:
+      safe_state: "Usar evidencias de solo lectura e intervenciones didácticas autorizadas. El trabajo físico requiere personal competente y control de energías."
+      intervention_constraints: ["Mantener protecciones y enclavamientos en servicio.", "Usar el escenario separado y preservar el modelo nominal."]
+  learning_objectives:
+    OBJ-01:
+      description: "Establecer la frontera del fallo a partir de evidencias."
+    OBJ-02:
+      description: "Verificar la recuperación de forma independiente."
+  stages:
+    STAGE-01:
+      title: "Investigar el síntoma"
+      situation: "DISCHARGE ordena la salida A, pero C02 no confirma extensión."
+    STAGE-02:
+      title: "Contrastar la hipótesis"
+      situation: "En el registro didáctico C02 se mueve, deja de indicar retraído y no confirma extendido."
+    STAGE-03:
+      title: "Elegir una intervención justificada"
+      situation: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC."
+    STAGE-04:
+      title: "Verificar la recuperación"
+      situation: "La intervención autorizada del caso ha quedado registrada; falta comprobar recuperación."
+  evidence:
+    EVID-01:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "DISCHARGE ordena la salida A, pero C02 no confirma extensión."
+    EVID-02:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "En el registro didáctico C02 se mueve, deja de indicar retraído y no confirma extendido."
+    EVID-03:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC."
+    EVID-04:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "La intervención autorizada del caso ha quedado registrada; falta comprobar recuperación."
+    EVID-05:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "Los finales corresponden a su posición y el ciclo registra una única salida A."
+  decisions:
+    DEC-01-1:
+      action: "Usar el estado resumido para documentar la parada y revisar la transición previa de la secuencia antes de consultar las entradas."
+    DEC-01-2:
+      action: "Correlacionar la orden de electroválvula, el movimiento observado y los dos finales de carrera."
+    DEC-02-1:
+      action: "Revisar la detección de extensión y su soporte con aire e instalación aislados según el procedimiento autorizado."
+    DEC-02-2:
+      action: "Dar la primera observación por confirmada y contrastar el tiempo transcurrido con el ciclo nominal anterior, sin repetir la comprobación."
+    DEC-03-1:
+      action: "Aplazar la intervención dirigida y solicitar una nueva referencia del proceso anterior antes de actuar sobre el hallazgo obtenido."
+    DEC-03-2:
+      action: "Restituir y asegurar el soporte según la configuración aprobada con energías aisladas."
+    DEC-04-1:
+      action: "Comprobar extensión, retracción y salida A con un ciclo autorizado; verificar que el recuento avanza una vez."
+    DEC-04-2:
+      action: "Cerrar tras registrar la intervención y documentar el ciclo esperado a partir del diseño, sin verificarlo con una nueva transacción."
+  retry_feedback:
+    DEC-01-1: "DISCHARGE ordena la salida A, pero C02 no confirma extensión. Compara ambos lados de la frontera."
+    DEC-02-2: "En el registro didáctico C02 se mueve, deja de indicar retraído y no confirma extendido. Elige una comprobación que distinga las causas restantes."
+    DEC-03-1: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC. Elige una intervención que responda al hallazgo."
+    DEC-04-2: "Una intervención por sí sola no acredita recuperación. Comprueba el resultado observable en una nueva transacción."
+  visual:
+    educational_purpose: "Usar contexto y evidencias de ingeniería."
+  assets: {}
+  completion:
+    title: "Debrief técnico"
+    summary: "Los finales corresponden a su posición y el ciclo registra una única salida A."
+    process: ["Correlacionar la orden de electroválvula, el movimiento observado y los dos finales de carrera.", "Revisar la detección de extensión y su soporte con aire e instalación aislados según el procedimiento autorizado.", "Restituir y asegurar el soporte según la configuración aprobada con energías aisladas.", "Comprobar extensión, retracción y salida A con un ciclo autorizado; verificar que el recuento avanza una vez."]
+    lesson: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC."
+    avoided_errors: ["Usar solo el estado resumido y aplazar la comprobación de señales.", "Dar la primera observación por confirmada y omitir la comparación.", "Aplazar la corrección dirigida y cerrar con la evidencia disponible.", "Cerrar tras la intervención sin correlacionar el ciclo siguiente."]
+    industrial_value: ["Establecer la frontera del fallo a partir de evidencias.", "Verificar la recuperación de forma independiente."]

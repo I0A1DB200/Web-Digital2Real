@@ -45,3 +45,14 @@ The initializer creates the ENG-R01 dossier fixture in
 requirements and seven protocol categories with the project's real scope.
 The viewer and ZIP consume the same records. Keep proposals and observed
 results separately labeled and check the typed graph before publication.
+
+## Diagnóstico contextual
+
+`diagnostics/project.mjs` configura monitor de secuencia, alarmas de diseño y
+dispositivos. Registra las instantáneas de cada caso con identificador,
+máquina, revisión, Experience, síntoma ES/EN, una lectura inicial y
+referencias verificadas por el grafo. Modela una lectura desconocida con
+`null`. Conserva las decisiones, comprobaciones y condiciones de recuperación
+en el contenido del Experience Engine. Ejecuta el empaquetador preview y
+el validador para verificar el contenido. Mantén los casos de desarrollo
+fuera del catálogo publicado hasta completar revisión técnica y editorial.

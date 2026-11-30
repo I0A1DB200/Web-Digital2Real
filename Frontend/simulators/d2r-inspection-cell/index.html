@@ -82,6 +82,8 @@ body.technical-view .view-style-separator{background:#a7bec1}body.technical-view
 import { createMachineAdapter, createTrace } from '../framework/contract.js';
 import { createCameraController } from '../framework/camera.js';
 import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer.js';
+import { diagnoseTool, diagnosticAssignments, withDiagnosticCases } from '../framework/diagnostics.js';
+import { diagnosticContext } from './diag-project.js';
 import { mountEngineeringShell } from '../framework/shell.js';
 import { loadThree, showViewerError } from '../framework/three.js';
 import manifest from './manifest.js';
@@ -542,6 +544,7 @@ function refreshUX(){
 
 
 const sensorEntities = Object.keys(sensorMarkers).map(id => '3d:' + id);
+let modelTime = 0;
 const adapter = createMachineAdapter(manifest, {
   signals: [
     ...Object.values(registry).flat().map(([name, id]) => ({ id, name, type: 'BOOL', origin: 'simulated' })),
@@ -593,16 +596,16 @@ const referenceCode = {
 const softwareDesign = makeSoftwareProject({ design: hardwareDesign, sources: swSources,
   historical: referenceSources, spec: swSpec, signals: adapter.signalDefinitions });
 const engDossier = makeEngineeringDossier(engSpec, hardwareDesign, softwareDesign);
-const project = withEngineeringDossier(withSoftwareProject(withHardwareDesign(baseProject, hardwareDesign), softwareDesign), engDossier);
+const project = withDiagnosticCases(withEngineeringDossier(withSoftwareProject(withHardwareDesign(baseProject, hardwareDesign), softwareDesign), engDossier), 'IC');
 const engGraph = engineeringGraph(project, adapter.signalIds, adapter.entityIds);
 const engNodeIds = new Set([...engDossier.chapters, ...engDossier.drawings, ...engDossier.tests,
   ...engDossier.requirements, ...engDossier.terminals].map(entry => entry.id));
 const contentBySpace = projectContent(project);
-mountEngineeringShell(adapter, { trace, project, viewportControls: [
+mountEngineeringShell(adapter, { trace, project, diagnostic: { ...diagnosticContext, addresses: diagnosticAssignments(hardwareDesign) }, viewportControls: [
   { title: { es: 'Vista general', en: 'Home view' }, run: () => document.querySelector('[data-focus="all"]').click() },
   { title: { es: 'Vista técnica', en: 'Technical view' }, pressed: () => technicalView, run: () => applyVisualStyle(!technicalView) },
 ], content: {
-  diagnostics: contentBySpace.diagnostics,
+  diagnostics: [diagnoseTool('IC'), ...contentBySpace.diagnostics.filter(entry => entry.id !== 'doc:diag-r01' && entry.kind !== 'scenario')],
   simulation: [
     { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
     { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
@@ -616,7 +619,6 @@ mountEngineeringShell(adapter, { trace, project, viewportControls: [
 }});
 reset();
 const time = new THREE.Clock();
-let modelTime = 0;
 let frameId;
 let lastSample = -1;
 function animate() {

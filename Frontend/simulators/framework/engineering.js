@@ -3,6 +3,10 @@ import { mountCodeViewer, download, sourceArchive } from "./code-viewer.js";
 
 export const bilingual = (es, en) => ({ es, en });
 const relationTypes = {
+  hasScenario: ["document", "scenario"],
+  delivers: ["scenario", "experience"],
+  exercises: ["test", "scenario"],
+  consults: ["scenario", ["hardware", "drawing", "channel", "plctag", "software", "signal", "scene", "document"]],
   documents: ["document", ["document", "requirement", "drawing", "software", "test", "signal"]],
   shows: ["drawing", ["hardware", "channel", "plctag", "terminal", "software", "signal", "scene", "device", "document"]],
   labelsChannel: ["terminal", ["channel", "plctag"]],

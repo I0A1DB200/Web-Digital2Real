@@ -1,0 +1,78 @@
+locale: "en"
+translations:
+  title: "Invalid vision result"
+  summary: "INSPECT does not authorize sorting; the received result fails the validity check."
+  scenario:
+    initial_context: "INSPECT does not authorize sorting; the received result fails the validity check."
+    operational_state: "Independent DIAG-R01 training snapshot."
+    initiating_event: "INSPECT does not authorize sorting; the received result fails the validity check."
+    learner_role: "Automation technician"
+    safety_context:
+      safe_state: "Use read-only evidence and authorized training interventions. Physical work requires competent personnel and controlled energies."
+      intervention_constraints: ["Keep safeguards and interlocks in service.", "Use the isolated scenario; preserve the nominal model."]
+  learning_objectives:
+    OBJ-01:
+      description: "Use the evidence to locate the fault boundary."
+    OBJ-02:
+      description: "Verify recovery independently."
+  stages:
+    STAGE-01:
+      title: "Investigate the symptom"
+      situation: "INSPECT does not authorize sorting; the received result fails the validity check."
+    STAGE-02:
+      title: "Test a hypothesis"
+      situation: "The sample records Trigger and Busy, then Done; Valid stays false."
+    STAGE-03:
+      title: "Choose a justified intervention"
+      situation: "The selected job differs from the expected pattern. The case records an invalid result even though acquisition finished."
+    STAGE-04:
+      title: "Verify recovery"
+      situation: "The authorized training intervention is recorded; functional recovery still requires a check."
+  evidence:
+    EVID-01:
+      source: "DIAG-R01 educational evidence"
+      content: "INSPECT does not authorize sorting; the received result fails the validity check."
+    EVID-02:
+      source: "DIAG-R01 educational evidence"
+      content: "The sample records Trigger and Busy, then Done; Valid stays false."
+    EVID-03:
+      source: "DIAG-R01 educational evidence"
+      content: "The selected job differs from the expected pattern. The case records an invalid result even though acquisition finished."
+    EVID-04:
+      source: "DIAG-R01 educational evidence"
+      content: "The authorized training intervention is recorded; functional recovery still requires a check."
+    EVID-05:
+      source: "DIAG-R01 educational evidence"
+      content: "Fresh results receive one Ack each and only valid results enable A/B sorting."
+  decisions:
+    DEC-01-1:
+      action: "Use the summary state to document the stop and review the preceding sequence transition before consulting the inputs."
+    DEC-01-2:
+      action: "Correlate the trigger and acceptance with Ready, Busy, Done and Valid for the same part."
+    DEC-02-1:
+      action: "Compare the job ID and image acquisition condition against the training recipe while keeping the part held."
+    DEC-02-2:
+      action: "Treat the first observation as confirmation and compare the elapsed time against the previous nominal cycle instead."
+    DEC-03-1:
+      action: "Defer the targeted correction and request a new baseline of the upstream process before addressing the finding."
+    DEC-03-2:
+      action: "Restore the approved job with authorization and clear the previous transaction before a new capture."
+    DEC-04-1:
+      action: "Verify a valid result and its Ack on a new capture; check a known-good and a rejected sample."
+    DEC-04-2:
+      action: "Close after recording the intervention and document the expected sequence from the design without testing another cycle."
+  retry_feedback:
+    DEC-01-1: "INSPECT does not authorize sorting; the received result fails the validity check. Compare both sides of the relevant boundary."
+    DEC-02-2: "The sample records Trigger and Busy, then Done; Valid stays false. Select a check that distinguishes the remaining causes."
+    DEC-03-1: "The selected job differs from the expected pattern. The case records an invalid result even though acquisition finished. Select a response that addresses this finding."
+    DEC-04-2: "An action alone does not verify recovery. Check the observable result in a new transaction."
+  visual:
+    educational_purpose: "Use engineering context and evidence."
+  assets: {}
+  completion:
+    title: "Technical debrief"
+    summary: "Fresh results receive one Ack each and only valid results enable A/B sorting."
+    process: ["Correlate the trigger and acceptance with Ready, Busy, Done and Valid for the same part.", "Compare the job ID and image acquisition condition against the training recipe while keeping the part held.", "Restore the approved job with authorization and clear the previous transaction before a new capture.", "Verify a valid result and its Ack on a new capture; check a known-good and a rejected sample."]
+    lesson: "The selected job differs from the expected pattern. The case records an invalid result even though acquisition finished."
+    avoided_errors: ["Use only the summary state and postpone checking the contributing signals.", "Treat the first observation as confirmation and skip the comparison.", "Defer the targeted correction and close from the existing evidence.", "Close after the recorded intervention without correlating the next cycle."]
+    industrial_value: ["Use the evidence to locate the fault boundary.", "Verify recovery independently."]

@@ -166,3 +166,21 @@ canvas {
   border: 0;
   opacity: 0;
 }
+
+[data-d2r-shell] .d2r-watch-grid {
+  max-width: 100%;
+  overflow: auto;
+}
+[data-d2r-shell] [aria-label="Selected variables"] {
+  margin-block: .4rem;
+}
+[data-d2r-shell] details > label {
+  display: block;
+}
+[data-d2r-shell] .d2r-trace-plot {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  background: #172635;
+}

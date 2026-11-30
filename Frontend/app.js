@@ -122,10 +122,10 @@ async function renderRoute() {
   if (route.view === 'experience-lab') {
     await experienceLabReady;
     if (revision !== routeRevision) return;
-    activeSimulatorCatalog.element.hidden = Boolean(route.environmentId);
+    activeSimulatorCatalog.element.hidden = Boolean(route.environmentId || route.scenarioId);
     try {
       route = await activeExperienceWorkspace.restoreRoute(route);
-      activeSimulatorCatalog.element.hidden = Boolean(route.environmentId);
+      activeSimulatorCatalog.element.hidden = Boolean(route.environmentId || route.scenarioId);
     } catch {
       if (revision !== routeRevision) return;
       activeRoute = route;
@@ -149,14 +149,14 @@ async function renderRoute() {
   requestedHash = hash;
   const target = route.previewId
     ? app.querySelector('.environment-popover button')
-    : route.view === 'experience-lab' && route.environmentId ? activeExperienceWorkspace.element.querySelector('h1, h2')
+    : route.view === 'experience-lab' && (route.environmentId || route.scenarioId) ? activeExperienceWorkspace.element.querySelector('h1, h2')
       : app.querySelector('main');
   if (Number.isFinite(position?.scrollY)) {
     if (!route.environmentId || Math.abs(window.scrollY - position.scrollY) > 1) {
       window.scrollTo({ top: position.scrollY, left: 0, behavior: 'instant' });
     }
   } else if (!route.previewId) {
-    const content = route.view === 'experience-lab' && route.environmentId
+    const content = route.view === 'experience-lab' && (route.environmentId || route.scenarioId)
       ? activeExperienceWorkspace.element.querySelector('h1, h2') : app.querySelector('main');
     scrollToContent(content, { behavior: 'instant' });
   }

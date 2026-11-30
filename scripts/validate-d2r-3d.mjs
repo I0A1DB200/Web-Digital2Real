@@ -1,3 +1,6 @@
+import { parseExperienceYaml } from "../experience-engine/adapter/yamlExperienceAdapter.js";
+import { scenarios, scenarioRoute } from "../Frontend/simulators/framework/diagnostic-scenarios.js";
+import { withDiagnosticCases } from "../Frontend/simulators/framework/diagnostics.js";
 import { makeEngineeringDossier, validateEngineeringDossier, withEngineeringDossier } from "../Frontend/simulators/framework/engineering-dossier.js";
 import { engRevision } from "../Frontend/simulators/framework/engineering-drawings.js";
 import inspectionEng from "../Frontend/simulators/d2r-inspection-cell/eng-spec.js";
@@ -30,7 +33,10 @@ const vendor = new URL(`d2r-inspection-cell/vendor/three-${threeVersion}/`, root
 const digest = createHash("sha256").update(await readFile(new URL("three.module.min.js", vendor))).digest("hex");
 if (digest !== "6c2bfdf07626404916f34aef8cf57992926d849526bc6eb4556da96a3ba4e78c") errors.push("Three.js checksum mismatch");
 await access(new URL("LICENSE.md", vendor));
-const catalog = JSON.parse(await readFile(new URL("../generated/experience-engine/catalog.json", root), "utf8"));
+const publish = process.argv.includes("--mode=publish");
+const catalog = JSON.parse(await readFile(new URL(publish ? "../../.build/experience-engine-publish/catalog.json" :
+  "../generated/experience-engine/catalog.json", root), "utf8"));
+const referenceCatalog = publish ? JSON.parse(await readFile(new URL("../generated/experience-engine/catalog.json", root), "utf8")) : catalog;
 const engineering = { "d2r-inspection-cell": inspectionEng, cobot: cobotEng };
 const software = { "d2r-inspection-cell": [inspectionSW, inspectionSpec], cobot: [cobotSW, cobotSpec] };
 const projects = [["d2r-inspection-cell", inspection, inspectionProject, inspectionSources, 1, inspectionHardware], ["cobot", cobot, cobotProject, cobotSources, 24, cobotHardware]];
@@ -56,7 +62,31 @@ for (const [path, manifest, project, sources, sourceCount, design] of projects) 
     engineeringGraph(baseline, signals, scene);
     const dossier = makeEngineeringDossier(engineering[path], design, sw);
     if (manifest.engineeringRevision !== engRevision) errors.push(`${path}: engineering revision mismatch`);
-    errors.push(...validateEngineeringDossier(dossier, withEngineeringDossier(baseline, dossier), signals, scene)
+    const machine = path.startsWith("d2r") ? "IC" : "CB";
+    const integrated = withDiagnosticCases(withEngineeringDossier(baseline, dossier), machine);
+    if (manifest.diagnosticRevision !== "DIAG-R01") errors.push(`${path}: diagnostic revision mismatch`);
+    const cases = scenarios.filter(item => item.machine === machine);
+    if (cases.length !== 3 || new Set(cases.map(item => item.id)).size !== cases.length) {
+      errors.push(`${path}: incorrect case inventory`);
+    }
+    for (const item of cases) {
+      const number = Number(item.experience.split("-").at(-1));
+      const authoring = new URL(`../content/experiences/simulator-diagnostics/EE-${String(number).padStart(4, "0")}-${item.id.toLowerCase()}/experience.yaml`, import.meta.url);
+      const source = parseExperienceYaml(await readFile(authoring, "utf8"));
+      const itemKeys = ["id", "machine", "experience", "revision", "title", "symptom", "snapshot", "refs"];
+      if (Object.keys(item).some(key => !itemKeys.includes(key)) || item.revision !== manifest.diagnosticRevision ||
+          source.metadata.id !== item.experience || source.metadata.access !== "free" || source.metadata.class !== "practice" ||
+          !source.private.fault_model.recovery_conditions.length ||
+          !signals.includes(item.snapshot.signal) || !item.title.es || !item.title.en || !item.symptom.es || !item.symptom.en ||
+          !scenarioRoute(item).endsWith(item.id)) errors.push(`${path}: invalid DIAG-R01 case ${item.id}`);
+      const projected = catalog.experiences.find(candidate => candidate.id === item.experience);
+      const eligible = source.metadata.status === "published" && source.technical_validation.status === "pass";
+      if (Boolean(projected) !== (publish ? eligible : true)) errors.push(`${path}: incorrect case eligibility ${item.id}`);
+      if (projected && (projected.access !== "free" || !projected.locales?.es || !projected.locales?.en)) {
+        errors.push(`${path}: incompatible projected case ${item.id}`);
+      }
+    }
+    errors.push(...validateEngineeringDossier(dossier, integrated, signals, scene)
       .map(error => `${path}: ${error}`));
   } catch (error) {
     errors.push(`${path}: ${error.message}`);
@@ -77,8 +107,8 @@ for (const [path, manifest, project, sources, sourceCount, design] of projects) 
         errors.push(`${path}: unknown Notebook destination ${href}`);
       }
       if (experience) {
-        const item = catalog.experiences.find(entry => entry.id === experience[2]);
-        const env = catalog.environments.find(entry => entry.id === experience[1]);
+        const item = referenceCatalog.experiences.find(entry => entry.id === experience[2]);
+        const env = referenceCatalog.environments.find(entry => entry.id === experience[1]);
         if (!item || !env?.hotspots.some(hotspot => hotspot.experienceEditorialId === item.editorialId)) {
           errors.push(`${path}: unknown Experience destination ${href}`);
         }
@@ -105,5 +135,5 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`D2R 3D: 2 simulator manifests, hardware, software and engineering dossiers validated (Three.js ${threeVersion})`);
+  console.log(`D2R 3D: 2 simulator manifests, hardware, software, dossiers and scenarios validated (Three.js ${threeVersion})`);
 }

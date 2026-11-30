@@ -1,0 +1,78 @@
+locale: "en"
+translations:
+  title: "Missing inspection presence"
+  summary: "The part is at the camera and TRAVEL_VISION does not end."
+  scenario:
+    initial_context: "The part is at the camera and TRAVEL_VISION does not end."
+    operational_state: "Independent DIAG-R01 training snapshot."
+    initiating_event: "The part is at the camera and TRAVEL_VISION does not end."
+    learner_role: "Automation technician"
+    safety_context:
+      safe_state: "Use read-only evidence and authorized training interventions. Physical work requires competent personnel and controlled energies."
+      intervention_constraints: ["Keep safeguards and interlocks in service.", "Use the isolated scenario; preserve the nominal model."]
+  learning_objectives:
+    OBJ-01:
+      description: "Use the evidence to locate the fault boundary."
+    OBJ-02:
+      description: "Verify recovery independently."
+  stages:
+    STAGE-01:
+      title: "Investigate the symptom"
+      situation: "The part is at the camera and TRAVEL_VISION does not end."
+    STAGE-02:
+      title: "Test a hypothesis"
+      situation: "The photoeye indicates detection; %I0.1 and DI_InspectionPresent remain inactive."
+    STAGE-03:
+      title: "Choose a justified intervention"
+      situation: "The study check confirms a discontinuity between the sensor output and input. The reference allocation matches."
+    STAGE-04:
+      title: "Verify recovery"
+      situation: "The authorized training intervention is recorded; functional recovery still requires a check."
+  evidence:
+    EVID-01:
+      source: "DIAG-R01 educational evidence"
+      content: "The part is at the camera and TRAVEL_VISION does not end."
+    EVID-02:
+      source: "DIAG-R01 educational evidence"
+      content: "The photoeye indicates detection; %I0.1 and DI_InspectionPresent remain inactive."
+    EVID-03:
+      source: "DIAG-R01 educational evidence"
+      content: "The study check confirms a discontinuity between the sensor output and input. The reference allocation matches."
+    EVID-04:
+      source: "DIAG-R01 educational evidence"
+      content: "The authorized training intervention is recorded; functional recovery still requires a check."
+    EVID-05:
+      source: "DIAG-R01 educational evidence"
+      content: "Arrival and removal produce matching transitions. INSPECT starts once per part."
+  decisions:
+    DEC-01-1:
+      action: "Use the summary state to document the stop and review the preceding sequence transition before consulting the inputs."
+    DEC-01-2:
+      action: "Compare the photoeye indicator with the proposed CPU channel and Watch."
+    DEC-02-1:
+      action: "Verify the signal conductor continuity with the assembly isolated and confirm its identity against E02."
+    DEC-02-2:
+      action: "Treat the first observation as confirmation and compare the elapsed time against the previous nominal cycle instead."
+    DEC-03-1:
+      action: "Defer the targeted correction and request a new baseline of the upstream process before addressing the finding."
+    DEC-03-2:
+      action: "Restore the confirmed connection through the authorized maintenance procedure."
+    DEC-04-1:
+      action: "Verify matching ON and OFF states at the sensor and Watch and observe transition to INSPECT."
+    DEC-04-2:
+      action: "Close after recording the intervention and document the expected sequence from the design without testing another cycle."
+  retry_feedback:
+    DEC-01-1: "The part is at the camera and TRAVEL_VISION does not end. Compare both sides of the relevant boundary."
+    DEC-02-2: "The photoeye indicates detection; %I0.1 and DI_InspectionPresent remain inactive. Select a check that distinguishes the remaining causes."
+    DEC-03-1: "The study check confirms a discontinuity between the sensor output and input. The reference allocation matches. Select a response that addresses this finding."
+    DEC-04-2: "An action alone does not verify recovery. Check the observable result in a new transaction."
+  visual:
+    educational_purpose: "Use engineering context and evidence."
+  assets: {}
+  completion:
+    title: "Technical debrief"
+    summary: "Arrival and removal produce matching transitions. INSPECT starts once per part."
+    process: ["Compare the photoeye indicator with the proposed CPU channel and Watch.", "Verify the signal conductor continuity with the assembly isolated and confirm its identity against E02.", "Restore the confirmed connection through the authorized maintenance procedure.", "Verify matching ON and OFF states at the sensor and Watch and observe transition to INSPECT."]
+    lesson: "The study check confirms a discontinuity between the sensor output and input. The reference allocation matches."
+    avoided_errors: ["Use only the summary state and postpone checking the contributing signals.", "Treat the first observation as confirmation and skip the comparison.", "Defer the targeted correction and close from the existing evidence.", "Close after the recorded intervention without correlating the next cycle."]
+    industrial_value: ["Use the evidence to locate the fault boundary.", "Verify recovery independently."]

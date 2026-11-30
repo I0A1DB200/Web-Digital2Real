@@ -1,0 +1,32 @@
+# D2R 3D Architecture V1.0
+
+The browser has no build dependency. The existing simulator entry points
+consume native ES modules in `Frontend/simulators/framework/`.
+
+| Module | Responsibility |
+| --- | --- |
+| contract.js | Manifest validation, model adapter, signal provenance, symmetric reference index and bounded time series |
+| shell.js | Space navigation, bilingual labels, capability inventory, common Watch, recent trace and current model event |
+| camera.js | Orbit, wheel zoom, Shift-drag and middle-button pan, poses, focus and handler disposal |
+| viewer.js | Resizing, mesh selection, WebGL context feedback and viewer disposal |
+| three.js | Pinned loader and initialization feedback |
+| code-viewer.js | Read-only SCL-oriented source browser and canonical-source ZIP |
+| learning.js | Existing Notebook and Experience Lab routes |
+
+A machine retains ownership of geometry, timings, commands and source data.
+The adapter reads the existing producers. Inspection exposes its simulated model
+time and Cobot its recorded scan index. State and commands are independent of
+UI navigation, the language and camera changes. The trace records observations
+of the runtime and has a bounded buffer.
+
+Manifests are semantic-versioned ES modules with Blueprint compatibility,
+model type, status per space and level, languages and release claims.
+Adapters expose a snapshot with typed signal definitions and null for absent
+data. Entity IDs and reference edges are validated together. The document
+reader and existing HMI controls retain their current machine-specific
+behavior. Three.js r164.1 is common. Cobot's r149 color-space and legacy
+light-intensity conventions were migrated to the corresponding r164 APIs.
+
+Breaking adapter changes require an increment of the Blueprint compatibility
+version, an audit of registered consumers and baseline QA before migration.
+The same governance applies to version changes of the Three.js loader.

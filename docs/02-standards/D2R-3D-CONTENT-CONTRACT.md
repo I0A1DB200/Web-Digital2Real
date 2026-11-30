@@ -1,0 +1,32 @@
+# D2R 3D Content Contract V1.0
+
+Use the machine manifest to expose capabilities, maturity, scope and evidence.
+The physical scope remains conceptual until manufacturer and engineering
+evidence supports a stronger claim. Every component has a stable ID and,
+where applicable, manufacturer, model, order number, function, interfaces,
+supply, network, configuration, official documentation and relationships.
+Configuration and Devices & Networks represent only verified project data.
+Use Conceptual, Proposed, Specified and Validated with evidence.
+
+Software includes configuration, networks, OB, FB, FC, DB, UDT, tags and
+Watch Tables where applicable. Block entries identify function, interface,
+variables, dependencies, source and evidence. Use Source Available, Static
+Verified, Compiled, Simulation Tested and Hardware Tested only within their
+documented scope. LAD/FBD drawings may be schematic when labeled. Any archive
+must be derived from the same source that the reader displays.
+
+Signals declare stable ID, type, unit, provenance, quality, time base,
+address when verified and associations. Missing recorded data is null.
+Distinguish physical, simulated, derived and recorded values. Alarms preserve
+the differences among onset, acknowledgment, cause clearing and reset.
+Associate fault scenarios with the Experience Engine and their evidence.
+
+Use an ES/EN dossier indexed from 00 Client Brief, 01 Functional
+Specification, 02 Engineering Design, 03 Hardware & I/O, 04 Safety Engineering,
+05 PLC Architecture, 06 Programming, 07 Project & Commissioning,
+08 Maintenance & Troubleshooting to 09 Project Handover. Record revision,
+requirements, procedures, acceptance, expected and observed results and
+evidence. Tag conceptual drawings and distinguish simulated tests from
+physical FAT/SAT. Give each document, requirement, component, PLC block,
+signal, scene object, test and Experience a stable ID when linked. Register
+relations in the shared graph, with validation for missing targets and duplicates.

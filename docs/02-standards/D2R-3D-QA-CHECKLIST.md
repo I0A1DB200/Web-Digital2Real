@@ -1,0 +1,18 @@
+# D2R 3D QA Checklist V1.0
+
+| Review | Required evidence |
+| --- | --- |
+| Architecture | Manifest compatibility, third adapter reuse, model capability checks and bidirectional reference integrity |
+| Functional | Compare baseline and result for nominal operation or replay, entry points, navigation, controls and return context |
+| Engineering | Source and scope of hardware, drawings, signals, times, safety and claims |
+| Software | Unit/contract checks, reference source and generated ZIP parity, TIA evidence only where obtained |
+| Documentation | ES/EN dossier, revision, readable drawings, commissioning procedure and evidence |
+| Visual and UX | Chromium desktop/tablet/mobile, keyboard and focus, color-independent states, console, network, WebGL context loss and resource lifecycle |
+| Security and publication | Review license and origin, runtime exposure, no credentials, previews and production eligibility |
+
+Run `node scripts/validate-d2r-3d.mjs` and
+`node --test scripts/tests/d2r3d.test.mjs`. Run the existing project tests
+and package generators. The Pages build gates publication on the automated
+3D contract checks. Technical acceptance and maturity advancement require
+separate review. Store reproducible browser evidence for each machine.
+Document incomplete areas at their actual maturity.

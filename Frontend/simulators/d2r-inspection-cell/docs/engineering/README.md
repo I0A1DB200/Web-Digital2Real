@@ -53,4 +53,4 @@ El estado no es uniforme: 00 es una base didáctica aprobada; 01 está aprobado 
 4. Distinguir una simulación visual de una prueba con equipo real.
 5. Revisar cada paquete antes de avanzar al siguiente.
 
-El estado del simulador y sus comprobaciones actuales se resumen en el [informe ENGINE-001](../D2R-ENGINE-001-REPORT.md). Ese informe de QA no sustituye a los documentos de ingeniería de este expediente.
+El estado del simulador y sus comprobaciones actuales se resumen en el [informe ENGINE-001](https://github.com/I0A1DB200/d2r-industrial-cell/blob/689a1d0de7bbe0c26e65c7583680037c7dad656d/docs/D2R-ENGINE-001-REPORT.md). Ese informe de QA no sustituye a los documentos de ingeniería de este expediente.

@@ -209,6 +209,6 @@ The simulator STOP issue is closed for the tested HTML behavior: `TC-006` passes
 
 **Stage output:** traceable teaching functional specification validated by D2R; real-machine approval is not applicable.
 **Tests executed:** the integrated run completed 76 checks through AUTO and was interrupted before PIEZA finished. A subsequent UI run completed 55 checks, including all three viewports and the final JavaScript-error check; a separate PIEZA run completed two START commands with no JavaScript errors. AUTO, routes, and FIN DE PIEZA in all seven phases and the inter-cycle interval passed in the integrated run. This closes SIM checks TC-005 and TC-006, while the integrated run remains recorded as interrupted.
-**Selected evidence:** [per-run and criteria summary](../../tests/evidence/functional-acceptance/controls-01.json).
+**Selected evidence:** [per-run and criteria summary](https://github.com/I0A1DB200/d2r-industrial-cell/blob/689a1d0de7bbe0c26e65c7583680037c7dad656d/tests/evidence/functional-acceptance/controls-01.json).
 **Real-machine approval:** not applicable; there is no real client or built equipment.
 **Next gate:** close residual coverage for `TC-016` through `TC-019` and the final HMI review in `TC-007`. Physical acceptance remains pending.

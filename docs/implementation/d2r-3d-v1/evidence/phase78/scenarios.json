@@ -1,0 +1,44 @@
+[
+  {
+    "case": "IC-DIAG-01",
+    "retry": true,
+    "completion": true,
+    "restart": true,
+    "context": true
+  },
+  {
+    "case": "IC-DIAG-02",
+    "retry": true,
+    "completion": true,
+    "restart": true,
+    "context": true
+  },
+  {
+    "case": "IC-DIAG-03",
+    "retry": true,
+    "completion": true,
+    "restart": true,
+    "context": true
+  },
+  {
+    "case": "CB-DIAG-01",
+    "retry": true,
+    "completion": true,
+    "restart": true,
+    "context": true
+  },
+  {
+    "case": "CB-DIAG-02",
+    "retry": true,
+    "completion": true,
+    "restart": true,
+    "context": true
+  },
+  {
+    "case": "CB-DIAG-03",
+    "retry": true,
+    "completion": true,
+    "restart": true,
+    "context": true
+  }
+]

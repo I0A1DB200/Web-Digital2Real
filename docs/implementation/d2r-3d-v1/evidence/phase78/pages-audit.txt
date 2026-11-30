@@ -1,0 +1,8 @@
+Source: integration branch, Pages workflow reproduction.
+File count before .nojekyll: 567
+Checks succeeded: allowed extensions, no symlinks, no dotfiles, no test
+directories, expected catalog, no EXP-*-DIAG-* payload under generated,
+and no tracked files matching the workflow's credential signatures.
+Three.js integrity and MIT license verified by the shared loader test.
+The source snapshot module exposes public symptoms and references.
+No public upload or deployment was performed for this audit.

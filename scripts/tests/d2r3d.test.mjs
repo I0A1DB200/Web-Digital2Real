@@ -141,3 +141,70 @@ test("third simulator hardware fixture uses the common validator, graph and expo
   assert.ok(graph.related("io:fixture").includes("hw:fixture"));
   assert.match(hardwareCSV(hardwareDesign, "io", "en", graph.related), /DI_Fixture.*%I0\.0.*Design only/);
 });
+
+test("SW-R01 matches all HW-R01 fields and rejects a broken OB interface", async () => {
+  const { makeSoftwareProject, validateSoftwareProject, softwareArchiveFiles, plcTagCSV } =
+    await import("../../Frontend/simulators/framework/software.js");
+  const { dependencyOrder } = await import("../../Frontend/simulators/framework/plc-source.js");
+  for (const [cell, count] of [["d2r-inspection-cell", 13], ["cobot", 27]]) {
+    const root = new URL(`../../Frontend/simulators/${cell}/`, import.meta.url);
+    const { hardwareDesign: design } = await import(new URL("hardware-design.js", root));
+    const { default: sources } = await import(new URL("sw-sources.js", root));
+    const { default: historical } = await import(new URL("sources.js", root));
+    const { default: spec } = await import(new URL("sw-project.js", root));
+    const project = makeSoftwareProject({ design, sources, historical, spec, signals: [] });
+    assert.equal(project.blocks.length, count);
+    assert.deepEqual(validateSoftwareProject(project), []);
+    const archive = softwareArchiveFiles(project);
+    assert.equal(Object.keys(archive).length, count + 7);
+    assert.match(archive["README.en.txt"], /Import|import/);
+    assert.equal(dependencyOrder(project.blocks).at(-1), "ob/OB1.scl");
+    assert.match(plcTagCSV(project, "en"), /%I0\.0/);
+    const broken = { ...sources, "ob/OB1.scl": sources["ob/OB1.scl"].replace(/\b(?:Field|Command) :=/, "Unbound :=") };
+    assert.match(validateSoftwareProject(makeSoftwareProject({ design, sources: broken, historical, spec, signals: [] })).join("\n"),
+      /Cyclic FB interface does not match OB1/);
+  }
+});
+
+test("Cobot historical source fingerprint and frozen transaction event order are unchanged", async () => {
+  const { createHash } = await import("node:crypto");
+  assert.equal(createHash("sha256").update(JSON.stringify(sources)).digest("hex"),
+    "e88c95e7b4aad6e67cb319066e698b22d68c488e978a387c17cfdab60aaa0dca");
+  const html = await readFile(new URL("../../Frontend/simulators/cobot/index.html", import.meta.url), "utf8");
+  const trace = JSON.parse(html.match(/^const TRACE=(\[.*\]);$/m)[1]);
+  const byCommand = new Map();
+  const stages = ["submit", "accepted", "done", "clear_result"];
+  for (const scan of trace) {
+    for (const event of scan.robot_events.split(";").filter(Boolean)) {
+      const [stage, id] = event.split(":");
+      const entries = byCommand.get(id) ?? [];
+      assert.equal(stage, stages[entries.length], `transaction ${id} at scan ${scan.scan}`);
+      entries.push(stage);
+      byCommand.set(id, entries);
+    }
+  }
+  assert.equal(byCommand.size, 42);
+  for (const entries of byCommand.values()) assert.deepEqual(entries, stages);
+});
+
+test("Inspection reference declares the seven phase cases and separates vision output from physical I/O", async () => {
+  const { default: sources } = await import("../../Frontend/simulators/d2r-inspection-cell/sw-sources.js");
+  const source = sources["blocks/FB_ICCell.scl"];
+  const cases = [...source.matchAll(/^\s*(\d+):\s*\/\/\s*(FEED|TRAVEL_VISION|INSPECT|TRAVEL_SORT|SORT_STOP|DISCHARGE|PUSH_RETRACT)\b/gm)];
+  assert.deepEqual(cases.map(item => [Number(item[1]), item[2]]), [
+    [10, "FEED"], [20, "TRAVEL_VISION"], [30, "INSPECT"], [40, "TRAVEL_SORT"],
+    [50, "SORT_STOP"], [60, "DISCHARGE"], [70, "PUSH_RETRACT"],
+  ]);
+  assert.match(source, /Ready AND NOT #Vision\.Busy AND NOT #Vision\.Done/);
+  assert.match(source, /#Camera\.Ack/);
+  assert.doesNotMatch(source, /%[IQ]/);
+});
+
+test("third machine generates PLC hierarchy, tag map and package through the common framework", async () => {
+  const { hardwareDesign } = await import("../../docs/templates/d2r-3d/hardware-design.mjs");
+  const { buildSoftwareProject } = await import("../../docs/templates/d2r-3d/software-project.mjs");
+  const { validateSoftwareProject, softwareArchiveFiles } = await import("../../Frontend/simulators/framework/software.js");
+  const project = buildSoftwareProject(hardwareDesign);
+  assert.deepEqual(validateSoftwareProject(project), []);
+  assert.match(softwareArchiveFiles(project)["plc-tags.en.csv"], /DI_Fixture.*%I0\.0/);
+});

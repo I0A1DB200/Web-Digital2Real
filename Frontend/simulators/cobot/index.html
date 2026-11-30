@@ -71,6 +71,9 @@ import { loadThree, showViewerError } from '../framework/three.js';
 import manifest from './manifest.js';
 import { project as baseProject } from './project.js';
 import { hardwareDesign } from './hardware-design.js';
+import swSources from './sw-sources.js';
+import swSpec from './sw-project.js';
+import { makeSoftwareProject, softwareTools, withSoftwareProject } from '../framework/software.js';
 import { withHardwareDesign } from '../framework/hardware-design.js';
 import { projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
 import { hardwareEntries, hardwareTools, hardwareDossier } from '../framework/hardware.js';
@@ -574,7 +577,9 @@ const hardware = [
     },
   }} : {}),
 }));
-const project = withHardwareDesign(baseProject, hardwareDesign);
+const softwareDesign = makeSoftwareProject({ design: hardwareDesign, sources: swSources,
+  historical: SOURCES, spec: swSpec, signals: adapter.signalDefinitions });
+const project = withSoftwareProject(withHardwareDesign(baseProject, hardwareDesign), softwareDesign);
 const contentBySpace = projectContent(project);
 mountEngineeringShell(adapter, { trace, project, viewportControls: [
   { title: { es: 'Vista general', en: 'Home view' }, run: () => $('home-camera').click() },
@@ -591,8 +596,8 @@ mountEngineeringShell(adapter, { trace, project, viewportControls: [
     { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
   ],
   hardware: [...hardwareTools(hardwareDesign), ...hardwareEntries([...hardware, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [open('Referencias robóticas', 'Robot references', 'robot')])],
-  software: [
-    ...contentBySpace.software.filter(entry => entry.kind !== 'software'),
+  software: [softwareTools(softwareDesign),
+    ...contentBySpace.software.filter(entry => entry.kind === 'notebook'),
     { ...plcExplorer(SOURCES, plcGroups, { adapter, initialFile: 'blocks/FB_CellControl.scl' }), id: 'plc:cell-control' },
     open('Bloques FB', 'FB program blocks', 'blocks'),
     open('Funciones FC', 'FC functions', 'functions'),

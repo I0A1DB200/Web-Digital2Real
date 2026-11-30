@@ -1,3 +1,8 @@
+import { makeSoftwareProject, validateSoftwareProject, withSoftwareProject } from "../Frontend/simulators/framework/software.js";
+import inspectionSW from "../Frontend/simulators/d2r-inspection-cell/sw-sources.js";
+import cobotSW from "../Frontend/simulators/cobot/sw-sources.js";
+import inspectionSpec from "../Frontend/simulators/d2r-inspection-cell/sw-project.js";
+import cobotSpec from "../Frontend/simulators/cobot/sw-project.js";
 import { createHash } from "node:crypto";
 import { readFile, access } from "node:fs/promises";
 import { validateManifest } from "../Frontend/simulators/framework/contract.js";
@@ -22,6 +27,7 @@ const digest = createHash("sha256").update(await readFile(new URL("three.module.
 if (digest !== "6c2bfdf07626404916f34aef8cf57992926d849526bc6eb4556da96a3ba4e78c") errors.push("Three.js checksum mismatch");
 await access(new URL("LICENSE.md", vendor));
 const catalog = JSON.parse(await readFile(new URL("../generated/experience-engine/catalog.json", root), "utf8"));
+const software = { "d2r-inspection-cell": [inspectionSW, inspectionSpec], cobot: [cobotSW, cobotSpec] };
 const projects = [["d2r-inspection-cell", inspection, inspectionProject, inspectionSources, 1, inspectionHardware], ["cobot", cobot, cobotProject, cobotSources, 24, cobotHardware]];
 for (const [path, manifest, project, sources, sourceCount, design] of projects) {
   errors.push(...validateManifest(manifest).map(error => `${path}: ${error}`));
@@ -36,7 +42,12 @@ for (const [path, manifest, project, sources, sourceCount, design] of projects) 
     const scene = ids(scenePattern).map(id => "3d:" + id);
     const blocks = project.nodes.filter(node => node.kind === "software").map(node => node.id);
     errors.push(...validateHardwareDesign(design, { signals, scene, blocks }).map(error => `${path}: ${error}`));
-    engineeringGraph(withHardwareDesign(project, design), signals, scene);
+    const [swSources, spec] = software[path];
+    const signalDefinitions = signals.map(id => ({ id, type: "", origin: "simulated" }));
+    const sw = makeSoftwareProject({ design, sources: swSources, historical: sources, spec, signals: signalDefinitions });
+    if (manifest.softwareRevision !== sw.revision) errors.push(`${path}: software revision mismatch`);
+    errors.push(...validateSoftwareProject(sw).map(error => `${path}: ${error}`));
+    engineeringGraph(withSoftwareProject(withHardwareDesign(project, design), sw), signals, scene);
   } catch (error) {
     errors.push(`${path}: ${error.message}`);
   }
@@ -84,5 +95,5 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`D2R 3D: 2 simulator manifests, hardware designs and references validated (Three.js ${threeVersion})`);
+  console.log(`D2R 3D: 2 simulator manifests, hardware and software projects and references validated (Three.js ${threeVersion})`);
 }

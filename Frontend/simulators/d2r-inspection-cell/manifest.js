@@ -3,6 +3,7 @@ export default {
   version: "1.0.0",
   blueprint: "1.0",
   hardwareRevision: "HW-R01",
+  softwareRevision: "SW-R01",
   model: "state-machine",
   languages: ["es", "en"],
   spaces: { simulation: "available", hardware: "partial", software: "partial", diagnostics: "partial", project: "partial" },

@@ -33,3 +33,8 @@ const hardware = join(destination, "hardware/design.mjs");
 const hardwareTemplate = await readFile(join(template, "hardware-design.mjs"), "utf8");
 const hardwareFramework = relative(dirname(hardware), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
 await writeFile(hardware, hardwareTemplate.replaceAll("../../../Frontend/simulators/framework", hardwareFramework), { flag: "wx" });
+const software = join(destination, "software/project.mjs");
+await mkdir(dirname(software));
+const softwareTemplate = await readFile(join(template, "software-project.mjs"), "utf8");
+const softwareFramework = relative(dirname(software), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
+await writeFile(software, softwareTemplate.replaceAll("../../../Frontend/simulators/framework", softwareFramework), { flag: "wx" });

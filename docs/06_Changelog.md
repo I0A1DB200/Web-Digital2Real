@@ -968,3 +968,11 @@ EE-0031 sustituye dos imágenes técnicamente equívocas por registros determini
 - Added two bilingual HW-R01 reference designs with BOM, CPU and rack selections, design-channel allocation, private network plans and conceptual drawings.
 - Shared configuration, topology, I/O and BOM tooling now uses the project design records. CSV exports and typed references preserve the boundary between design and runtime.
 - Made the distinction between manufacturer facts and documented D2R design decisions part of the Blueprint.
+
+## 2026-11-30 — D2R 3D Phase IV
+
+- Added both SW-R01 PLC reference projects, symbolic HW-R01 bindings, typed
+  reference navigation, dependency-derived architecture and bilingual package
+  exports.
+- Kept the seven-phase JavaScript model, Cobot V1.9 replay and its 24 historical
+  sources as independent baselines.

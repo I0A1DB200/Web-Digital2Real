@@ -1,5 +1,8 @@
 # 06 · Programación, HMI y enlace de visión
 
+> **SW-R01.** El [espacio de software](../../index.html) reúne el proyecto PLC de referencia, la arquitectura de llamadas, los tags propuestos HW-R01, la guía de puesta en marcha y las descargas. El modelo JavaScript conserva la autoridad en el navegador. Quedan pendientes la compilación TIA, la asignación física de E/S y la validación.
+
+
 **Estado:** guía didáctica v0.3 validada para uso didáctico · sin proyecto ejecutable
 **Objetivo:** explicar cómo pasar de la arquitectura PLC a lógica verificable y a una interfaz clara para operador y diagnóstico.
 

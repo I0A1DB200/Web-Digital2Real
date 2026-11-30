@@ -1,5 +1,8 @@
 # 01 · Especificación funcional
 
+> **SW-R01.** El [espacio de software](../../index.html) reúne el proyecto PLC de referencia, la arquitectura de llamadas, los tags propuestos HW-R01, la guía de puesta en marcha y las descargas. El modelo JavaScript conserva la autoridad en el navegador. Quedan pendientes la compilación TIA, la asignación física de E/S y la validación.
+
+
 > **Revisión HW-R01.** Este capítulo conserva el modelo de origen y los requisitos de aceptación física. El diseño de referencia D2R en [Ingeniería de proyecto](../../index.html) aporta la selección, la asignación PLC y la red propuestas. El diseño mantiene el runtime y requiere verificación física.
 
 

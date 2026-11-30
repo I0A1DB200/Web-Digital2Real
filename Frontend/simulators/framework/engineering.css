@@ -137,3 +137,9 @@ canvas {
   margin-block-end: .55rem;
   overflow-wrap: anywhere;
 }
+
+[data-d2r-shell] .d2r-plc-interface {
+  max-height: 13rem;
+  overflow: auto;
+  padding: .5rem;
+}

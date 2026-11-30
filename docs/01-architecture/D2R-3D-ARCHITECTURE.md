@@ -40,3 +40,12 @@ channel capacities, I/O directions, network stations, ports and links.
 merges design entities with adapter signal and scene IDs. Proposed I/O
 never writes to the model or fills a gap in replay. `HW-R01` replaces
 the earlier placeholder device and network inventories for both machines.
+
+## PLC software reference projects
+
+SW-R01 modules define sources and symbolic bindings. The software framework
+parses the declarations, derives a dependency order and builds the call
+architecture, source views and interface exports. HW-R01 is the only source
+for proposed physical addresses. The machine adapter owns runtime values.
+OB, DB and boundary bindings describe an uncommissioned PLC project. Neither
+the JavaScript model nor the trace replay invokes the SCL.

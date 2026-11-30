@@ -33,3 +33,9 @@ Replace its declared design entries with the project's selections and
 official references. Attach the design to the engineering graph and use
 the shared Hardware Explorer, Configuration, Devices & Networks and I/O
 views. Keep fixture values and addresses out of production machines.
+
+The initializer generates a synthetic software project in
+`software/project.mjs`. Validate the source declarations, instance DB,
+OB1 call, dependencies and tag bindings before adding the common software
+view. Keep historical and newly authored source packages separately
+downloadable when the project has a historical PLC baseline.

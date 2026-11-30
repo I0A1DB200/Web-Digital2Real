@@ -40,3 +40,12 @@ Keep the adapter as the source of runtime values. A new I/O design row cannot
 publish a new value, and an absent trace value stays unknown. A network design
 does not publish connection status. Export the BOM and I/O from the canonical
 design and carry hardware, scene, signal, PLC and document IDs into both exports.
+
+## PLC project provenance
+
+Keep original PLC sources immutable within a reference revision and distinguish
+new reference blocks. Derive interface exports and dependencies from the
+canonical declarations. Keep proposed channel maps separate from runtime
+signals, and leave internal and unknown addresses empty. A parser is evidence
+for its declared structural checks only. Record compilation, PLC simulation,
+field communication and hardware verification separately.

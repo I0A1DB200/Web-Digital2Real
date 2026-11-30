@@ -87,6 +87,9 @@ import { loadThree, showViewerError } from '../framework/three.js';
 import manifest from './manifest.js';
 import { project as baseProject } from './project.js';
 import { hardwareDesign } from './hardware-design.js';
+import swSources from './sw-sources.js';
+import swSpec from './sw-project.js';
+import { makeSoftwareProject, softwareTools, withSoftwareProject } from '../framework/software.js';
 import { withHardwareDesign } from '../framework/hardware-design.js';
 import referenceSources from './sources.js';
 import { projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
@@ -584,7 +587,9 @@ const referenceCode = {
     else host.append(language === 'en' ? 'Source unavailable' : 'Fuente no disponible');
   },
 };
-const project = withHardwareDesign(baseProject, hardwareDesign);
+const softwareDesign = makeSoftwareProject({ design: hardwareDesign, sources: swSources,
+  historical: referenceSources, spec: swSpec, signals: adapter.signalDefinitions });
+const project = withSoftwareProject(withHardwareDesign(baseProject, hardwareDesign), softwareDesign);
 const contentBySpace = projectContent(project);
 mountEngineeringShell(adapter, { trace, project, viewportControls: [
   { title: { es: 'Vista general', en: 'Home view' }, run: () => document.querySelector('[data-focus="all"]').click() },
@@ -596,7 +601,7 @@ mountEngineeringShell(adapter, { trace, project, viewportControls: [
     { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
   ],
   hardware: [...hardwareTools(hardwareDesign), ...hardwareEntries([...sensors, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [documentEntries[2], documentEntries[3], documentEntries[4]])],
-  software: [documentEntries[5], documentEntries[6], ...contentBySpace.software.filter(entry => entry.kind === 'notebook'), {
+  software: [softwareTools(softwareDesign),documentEntries[5], documentEntries[6], ...contentBySpace.software.filter(entry => entry.kind === 'notebook'), {
     ...referenceCode,
   }, { ...plcExplorer(referenceSources, plcGroups, { adapter, initial: 'functions' }), id: 'plc:sequence' }],
   project: [hardwareDossier(hardwareDesign), ...documentEntries, ...contentBySpace.project.filter(entry =>

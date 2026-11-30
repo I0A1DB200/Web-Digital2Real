@@ -3,6 +3,10 @@ import { mountCodeViewer, download, sourceArchive } from "./code-viewer.js";
 
 export const bilingual = (es, en) => ({ es, en });
 const relationTypes = {
+  dependsOn: ["software", "software"],
+  declaresTag: ["software", "plctag"],
+  boundTo: ["plctag", "channel"],
+  reads: ["plctag", "signal"],
   hosts: ["device", "hardware"],
   allocates: ["device", "channel"],
   terminates: ["hardware", "channel"],
@@ -11,7 +15,7 @@ const relationTypes = {
   referencedBy: ["channel", "software"],
   represents: ["hardware", "scene"],
   observes: ["hardware", "signal"],
-  describes: ["document", ["hardware", "requirement", "drawing", "software", "signal"]],
+  describes: ["document", ["hardware", "requirement", "drawing", "software", "signal", "device"]],
   depicts: ["drawing", "hardware"],
   verifies: ["test", "requirement"],
   uses: ["software", "signal"],

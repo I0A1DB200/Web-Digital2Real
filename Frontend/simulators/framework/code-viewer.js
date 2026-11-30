@@ -1,4 +1,9 @@
 const encoder = new TextEncoder();
+const sclKeywords = new Set(("IF THEN ELSIF ELSE END_IF CASE OF END_CASE RETURN FOR TO DO END_FOR " +
+  "ORGANIZATION_BLOCK END_ORGANIZATION_BLOCK FUNCTION_BLOCK END_FUNCTION_BLOCK FUNCTION END_FUNCTION " +
+  "DATA_BLOCK END_DATA_BLOCK VAR VAR_INPUT VAR_OUTPUT VAR_IN_OUT VAR_TEMP END_VAR TYPE END_TYPE " +
+  "STRUCT END_STRUCT BEGIN BOOL INT UINT DINT UDINT USINT REAL TIME TRUE FALSE").split(" "));
+const sclTokens = new RegExp('(//.*$|"(?:[^"]|"")*"|\\b(?:' + [...sclKeywords].join("|") + ')\\b)', "gi");
 
 export function download(name, content, type = "text/plain") {
   const url = URL.createObjectURL(new Blob([content], { type }));
@@ -42,11 +47,11 @@ export function mountCodeViewer(host, { sources, initial, language = "es" }) {
         row.classList.add("d2r-code-match");
         matches++;
       }
-      for (const part of line.split(/(\/\/.*$|"(?:[^"]|"")*"|\b(?:IF|THEN|END_IF|CASE|END_CASE|FUNCTION_BLOCK|FUNCTION|VAR|VAR_INPUT|VAR_OUTPUT|END_VAR|TYPE|STRUCT|BOOL|INT|DINT|REAL)\b)/gi)) {
+      for (const part of line.split(sclTokens)) {
         const token = document.createElement("span");
         token.textContent = part;
         if (/^\/\//.test(part)) token.className = "d2r-code-comment";
-        else if (/^"|^(IF|THEN|END_IF|CASE|END_CASE|FUNCTION_BLOCK|FUNCTION|VAR|VAR_INPUT|VAR_OUTPUT|END_VAR|TYPE|STRUCT|BOOL|INT|DINT|REAL)$/i.test(part)) token.className = "d2r-code-token";
+        else if (part.startsWith('"') || sclKeywords.has(part.toUpperCase())) token.className = "d2r-code-token";
         row.append(token);
       }
       return row;

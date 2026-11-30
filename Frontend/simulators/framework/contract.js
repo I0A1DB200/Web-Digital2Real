@@ -42,6 +42,7 @@ export function createMachineAdapter(manifest, machine) {
     manifest,
     references,
     signalIds: [...definitions.keys()],
+    signalDefinitions: [...definitions.values()],
     entityIds: [...(machine.entities ?? [])],
     commands: machine.commands ?? {},
     read() {

@@ -1,5 +1,8 @@
 # 03 · Components, hardware, and I/O map
 
+> **SW-R01.** The [software workspace](../../index.html) contains the reference PLC project, call architecture, proposed HW-R01 tags, commissioning notes and downloads. The JavaScript model remains authoritative for the browser. TIA compilation, I/O binding and physical validation remain pending.
+
+
 > **Revision HW-R01.** This chapter retains the original model and physical acceptance requirements. The D2R reference design in [Project Engineering](../../index.html) supplies the proposed component selection, PLC allocation and network. The draft does not supersede physical verification or change the runtime.
 
 

@@ -1,4 +1,5 @@
 import { levels, spaces } from "./contract.js";
+import { localeStorage, readLocale } from "../../data/locale.js";
 
 const labels = {
   es: {
@@ -45,7 +46,7 @@ function button(text, action) {
 export function mountEngineeringShell(adapter, { content, trace, viewportControls = [] }) {
   const { manifest, references } = adapter;
   const requested = new URLSearchParams(location.search).get("lang");
-  let language = requested === "en" ? "en" : "es";
+  let language = ["en", "es"].includes(requested) ? requested : readLocale(localeStorage(), "es");
   let active = "simulation";
   let live;
   const t = id => labels[language][id] ?? id;
@@ -246,6 +247,9 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         event.data?.type !== "d2r-simulator-locale") return;
     setLanguage(event.data.locale);
   }, { signal: events.signal });
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: "d2r-simulator-ready" }, location.origin);
+  }
   updateLabels();
   render();
   const interval = window.setInterval(() => {

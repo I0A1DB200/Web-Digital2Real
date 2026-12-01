@@ -99,9 +99,8 @@ for (const [path, manifest, project, sources, sourceCount, design] of projects) 
   if (Object.keys(sources).length !== sourceCount || Object.values(sources).some(source => !source.trim())) {
     errors.push(`${path}: canonical PLC source inventory mismatch`);
   }
-  const chapters = new Set([...project.nodes.map(node => node.id), ...ids(/data-document-link data-title-es="(\d\d)/g).map(id => "doc:" + id)]);
-  for (let chapter = 0; chapter < 10; chapter++) {
-    if (!chapters.has(`doc:${String(chapter).padStart(2, "0")}`)) errors.push(`${path}: missing dossier chapter ${chapter}`);
+  if (!html.includes("mountEngineeringShell(adapter") || html.includes('id="sidepanel"') || html.includes('class="work"')) {
+    errors.push(`${path}: Workspace UI V1.0 entry point or legacy UI mismatch`);
   }
   for (const { links = [] } of withHardwareDesign(project, design).nodes) {
     for (const { href, title } of links) {

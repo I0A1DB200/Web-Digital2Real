@@ -57,3 +57,9 @@ legend, limitations and canonical source for each vector drawing. Mark study
 terminals separately from manufacturer pinouts. Each test record carries the
 requirement, procedure, tool, scope and status. Keep simulation PLC, physical
 FAT/SAT and safety pending until matching evidence exists.
+
+## Engineering Workspace UI V1.0
+
+Project publishes the canonical ENG-R01 chapters with actual formats and byte lengths. The six UI illustrations are layout references stored in documentation. Machine identity, dimensions, addresses, readiness and source validation come from the canonical records. Diagnose keeps scenario results and unpublished assessment payloads within Experience Engine eligibility rules.
+
+[Visual specification](../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md) · [Acceptance gates](../design/d2r-engineering-workspace-ui-v1/ACCEPTANCE.md)

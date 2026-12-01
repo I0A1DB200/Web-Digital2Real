@@ -1,0 +1,6 @@
+d2r-inspection-cell (320, 660)
+d2r-inspection-cell (768, 1024)
+d2r-inspection-cell (844, 390)
+cobot (320, 660)
+cobot (768, 1024)
+cobot (844, 390)

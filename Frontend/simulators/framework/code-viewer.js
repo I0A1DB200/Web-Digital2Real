@@ -80,7 +80,8 @@ export function mountCodeViewer(host, { sources, initial, language = "es" }) {
     }
   });
   const save = control(en ? "Download source" : "Descargar fuente", () => download(select.value.split("/").at(-1), text()));
-  host.append(select, search, copy, save, status, pre);
+  if (select.options.length > 1) host.append(select);
+  host.append(search, copy, save, status, pre);
   redraw();
 }
 

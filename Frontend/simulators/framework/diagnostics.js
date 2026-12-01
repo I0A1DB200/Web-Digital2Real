@@ -80,9 +80,37 @@ function plot(canvas, samples, ids, marker) {
   });
 }
 
-export function mountDiagnostics(host, { adapter, trace, language, appendReferences, diagnostic = {} }) {
+export function mountDiagnostics(host, { adapter, trace, language, appendReferences, diagnostic = {}, activeInstrument = "watch", selection = {}, selectInstrument, renderExperiences }) {
   const t = key => captions[key]?.[language] ?? key;
   const bText = (es, en) => language === "en" ? en : es;
+  const tools = el("nav");
+  tools.setAttribute("aria-label", bText("Instrumentos", "Instruments"));
+  const stage = el("div");
+  stage.className = "d2r-instruments";
+  const instruments = new Map([
+    ["watch", t("watch")], ["trace", t("trace")], ["sequence", t("sequence")],
+    ["alarm", t("alarm")], ["events", t("events")], ["device", t("device")],
+    ["experiences", "Experiences"],
+  ].map(([key, title]) => [key, { title, pane: el("section") }]));
+  function choose(key) {
+    for (const [id, entry] of instruments) {
+      entry.pane.hidden = id !== key;
+      entry.control.setAttribute("aria-current", id === key ? "page" : "false");
+    }
+    selectInstrument?.(key);
+  }
+  for (const [key, entry] of instruments) {
+    entry.control = el("button", entry.title);
+    entry.control.type = "button";
+    entry.control.dataset.instrument = key;
+    entry.control.addEventListener("click", () => choose(key));
+    tools.append(entry.control);
+    stage.append(entry.pane);
+  }
+  const pane = key => instruments.get(key).pane;
+  host.append(tools, stage);
+  choose(activeInstrument);
+  renderExperiences?.(pane("experiences"));
   const state = adapter.read();
   const value = signal => !signal || signal.quality === "unknown" || signal.value == null ? t("unknown")
     : typeof signal.value === "number" ? new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(signal.value)
@@ -90,7 +118,8 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   const sequence = el("p"), currentEvent = el("p");
   const sequenceDetail = el("section");
   const events = el("ol");
-  host.append(el("h3", t("sequence")), sequence, sequenceDetail, el("h3", t("alarm")), currentEvent);
+  pane("sequence").append(el("h3", t("sequence")), sequence, sequenceDetail);
+  pane("alarm").append(el("h3", t("alarm")), currentEvent);
   const alarm = el("details");
   alarm.append(el("summary", bText("Contrato de alarma", "Alarm contract")),
     el("p", bText("Fuente de diseño SW-R01. El reconocimiento registra que la alarma se ha visto. El rearme depende de la eliminación de la causa.",
@@ -109,28 +138,31 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
     appendReferences(item, definition.ref);
     alarm.append(item);
   }
-  host.append(alarm, el("h3", t("events")), events);
+  pane("alarm").append(alarm);
+  pane("events").append(el("h3", t("events")), events);
 
-  host.append(el("h3", t("device")));
+  pane("device").append(el("h3", t("device")));
   for (const item of diagnostic.devices ?? []) {
     const device = el("details");
     device.append(el("summary", text(item.title, language)),
       el("p", bText("Estado de enlace y diagnóstico físico no observables. Consultar asignación de diseño.",
         "Physical link and diagnostics are unobservable. See design allocation.")));
     appendReferences(device, item.ref);
-    host.append(device);
+    pane("device").append(device);
   }
 
   const search = control("input", t("filter"));
   search.type = "search";
+  search.value = selection.search ?? "";
   const group = control("select", t("group"));
   for (const key of ["all", "DI", "DQ", "PLC"]) group.add(new Option(t(key), key));
+  group.value = selection.group ?? "all";
   const selectVariables = el("details");
   selectVariables.append(el("summary", t("selected")));
   const watchKeys = ["variable", "type", "address", "value", "quality", "origin", "unit", "reference"];
   const watch = grid(t("watch"), watchKeys.map(t));
   watch.className = "d2r-watch-grid";
-  const readings = new Map(), selected = new Set(state.signals.map(signal => signal.id));
+  const readings = new Map(), selected = selection.signals ??= new Set(state.signals.map(signal => signal.id));
   const primary = control("select", t("trace"));
   const comparison = control("select", t("compare"));
   comparison.add(new Option("—", ""));
@@ -151,7 +183,7 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
     readings.set(signal.id, { row, cell, quality });
     const checkbox = el("input");
     checkbox.type = "checkbox";
-    checkbox.checked = true;
+    checkbox.checked = selected.has(signal.id);
     const label = el("label", signal.id);
     label.prepend(checkbox);
     selectVariables.append(label);
@@ -164,15 +196,35 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
     comparison.add(new Option(signal.id, signal.id));
   }
   function filter() {
+    selection.search = search.value;
+    selection.group = group.value;
     const query = search.value.toLowerCase();
     for (const [id, readout] of readings) {
       readout.row.hidden = !selected.has(id) || !id.toLowerCase().includes(query) ||
         (group.value !== "all" && groupFor(id) !== group.value);
     }
   }
+  filter();
+  if (selection.primary) primary.value = selection.primary;
+  if (selection.comparison) comparison.value = selection.comparison;
   search.addEventListener("input", filter);
   group.addEventListener("change", filter);
-  host.append(search, group, selectVariables, watch);
+  const watchGrid = el("div");
+  watchGrid.className = "d2r-scroll";
+  watchGrid.tabIndex = 0;
+  watchGrid.setAttribute("role", "region");
+  watchGrid.setAttribute("aria-label", t("watch"));
+  watchGrid.append(watch);
+  pane("watch").append(search, group, selectVariables, watchGrid);
+  const related = el("details");
+  related.append(el("summary", t("trace")));
+  const traceHost = el("div");
+  related.append(traceHost);
+  pane("watch").append(related);
+  function placeTrace() {
+    (pane("trace").hidden ? related : pane("trace")).append(traceHost);
+  }
+  tools.addEventListener("click", placeTrace);
 
   const marker = control("input", t("marker"));
   marker.type = "range";
@@ -187,7 +239,7 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   const follow = el("button", bText("Seguir muestra actual", "Follow current sample"));
   follow.type = "button";
   follow.addEventListener("click", () => { follows = true; refresh(); });
-  host.append(el("h3", t("trace")), timeBasis, primary, comparison, marker, follow, sample, canvas,
+  traceHost.append(el("h3", t("trace")), timeBasis, primary, comparison, marker, follow, sample, canvas,
     el("p", bText("Naranja: señal principal. Azul: comparación. Cada curva tiene escala propia y el marcador muestra unidades nativas.",
       "Orange: primary signal. Blue: comparison. Each curve has its own scale and the marker shows native units.")));
   let follows = true, previousState, plotKey;
@@ -217,6 +269,8 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
     }
     const index = Number(marker.value);
     const selectedSample = samples[index];
+    selection.primary = primary.value;
+    selection.comparison = comparison.value;
     const keys = [primary.value, comparison.value].filter(Boolean);
     sample.textContent = selectedSample ? [`${selectedSample.time?.value ?? "—"} ${unit}`,
       ...keys.map(id => {
@@ -235,6 +289,7 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   marker.addEventListener("input", () => { follows = false; refresh(); });
   primary.addEventListener("change", refresh);
   comparison.addEventListener("change", refresh);
+  placeTrace();
   refresh();
   return refresh;
 }
@@ -250,39 +305,38 @@ export function diagnoseTool(machine) {
     id: "doc:diag-r01",
     title: b("DIAG-R01 · Casos de diagnóstico", "DIAG-R01 · Diagnostic cases"),
     render(host, lang, tools) {
+      const en = lang === "en";
       const selected = findScenario(new URLSearchParams(location.search).get("scenario"));
-      if (selected?.machine === machine) {
-        const scope = el("article");
-        scope.dataset.scenarioSnapshot = selected.id;
-        scope.append(el("h4", text(selected.title, lang)),
-          el("p", lang === "en" ? "Independent training snapshot · scenario origin" : "Instantánea didáctica independiente · origen escenario"),
-          el("p", text(selected.symptom, lang)),
-          el("p", `${selected.snapshot.state} · ${selected.snapshot.signal} = ${String(selected.snapshot.value)}`),
-          el("p", lang === "en" ? "Read-only. Return to the original Experience tab to keep your progress."
-            : "Solo lectura. Vuelve a la pestaña original de la Experience para conservar el progreso."));
-        tools.appendReferences(scope, "scenario:" + selected.id);
-        host.append(scope);
-      }
-      const root = "../../generated/experience-engine/catalog.json";
-      const entries = scenarios.filter(item => item.machine === machine).map(scenario => {
-        const entry = el("article");
-        entry.dataset.engineeringEntity = "scenario:" + scenario.id;
-        const availability = el("p", lang === "en" ? "Available in engineering preview." : "Disponible en la vista previa de ingeniería.");
-        entry.append(el("h4", scenario.id + " · " + text(scenario.title, lang)), availability);
-        tools.appendReferences(entry, "scenario:" + scenario.id);
-        host.append(entry);
-        return { scenario, availability };
-      });
-      fetch(root).then(response => response.ok ? response.json() : null).then(catalog => {
-        for (const { scenario, availability } of entries) {
-          if (!catalog?.experiences?.some(item => item.id === scenario.experience && item.access === "free")) continue;
-          const link = el("a", lang === "en" ? "Open diagnostic Experience" : "Abrir Experience de diagnóstico");
+      const catalogUrl = "../../generated/experience-engine/catalog.json";
+      fetch(catalogUrl).then(response => response.ok ? response.json() : null).then(catalog => {
+        const eligible = scenarios.filter(scenario => scenario.machine === machine &&
+          catalog?.experiences?.some(item => item.id === scenario.experience && item.access === "free"));
+        if (eligible.includes(selected)) {
+          const scope = el("article");
+          scope.dataset.scenarioSnapshot = selected.id;
+          scope.append(el("h4", text(selected.title, lang)),
+            el("p", en ? "Independent training snapshot · scenario origin" : "Instantánea didáctica independiente · origen escenario"),
+            el("p", text(selected.symptom, lang)),
+            el("p", `${selected.snapshot.state} · ${selected.snapshot.signal} = ${String(selected.snapshot.value)}`),
+            el("p", en ? "Read-only. Return to the original Experience tab to keep your progress."
+              : "Solo lectura. Vuelve a la pestaña original de la Experience para conservar el progreso."));
+          tools.appendReferences(scope, "scenario:" + selected.id);
+          host.append(scope);
+        }
+        if (!eligible.length) host.append(el("p", en ? "No cases are available in this catalog." : "Este catálogo no ofrece casos."));
+        for (const scenario of eligible) {
+          const entry = el("article");
+          entry.dataset.engineeringEntity = "scenario:" + scenario.id;
+          entry.append(el("h4", scenario.id + " · " + text(scenario.title, lang)));
+          tools.appendReferences(entry, "scenario:" + scenario.id);
+          const link = el("a", en ? "Open diagnostic Experience" : "Abrir Experience de diagnóstico");
           link.href = "../../index.html" + scenarioRoute(scenario);
           link.target = "_blank";
           link.rel = "noopener";
-          availability.replaceWith(link);
+          entry.append(link);
+          host.append(entry);
         }
-      }).catch(() => host.append(el("p", lang === "en" ? "Catalog unavailable." : "Catálogo no disponible.")));
+      }).catch(() => host.append(el("p", en ? "Catalog unavailable." : "Catálogo no disponible.")));
     },
   };
 }

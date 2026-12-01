@@ -46,3 +46,7 @@ const diagnosticTemplate = await readFile(join(template, "diagnostic-project.mjs
 const diagnosticFile = join(destination, "diagnostics/project.mjs");
 const diagnosticFramework = relative(dirname(diagnosticFile), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
 await writeFile(diagnosticFile, diagnosticTemplate.replaceAll("../../../Frontend/simulators/framework", diagnosticFramework), { flag: "wx" });
+const workspace = await readFile(join(template, "workspace.mjs"), "utf8");
+const workspaceFramework = relative(destination, join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
+await writeFile(join(destination, "workspace.mjs"),
+  workspace.replaceAll("../../../Frontend/simulators/framework", workspaceFramework), { flag: "wx" });

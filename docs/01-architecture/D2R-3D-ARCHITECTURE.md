@@ -58,3 +58,9 @@ discipline geometry and technical context. The common viewer renders the
 SVG and initializes the same relation-based navigation in Hardware and
 Project Engineering. The package generator serializes this model without
 copying a second set of authored channel or tag records.
+
+## Engineering Workspace UI V1.0
+
+The shared Workspace Shell owns the header, navigation, responsive regions and presentation lifecycle. Machine adapters and runtime modules own mechanics, commands and signals. A single scene moves between Simulation and Hardware. Leaving Simulation pauses operation where supported, and the user explicitly resumes.
+
+[Visual specification](../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md) · [Acceptance gates](../design/d2r-engineering-workspace-ui-v1/ACCEPTANCE.md)

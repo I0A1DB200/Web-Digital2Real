@@ -42,3 +42,9 @@ Use Conceptual, Proposed, Specified and Validated for individual selections.
 Specified identifies a selected reference supported by documentation.
 Validated additionally requires named evidence and a defined scope.
 These statuses are independent of simulator maturity and physical commissioning.
+
+## Engineering Workspace UI V1.0
+
+Engineering Workspace UI V1.0 is the versioned visual authority for all simulators. Its written rules take precedence over the illustrations. Canonical engineering data and observed runtime behavior determine the controls and readings. The UI revision preserves the existing maturity criteria.
+
+[Visual specification](../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md) · [Acceptance gates](../design/d2r-engineering-workspace-ui-v1/ACCEPTANCE.md)

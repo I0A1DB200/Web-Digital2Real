@@ -46,15 +46,15 @@ test("simulator viewer embeds the local HTML in a modal dialog", () => {
 
   viewer.activate();
   const frame = findByClass(viewer.element, "simulator-viewer__frame");
-  const closeButton = findByClass(viewer.element, "simulator-viewer__close");
+  assert.equal(viewer.element.children.length, 1);
   assert.equal(viewer.element.tagName, "dialog");
   assert.equal(viewer.element.open, true);
   assert.equal(viewer.element.parentNode, documentRef.body);
   assert.equal(frame.getAttribute("src"), "simulators/d2r-inspection-cell/index.html");
   assert.equal(frame.title, "D2R Inspection Cell · 3D Simulator");
-  assert.equal(closeButton.textContent, "Back to catalog");
+  assert.equal(viewer.element.getAttribute("aria-label"), getSite("en").simulators[0].title);
 
-  closeButton.listeners.click();
+  viewer.element.listeners.cancel({ preventDefault() {} });
   assert.equal(closeRequested, 1);
   viewer.destroy();
   assert.equal(viewer.element.removed, true);
@@ -65,8 +65,7 @@ test("simulator viewer updates its title and stays on the local HTML route", () 
   const viewer = createSimulatorViewer(getSite("en").simulators[0], () => {}, null, { documentRef: documentStub() });
   viewer.update(getSite("es").simulators[1]);
 
-  assert.equal(findByClass(viewer.element, "simulator-viewer__title").textContent, "Programación de cobot / Paletizado");
-  assert.equal(findByClass(viewer.element, "simulator-viewer__close").textContent, "Volver al catálogo");
+  assert.equal(viewer.element.getAttribute("aria-label"), "Programación de cobot / Paletizado");
   assert.equal(findByClass(viewer.element, "simulator-viewer__frame").getAttribute("src"), "simulators/cobot/index.html");
 });
 

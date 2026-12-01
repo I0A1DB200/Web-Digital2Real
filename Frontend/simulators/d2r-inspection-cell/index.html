@@ -503,11 +503,12 @@ const workspace = mountEngineeringShell(adapter, {
     setLanguage(language) {
       workspaceLanguage = language;
       const viewLabels = {
-        all: ['Vista general','Home view'], feed: ['Alimentación','Feeding'],
-        inspect: ['Inspección','Inspection'], sort: ['Clasificación','Sorting'], cab: ['Cuadro eléctrico','Electrical cabinet'],
+        all: { es: 'Vista general', en: 'Home view' }, feed: { es: 'Alimentación', en: 'Feeding' },
+        inspect: { es: 'Inspección', en: 'Inspection' }, sort: { es: 'Clasificación', en: 'Sorting' },
+        cab: { es: 'Cuadro eléctrico', en: 'Electrical cabinet' },
       };
       for (const control of document.querySelectorAll('#viewbar [data-focus]')) {
-        const name = viewLabels[control.dataset.focus][language === 'en' ? 1 : 0];
+        const name = viewLabels[control.dataset.focus][language];
         control.title = name;
         control.setAttribute('aria-label', name);
       }

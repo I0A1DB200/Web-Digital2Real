@@ -1,0 +1,6 @@
+Proyección local de Pages validada con el empaquetador y Blueprint validator.
+40 entradas de catálogo. Cero payloads de los seis casos DIAG-R01.
+Chromium confirmó en ambas máquinas que el catálogo local de publicación
+oculta el enlace y la instantánea, incluso con scenario en la URL.
+El árbol preparado excluye referencias de diseño, symlinks y tests.
+La verificación local no publica el artefacto.

@@ -92,3 +92,18 @@ y se comprueba con `node scripts/validate-d2r-3d.mjs --mode=release-site`.
 Regenerar preview para ejecutar los casos en revisión en un servidor
 local autorizado. Cloud no tiene entrada de preview configurada para
 esta sesión. [Comprobaciones del PR](https://github.com/I0A1DB200/Web-Digital2Real/pull/24/checks)
+
+## Límites de la validación
+
+El explorador PLC móvil alterna el árbol y la fuente en dos vistas
+sucesivas. La matriz conserva las 30 capturas de los cinco espacios
+y añade dos capturas del árbol móvil. Los datos de origen y los
+identificadores industriales conservan su idioma y nomenclatura.
+
+En las primeras pasadas, Chromium detectó referencias a nodos de HMI
+retirados y dos destinos con el mismo identificador de plano. Se corrigió
+el montaje y el plano queda en su visor contextual. Las pasadas de
+aceptación verificaron los recorridos afectados. Quedan fuera del
+alcance probado Safari iOS real, un lector de pantalla físico y las
+pruebas prolongadas de memoria. El propietario conserva la aprobación
+visual y de publicación. [Resultados](evidence/results.json) · [Contexto](evidence/context.json)

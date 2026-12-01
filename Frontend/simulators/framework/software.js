@@ -208,10 +208,11 @@ export function softwareTools(project, { initial = "OB1" } = {}) {
         for (const block of blocks.filter(item => item.type === type)) group.append(new Option(block.name, block.name));
         options.append(group);
       }
-      options.value = blocks.find(block => block.id === tools.target)?.name ?? initial;
+      options.value = blocks.find(block => block.id === tools.target)?.name ?? tools.selection?.block ?? initial;
       const contents = node("div");
       const render = () => {
         const block = blocks.find(item => item.name === options.value) ?? blocks[0];
+        if (tools.selection) tools.selection.block = block.name;
         const details = block.variables.filter(variable => variable.section !== "VAR_TEMP").map(variable =>
           `${variable.section} · ${variable.id} : ${variable.type}`).join("\n");
         contents.replaceChildren();

@@ -246,3 +246,10 @@ body { margin: 0; background: var(--ws-bg); color: var(--ws-copy); }
 @media (max-width: 720px) {
   .d2r-hardware-tabs { grid-column: auto; }
 }
+.d2r-stage > .d2r-webgl-error {
+  position: absolute;
+  inset: .5rem .5rem auto;
+  background: var(--ws-panel);
+  border: 1px solid var(--ws-line);
+  border-radius: 6px;
+}

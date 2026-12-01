@@ -29,6 +29,13 @@ with sync_playwright() as pw:
             canvas = page.locator("#stage canvas")
             canvas.wait_for()
             canvas.evaluate("(canvas) => canvas.dataset.qaIdentity = 'one'")
+            primary = page.locator("#play" if machine == "cobot" else "#hmiStart")
+            primary.scroll_into_view_if_needed()
+            assert primary.evaluate("""el => {
+              const rect = el.getBoundingClientRect();
+              return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+            }""")
+            page.evaluate("window.scrollTo(0, 0)")
             if machine == "cobot":
                 page.locator("#step").click()
                 assert page.locator("#seek").input_value() == "1"
@@ -76,6 +83,12 @@ with sync_playwright() as pw:
                 assert page.locator("#seek").input_value() == "1"
                 page.locator("#seek").evaluate("(el) => { el.value = el.max; el.dispatchEvent(new Event('input')); }")
                 assert page.locator("#s-boxes").inner_text() == "6 / 6"
+                if width == 1440:
+                    page.locator("#reset").click()
+                    assert page.locator("#seek").input_value() == "0"
+                    for button_id in ("goto-pick", "goto-place"):
+                        page.locator("#" + button_id).click()
+                        assert int(page.locator("#seek").input_value()) > 0
             else:
                 page.locator("#hmiPause").click()
                 states = page.evaluate("""() => {
@@ -89,6 +102,23 @@ with sync_playwright() as pw:
                 }""")
                 assert set(["FEED", "TRAVEL_VISION", "INSPECT", "TRAVEL_SORT", "SORT_STOP", "DISCHARGE", "PUSH_RETRACT"]).issubset(states)
                 assert [page.locator(f"#{id}").inner_text() for id in ["okNum", "nokNum", "totalNum"]] == ["4", "3", "7/7"]
+                if width == 1440:
+                    tick = "() => { for (let n = 0; n < 500; n++) window.qaTick(.04); }"
+                    page.locator("#hmiReset").click()
+                    page.locator("#hmiAuto").click()
+                    assert "PIEZA" in page.locator("#hmiAuto").inner_text()
+                    page.locator("#hmiStart").click()
+                    assert page.locator("#hmiReset").is_disabled()
+                    page.evaluate(tick)
+                    assert page.locator("#totalNum").inner_text() == "1/7"
+                    page.locator("#hmiReset").click()
+                    page.locator("#hmiAuto").click()
+                    page.locator("#hmiStart").click()
+                    page.locator("#hmiStop").click()
+                    page.evaluate(tick)
+                    assert page.locator("#totalNum").inner_text() == "1/7"
+                    page.locator("#reset").click()
+                    assert page.locator("#totalNum").inner_text() == "0/7"
             page.locator('[data-d2r-lang="es"]').click()
             assert page.locator("[data-d2r-shell]").get_attribute("lang") == "es"
             assert not errors, errors

@@ -80,7 +80,7 @@ function plot(canvas, samples, ids, marker) {
   });
 }
 
-export function mountDiagnostics(host, { adapter, trace, language, appendReferences, diagnostic = {}, activeInstrument = "watch", selectInstrument, renderExperiences }) {
+export function mountDiagnostics(host, { adapter, trace, language, appendReferences, diagnostic = {}, activeInstrument = "watch", selection = {}, selectInstrument, renderExperiences }) {
   const t = key => captions[key]?.[language] ?? key;
   const bText = (es, en) => language === "en" ? en : es;
   const tools = el("nav");
@@ -153,14 +153,16 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
 
   const search = control("input", t("filter"));
   search.type = "search";
+  search.value = selection.search ?? "";
   const group = control("select", t("group"));
   for (const key of ["all", "DI", "DQ", "PLC"]) group.add(new Option(t(key), key));
+  group.value = selection.group ?? "all";
   const selectVariables = el("details");
   selectVariables.append(el("summary", t("selected")));
   const watchKeys = ["variable", "type", "address", "value", "quality", "origin", "unit", "reference"];
   const watch = grid(t("watch"), watchKeys.map(t));
   watch.className = "d2r-watch-grid";
-  const readings = new Map(), selected = new Set(state.signals.map(signal => signal.id));
+  const readings = new Map(), selected = selection.signals ??= new Set(state.signals.map(signal => signal.id));
   const primary = control("select", t("trace"));
   const comparison = control("select", t("compare"));
   comparison.add(new Option("—", ""));
@@ -181,7 +183,7 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
     readings.set(signal.id, { row, cell, quality });
     const checkbox = el("input");
     checkbox.type = "checkbox";
-    checkbox.checked = true;
+    checkbox.checked = selected.has(signal.id);
     const label = el("label", signal.id);
     label.prepend(checkbox);
     selectVariables.append(label);
@@ -194,12 +196,17 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
     comparison.add(new Option(signal.id, signal.id));
   }
   function filter() {
+    selection.search = search.value;
+    selection.group = group.value;
     const query = search.value.toLowerCase();
     for (const [id, readout] of readings) {
       readout.row.hidden = !selected.has(id) || !id.toLowerCase().includes(query) ||
         (group.value !== "all" && groupFor(id) !== group.value);
     }
   }
+  filter();
+  if (selection.primary) primary.value = selection.primary;
+  if (selection.comparison) comparison.value = selection.comparison;
   search.addEventListener("input", filter);
   group.addEventListener("change", filter);
   const watchGrid = el("div");
@@ -262,6 +269,8 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
     }
     const index = Number(marker.value);
     const selectedSample = samples[index];
+    selection.primary = primary.value;
+    selection.comparison = comparison.value;
     const keys = [primary.value, comparison.value].filter(Boolean);
     sample.textContent = selectedSample ? [`${selectedSample.time?.value ?? "—"} ${unit}`,
       ...keys.map(id => {
@@ -296,39 +305,38 @@ export function diagnoseTool(machine) {
     id: "doc:diag-r01",
     title: b("DIAG-R01 · Casos de diagnóstico", "DIAG-R01 · Diagnostic cases"),
     render(host, lang, tools) {
+      const en = lang === "en";
       const selected = findScenario(new URLSearchParams(location.search).get("scenario"));
-      if (selected?.machine === machine) {
-        const scope = el("article");
-        scope.dataset.scenarioSnapshot = selected.id;
-        scope.append(el("h4", text(selected.title, lang)),
-          el("p", lang === "en" ? "Independent training snapshot · scenario origin" : "Instantánea didáctica independiente · origen escenario"),
-          el("p", text(selected.symptom, lang)),
-          el("p", `${selected.snapshot.state} · ${selected.snapshot.signal} = ${String(selected.snapshot.value)}`),
-          el("p", lang === "en" ? "Read-only. Return to the original Experience tab to keep your progress."
-            : "Solo lectura. Vuelve a la pestaña original de la Experience para conservar el progreso."));
-        tools.appendReferences(scope, "scenario:" + selected.id);
-        host.append(scope);
-      }
-      const root = "../../generated/experience-engine/catalog.json";
-      const entries = scenarios.filter(item => item.machine === machine).map(scenario => {
-        const entry = el("article");
-        entry.dataset.engineeringEntity = "scenario:" + scenario.id;
-        const availability = el("p", lang === "en" ? "Available in engineering preview." : "Disponible en la vista previa de ingeniería.");
-        entry.append(el("h4", scenario.id + " · " + text(scenario.title, lang)), availability);
-        tools.appendReferences(entry, "scenario:" + scenario.id);
-        host.append(entry);
-        return { scenario, availability };
-      });
-      fetch(root).then(response => response.ok ? response.json() : null).then(catalog => {
-        for (const { scenario, availability } of entries) {
-          if (!catalog?.experiences?.some(item => item.id === scenario.experience && item.access === "free")) continue;
-          const link = el("a", lang === "en" ? "Open diagnostic Experience" : "Abrir Experience de diagnóstico");
+      const catalogUrl = "../../generated/experience-engine/catalog.json";
+      fetch(catalogUrl).then(response => response.ok ? response.json() : null).then(catalog => {
+        const eligible = scenarios.filter(scenario => scenario.machine === machine &&
+          catalog?.experiences?.some(item => item.id === scenario.experience && item.access === "free"));
+        if (eligible.includes(selected)) {
+          const scope = el("article");
+          scope.dataset.scenarioSnapshot = selected.id;
+          scope.append(el("h4", text(selected.title, lang)),
+            el("p", en ? "Independent training snapshot · scenario origin" : "Instantánea didáctica independiente · origen escenario"),
+            el("p", text(selected.symptom, lang)),
+            el("p", `${selected.snapshot.state} · ${selected.snapshot.signal} = ${String(selected.snapshot.value)}`),
+            el("p", en ? "Read-only. Return to the original Experience tab to keep your progress."
+              : "Solo lectura. Vuelve a la pestaña original de la Experience para conservar el progreso."));
+          tools.appendReferences(scope, "scenario:" + selected.id);
+          host.append(scope);
+        }
+        if (!eligible.length) host.append(el("p", en ? "No cases are available in this catalog." : "Este catálogo no ofrece casos."));
+        for (const scenario of eligible) {
+          const entry = el("article");
+          entry.dataset.engineeringEntity = "scenario:" + scenario.id;
+          entry.append(el("h4", scenario.id + " · " + text(scenario.title, lang)));
+          tools.appendReferences(entry, "scenario:" + scenario.id);
+          const link = el("a", en ? "Open diagnostic Experience" : "Abrir Experience de diagnóstico");
           link.href = "../../index.html" + scenarioRoute(scenario);
           link.target = "_blank";
           link.rel = "noopener";
-          availability.replaceWith(link);
+          entry.append(link);
+          host.append(entry);
         }
-      }).catch(() => host.append(el("p", lang === "en" ? "Catalog unavailable." : "Catálogo no disponible.")));
+      }).catch(() => host.append(el("p", en ? "Catalog unavailable." : "Catálogo no disponible.")));
     },
   };
 }

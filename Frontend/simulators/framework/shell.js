@@ -84,6 +84,8 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
   let pendingTarget;
   const drawingEntry = presentation.hardwareTabs?.[0];
   let selectedSoftware;
+  const softwareSelection = {};
+  const diagnosticSelection = {};
   let activeInstrument = review ? "experiences" : "watch";
   const scene = presentation.scene;
   const simulation = element("div");
@@ -114,7 +116,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     [presentation.cameraControls ?? camera, "Vista", "View"],
   ];
   for (const [content, es, en] of groups) {
-    if (!content || (!content.children.length && content !== camera)) continue;
+    if (!content?.children.length) continue;
     const group = element("fieldset");
     const caption = element("legend");
     caption.dataset.es = es;
@@ -251,7 +253,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       if (scene) area.append(scene);
       if (presentation.status) area.append(status);
       simulation.replaceChildren(area, controls);
-      const note = element("p", localized(manifest.limitations, language));
+      const note = element("p", `${manifest.maturity} · ${localized(manifest.limitations, language)}`);
       note.className = "d2r-limits";
       simulation.append(note);
       if (scene) {
@@ -285,16 +287,16 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       function show(item) {
         inspector.replaceChildren();
         for (const control of tree.querySelectorAll("button")) control.setAttribute("aria-current", String(control.textContent === localized(item.title, language)));
-        if (active === "hardware" && item.id?.startsWith("3d:")) {
+        if (active === "hardware" && item.id) {
           selectedHardware = item.id;
-          presentation.select?.(item.id);
+          if (item.id.startsWith("3d:")) presentation.select?.(item.id);
         }
         const target = active === "hardware" ? inspector : center;
         if (active === "software") {
           center.replaceChildren();
           selectedSoftware = item;
         }
-        appendEntry(target, item, active === "software" ? { inspector, target: pendingTarget } : { target: pendingTarget });
+        appendEntry(target, item, active === "software" ? { inspector, target: pendingTarget, selection: softwareSelection } : { target: pendingTarget });
         if (active === "software") {
           if (!inspector.hasChildNodes()) {
             inspector.append(element("h3", t("references")), element("p", localized(manifest.evidence, language)));
@@ -331,7 +333,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       const exact = requested && locate(entries, requested);
       const entity = requested && graph?.byId.get(requested);
       const initial = exact || (active === "software" && entity ? entries[0] : null) ||
-        (entity?.title ? entity : (active === "software" && selectedSoftware) ||
+        (entity?.title && !["drawing", "channel"].includes(entity.kind) ? entity : (active === "software" && selectedSoftware) ||
           entries.find(item => item.items?.length)?.items[0] || entries[0]);
       if (initial) show(initial);
       if (active === "hardware" && presentation.hardwareTabs?.length) {
@@ -360,7 +362,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         if (context) open(context);
       }
     } else if (active === "diagnostics" && ["available", "partial"].includes(manifest.spaces.diagnostics)) {
-      live = mountDiagnostics(root, { adapter, trace, language, appendReferences, diagnostic, activeInstrument,
+      live = mountDiagnostics(root, { adapter, trace, language, appendReferences, diagnostic, activeInstrument, selection: diagnosticSelection,
         selectInstrument: id => { activeInstrument = id; }, renderExperiences: host => {
           for (const item of content.diagnostics ?? []) appendEntry(host, item);
         } });

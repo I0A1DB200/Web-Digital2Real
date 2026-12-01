@@ -1,0 +1,80 @@
+"""Verify direct and embedded navigation, diagnostic context and the M0 fixture."""
+import json
+from pathlib import Path
+import sys
+import zipfile
+from playwright.sync_api import sync_playwright
+
+url, destination = sys.argv[1:]
+out = Path(destination)
+out.mkdir(parents=True, exist_ok=True)
+results = {}
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path="/usr/bin/chromium", args=[
+        "--no-sandbox", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+    ])
+    page = browser.new_page(viewport={"width": 1280, "height": 850}, accept_downloads=True, permissions=["clipboard-read", "clipboard-write"])
+    page.goto(url + "/docs/templates/d2r-3d/workspace.html")
+    assert page.locator('[data-d2r-shell="workspace-v1"] > header nav button').count() == 5
+    assert page.locator("#stage, .d2r-controls fieldset").count() == 0
+    results["m0_fixture"] = True
+    page.goto(url + "/Frontend/index.html#experience-lab")
+    card = page.locator(".simulator-card").first
+    card.wait_for()
+    card.click()
+    dialog = page.locator("dialog.simulator-viewer")
+    frame = page.frame_locator(".simulator-viewer__frame")
+    frame.locator('[data-d2r-shell]').wait_for()
+    assert dialog.locator("header").count() == 0
+    assert frame.locator('[data-d2r-shell] > header').count() == 1
+    frame.locator("[data-d2r-shell] > header a").click()
+    dialog.wait_for(state="detached")
+    assert card.evaluate("(el) => el === document.activeElement || el.contains(document.activeElement)")
+    results["return_from_iframe"] = True
+    for slug, case in (("d2r-inspection-cell", "IC-DIAG-01"), ("cobot", "CB-DIAG-01")):
+        page.goto(f"{url}/Frontend/simulators/{slug}/?lang=en&scenario={case}")
+        snapshot = page.locator(f'[data-scenario-snapshot="{case}"]')
+        snapshot.wait_for()
+        assert "scenario" in snapshot.inner_text().lower()
+        link = snapshot.locator("[data-engineering-ref^='drawing:']").first
+        target = link.get_attribute("data-engineering-ref")
+        link.focus()
+        page.keyboard.press("Enter")
+        sheet = page.locator(f'.d2r-hardware [data-engineering-entity="{target}"]')
+        sheet.wait_for()
+        assert sheet.get_attribute("open") is not None
+        page.locator('[data-engineering-space="simulation"]').click()
+        canvas = page.locator("#stage canvas")
+        canvas.wait_for()
+        canvas.focus()
+        page.keyboard.press("ArrowRight")
+        canvas.evaluate("(el) => el.dispatchEvent(new Event('webglcontextlost', {cancelable: true}))")
+        assert page.get_by_role("status").filter(has_text="WebGL interrupted").is_visible()
+        canvas.evaluate("(el) => el.dispatchEvent(new Event('webglcontextrestored'))")
+        assert not page.get_by_role("status").filter(has_text="WebGL interrupted").is_visible()
+        page.locator('[data-engineering-space="project"]').click()
+        with page.expect_download() as package:
+            page.get_by_role("button", name="Download ENG-R01 ZIP").click()
+        with zipfile.ZipFile(package.value.path()) as archive:
+            assert archive.testzip() is None
+            assert len([name for name in archive.namelist() if name.startswith("dossier/en/")]) == 10
+            assert len([name for name in archive.namelist() if name.startswith("drawings/en/")]) == 7
+        page.locator('[data-engineering-space="software"]').click()
+        code = page.locator(".d2r-code").first
+        code.wait_for()
+        word = next(line.strip().split()[0] for line in code.inner_text().splitlines() if line.strip())
+        page.get_by_role("searchbox", name="Search within source").fill(word)
+        assert page.locator(".d2r-code-match").count() > 0
+        page.get_by_role("button", name="Copy", exact=True).click()
+        assert word in page.evaluate("navigator.clipboard.readText()")
+        with page.expect_download() as source:
+            page.get_by_role("button", name="Download source", exact=True).click()
+        assert word in Path(source.value.path()).read_text()
+        if slug == "cobot":
+            with page.expect_download() as historical:
+                page.get_by_role("button", name="Download 24 original sources").click()
+            with zipfile.ZipFile(historical.value.path()) as archive:
+                assert len(archive.namelist()) == 24 and archive.testzip() is None
+        results[slug] = {"context": case, "drawing": target, "keyboard": True, "webgl_events": True, "zip": True,
+                         "source_search_copy_download": True}
+(out / "context.json").write_text(json.dumps(results, indent=2) + "\n")

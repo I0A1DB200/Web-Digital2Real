@@ -284,6 +284,20 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       center.className = "d2r-center";
       inspector.className = "d2r-inspector";
       const entries = content[active] ?? [];
+      let disclose;
+      if (active === "software") {
+        disclose = button(language === "en" ? "PLC explorer" : "Explorador PLC", () => {
+          const open = root.dataset.explorer !== "open";
+          root.dataset.explorer = open ? "open" : "closed";
+          disclose.setAttribute("aria-expanded", String(open));
+          if (open) tree.querySelector("button")?.focus();
+        });
+        disclose.className = "d2r-mobile-explorer";
+        disclose.setAttribute("aria-expanded", "false");
+        tree.id = "d2r-plc-explorer";
+        disclose.setAttribute("aria-controls", tree.id);
+        root.append(disclose);
+      }
       function show(item) {
         inspector.replaceChildren();
         for (const control of tree.querySelectorAll("button")) control.setAttribute("aria-current", String(control.textContent === localized(item.title, language)));
@@ -321,7 +335,15 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
           tree.append(category);
           continue;
         }
-        const control = button(localized(item.title, language), () => show(item));
+        const control = button(localized(item.title, language), () => {
+          show(item);
+          if (disclose && root.dataset.explorer === "open") {
+            root.dataset.explorer = "closed";
+            disclose.setAttribute("aria-expanded", "false");
+            center.tabIndex = -1;
+            center.focus();
+          }
+        });
         control.dataset.entry = item.id ?? "";
         tree.append(control);
       }

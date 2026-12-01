@@ -58,6 +58,12 @@ with sync_playwright() as pw:
                     assert page.locator("#topState").get_attribute("data-state") == "paused"
                 if space == "software":
                     page.locator(".d2r-code").first.wait_for()
+                    if width < 721:
+                        explorer = page.get_by_role("button", name="PLC explorer")
+                        explorer.click()
+                        assert not page.locator(".d2r-code").first.is_visible()
+                        page.locator("#d2r-plc-explorer > button").first.click()
+                        page.locator(".d2r-code").first.wait_for()
                 if space == "diagnostics":
                     assert page.get_by_role("table", name="PLC Watch").is_visible()
                     if machine == "cobot":

@@ -253,3 +253,9 @@ body { margin: 0; background: var(--ws-bg); color: var(--ws-copy); }
   border: 1px solid var(--ws-line);
   border-radius: 6px;
 }
+[data-d2r-shell] .d2r-mobile-explorer { display: none; }
+@media (max-width: 720px) {
+  [data-d2r-shell] .d2r-mobile-explorer { display: inline-block; justify-self: start; }
+  .d2r-software:not([data-explorer="open"]) > nav,
+  .d2r-software[data-explorer="open"] > :is(.d2r-center, .d2r-inspector) { display: none; }
+}

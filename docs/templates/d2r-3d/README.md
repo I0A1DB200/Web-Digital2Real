@@ -69,3 +69,8 @@ La fixture `workspace.html` se ejecuta desde la raíz de un servidor HTTP local
 en `/docs/templates/d2r-3d/workspace.html`. Es un tercer proyecto estructural
 M0 que comparte el shell y queda fuera del catálogo. La especificación aprobada
 gobierna la composición de los cinco espacios. [UI V1.0](../../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md)
+
+For Home View, provide framing volumes around the installed geometry and
+exclude grounds, grids and decorative assets. Feed the canonical hardware
+and software records to the shared explorers. Keep Watch references in the
+inspector and project rows limited to downloads.

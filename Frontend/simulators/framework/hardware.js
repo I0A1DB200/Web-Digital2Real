@@ -107,9 +107,8 @@ export function partValues(item, lang) {
     item.scene ?? (lang === "es" ? "Sin objeto 3D directo" : "No direct 3D object"), item.limits[lang]];
 }
 
-export function hardwareCard(host, item, lang) {
-  const details = element("details");
-  details.append(element("summary", lang === "es" ? "Ficha de componente" : "Component record"));
+export function hardwareCard(host, item, lang, design) {
+  const details = element("section");
   const data = element("dl");
   const values = partValues(item, lang);
   for (const [index, key] of partKeys.entries()) {
@@ -118,6 +117,13 @@ export function hardwareCard(host, item, lang) {
     if (key === "source" && item.source) dd.append(sourceLink(item.source));
     else dd.textContent = values[index] ?? (lang === "es" ? "Por determinar" : "To be determined");
     data.append(dd);
+  }
+  if (design) {
+    for (const row of design.io.filter(row => row.hw === item.id)) {
+      const bank = design.banks.find(bank => bank.id === row.bank);
+      data.append(element("dt", lang === "en" ? "PLC assignment" : "Asignación PLC"),
+        element("dd", [row.tag, bank && ioAddress(bank, row.channel), row.block].filter(Boolean).join(" · ")));
+    }
   }
   details.append(data);
   host.append(details);

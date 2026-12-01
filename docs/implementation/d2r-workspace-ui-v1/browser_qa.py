@@ -29,6 +29,11 @@ with sync_playwright() as pw:
             canvas = page.locator("#stage canvas")
             canvas.wait_for()
             canvas.evaluate("(canvas) => canvas.dataset.qaIdentity = 'one'")
+            assert canvas.get_attribute("data-camera-fit") == "home"
+            page.wait_for_function("document.querySelector('#stage canvas').dataset.cameraExtent")
+            extent = json.loads(canvas.get_attribute("data-camera-extent"))
+            assert max(extent) <= 1.01, extent
+            assert max(extent) >= .65, extent
             primary = page.locator("#play" if machine == "cobot" else "#hmiStart")
             primary.scroll_into_view_if_needed()
             assert primary.evaluate("""el => {
@@ -43,42 +48,65 @@ with sync_playwright() as pw:
             else:
                 page.locator("#hmiStart").click()
             for space in ("simulation", "hardware", "software", "diagnostics", "project"):
-                if width < 721:
+                if width < 761:
                     page.get_by_role("combobox", name="Engineering space").select_option(space)
                 else:
                     page.locator(f'[data-engineering-space="{space}"]').click()
                 assert page.locator(f'[data-d2r-shell][data-space="{space}"]').count() == 1
                 assert page.locator("[data-d2r-shell] > header").count() == 1
+                assert page.locator(".d2r-space:visible").count() == 1
+                assert page.locator(f".d2r-space.d2r-{space}").is_visible()
                 assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
                 assert canvas.count() == 1
                 if space in ("simulation", "hardware"):
                     assert canvas.is_visible()
                     assert canvas.get_attribute("data-qa-identity") == "one"
+                if space == "hardware":
+                    assert page.locator(".d2r-hardware .d2r-inspector dl").is_visible()
+                    assert page.locator(".d2r-hardware-tabs [aria-pressed=true]").count() == 1
                 if space == "hardware" and machine == "d2r-inspection-cell":
                     assert page.locator("#topState").get_attribute("data-state") == "paused"
                 if space == "software":
                     page.locator(".d2r-code").first.wait_for()
-                    if width < 721:
-                        explorer = page.get_by_role("button", name="PLC explorer")
-                        explorer.click()
+                    if width < 761:
+                        page.get_by_role("button", name="PLC explorer").click()
                         assert not page.locator(".d2r-code").first.is_visible()
-                        page.locator("#d2r-plc-explorer > button").first.click()
-                        page.locator(".d2r-code").first.wait_for()
+                    tree = page.locator(".d2r-plc-tree")
+                    assert tree.is_visible()
+                    assert page.locator('select[aria-label="PLC project block"]').count() == 0
+                    block = tree.locator("details").filter(has_text="FB · Function blocks").get_by_role("button").first
+                    name = block.inner_text()
+                    block.click()
+                    assert page.locator(".d2r-center .d2r-code").is_visible()
+                    assert page.locator(".d2r-software .d2r-inspector h3").inner_text() == name
+                    page.get_by_role("button", name="Calls", exact=True).click()
+                    assert page.get_by_role("button", name="Calls", exact=True).get_attribute("aria-pressed") == "true"
+                    page.get_by_role("button", name="Variables", exact=True).click()
                 if space == "diagnostics":
-                    assert page.get_by_role("table", name="PLC Watch").is_visible()
+                    watch = page.get_by_role("table", name="PLC Watch")
+                    assert watch.is_visible()
+                    assert watch.locator("[data-engineering-ref]").count() == 0
+                    selected = "DI_BoxSensor" if machine == "cobot" else "DI_InspectionPresent"
+                    watch.get_by_role("button", name=selected, exact=True).click()
+                    inspector = page.locator(".d2r-watch-layout .d2r-inspector")
+                    assert selected in inspector.inner_text()
+                    assert inspector.locator("[data-engineering-ref]").count() > 0
                     if machine == "cobot":
-                        assert "Unavailable" in page.locator('[data-engineering-entity="DI_BoxSensor"]').inner_text()
+                        assert "Unavailable" in inspector.inner_text()
+                    assert watch.get_by_text("BOOL", exact=True).first.evaluate("el => getComputedStyle(el).whiteSpace") == "nowrap"
                     page.locator('[data-instrument="sequence"]').click()
-                    assert not page.get_by_role("table", name="PLC Watch").is_visible()
+                    assert not watch.is_visible()
                     page.locator('[data-instrument="watch"]').click()
                 if space == "project":
                     assert page.locator(".d2r-library [data-engineering-entity^='doc:']").count() == 10
+                    assert page.locator(".d2r-library details, .d2r-library [data-engineering-ref]").count() == 0
                     with page.expect_download() as downloaded:
                         page.locator(".d2r-library li").first.get_by_role("button", name="Download", exact=True).click()
                     assert downloaded.value.suggested_filename == "00.md"
+                page.evaluate("window.scrollTo(0, 0)")
                 page.screenshot(path=str(out / f"{machine}-{width}-{space}.png"))
                 assert not errors, errors
-            if width < 721:
+            if width < 761:
                 page.get_by_role("combobox", name="Engineering space").select_option("simulation")
             else:
                 page.locator('[data-engineering-space="simulation"]').click()

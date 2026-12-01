@@ -59,6 +59,12 @@ with sync_playwright() as pw:
             assert archive.testzip() is None
             assert len([name for name in archive.namelist() if name.startswith("dossier/en/")]) == 10
             assert len([name for name in archive.namelist() if name.startswith("drawings/en/")]) == 7
+            historical = [name for name in archive.namelist() if name.startswith("historical/")]
+            if slug == "d2r-inspection-cell":
+                assert len(historical) == 21
+                assert len(archive.read("historical/00-BRIEF-CLIENTE.en.md")) > len(archive.read("dossier/en/00.md"))
+            else:
+                assert not historical
         page.locator('[data-engineering-space="software"]').click()
         code = page.locator(".d2r-code").first
         code.wait_for()

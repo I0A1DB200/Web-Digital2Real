@@ -1,0 +1,22 @@
+{
+  "d2r-inspection-cell": {
+    "parts": 18,
+    "channels": 14,
+    "address": "%I0.1",
+    "csv": true,
+    "graph_roundtrip": true,
+    "bilingual_mobile": true,
+    "keyboard_focus": true,
+    "page_errors": []
+  },
+  "cobot": {
+    "parts": 13,
+    "channels": 7,
+    "address": "%I0.0",
+    "csv": true,
+    "graph_roundtrip": true,
+    "bilingual_mobile": true,
+    "keyboard_focus": true,
+    "page_errors": []
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 190" role="img" aria-labelledby="title">
+  <title id="title">Herramienta de vacío / Vacuum tool · HW-R01</title>
+  <rect width="762" height="190" fill="#15212d"/>
+  <style>text {font: 13px system-ui;fill:#e8eff6;text-anchor:middle} .small {font-size:10px}</style>
+  <text x="381" y="30">Herramienta de vacío / Vacuum tool</text>
+  <path d="M130 76V57h251v19m0-19h251v19" fill="none" stroke="#efa561" stroke-width="2"/>
+  <rect x="18" y="76" width="224" height="62" rx="7" fill="#233546" stroke="#91a8ba"/>
+<text x="130" y="101">Vacío / Vacuum</text>
+<text x="130" y="118" class="small">Generación y mando</text>
+<text x="130" y="131" class="small">Generation and control</text>
+<rect x="269" y="76" width="224" height="62" rx="7" fill="#233546" stroke="#91a8ba"/>
+<text x="381" y="101">Transporte de caja / Box handling</text>
+<text x="381" y="118" class="small">Ventosas y superficie</text>
+<text x="381" y="131" class="small">Cups and surface</text>
+<rect x="520" y="76" width="224" height="62" rx="7" fill="#233546" stroke="#91a8ba"/>
+<text x="632" y="101">Realimentación / Feedback</text>
+<text x="632" y="118" class="small">Vacuostato → DI</text>
+<text x="632" y="131" class="small">Vacuum switch → DI</text>
+  <text x="381" y="165">Conceptual · HW-R01 · No apto para construcción / Not for construction</text>
+</svg>

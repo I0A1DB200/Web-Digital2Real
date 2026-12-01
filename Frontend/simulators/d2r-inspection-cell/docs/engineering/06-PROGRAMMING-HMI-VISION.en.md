@@ -1,5 +1,8 @@
 # 06 · Programming, HMI, and vision interface
 
+> **SW-R01.** The [software workspace](../../index.html) contains the reference PLC project, call architecture, proposed HW-R01 tags, commissioning notes and downloads. The JavaScript model remains authoritative for the browser. TIA compilation, I/O binding and physical validation remain pending.
+
+
 **Status:** teaching guide v0.3 approved for teaching use · no executable project
 **Objective:** explain how to turn the PLC architecture into verifiable logic and a clear operator/diagnostic interface.
 

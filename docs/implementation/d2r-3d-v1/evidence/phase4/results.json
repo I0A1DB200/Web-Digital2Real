@@ -1,0 +1,34 @@
+{
+  "d2r-inspection-cell": {
+    "sources": 13,
+    "block_kinds": [
+      "OB",
+      "FB",
+      "FC",
+      "DB",
+      "UDT"
+    ],
+    "clipboard": true,
+    "tag_address": "%I0.1",
+    "bidirectional_io": true,
+    "es_mobile": true,
+    "archive_sha256": "917379693d3404ae6e3e477c986740130c70a161f0cc551c57bef1a146028bed",
+    "page_errors": []
+  },
+  "cobot": {
+    "sources": 27,
+    "block_kinds": [
+      "OB",
+      "FB",
+      "FC",
+      "DB",
+      "UDT"
+    ],
+    "clipboard": true,
+    "tag_address": "%I0.0",
+    "bidirectional_io": true,
+    "es_mobile": true,
+    "archive_sha256": "7dece5a77cc5c78362618ac9e4b2c5f8c659c40a5dcd2581713e6a835118c123",
+    "page_errors": []
+  }
+}

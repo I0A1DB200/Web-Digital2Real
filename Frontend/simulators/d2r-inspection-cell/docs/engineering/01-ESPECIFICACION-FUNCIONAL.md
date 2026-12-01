@@ -1,5 +1,11 @@
 # 01 · Especificación funcional
 
+> **SW-R01.** El [espacio de software](../../index.html) reúne el proyecto PLC de referencia, la arquitectura de llamadas, los tags propuestos HW-R01, la guía de puesta en marcha y las descargas. El modelo JavaScript conserva la autoridad en el navegador. Quedan pendientes la compilación TIA, la asignación física de E/S y la validación.
+
+
+> **Revisión HW-R01.** Este capítulo conserva el modelo de origen y los requisitos de aceptación física. El diseño de referencia D2R en [Ingeniería de proyecto](../../index.html) aporta la selección, la asignación PLC y la red propuestas. El diseño mantiene el runtime y requiere verificación física.
+
+
 **Versión:** 0.3 · especificación didáctica aprobada por D2R
 **Estado:** aprobación documental para el caso didáctico · varios criterios SIM siguen pendientes según §10 y §11; no es aprobación de máquina real
 **Objetivo:** definir cómo debe operar el caso de la célula, qué interfaces intercambia y cómo se demostrará la aceptación, sin confundir el simulador con una máquina física.
@@ -209,6 +215,6 @@ La incidencia SIM de `STOP` queda cerrada para el comportamiento ensayado en el 
 
 **Resultado de esta etapa:** especificación funcional didáctica trazable validada por D2R; aceptación de máquina real no aplica.
 **Ejecución de pruebas:** la ejecución integrada completó 76 comprobaciones hasta AUTO y se interrumpió antes de acabar PIEZA. Después, la batería UI terminó 55 comprobaciones, incluidos los tres tamaños y el chequeo final de errores JavaScript; una ejecución PIEZA separada completó dos órdenes START y no registró errores JavaScript. AUTO, rutas y FIN DE PIEZA en siete fases y el intervalo pasaron en la ejecución integrada. Esto cierra la comprobación SIM de TC-005 y TC-006, pero deja la corrida integrada registrada como interrumpida.
-**Evidencia seleccionada:** [resumen por ejecución y criterios](../../tests/evidence/functional-acceptance/controls-01.json).
+**Evidencia seleccionada:** [resumen por ejecución y criterios](https://github.com/I0A1DB200/d2r-industrial-cell/blob/689a1d0de7bbe0c26e65c7583680037c7dad656d/tests/evidence/functional-acceptance/controls-01.json).
 **Aprobación de máquina real:** no aplica; no existe cliente real ni equipo construido.
 **Siguiente puerta:** cerrar la cobertura residual de `TC-016` a `TC-019` y la revisión final de HMI indicada en `TC-007`. La aceptación física sigue pendiente.

@@ -1,0 +1,20 @@
+{
+  "d2r-inspection-cell": {
+    "spaces": 5,
+    "graph_roundtrip_focus": true,
+    "source_zip": true,
+    "note": "display-conveyor-speed-without-an-encoder",
+    "experience": "EXP-SENSOR-INTERMITTENT-002",
+    "spanish_and_keyboard": true,
+    "page_errors": []
+  },
+  "cobot": {
+    "spaces": 5,
+    "graph_roundtrip_focus": true,
+    "source_zip": true,
+    "note": "udt-driven-plc-design",
+    "experience": "EXP-SENSOR-INTERMITTENT-002",
+    "spanish_and_keyboard": true,
+    "page_errors": []
+  }
+}

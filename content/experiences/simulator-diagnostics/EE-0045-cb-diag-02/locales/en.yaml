@@ -1,0 +1,78 @@
+locale: "en"
+translations:
+  title: "Motion request not accepted"
+  summary: "The PLC exposes a request, but the scenario records no acceptance for that ID."
+  scenario:
+    initial_context: "The PLC exposes a request, but the scenario records no acceptance for that ID."
+    operational_state: "Independent DIAG-R01 training snapshot."
+    initiating_event: "The PLC exposes a request, but the scenario records no acceptance for that ID."
+    learner_role: "Automation technician"
+    safety_context:
+      safe_state: "Use read-only evidence and authorized training interventions. Physical work requires competent personnel and controlled energies."
+      intervention_constraints: ["Keep safeguards and interlocks in service.", "Use the isolated scenario; preserve the nominal model."]
+  learning_objectives:
+    OBJ-01:
+      description: "Use the evidence to locate the fault boundary."
+    OBJ-02:
+      description: "Verify recovery independently."
+  stages:
+    STAGE-01:
+      title: "Investigate the symptom"
+      situation: "The PLC exposes a request, but the scenario records no acceptance for that ID."
+    STAGE-02:
+      title: "Test a hypothesis"
+      situation: "ID 42 is pending. The visible acknowledgment is for ID 41; it does not accept this request."
+    STAGE-03:
+      title: "Choose a justified intervention"
+      situation: "The scenario bench retains a stale acknowledgment after restart; a link indication does not prove reconciliation."
+    STAGE-04:
+      title: "Verify recovery"
+      situation: "The authorized training intervention is recorded; functional recovery still requires a check."
+  evidence:
+    EVID-01:
+      source: "DIAG-R01 educational evidence"
+      content: "The PLC exposes a request, but the scenario records no acceptance for that ID."
+    EVID-02:
+      source: "DIAG-R01 educational evidence"
+      content: "ID 42 is pending. The visible acknowledgment is for ID 41; it does not accept this request."
+    EVID-03:
+      source: "DIAG-R01 educational evidence"
+      content: "The scenario bench retains a stale acknowledgment after restart; a link indication does not prove reconciliation."
+    EVID-04:
+      source: "DIAG-R01 educational evidence"
+      content: "The authorized training intervention is recorded; functional recovery still requires a check."
+    EVID-05:
+      source: "DIAG-R01 educational evidence"
+      content: "The bench accepts one new matching-ID request and keeps the stale acknowledgment blocked."
+  decisions:
+    DEC-01-1:
+      action: "Use the summary state to document the stop and review the preceding sequence transition before consulting the inputs."
+    DEC-01-2:
+      action: "Compare request ID, acceptance and link status while retaining the original request."
+    DEC-02-1:
+      action: "Review logical exchange and restart reconciliation before proposing an intervention."
+    DEC-02-2:
+      action: "Treat the first observation as confirmation and compare the elapsed time against the previous nominal cycle instead."
+    DEC-03-1:
+      action: "Defer the targeted correction and request a new baseline of the upstream process before addressing the finding."
+    DEC-03-2:
+      action: "Reconcile the session and clear the prior acknowledgment using the authorized logical bench procedure."
+    DEC-04-1:
+      action: "Verify that a stale acknowledgment is ignored and a new request gets acceptance and completion for its own ID."
+    DEC-04-2:
+      action: "Close after recording the intervention and document the expected sequence from the design without testing another cycle."
+  retry_feedback:
+    DEC-01-1: "The PLC exposes a request, but the scenario records no acceptance for that ID. Compare both sides of the relevant boundary."
+    DEC-02-2: "ID 42 is pending. The visible acknowledgment is for ID 41; it does not accept this request. Select a check that distinguishes the remaining causes."
+    DEC-03-1: "The scenario bench retains a stale acknowledgment after restart; a link indication does not prove reconciliation. Select a response that addresses this finding."
+    DEC-04-2: "An action alone does not verify recovery. Check the observable result in a new transaction."
+  visual:
+    educational_purpose: "Use engineering context and evidence."
+  assets: {}
+  completion:
+    title: "Technical debrief"
+    summary: "The bench accepts one new matching-ID request and keeps the stale acknowledgment blocked."
+    process: ["Compare request ID, acceptance and link status while retaining the original request.", "Review logical exchange and restart reconciliation before proposing an intervention.", "Reconcile the session and clear the prior acknowledgment using the authorized logical bench procedure.", "Verify that a stale acknowledgment is ignored and a new request gets acceptance and completion for its own ID."]
+    lesson: "The scenario bench retains a stale acknowledgment after restart; a link indication does not prove reconciliation."
+    avoided_errors: ["Use only the summary state and postpone checking the contributing signals.", "Treat the first observation as confirmation and skip the comparison.", "Defer the targeted correction and close from the existing evidence.", "Close after the recorded intervention without correlating the next cycle."]
+    industrial_value: ["Use the evidence to locate the fault boundary.", "Verify recovery independently."]

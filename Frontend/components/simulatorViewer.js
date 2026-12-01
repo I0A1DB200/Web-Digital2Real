@@ -34,6 +34,20 @@ export function createSimulatorViewer(simulator, onClose, returnFocusTo = null, 
   frame.className = "simulator-viewer__frame";
   frame.setAttribute("allowfullscreen", "");
   frame.loading = "eager";
+  let locale;
+  const parentWindow = documentRef.defaultView;
+  function sendLocale() {
+    if (locale && parentWindow) {
+      frame.contentWindow?.postMessage({ type: "d2r-simulator-locale", locale }, parentWindow.location.origin);
+    }
+  }
+  function handleFrameReady(event) {
+    if (event.source !== frame.contentWindow || event.origin !== parentWindow.location.origin ||
+        event.data?.type !== "d2r-simulator-ready") return;
+    sendLocale();
+  }
+  parentWindow?.addEventListener("message", handleFrameReady);
+  frame.addEventListener("load", sendLocale);
 
   toolbar.append(title, closeButton);
   dialog.append(toolbar, frame);
@@ -54,8 +68,10 @@ export function createSimulatorViewer(simulator, onClose, returnFocusTo = null, 
     closeButton.textContent = nextSimulator.closeLabel;
     closeButton.setAttribute("aria-label", nextSimulator.closeLabel);
     frame.title = nextSimulator.frameTitle;
+    locale = nextSimulator.locale === "en" ? "en" : "es";
     const nextUrl = requireLocalPath(nextSimulator.htmlUrl);
     if (frame.getAttribute("src") !== nextUrl) frame.setAttribute("src", nextUrl);
+    else sendLocale();
   }
 
   function activate() {
@@ -67,6 +83,8 @@ export function createSimulatorViewer(simulator, onClose, returnFocusTo = null, 
   function destroy() {
     closeButton.removeEventListener("click", onClose);
     dialog.removeEventListener("cancel", handleCancel);
+    frame.removeEventListener("load", sendLocale);
+    parentWindow?.removeEventListener("message", handleFrameReady);
     if (dialog.open) dialog.close();
     dialog.remove();
     returnFocusTo?.focus?.({ preventScroll: true });

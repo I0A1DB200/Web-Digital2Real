@@ -1,5 +1,8 @@
 # 02 · Diseño mecánico, eléctrico y neumático
 
+> **Revisión HW-R01.** Este capítulo conserva el modelo de origen y los requisitos de aceptación física. El diseño de referencia D2R en [Ingeniería de proyecto](../../index.html) aporta la selección, la asignación PLC y la red propuestas. El diseño mantiene el runtime y requiere verificación física.
+
+
 **Versión:** 0.3 · concepto de diseño didáctico; validación física pendiente
 **Estado:** concepto técnico pendiente de cierre · láminas M/E/P revisión B validadas por D2R para uso didáctico conceptual
 **Objetivo:** convertir la secuencia funcional en un concepto coordinado de layout, mecanismos, interfaces eléctricas, neumática y verificaciones de diseño.

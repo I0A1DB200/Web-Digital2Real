@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-11-26 — Delegated engineering delivery
+
+- Govern end-to-end engineering on approved objectives by risk and require evidence before integration.
+- Build and test Pages pull requests. Only main can configure Pages, upload its artifact and deploy.
+
+## 2026-11-26 — Security and production readiness preparation
+
+- Gate the Pages preview artifact on contract tests, exclude frontend test fixtures and scope write permissions to deployment.
+- Restrict demo API CORS to configured origins and verify the Cobot script integrity without changing its Three.js version.
+- Add a bilingual corporate footer and record production architecture, legal and operations proposals in the [security audit](implementation/D2R-SECURITY-PRODUCTION-AUDIT.md).
+/^>>>>>>> origin/main$/d
+
 ## 2026-11-26 — Browser tab identity
 
 - Set the website tab title to Digital2Real across views and locales while preserving the SEO description.
@@ -949,3 +961,37 @@ EE-0038 incorpora siete recursos progresivos: contexto D2R reutilizado, extracto
 ### 2026-11-30 — ENV-004: pase de aceptación de ingeniería
 
 EE-0031 sustituye dos imágenes técnicamente equívocas por registros deterministas con originales archivados; EE-0038 sustituye su portada y registro de dirección dependientes de Notebook por ilustración sintética original. Se precisan afirmaciones de S0 en EE-0032 y del retorno abierto en EE-0036 sin cambiar decisiones ni sus criterios. El empaquetado publish queda aislado de preview en `.build/`, con regresión de concurrencia. El expediente `docs/implementation/ENV-004/final-acceptance/` audita los 75 medios, 10 casos y la QA. Estado de publicación: bloqueado; sin commit, push, merge ni deploy en este pase.
+
+## 2026-11-30 — D2R 3D Blueprint V1.0 implementation
+
+- Added a common engineering shell, model adapter, signal registry and camera/viewer services to both 3D routes.
+- Preserved Inspection Cell state-machine operation and Cobot trace replay.
+- Pinned both views to Three.js 0.164.1 and made the Cobot SCL ZIP derive from the source browser's canonical inputs.
+- Added Blueprint governance, a simulator scaffold and an automated Pages validation gate.
+
+## 2026-11-30 — D2R 3D Phase II
+
+- Added typed cross-references and keyboard navigation between the 3D engineering spaces, including signal provenance and hardware associations.
+- Added the shared PLC explorer, canonical source downloads, logical device inventory and contextual links to Notebook and Experience Engine.
+- Extended both project dossiers and the template. Updated the Pages validation gate to check generated learning destinations, graph integrity and source inventories.
+
+## 2026-11-30 — D2R 3D Phase III
+
+- Added two bilingual HW-R01 reference designs with BOM, CPU and rack selections, design-channel allocation, private network plans and conceptual drawings.
+- Shared configuration, topology, I/O and BOM tooling now uses the project design records. CSV exports and typed references preserve the boundary between design and runtime.
+- Made the distinction between manufacturer facts and documented D2R design decisions part of the Blueprint.
+
+## 2026-11-30 — D2R 3D Phase IV
+
+- Added both SW-R01 PLC reference projects, symbolic HW-R01 bindings, typed
+  reference navigation, dependency-derived architecture and bilingual package
+  exports.
+- Kept the seven-phase JavaScript model, Cobot V1.9 replay and its 24 historical
+  sources as independent baselines.
+
+## 2026-11-30 — D2R 3D Phases V–VI
+
+- Added the common ENG-R01 drawing explorer, functional terminals, bilingual
+  project dossiers, requirements, acceptance protocols and trace coverage.
+- Generated SVG and dossier packages from HW-R01, SW-R01 and the project record
+  without changing the industrial model or frozen trace.

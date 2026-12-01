@@ -1,5 +1,8 @@
 # 02 · Mechanical, electrical, and pneumatic design
 
+> **Revision HW-R01.** This chapter retains the original model and physical acceptance requirements. The D2R reference design in [Project Engineering](../../index.html) supplies the proposed component selection, PLC allocation and network. The draft does not supersede physical verification or change the runtime.
+
+
 **Version:** 0.3 · teaching design concept; physical validation pending
 **Status:** technical concept open for closure · M/E/P Revision B sheets accepted by D2R for conceptual teaching use
 **Objective:** translate the functional sequence into a coordinated layout, mechanisms, electrical interfaces, pneumatics, and design checks.

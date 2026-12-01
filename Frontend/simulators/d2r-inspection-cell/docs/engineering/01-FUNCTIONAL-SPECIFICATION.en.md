@@ -1,5 +1,11 @@
 # 01 · Functional specification
 
+> **SW-R01.** The [software workspace](../../index.html) contains the reference PLC project, call architecture, proposed HW-R01 tags, commissioning notes and downloads. The JavaScript model remains authoritative for the browser. TIA compilation, I/O binding and physical validation remain pending.
+
+
+> **Revision HW-R01.** This chapter retains the original model and physical acceptance requirements. The D2R reference design in [Project Engineering](../../index.html) supplies the proposed component selection, PLC allocation and network. The draft does not supersede physical verification or change the runtime.
+
+
 **Version:** 0.3 · teaching specification approved by D2R
 **Status:** document approval for the teaching case · several SIM criteria remain pending as listed in §10 and §11; not real-machine approval
 **Objective:** define how the cell case should operate, which interfaces it exchanges, and how acceptance will be demonstrated without confusing the simulator with physical machinery.
@@ -209,6 +215,6 @@ The simulator STOP issue is closed for the tested HTML behavior: `TC-006` passes
 
 **Stage output:** traceable teaching functional specification validated by D2R; real-machine approval is not applicable.
 **Tests executed:** the integrated run completed 76 checks through AUTO and was interrupted before PIEZA finished. A subsequent UI run completed 55 checks, including all three viewports and the final JavaScript-error check; a separate PIEZA run completed two START commands with no JavaScript errors. AUTO, routes, and FIN DE PIEZA in all seven phases and the inter-cycle interval passed in the integrated run. This closes SIM checks TC-005 and TC-006, while the integrated run remains recorded as interrupted.
-**Selected evidence:** [per-run and criteria summary](../../tests/evidence/functional-acceptance/controls-01.json).
+**Selected evidence:** [per-run and criteria summary](https://github.com/I0A1DB200/d2r-industrial-cell/blob/689a1d0de7bbe0c26e65c7583680037c7dad656d/tests/evidence/functional-acceptance/controls-01.json).
 **Real-machine approval:** not applicable; there is no real client or built equipment.
 **Next gate:** close residual coverage for `TC-016` through `TC-019` and the final HMI review in `TC-007`. Physical acceptance remains pending.

@@ -1,0 +1,48 @@
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve, join, relative, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const target = process.argv[2];
+if (!target) throw new Error("Usage: node scripts/init-d2r-3d.mjs <new-directory>");
+const destination = resolve(target);
+await mkdir(destination);
+for (const key of ["requirements", "scene", "simulation", "hardware", "electrical", "pneumatic", "mechanical",
+  "plc/OB", "plc/FB", "plc/FC", "plc/DB", "plc/UDT", "plc/tags", "hmi", "networks",
+  "diagnostics", "references", "documentation", "commissioning", "locales", "tests"]) {
+  await mkdir(join(destination, key), { recursive: true });
+}
+const template = join(root, "docs/templates/d2r-3d");
+await cp(join(template, "manifest.yaml"), join(destination, "manifest.yaml"));
+await cp(join(template, "README.md"), join(destination, "README.md"));
+const adapter = join(destination, "simulation/adapter.mjs");
+const framework = relative(dirname(adapter), join(root, "Frontend/simulators/framework/contract.js"));
+await writeFile(adapter, `import { createMachineAdapter } from ${JSON.stringify(framework.startsWith(".") ? framework : "./" + framework)};
+export const scaffold = manifest => createMachineAdapter(manifest, {
+  signals: [],
+  read: () => ({ time: null, sequence: null, values: {} }),
+});
+`, { flag: "wx" });
+const project = join(destination, "references/project.mjs");
+const graphRelative = relative(dirname(project), join(root, "Frontend/simulators/framework/engineering.js"));
+await writeFile(project, `import { engineeringGraph } from ${JSON.stringify(graphRelative.startsWith(".") ? graphRelative : "./" + graphRelative)};
+export const project = { nodes: [], edges: [] };
+export const validateProject = adapter => engineeringGraph(project, adapter.signalIds, adapter.entityIds);
+`, { flag: "wx" });
+const hardware = join(destination, "hardware/design.mjs");
+const hardwareTemplate = await readFile(join(template, "hardware-design.mjs"), "utf8");
+const hardwareFramework = relative(dirname(hardware), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
+await writeFile(hardware, hardwareTemplate.replaceAll("../../../Frontend/simulators/framework", hardwareFramework), { flag: "wx" });
+const software = join(destination, "software/project.mjs");
+await mkdir(dirname(software));
+const softwareTemplate = await readFile(join(template, "software-project.mjs"), "utf8");
+const softwareFramework = relative(dirname(software), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
+await writeFile(software, softwareTemplate.replaceAll("../../../Frontend/simulators/framework", softwareFramework), { flag: "wx" });
+const dossier = join(destination, "documentation/engineering-project.mjs");
+const dossierTemplate = await readFile(join(template, "engineering-project.mjs"), "utf8");
+const dossierFramework = relative(dirname(dossier), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
+await writeFile(dossier, dossierTemplate.replaceAll("../../../Frontend/simulators/framework", dossierFramework), { flag: "wx" });
+const diagnosticTemplate = await readFile(join(template, "diagnostic-project.mjs"), "utf8");
+const diagnosticFile = join(destination, "diagnostics/project.mjs");
+const diagnosticFramework = relative(dirname(diagnosticFile), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
+await writeFile(diagnosticFile, diagnosticTemplate.replaceAll("../../../Frontend/simulators/framework", diagnosticFramework), { flag: "wx" });

@@ -1,0 +1,78 @@
+locale: "es"
+translations:
+  title: "Resultado de visión inválido"
+  summary: "INSPECT no autoriza la clasificación; el resultado recibido no supera la comprobación de validez."
+  scenario:
+    initial_context: "INSPECT no autoriza la clasificación; el resultado recibido no supera la comprobación de validez."
+    operational_state: "Instantánea didáctica independiente DIAG-R01."
+    initiating_event: "INSPECT no autoriza la clasificación; el resultado recibido no supera la comprobación de validez."
+    learner_role: "Técnico de automatización"
+    safety_context:
+      safe_state: "Usar evidencias de solo lectura e intervenciones didácticas autorizadas. El trabajo físico requiere personal competente y control de energías."
+      intervention_constraints: ["Mantener protecciones y enclavamientos en servicio.", "Usar el escenario separado y preservar el modelo nominal."]
+  learning_objectives:
+    OBJ-01:
+      description: "Establecer la frontera del fallo a partir de evidencias."
+    OBJ-02:
+      description: "Verificar la recuperación de forma independiente."
+  stages:
+    STAGE-01:
+      title: "Investigar el síntoma"
+      situation: "INSPECT no autoriza la clasificación; el resultado recibido no supera la comprobación de validez."
+    STAGE-02:
+      title: "Contrastar la hipótesis"
+      situation: "La secuencia de la muestra registra Trigger y Busy, luego Done; Valid permanece falso."
+    STAGE-03:
+      title: "Elegir una intervención justificada"
+      situation: "El trabajo seleccionado no corresponde al patrón esperado. El diagnóstico del caso registra un resultado no válido, aunque la adquisición terminó."
+    STAGE-04:
+      title: "Verificar la recuperación"
+      situation: "La intervención autorizada del caso ha quedado registrada; falta comprobar recuperación."
+  evidence:
+    EVID-01:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "INSPECT no autoriza la clasificación; el resultado recibido no supera la comprobación de validez."
+    EVID-02:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "La secuencia de la muestra registra Trigger y Busy, luego Done; Valid permanece falso."
+    EVID-03:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "El trabajo seleccionado no corresponde al patrón esperado. El diagnóstico del caso registra un resultado no válido, aunque la adquisición terminó."
+    EVID-04:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "La intervención autorizada del caso ha quedado registrada; falta comprobar recuperación."
+    EVID-05:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "Los resultados frescos reciben un Ack cada uno y sólo los válidos habilitan clasificación A/B."
+  decisions:
+    DEC-01-1:
+      action: "Usar el estado resumido para documentar la parada y revisar la transición previa de la secuencia antes de consultar las entradas."
+    DEC-01-2:
+      action: "Correlacionar el disparo y la aceptación con Ready, Busy, Done y Valid de la misma pieza."
+    DEC-02-1:
+      action: "Comparar el identificador de trabajo y la condición de captura con la receta didáctica, manteniendo la pieza retenida."
+    DEC-02-2:
+      action: "Dar la primera observación por confirmada y contrastar el tiempo transcurrido con el ciclo nominal anterior, sin repetir la comprobación."
+    DEC-03-1:
+      action: "Aplazar la intervención dirigida y solicitar una nueva referencia del proceso anterior antes de actuar sobre el hallazgo obtenido."
+    DEC-03-2:
+      action: "Restaurar el trabajo aprobado con autorización y limpiar la transacción anterior antes de una nueva captura."
+    DEC-04-1:
+      action: "Verificar un resultado válido y su Ack para una captura nueva; comprobar una muestra válida y otra que debe rechazarse."
+    DEC-04-2:
+      action: "Cerrar tras registrar la intervención y documentar el ciclo esperado a partir del diseño, sin verificarlo con una nueva transacción."
+  retry_feedback:
+    DEC-01-1: "INSPECT no autoriza la clasificación; el resultado recibido no supera la comprobación de validez. Compara ambos lados de la frontera."
+    DEC-02-2: "La secuencia de la muestra registra Trigger y Busy, luego Done; Valid permanece falso. Elige una comprobación que distinga las causas restantes."
+    DEC-03-1: "El trabajo seleccionado no corresponde al patrón esperado. El diagnóstico del caso registra un resultado no válido, aunque la adquisición terminó. Elige una intervención que responda al hallazgo."
+    DEC-04-2: "Una intervención por sí sola no acredita recuperación. Comprueba el resultado observable en una nueva transacción."
+  visual:
+    educational_purpose: "Usar contexto y evidencias de ingeniería."
+  assets: {}
+  completion:
+    title: "Debrief técnico"
+    summary: "Los resultados frescos reciben un Ack cada uno y sólo los válidos habilitan clasificación A/B."
+    process: ["Correlacionar el disparo y la aceptación con Ready, Busy, Done y Valid de la misma pieza.", "Comparar el identificador de trabajo y la condición de captura con la receta didáctica, manteniendo la pieza retenida.", "Restaurar el trabajo aprobado con autorización y limpiar la transacción anterior antes de una nueva captura.", "Verificar un resultado válido y su Ack para una captura nueva; comprobar una muestra válida y otra que debe rechazarse."]
+    lesson: "El trabajo seleccionado no corresponde al patrón esperado. El diagnóstico del caso registra un resultado no válido, aunque la adquisición terminó."
+    avoided_errors: ["Usar solo el estado resumido y aplazar la comprobación de señales.", "Dar la primera observación por confirmada y omitir la comparación.", "Aplazar la corrección dirigida y cerrar con la evidencia disponible.", "Cerrar tras la intervención sin correlacionar el ciclo siguiente."]
+    industrial_value: ["Establecer la frontera del fallo a partir de evidencias.", "Verificar la recuperación de forma independiente."]

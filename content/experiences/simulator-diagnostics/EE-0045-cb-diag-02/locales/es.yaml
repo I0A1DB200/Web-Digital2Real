@@ -1,0 +1,78 @@
+locale: "es"
+translations:
+  title: "Solicitud de movimiento sin aceptación"
+  summary: "El PLC presenta una orden, pero el escenario no registra aceptación del mismo ID."
+  scenario:
+    initial_context: "El PLC presenta una orden, pero el escenario no registra aceptación del mismo ID."
+    operational_state: "Instantánea didáctica independiente DIAG-R01."
+    initiating_event: "El PLC presenta una orden, pero el escenario no registra aceptación del mismo ID."
+    learner_role: "Técnico de automatización"
+    safety_context:
+      safe_state: "Usar evidencias de solo lectura e intervenciones didácticas autorizadas. El trabajo físico requiere personal competente y control de energías."
+      intervention_constraints: ["Mantener protecciones y enclavamientos en servicio.", "Usar el escenario separado y preservar el modelo nominal."]
+  learning_objectives:
+    OBJ-01:
+      description: "Establecer la frontera del fallo a partir de evidencias."
+    OBJ-02:
+      description: "Verificar la recuperación de forma independiente."
+  stages:
+    STAGE-01:
+      title: "Investigar el síntoma"
+      situation: "El PLC presenta una orden, pero el escenario no registra aceptación del mismo ID."
+    STAGE-02:
+      title: "Contrastar la hipótesis"
+      situation: "ID 42 está pendiente. El acuse visible corresponde al ID 41; no confirma la orden actual."
+    STAGE-03:
+      title: "Elegir una intervención justificada"
+      situation: "El banco lógico del caso conserva un acuse anterior tras reiniciar; el enlace no prueba que la sesión esté conciliada."
+    STAGE-04:
+      title: "Verificar la recuperación"
+      situation: "La intervención autorizada del caso ha quedado registrada; falta comprobar recuperación."
+  evidence:
+    EVID-01:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "El PLC presenta una orden, pero el escenario no registra aceptación del mismo ID."
+    EVID-02:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "ID 42 está pendiente. El acuse visible corresponde al ID 41; no confirma la orden actual."
+    EVID-03:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "El banco lógico del caso conserva un acuse anterior tras reiniciar; el enlace no prueba que la sesión esté conciliada."
+    EVID-04:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "La intervención autorizada del caso ha quedado registrada; falta comprobar recuperación."
+    EVID-05:
+      source: "Evidencia didáctica DIAG-R01"
+      content: "El banco acepta una única orden nueva con ID concordante y mantiene bloqueado el acuse antiguo."
+  decisions:
+    DEC-01-1:
+      action: "Usar el estado resumido para documentar la parada y revisar la transición previa de la secuencia antes de consultar las entradas."
+    DEC-01-2:
+      action: "Comparar ID de solicitud, aceptación y estado de enlace; conservar la orden original."
+    DEC-02-1:
+      action: "Revisar el intercambio lógico y la conciliación al reiniciar antes de sugerir una intervención."
+    DEC-02-2:
+      action: "Dar la primera observación por confirmada y contrastar el tiempo transcurrido con el ciclo nominal anterior, sin repetir la comprobación."
+    DEC-03-1:
+      action: "Aplazar la intervención dirigida y solicitar una nueva referencia del proceso anterior antes de actuar sobre el hallazgo obtenido."
+    DEC-03-2:
+      action: "Conciliar la sesión y limpiar el acuse anterior con el procedimiento autorizado del banco lógico."
+    DEC-04-1:
+      action: "Probar que un acuse antiguo se ignora y que una orden nueva obtiene aceptación y término para su propio ID."
+    DEC-04-2:
+      action: "Cerrar tras registrar la intervención y documentar el ciclo esperado a partir del diseño, sin verificarlo con una nueva transacción."
+  retry_feedback:
+    DEC-01-1: "El PLC presenta una orden, pero el escenario no registra aceptación del mismo ID. Compara ambos lados de la frontera."
+    DEC-02-2: "ID 42 está pendiente. El acuse visible corresponde al ID 41; no confirma la orden actual. Elige una comprobación que distinga las causas restantes."
+    DEC-03-1: "El banco lógico del caso conserva un acuse anterior tras reiniciar; el enlace no prueba que la sesión esté conciliada. Elige una intervención que responda al hallazgo."
+    DEC-04-2: "Una intervención por sí sola no acredita recuperación. Comprueba el resultado observable en una nueva transacción."
+  visual:
+    educational_purpose: "Usar contexto y evidencias de ingeniería."
+  assets: {}
+  completion:
+    title: "Debrief técnico"
+    summary: "El banco acepta una única orden nueva con ID concordante y mantiene bloqueado el acuse antiguo."
+    process: ["Comparar ID de solicitud, aceptación y estado de enlace; conservar la orden original.", "Revisar el intercambio lógico y la conciliación al reiniciar antes de sugerir una intervención.", "Conciliar la sesión y limpiar el acuse anterior con el procedimiento autorizado del banco lógico.", "Probar que un acuse antiguo se ignora y que una orden nueva obtiene aceptación y término para su propio ID."]
+    lesson: "El banco lógico del caso conserva un acuse anterior tras reiniciar; el enlace no prueba que la sesión esté conciliada."
+    avoided_errors: ["Usar solo el estado resumido y aplazar la comprobación de señales.", "Dar la primera observación por confirmada y omitir la comparación.", "Aplazar la corrección dirigida y cerrar con la evidencia disponible.", "Cerrar tras la intervención sin correlacionar el ciclo siguiente."]
+    industrial_value: ["Establecer la frontera del fallo a partir de evidencias.", "Verificar la recuperación de forma independiente."]

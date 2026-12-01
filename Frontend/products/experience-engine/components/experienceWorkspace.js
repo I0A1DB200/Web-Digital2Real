@@ -1,3 +1,4 @@
+import { findScenario, scenarios, simulatorContext } from "../../../simulators/framework/diagnostic-scenarios.js";
 import { experienceUiCopy, supportedLocale, localeStorage, readLocale, saveLocale } from "./experienceLocale.js";
 import { createEnvironmentNavigator } from "./environmentNavigator.js";
 import { createEnvironmentProgressStore } from "./environmentProgressStore.js";
@@ -122,10 +123,10 @@ export function createExperienceWorkspace({
       assertCatalog(catalog);
       loadingCatalog = false;
       if (!destroyed) renderCatalog();
-    } catch (error) {
+    } catch {
       loadingCatalog = false;
       catalog = null;
-      if (!destroyed) renderError(error);
+      if (!destroyed) renderError();
     }
     return controller;
   }
@@ -173,7 +174,7 @@ export function createExperienceWorkspace({
     } catch (error) {
       if (revision !== requestRevision || destroyed) return null;
       loadingExperience = false;
-      renderError(error);
+      renderError();
       throw error;
     }
   }
@@ -191,6 +192,11 @@ export function createExperienceWorkspace({
     if (!catalog || destroyed) return { view: "experience-lab" };
     if (switchingLanguage) { ++requestRevision; switchingLanguage = false; }
     const base = { view: "experience-lab" };
+    const scenario = findScenario(route.scenarioId);
+    if (scenario && catalog.experiences.some(item => item.id === scenario.experience && item.access === "free")) {
+      await openExperience(scenario.experience);
+      return { ...base, scenarioId: scenario.id };
+    }
     const environment = catalog.environments.find(env => env.id === route.environmentId);
     const id = route.experienceId ?? route.previewId;
     const item = catalog.experiences.find(item => item.id === id);
@@ -299,6 +305,17 @@ export function createExperienceWorkspace({
       onRestart: restartExperience,
       onClose: closeExperience
     });
+    const scenario = scenarios.find(item => item.experience === activeExperienceId);
+    if (scenario) {
+      const language = state.experience.language;
+      const link = documentRef.createElement("a");
+      link.className = "experience-simulator-context";
+      link.textContent = language === "en" ? "Open read-only 3D context" : "Abrir contexto 3D de solo lectura";
+      link.href = simulatorContext(scenario, language);
+      link.target = "_blank";
+      link.rel = "noopener";
+      presentation.prepend(link);
+    }
     presentation.setAttribute("lang", state.experience.language);
     show(presentation);
     if (state.interaction === "result" || focusContent) {
@@ -371,12 +388,12 @@ export function createExperienceWorkspace({
     show(status);
   }
 
-  function renderError(error) {
+  function renderError() {
     const panel = createElement(documentRef, "div", "experience-workspace__status experience-workspace__status--error");
     panel.setAttribute("role", "alert");
     appendText(documentRef, panel, "span", "experience-workspace__eyebrow", workspaceUi.experienceUnavailable);
     appendText(documentRef, panel, "h2", "", workspaceUi.labUnavailable);
-    appendText(documentRef, panel, "p", "", safeErrorMessage(error, workspaceUi));
+    appendText(documentRef, panel, "p", "", workspaceUi.unavailable);
     const back = createButton(documentRef, workspaceUi.backToLab, "experience-action");
     back.addEventListener("click", () => onNavigate ? onNavigate({ view: "experience-lab" }) : catalog ? renderCatalog() : initialise());
     panel.appendChild(back);
@@ -821,11 +838,6 @@ function localizeCatalogItem(item, requestedLocale) {
   const copy = item.localizedMetadata[normalized]
     ?? item.localizedMetadata[item.defaultLocale];
   return copy ? { ...item, ...copy } : item;
-}
-
-function safeErrorMessage(error, ui = experienceUiCopy()) {
-  if (ui.language === "es" || !error || typeof error.message !== "string") return ui.unavailable;
-  return error.message;
 }
 
 function resolveModuleUrl(location, documentRef) {

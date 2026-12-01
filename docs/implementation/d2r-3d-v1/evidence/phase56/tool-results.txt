@@ -1,0 +1,18 @@
+Chromium 154.0.8037.57 built on Debian GNU/Linux 13 (trixie)
+v24.19.0
+ℹ tests 622
+ℹ suites 0
+ℹ pass 622
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37192.964627
+ℹ tests 624
+ℹ suites 0
+ℹ pass 624
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117689.298079

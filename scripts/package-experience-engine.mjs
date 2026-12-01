@@ -26,7 +26,8 @@ const supportedModes = new Set(["preview", "publish"]);
 
 export async function packageExperienceEngine({
   repositoryRoot = defaultRepositoryRoot,
-  mode = "publish"
+  mode = "publish",
+  releaseSite = false
 } = {}) {
   if (!supportedModes.has(mode)) throw new Error(`Unsupported packaging mode: ${mode}.`);
 
@@ -60,7 +61,11 @@ export async function packageExperienceEngine({
     const authoring = parseExperienceYaml(await readFile(file, "utf8"));
     const id = authoring?.metadata?.id ?? relative(root, file);
 
-    if (!eligible(authoring, mode)) {
+    const simulatorDiagnostic = relative(experienceRoot, file).startsWith("simulator-diagnostics/");
+    if (simulatorDiagnostic && authoring.metadata.access !== "free") {
+      throw new Error(`Simulator diagnostics are restricted to free practice: ${id}.`);
+    }
+    if (!eligible(authoring, simulatorDiagnostic && releaseSite ? "publish" : mode)) {
       skipped.push({ file: relative(root, file), reason: "publication_state" });
       continue;
     }
@@ -434,7 +439,7 @@ function relative(root, location) {
 
 function parseCliArguments(argumentsList) {
   const modeArgument = argumentsList.find(argument => argument.startsWith("--mode="));
-  return { mode: modeArgument ? modeArgument.slice("--mode=".length) : "publish" };
+  return { mode: modeArgument ? modeArgument.slice("--mode=".length) : "publish", releaseSite: argumentsList.includes("--release-site") };
 }
 
 const invokedPath = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : null;

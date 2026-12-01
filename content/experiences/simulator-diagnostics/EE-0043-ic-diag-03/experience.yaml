@@ -1,0 +1,260 @@
+contract_version: "2.0.0"
+metadata:
+  id: "EXP-IC-DIAG-043"
+  editorial_id: "EE-0043"
+  content_version: "1.0"
+  class: "practice"
+  access: "free"
+  status: "technical_review"
+  language: "es"
+localization:
+  default_locale: "es"
+  supported_locales: ["es", "en"]
+  locale_files:
+    es: "locales/es.yaml"
+    en: "locales/en.yaml"
+classification:
+  platform: "D2R 3D"
+  domain: "Industrial diagnostics"
+  industry: "Automation"
+  machine_type: "IC"
+  difficulty: "intermediate"
+capability_references:
+  - capability_id: "ICF-02"
+    competency_ids: ["COMP-IIO-SIGNAL-TRACEABILITY", "COMP-IIO-CONTROLLED-RECOVERY"]
+public:
+  slug: "ic-diag-03"
+  title: "Expulsor sin confirmación"
+  summary: "DISCHARGE ordena la salida A, pero C02 no confirma extensión."
+  estimated_duration: 9
+  scenario:
+    initial_context: "DISCHARGE ordena la salida A, pero C02 no confirma extensión."
+    operational_state: "Instantánea didáctica independiente DIAG-R01."
+    initiating_event: "DISCHARGE ordena la salida A, pero C02 no confirma extensión."
+    learner_role: "Técnico de automatización"
+    safety_context:
+      safe_state: "Usar evidencias de solo lectura e intervenciones didácticas autorizadas. El trabajo físico requiere personal competente y control de energías."
+      intervention_constraints: ["Mantener protecciones y enclavamientos en servicio.", "Usar el escenario separado y preservar el modelo nominal."]
+  learning_objectives:
+    - id: "OBJ-01"
+      description: "Establecer la frontera del fallo a partir de evidencias."
+      capability_id: "ICF-02"
+      competency_id: "COMP-IIO-SIGNAL-TRACEABILITY"
+    - id: "OBJ-02"
+      description: "Verificar la recuperación de forma independiente."
+      capability_id: "ICF-02"
+      competency_id: "COMP-IIO-CONTROLLED-RECOVERY"
+  stages:
+    - id: "STAGE-01"
+      phase: "incident"
+      title: "Investigar el síntoma"
+      situation: "DISCHARGE ordena la salida A, pero C02 no confirma extensión."
+      evidence_ids: ["EVID-01"]
+      decision_ids: ["DEC-01-1", "DEC-01-2"]
+      media_ids: []
+    - id: "STAGE-02"
+      phase: "investigation"
+      title: "Contrastar la hipótesis"
+      situation: "En el registro didáctico C02 se mueve, deja de indicar retraído y no confirma extendido."
+      evidence_ids: ["EVID-02"]
+      decision_ids: ["DEC-02-1", "DEC-02-2"]
+      media_ids: []
+    - id: "STAGE-03"
+      phase: "investigation"
+      title: "Elegir una intervención justificada"
+      situation: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC."
+      evidence_ids: ["EVID-03"]
+      decision_ids: ["DEC-03-1", "DEC-03-2"]
+      media_ids: []
+    - id: "STAGE-04"
+      phase: "solution"
+      title: "Verificar la recuperación"
+      situation: "La intervención autorizada del caso ha quedado registrada; falta comprobar recuperación."
+      evidence_ids: ["EVID-04"]
+      decision_ids: ["DEC-04-1", "DEC-04-2"]
+      media_ids: []
+  evidence:
+    - id: "EVID-01"
+      type: "initial_observation"
+      source: "Evidencia didáctica DIAG-R01"
+      content: "DISCHARGE ordena la salida A, pero C02 no confirma extensión."
+      reliability: "confirmed"
+      revealed_by: []
+    - id: "EVID-02"
+      type: "diagnostic"
+      source: "Evidencia didáctica DIAG-R01"
+      content: "En el registro didáctico C02 se mueve, deja de indicar retraído y no confirma extendido."
+      reliability: "confirmed"
+      revealed_by: ["DEC-01-2"]
+    - id: "EVID-03"
+      type: "diagnostic"
+      source: "Evidencia didáctica DIAG-R01"
+      content: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC."
+      reliability: "confirmed"
+      revealed_by: ["DEC-02-1"]
+    - id: "EVID-04"
+      type: "diagnostic"
+      source: "Evidencia didáctica DIAG-R01"
+      content: "La intervención autorizada del caso ha quedado registrada; falta comprobar recuperación."
+      reliability: "confirmed"
+      revealed_by: ["DEC-03-2"]
+    - id: "EVID-05"
+      type: "functional_test"
+      source: "Evidencia didáctica DIAG-R01"
+      content: "Los finales corresponden a su posición y el ciclo registra una única salida A."
+      reliability: "confirmed"
+      revealed_by: ["DEC-04-1"]
+  decisions:
+    - id: "DEC-01-1"
+      stage_id: "STAGE-01"
+      action: "Usar el estado resumido para documentar la parada y revisar la transición previa de la secuencia antes de consultar las entradas."
+    - id: "DEC-01-2"
+      stage_id: "STAGE-01"
+      action: "Correlacionar la orden de electroválvula, el movimiento observado y los dos finales de carrera."
+    - id: "DEC-02-1"
+      stage_id: "STAGE-02"
+      action: "Revisar la detección de extensión y su soporte con aire e instalación aislados según el procedimiento autorizado."
+    - id: "DEC-02-2"
+      stage_id: "STAGE-02"
+      action: "Dar la primera observación por confirmada y contrastar el tiempo transcurrido con el ciclo nominal anterior, sin repetir la comprobación."
+    - id: "DEC-03-1"
+      stage_id: "STAGE-03"
+      action: "Aplazar la intervención dirigida y solicitar una nueva referencia del proceso anterior antes de actuar sobre el hallazgo obtenido."
+    - id: "DEC-03-2"
+      stage_id: "STAGE-03"
+      action: "Restituir y asegurar el soporte según la configuración aprobada con energías aisladas."
+    - id: "DEC-04-1"
+      stage_id: "STAGE-04"
+      action: "Comprobar extensión, retracción y salida A con un ciclo autorizado; verificar que el recuento avanza una vez."
+    - id: "DEC-04-2"
+      stage_id: "STAGE-04"
+      action: "Cerrar tras registrar la intervención y documentar el ciclo esperado a partir del diseño, sin verificarlo con una nueva transacción."
+  visual:
+    educational_purpose: "Usar contexto y evidencias de ingeniería."
+    representation: "planned"
+    assets: []
+  completion:
+    title: "Debrief técnico"
+    summary: "Los finales corresponden a su posición y el ciclo registra una única salida A."
+    process: ["Correlacionar la orden de electroválvula, el movimiento observado y los dos finales de carrera.", "Revisar la detección de extensión y su soporte con aire e instalación aislados según el procedimiento autorizado.", "Restituir y asegurar el soporte según la configuración aprobada con energías aisladas.", "Comprobar extensión, retracción y salida A con un ciclo autorizado; verificar que el recuento avanza una vez."]
+    lesson: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC."
+    avoided_errors: ["Usar solo el estado resumido y aplazar la comprobación de señales.", "Dar la primera observación por confirmada y omitir la comparación.", "Aplazar la corrección dirigida y cerrar con la evidencia disponible.", "Cerrar tras la intervención sin correlacionar el ciclo siguiente."]
+    industrial_value: ["Establecer la frontera del fallo a partir de evidencias.", "Verificar la recuperación de forma independiente."]
+    media_ids: []
+private:
+  fault_model:
+    root_cause: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC."
+    recovery_conditions: ["Comprobar extensión, retracción y salida A con un ciclo autorizado; verificar que el recuento avanza una vez.", "Los finales corresponden a su posición y el ciclo registra una única salida A."]
+  diagnostic_model:
+    hypotheses:
+      - id: "HYP-BOUNDARY"
+        statement: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC."
+        initial_status: "possible"
+      - id: "HYP-OTHER"
+        statement: "La frontera podría estar en otra parte."
+        initial_status: "possible"
+    confirmed_root_cause: "HYP-BOUNDARY"
+    critical_path: ["DEC-01-2", "DEC-02-1", "DEC-03-2", "DEC-04-1"]
+  decision_logic:
+    - decision_id: "DEC-01-1"
+      is_correct: false
+      rationale: "Correlacionar la orden de electroválvula, el movimiento observado y los dos finales de carrera."
+      classification: "weak"
+      consequence: "DISCHARGE ordena la salida A, pero C02 no confirma extensión. Compara ambos lados de la frontera."
+      evidence_revealed: []
+      next_stage: "STAGE-02"
+      score_effect: -3
+      safety_effect: 0
+      retry_feedback: "DISCHARGE ordena la salida A, pero C02 no confirma extensión. Compara ambos lados de la frontera."
+    - decision_id: "DEC-01-2"
+      is_correct: true
+      rationale: "Correlacionar la orden de electroválvula, el movimiento observado y los dos finales de carrera."
+      classification: "strong"
+      consequence: "En el registro didáctico C02 se mueve, deja de indicar retraído y no confirma extendido."
+      evidence_revealed: ["EVID-02"]
+      next_stage: "STAGE-02"
+      score_effect: 10
+      safety_effect: 0
+    - decision_id: "DEC-02-1"
+      is_correct: true
+      rationale: "Revisar la detección de extensión y su soporte con aire e instalación aislados según el procedimiento autorizado."
+      classification: "strong"
+      consequence: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC."
+      evidence_revealed: ["EVID-03"]
+      next_stage: "STAGE-03"
+      score_effect: 10
+      safety_effect: 0
+    - decision_id: "DEC-02-2"
+      is_correct: false
+      rationale: "Revisar la detección de extensión y su soporte con aire e instalación aislados según el procedimiento autorizado."
+      classification: "weak"
+      consequence: "En el registro didáctico C02 se mueve, deja de indicar retraído y no confirma extendido. Elige una comprobación que distinga las causas restantes."
+      evidence_revealed: []
+      next_stage: "STAGE-03"
+      score_effect: -3
+      safety_effect: 0
+      retry_feedback: "En el registro didáctico C02 se mueve, deja de indicar retraído y no confirma extendido. Elige una comprobación que distinga las causas restantes."
+    - decision_id: "DEC-03-1"
+      is_correct: false
+      rationale: "Restituir y asegurar el soporte según la configuración aprobada con energías aisladas."
+      classification: "weak"
+      consequence: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC. Elige una intervención que responda al hallazgo."
+      evidence_revealed: []
+      next_stage: "STAGE-04"
+      score_effect: -3
+      safety_effect: 0
+      retry_feedback: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC. Elige una intervención que responda al hallazgo."
+    - decision_id: "DEC-03-2"
+      is_correct: true
+      rationale: "Restituir y asegurar el soporte según la configuración aprobada con energías aisladas."
+      classification: "strong"
+      consequence: "La intervención autorizada del caso ha quedado registrada; falta comprobar recuperación."
+      evidence_revealed: ["EVID-04"]
+      next_stage: "STAGE-04"
+      score_effect: 10
+      safety_effect: 0
+    - decision_id: "DEC-04-1"
+      is_correct: true
+      rationale: "Comprobar extensión, retracción y salida A con un ciclo autorizado; verificar que el recuento avanza una vez."
+      classification: "strong"
+      consequence: "Los finales corresponden a su posición y el ciclo registra una única salida A."
+      evidence_revealed: ["EVID-05"]
+      next_stage: "COMPLETE"
+      score_effect: 10
+      safety_effect: 0
+    - decision_id: "DEC-04-2"
+      is_correct: false
+      rationale: "Comprobar extensión, retracción y salida A con un ciclo autorizado; verificar que el recuento avanza una vez."
+      classification: "weak"
+      consequence: "Una intervención por sí sola no acredita recuperación. Comprueba el resultado observable en una nueva transacción."
+      evidence_revealed: []
+      next_stage: "COMPLETE"
+      score_effect: -3
+      safety_effect: 0
+      retry_feedback: "Una intervención por sí sola no acredita recuperación. Comprueba el resultado observable en una nueva transacción."
+  scoring:
+    purpose: "session_feedback"
+    initial_score: 50
+    minimum_score: 0
+    maximum_score: 100
+    safety_threshold: 0
+  evaluation_policy:
+    provisional: true
+    mastery_outcomes: ["PASS"]
+    thresholds:
+      - outcome: "RETRY_RECOMMENDED"
+        minimum: 0
+        maximum: 49
+      - outcome: "PASS_WITH_GUIDANCE"
+        minimum: 50
+        maximum: 79
+      - outcome: "PASS"
+        minimum: 80
+        maximum: 100
+  debrief:
+    fault_summary: "El soporte está fuera de la posición de detección en el extremo; no hay justificación para modificar el tiempo PLC."
+    correct_reasoning: ["Correlacionar la orden de electroválvula, el movimiento observado y los dos finales de carrera.", "Revisar la detección de extensión y su soporte con aire e instalación aislados según el procedimiento autorizado.", "Restituir y asegurar el soporte según la configuración aprobada con energías aisladas.", "Comprobar extensión, retracción y salida A con un ciclo autorizado; verificar que el recuento avanza una vez."]
+    recovery: ["Comprobar extensión, retracción y salida A con un ciclo autorizado; verificar que el recuento avanza una vez."]
+  technical_validation:
+    status: "pending"
+    evidence: []

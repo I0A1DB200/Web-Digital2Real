@@ -1,8 +1,11 @@
 # 00 · Brief del cliente y requisitos iniciales
 
+> **Revisión HW-R01.** Este capítulo conserva el modelo de origen y los requisitos de aceptación física. El diseño de referencia D2R en [Ingeniería de proyecto](../../index.html) aporta la selección, la asignación PLC y la red propuestas. El diseño mantiene el runtime y requiere verificación física.
+
+
 **Versión:** 0.2 · base didáctica aprobada por D2R
 **Caso:** D2R Inspection Cell · cliente ficticio
-**Fuente para describir el simulador:** [prototipo funcional](../../D2R-3D-001_Prototipo_Funcional_v11.html)
+**Fuente para describir el simulador:** [prototipo funcional](../../index.html)
 
 > **Importante:** no existe un cliente real ni un brief firmado. D2R aprobó este caso ficticio y sus decisiones para uso didáctico. Los valores marcados como **supuesto didáctico** siguen sin ser datos medidos, una compra aprobada ni una especificación de una instalación real; deberán sustituirse si se reciben datos auténticos de cliente o emplazamiento.
 

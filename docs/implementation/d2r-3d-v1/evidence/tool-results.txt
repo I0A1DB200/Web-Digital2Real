@@ -1,0 +1,12 @@
+Chromium 154.0.8037.57 built on Debian GNU/Linux 13 (trixie)
+v24.19.0
+D2R 3D: 2 simulator manifests and local references validated (Three.js 0.164.1)
+ℹ tests 612
+ℹ suites 0
+ℹ pass 612
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37315.592586
+No errors detected in compressed data of /workspace/work/verified-browser/D2R-cobot-SCL.zip.

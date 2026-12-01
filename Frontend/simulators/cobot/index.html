@@ -357,12 +357,12 @@ function readWatchSnapshot(){
  const row=getRow();
  return {...readSignals(row),...readProcessValues(row,scanFloat)};
 }
-function selectWatchTag(tag) {
+function selectWatchTag(tag, focus = true) {
  const entry = watchByTag.get(tag);
  if (!entry?.visual || !threeReady || !visualTargets[entry.visual]) return;
  visualFocus=entry.visual;
  for (const [key,target] of Object.entries(visualTargets)) target.ring.visible=key===visualFocus;
- focusVisualObject(visualTargets[visualFocus].object);
+ if (focus) focusVisualObject(visualTargets[visualFocus].object);
 }
 function clearVisualMarker(){visualFocus=null;for(const target of Object.values(visualTargets))target.ring.visible=false;}
 function focusVisualObject(object){
@@ -492,9 +492,9 @@ const workspace = mountEngineeringShell(adapter, {
     title: 'Cobot Palletizing', scene: $('stage'), status: document.querySelector('.metrics'),
     simulationControls: document.querySelector('.controls'), cameraControls: $('camera-controls'),
     pause: () => { if (playing) $('play').click(); },
-    select: id => {
+    select: (id, focus) => {
       const match = watchEntries.find(entry => '3d:' + entry.visual === id);
-      if (match) selectWatchTag(match.tag);
+      if (match) selectWatchTag(match.tag, focus);
     },
   }, content: {
   diagnostics: [diagnoseTool('CB'), ...contentBySpace.diagnostics.filter(entry => entry.id !== 'doc:diag-r01' && entry.kind !== 'scenario')],

@@ -223,8 +223,8 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     const entry = element("article");
     if (item.id) entry.dataset.engineeringEntity = item.id;
     entry.append(element("h3", localized(item.title, language)));
-    if (item.status) entry.append(element("p", t(item.status)));
-    if (item.description) entry.append(element("p", localized(item.description, language)));
+    if (item.status && !item.hardware) entry.append(element("p", t(item.status)));
+    if (item.description && !item.hardware) entry.append(element("p", localized(item.description, language)));
     for (const link of item.links ?? []) {
       const anchor = element("a", localized(link.title, language));
       anchor.href = localized(link.href, language);
@@ -312,13 +312,13 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         center.tabIndex = -1;
         center.focus();
       }
-      function show(item) {
+      function show(item, focus = true) {
         inspector.replaceChildren();
         for (const control of tree.querySelectorAll("button")) control.setAttribute("aria-current", String(control.textContent === localized(item.title, language)));
         if (active === "hardware" && item.id) {
           selectedHardware = item.id;
           const sceneId = item.id.startsWith("3d:") ? item.id : item.hardware?.scene;
-          if (sceneId) presentation.select?.(sceneId);
+          if (sceneId) presentation.select?.(sceneId, focus);
         }
         const target = active === "hardware" ? inspector : center;
         if (active === "software") {
@@ -373,7 +373,11 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         (entity?.title && !["drawing", "channel"].includes(entity.kind) ? entity : (active === "software" && selectedSoftware) ||
           entries.flatMap(item => item.items ?? []).find(item => item.hardware?.scene) ||
           entries.flatMap(item => item.items ?? []).find(item => item.hardware) || entries[0]);
-      if (initial) show(initial);
+      if (initial) {
+        show(initial, Boolean(exact));
+        const activeBranch = tree.querySelector('[aria-current="true"]')?.closest("details");
+        if (activeBranch) activeBranch.open = true;
+      }
       if (active === "hardware" && presentation.hardwareTabs?.length) {
         const tabs = element("div");
         tabs.className = "d2r-hardware-tabs";

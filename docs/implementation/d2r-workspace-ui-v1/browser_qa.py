@@ -103,7 +103,10 @@ with sync_playwright() as pw:
                     with page.expect_download() as downloaded:
                         page.locator(".d2r-library li").first.get_by_role("button", name="Download", exact=True).click()
                     assert downloaded.value.suggested_filename == "00.md"
-                page.evaluate("window.scrollTo(0, 0)")
+                page.evaluate("""() => new Promise(resolve => {
+                    window.scrollTo(0, 0);
+                    requestAnimationFrame(() => requestAnimationFrame(resolve));
+                })""")
                 page.screenshot(path=str(out / f"{machine}-{width}-{space}.png"))
                 assert not errors, errors
             if width < 761:

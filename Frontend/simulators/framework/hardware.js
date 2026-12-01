@@ -112,6 +112,7 @@ export function hardwareCard(host, item, lang, design) {
   const data = element("dl");
   const values = partValues(item, lang);
   for (const [index, key] of partKeys.entries()) {
+    if (key === "part") continue;
     data.append(element("dt", words[key][lang]));
     const dd = element("dd");
     if (key === "source" && item.source) dd.append(sourceLink(item.source));

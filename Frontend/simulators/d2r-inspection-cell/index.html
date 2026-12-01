@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>D2R-3D-001 v1.1 | Célula industrial</title><link rel="icon" href="../../assets/brand/favicon.svg?v=d2r-1"><link rel="stylesheet" href="../../styles/brand.css"><link rel="stylesheet" href="../framework/engineering.css"></head><body><template id="machine-presentation"><div id="stage" class="d2r-stage" tabindex="0"></div><div id="machine-hmi"><strong id="topState">READY</strong><div class="hmi-leds"><div><i id="ledReady" class="l on"></i>READY</div><div><i id="ledRun" class="l"></i>RUN</div><div><i id="ledFault" class="l"></i>FAULT</div><div><i id="ledSafe" class="l on"></i>SAFETY*</div></div><div class="hmi-counts"><div><b id="okNum" style="color:var(--d2r-ready)">0</b><small>OK</small></div><div><b id="nokNum" style="color:var(--d2r-stop)">0</b><small>NOK</small></div><div><b id="totalNum">0/7</b><small data-es="TOTAL" data-en="TOTAL">TOTAL</small></div></div><div class="hmi-state" id="hmiState">Preparado</div><div id="hmiDetail" class="hmi-detail" aria-live="polite">Inspección simulada · OK → A · NOK → B</div><p id="status" hidden></p><p id="signals" hidden></p><p id="counters" hidden></p><p id="batchStatus" hidden></p></div><div class="hmi-buttons"><button id="hmiStart" title="Marcha automática"><b style="color:var(--d2r-ready);font-size:16px">▶</b><span>START</span></button><button id="hmiStop" title="Parada al finalizar pieza"><b style="color:var(--d2r-stop);font-size:16px">■</b><span>FIN DE PIEZA</span></button><button id="hmiReset" title="RESET HMI · reinicio de máquina, no Safety"><b style="font-size:17px">↺</b><span>RESET HMI</span></button><button id="hmiAuto" title="Cambiar AUTO / PIEZA" aria-pressed="true" class="is-selected"><b style="font-size:15px">⚙</b><span>AUTO</span></button></div><div id="simbar"><button id="hmiPause" title="Pausar simulación" aria-label="Pausar simulación"><b>⏸</b><span>PAUSA</span></button><button class="ux-icon sim-reset" id="reset" title="RESET SIM · reiniciar escena y lote, incluso durante marcha" aria-label="Reiniciar simulación"><b>↺</b><span>RESET SIM</span></button></div><div id="viewbar" aria-label="Vistas 3D y estilo visual">
-<button class="ux-icon active" data-focus="all" title="General" aria-label="Vista general">▣</button><button class="ux-icon" data-focus="feed" title="Alimentación" aria-label="Alimentación">▤</button><button class="ux-icon" data-focus="inspect" title="Inspección" aria-label="Inspección">◎</button><button class="ux-icon" data-focus="sort" title="Expulsión y descarga" aria-label="Clasificación">⇥</button><button class="ux-icon" data-focus="cab" title="Cuadro eléctrico" aria-label="Cuadro eléctrico">▥</button><span class="view-style-separator" aria-hidden="true"></span><button id="technicalToggle" class="ux-icon" title="Activar vista técnica" aria-label="Activar vista técnica" aria-pressed="false">TÉC</button></div></template>
+<button class="ux-icon active" data-focus="all" title="General" aria-label="Vista general">▣</button><button class="ux-icon" data-focus="feed" title="Alimentación" aria-label="Alimentación">▤</button><button class="ux-icon" data-focus="inspect" title="Inspección" aria-label="Inspección">◎</button><button class="ux-icon" data-focus="sort" title="Expulsión y descarga" aria-label="Clasificación">⇥</button><button class="ux-icon" data-focus="cab" title="Cuadro eléctrico" aria-label="Cuadro eléctrico">▥</button><span class="view-style-separator" aria-hidden="true"></span><button id="technicalToggle" class="ux-icon" title="Activar vista técnica" aria-label="Activar vista técnica" aria-pressed="false" data-es="TÉC" data-en="TECH">TÉC</button></div></template>
 <script type="module">
 import { createMachineAdapter, createTrace } from '../framework/contract.js';
 import { createCameraController } from '../framework/camera.js';
@@ -286,11 +286,11 @@ function applyVisualStyle(technical){
 }
 document.getElementById('technicalToggle').addEventListener('click',()=>applyVisualStyle(!technicalView));
 applyVisualStyle(new URLSearchParams(window.location.search).get('style')==='technical');
-function focusSensor(id) {
+function focusSensor(id, focus = true) {
  if (!sensorMarkers[id]) return;
  selectedSensor=id;
  const pos=sensorMarkers[id].group.getWorldPosition(new THREE.Vector3());
- cameraController.focus(pos.add(new THREE.Vector3(0,.25,0)), Math.max(2.6, Math.min(cameraController.distance(), 5.5)));
+ if (focus) cameraController.focus(pos.add(new THREE.Vector3(0,.25,0)), Math.max(2.6, Math.min(cameraController.distance(), 5.5)));
  updateBeacons();
 }
 const poses={all:[7.4,5.2,7.8,0,1.4,0],feed:[-4.9,3.4,-4.6,-4.05,1.45,0],inspect:[-.8,3.55,3.5,-.65,1.5,0],sort:[6.1,3.6,-.8,1.25,1.35,.6],cab:[-5.9,3.35,5.8,-4.35,1.4,2.55]};
@@ -517,7 +517,7 @@ const workspace = mountEngineeringShell(adapter, {
     machineControls: document.querySelector('.hmi-buttons'), simulationControls: document.getElementById('simbar'),
     cameraControls: document.getElementById('viewbar'),
     pause: () => { if (running && !paused) document.getElementById('hmiPause').click(); },
-    select: id => focusSensor(id.slice(3)),
+    select: (id, focus) => focusSensor(id.slice(3), focus),
   }, content: {
   diagnostics: [diagnoseTool('IC'), ...contentBySpace.diagnostics.filter(entry => entry.id !== 'doc:diag-r01' && entry.kind !== 'scenario')],
   simulation: [

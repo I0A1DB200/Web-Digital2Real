@@ -1,5 +1,3 @@
-const VIEWER_TITLE_ID = "d2r-simulator-viewer-title";
-
 export function createSimulatorViewer(simulator, onClose, returnFocusTo = null, { documentRef = globalThis.document } = {}) {
   if (!simulator || typeof simulator !== "object") {
     throw new TypeError("Simulator viewer requires simulator data.");
@@ -16,19 +14,7 @@ export function createSimulatorViewer(simulator, onClose, returnFocusTo = null, 
   const dialog = documentRef.createElement("dialog");
   dialog.className = "simulator-viewer";
   dialog.setAttribute("aria-modal", "true");
-  dialog.setAttribute("aria-labelledby", VIEWER_TITLE_ID);
-
-  const toolbar = documentRef.createElement("header");
-  toolbar.className = "simulator-viewer__toolbar";
-
-  const title = documentRef.createElement("h2");
-  title.id = VIEWER_TITLE_ID;
-  title.className = "simulator-viewer__title";
-
-  const closeButton = documentRef.createElement("button");
-  closeButton.type = "button";
-  closeButton.className = "simulator-viewer__close";
-  closeButton.addEventListener("click", onClose);
+  dialog.tabIndex = -1;
 
   const frame = documentRef.createElement("iframe");
   frame.className = "simulator-viewer__frame";
@@ -43,14 +29,14 @@ export function createSimulatorViewer(simulator, onClose, returnFocusTo = null, 
   }
   function handleFrameReady(event) {
     if (event.source !== frame.contentWindow || event.origin !== parentWindow.location.origin ||
-        event.data?.type !== "d2r-simulator-ready") return;
-    sendLocale();
+        !["d2r-simulator-ready", "d2r-simulator-close"].includes(event.data?.type)) return;
+    if (event.data.type === "d2r-simulator-close") onClose();
+    else sendLocale();
   }
   parentWindow?.addEventListener("message", handleFrameReady);
   frame.addEventListener("load", sendLocale);
 
-  toolbar.append(title, closeButton);
-  dialog.append(toolbar, frame);
+  dialog.append(frame);
 
   function handleCancel(event) {
     event.preventDefault();
@@ -64,9 +50,7 @@ export function createSimulatorViewer(simulator, onClose, returnFocusTo = null, 
       throw new TypeError("Simulator viewer update requires simulator data.");
     }
 
-    title.textContent = nextSimulator.title;
-    closeButton.textContent = nextSimulator.closeLabel;
-    closeButton.setAttribute("aria-label", nextSimulator.closeLabel);
+    dialog.setAttribute("aria-label", nextSimulator.title);
     frame.title = nextSimulator.frameTitle;
     locale = nextSimulator.locale === "en" ? "en" : "es";
     const nextUrl = requireLocalPath(nextSimulator.htmlUrl);
@@ -77,11 +61,9 @@ export function createSimulatorViewer(simulator, onClose, returnFocusTo = null, 
   function activate() {
     if (dialog.parentNode !== documentRef.body) documentRef.body.appendChild(dialog);
     if (!dialog.open) dialog.showModal();
-    closeButton.focus();
   }
 
   function destroy() {
-    closeButton.removeEventListener("click", onClose);
     dialog.removeEventListener("cancel", handleCancel);
     frame.removeEventListener("load", sendLocale);
     parentWindow?.removeEventListener("message", handleFrameReady);

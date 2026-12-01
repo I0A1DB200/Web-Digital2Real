@@ -80,9 +80,37 @@ function plot(canvas, samples, ids, marker) {
   });
 }
 
-export function mountDiagnostics(host, { adapter, trace, language, appendReferences, diagnostic = {} }) {
+export function mountDiagnostics(host, { adapter, trace, language, appendReferences, diagnostic = {}, activeInstrument = "watch", selectInstrument, renderExperiences }) {
   const t = key => captions[key]?.[language] ?? key;
   const bText = (es, en) => language === "en" ? en : es;
+  const tools = el("nav");
+  tools.setAttribute("aria-label", bText("Instrumentos", "Instruments"));
+  const stage = el("div");
+  stage.className = "d2r-instruments";
+  const instruments = new Map([
+    ["watch", t("watch")], ["trace", t("trace")], ["sequence", t("sequence")],
+    ["alarm", t("alarm")], ["events", t("events")], ["device", t("device")],
+    ["experiences", "Experiences"],
+  ].map(([key, title]) => [key, { title, pane: el("section") }]));
+  function choose(key) {
+    for (const [id, entry] of instruments) {
+      entry.pane.hidden = id !== key;
+      entry.control.setAttribute("aria-current", id === key ? "page" : "false");
+    }
+    selectInstrument?.(key);
+  }
+  for (const [key, entry] of instruments) {
+    entry.control = el("button", entry.title);
+    entry.control.type = "button";
+    entry.control.dataset.instrument = key;
+    entry.control.addEventListener("click", () => choose(key));
+    tools.append(entry.control);
+    stage.append(entry.pane);
+  }
+  const pane = key => instruments.get(key).pane;
+  host.append(tools, stage);
+  choose(activeInstrument);
+  renderExperiences?.(pane("experiences"));
   const state = adapter.read();
   const value = signal => !signal || signal.quality === "unknown" || signal.value == null ? t("unknown")
     : typeof signal.value === "number" ? new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(signal.value)
@@ -90,7 +118,8 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   const sequence = el("p"), currentEvent = el("p");
   const sequenceDetail = el("section");
   const events = el("ol");
-  host.append(el("h3", t("sequence")), sequence, sequenceDetail, el("h3", t("alarm")), currentEvent);
+  pane("sequence").append(el("h3", t("sequence")), sequence, sequenceDetail);
+  pane("alarm").append(el("h3", t("alarm")), currentEvent);
   const alarm = el("details");
   alarm.append(el("summary", bText("Contrato de alarma", "Alarm contract")),
     el("p", bText("Fuente de diseño SW-R01. El reconocimiento registra que la alarma se ha visto. El rearme depende de la eliminación de la causa.",
@@ -109,16 +138,17 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
     appendReferences(item, definition.ref);
     alarm.append(item);
   }
-  host.append(alarm, el("h3", t("events")), events);
+  pane("alarm").append(alarm);
+  pane("events").append(el("h3", t("events")), events);
 
-  host.append(el("h3", t("device")));
+  pane("device").append(el("h3", t("device")));
   for (const item of diagnostic.devices ?? []) {
     const device = el("details");
     device.append(el("summary", text(item.title, language)),
       el("p", bText("Estado de enlace y diagnóstico físico no observables. Consultar asignación de diseño.",
         "Physical link and diagnostics are unobservable. See design allocation.")));
     appendReferences(device, item.ref);
-    host.append(device);
+    pane("device").append(device);
   }
 
   const search = control("input", t("filter"));
@@ -172,7 +202,22 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   }
   search.addEventListener("input", filter);
   group.addEventListener("change", filter);
-  host.append(search, group, selectVariables, watch);
+  const watchGrid = el("div");
+  watchGrid.className = "d2r-scroll";
+  watchGrid.tabIndex = 0;
+  watchGrid.setAttribute("role", "region");
+  watchGrid.setAttribute("aria-label", t("watch"));
+  watchGrid.append(watch);
+  pane("watch").append(search, group, selectVariables, watchGrid);
+  const related = el("details");
+  related.append(el("summary", t("trace")));
+  const traceHost = el("div");
+  related.append(traceHost);
+  pane("watch").append(related);
+  function placeTrace() {
+    (pane("trace").hidden ? related : pane("trace")).append(traceHost);
+  }
+  tools.addEventListener("click", placeTrace);
 
   const marker = control("input", t("marker"));
   marker.type = "range";
@@ -187,7 +232,7 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   const follow = el("button", bText("Seguir muestra actual", "Follow current sample"));
   follow.type = "button";
   follow.addEventListener("click", () => { follows = true; refresh(); });
-  host.append(el("h3", t("trace")), timeBasis, primary, comparison, marker, follow, sample, canvas,
+  traceHost.append(el("h3", t("trace")), timeBasis, primary, comparison, marker, follow, sample, canvas,
     el("p", bText("Naranja: señal principal. Azul: comparación. Cada curva tiene escala propia y el marcador muestra unidades nativas.",
       "Orange: primary signal. Blue: comparison. Each curve has its own scale and the marker shows native units.")));
   let follows = true, previousState, plotKey;
@@ -235,6 +280,7 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   marker.addEventListener("input", () => { follows = false; refresh(); });
   primary.addEventListener("change", refresh);
   comparison.addEventListener("change", refresh);
+  placeTrace();
   refresh();
   return refresh;
 }

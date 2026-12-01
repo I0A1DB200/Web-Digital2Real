@@ -373,3 +373,61 @@ function printDrawing(svg, title) {
   frame.srcdoc = `<!doctype html><meta charset=utf-8><style>@page{size:A3 portrait;margin:10mm}svg{max-width:100%;max-height:390mm;height:auto}</style>${svg}`;
   document.body.append(frame);
 }
+
+export function projectLibrary(dossier, project, graph, { image, legacy = [] } = {}) {
+  const coverage = traceCoverage(project, graph, dossier);
+  const files = dossierFiles(dossier, graph, coverage);
+  const contextualDossier = dossierTool(dossier, legacy, project, graph);
+  return {
+    title: b("Biblioteca ENG-R01", "ENG-R01 library"),
+    render(host, lang, tools) {
+      const en = lang === "en";
+      if (image) {
+        const photo = node("img");
+        photo.className = "d2r-project-image";
+        photo.src = image;
+        photo.alt = "";
+        host.append(photo);
+      }
+      host.append(button(en ? "Download ENG-R01 ZIP" : "Descargar ZIP ENG-R01", () =>
+        download(`${dossier.spec.id}-ENG-R01.zip`, sourceArchive(files))));
+      const list = node("ul");
+      list.className = "d2r-library";
+      function fileRow(id, label, path, prior) {
+        const text = files[path];
+        const name = path.split("/").at(-1);
+        const extension = name.split(".").at(-1).toUpperCase();
+        const size = new Intl.NumberFormat(lang).format(new TextEncoder().encode(text).length);
+        const row = node("li");
+        if (id) row.dataset.engineeringEntity = id;
+        row.append(node("strong", label), node("span", `${extension} · ${size} B`),
+          button(en ? "Download" : "Descargar", () => download(name, text, { MD: "text/markdown", SVG: "image/svg+xml", CSV: "text/csv" }[extension])));
+        if (prior?.action) row.append(button(en ? "Read baseline" : "Leer fuente base", () => prior.action.run(lang)));
+        if (id && tools.references(id).length) {
+          const links = node("details");
+          links.append(node("summary", en ? "References" : "Referencias"));
+          tools.appendReferences(links, id);
+          row.append(links);
+        }
+        list.append(row);
+      }
+      for (const doc of dossier.chapters) fileRow(doc.id, pretty(doc.id) + " · " + doc.title[lang],
+        `dossier/${lang}/${pretty(doc.id)}.md`, legacy.find(item => item.id === doc.id));
+      for (const drawing of dossier.drawings) fileRow(drawing.id, drawing.title[lang], `drawings/${lang}/${pretty(drawing.id)}.svg`);
+      for (const [path, title] of [
+        [`register/${lang}/requirements.csv`, en ? "Requirements" : "Requisitos"],
+        [`register/${lang}/protocols.csv`, en ? "Test protocols" : "Protocolos de prueba"],
+        ["register/trace.csv", en ? "Traceability matrix" : "Matriz de trazabilidad"],
+        ["register/relationships.csv", en ? "Engineering relationships" : "Relaciones de ingeniería"],
+      ]) fileRow(null, title, path);
+      host.append(list);
+      if (tools.target && !list.querySelector(`[data-engineering-entity="${CSS.escape(tools.target)}"]`)) {
+        const context = node("details");
+        context.open = true;
+        context.append(node("summary", en ? "Referenced record" : "Registro referenciado"));
+        contextualDossier.render(context, lang, tools);
+        host.append(context);
+      }
+    },
+  };
+}

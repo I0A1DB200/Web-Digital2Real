@@ -208,13 +208,15 @@ export function softwareTools(project, { initial = "OB1" } = {}) {
         for (const block of blocks.filter(item => item.type === type)) group.append(new Option(block.name, block.name));
         options.append(group);
       }
-      options.value = initial;
+      options.value = blocks.find(block => block.id === tools.target)?.name ?? initial;
       const contents = node("div");
       const render = () => {
-        const block = blocks.find(item => item.name === options.value);
+        const block = blocks.find(item => item.name === options.value) ?? blocks[0];
         const details = block.variables.filter(variable => variable.section !== "VAR_TEMP").map(variable =>
           `${variable.section} · ${variable.id} : ${variable.type}`).join("\n");
-        contents.replaceChildren(node("p", block.description[lang]), node("p", origins[block.origin][lang]),
+        contents.replaceChildren();
+        const info = tools.inspector ?? contents;
+        info.replaceChildren(node("h3", block.name), node("p", block.description[lang]), node("p", origins[block.origin][lang]),
           node("p", ["DB", "UDT"].includes(block.type) ? (en ? "Language: STEP 7 text declaration" : "Lenguaje: declaración de texto STEP 7") : "SCL"),
           node("p", en ? "Static structure checked; TIA compilation and hardware testing pending."
             : "Estructura comprobada estáticamente; compilación TIA y pruebas físicas pendientes."));
@@ -222,8 +224,9 @@ export function softwareTools(project, { initial = "OB1" } = {}) {
         const variables = node("pre", details);
         variables.className = "d2r-plc-interface";
         declaration.append(node("summary", en ? "Interface and declared variables" : "Interfaz y variables declaradas"), variables);
-        contents.append(declaration);
         mountCodeViewer(contents, { sources: { [block.path]: block.source }, language: lang });
+        contents.append(declaration);
+        if (tools.inspector) tools.appendReferences(info, block.id);
       };
       code.append(options, contents);
       options.addEventListener("change", render);
@@ -272,7 +275,10 @@ export function softwareTools(project, { initial = "OB1" } = {}) {
       }
       region.append(table);
       tags.append(region);
-      host.append(tree, code, tags);
+      host.append(code, tree, tags);
+      code.open = true;
+      render();
+      if (tools.target?.startsWith("tag:")) tags.open = true;
       const docs = node("details");
       docs.append(node("summary", en ? "Interfaces, commissioning and import" : "Interfaces, puesta en marcha e importación"));
       for (const note of spec.notes) docs.append(node("h4", note.title[lang]), node("p", note.description[lang]));

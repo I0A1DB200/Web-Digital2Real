@@ -1,83 +1,5 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D2R-3D-001 v1.1 | Célula industrial</title><style>
-/* D2R UI tokens: shared by the industrial and technical interface themes. */
-:root{
- --d2r-brand:#ef832e;--d2r-brand-contrast:#10151c;--d2r-brand-soft:#f5a65a;
- --d2r-canvas:#0b111a;--d2r-panel:#101a27ee;--d2r-panel-raised:#111d2bf7;
- --d2r-control:#223347;--d2r-control-border:#53677e;--d2r-control-hover:#30475d;--d2r-control-hover-border:#71879d;
- --d2r-border:#34445a;--d2r-text:#e9eef7;--d2r-text-muted:#91a4b7;
- --d2r-ready:#34d399;--d2r-run:#18e8ff;--d2r-warning:#fa8a47;--d2r-stop:#f47c69;
- --d2r-row-selected:#56391e;--d2r-row-selected-border:#ed8735;--d2r-technical-accent:#78c8d1;
- --d2r-radius-control:8px;--d2r-radius-panel:12px;--d2r-shadow-panel:0 14px 35px #0006;
- --d2r-control-size:37px;--d2r-nav-height:38px;--d2r-control-size-compact:33px;--d2r-control-size-short:29px;
-}
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--d2r-canvas);color:var(--d2r-text);font-family:Inter,Segoe UI,Arial,sans-serif}canvas{display:block}#hud{position:fixed;top:16px;left:16px;z-index:2;background:#101b2de8;border:1px solid #34445a;border-radius:13px;padding:17px;width:min(355px,calc(100vw - 32px));box-shadow:0 16px 50px #0007}h1{font-size:17px;margin:0 0 5px}p{font-size:12px;color:#9cacc2;line-height:1.5;margin:0 0 11px}.tag{font-size:10px;color:#f69a50;letter-spacing:1.5px;font-weight:800}.actions{display:flex;flex-wrap:wrap;gap:7px}button{background:var(--d2r-control);border:1px solid var(--d2r-control-border);color:var(--d2r-text);padding:9px 10px;border-radius:8px;cursor:pointer;font-weight:600;font-size:12px}button:not(:disabled):not(.active):not(.is-selected):not([aria-pressed="true"]):hover{background:var(--d2r-control-hover);border-color:var(--d2r-control-hover-border);color:var(--d2r-text)}button.primary{background:var(--d2r-control);border-color:var(--d2r-control-border);color:var(--d2r-text)}button.primary:not(:disabled):not(.active):hover,button.is-selected{background:var(--d2r-brand);border-color:var(--d2r-brand);color:var(--d2r-brand-contrast)}.info{font-size:12px;color:#c4d3e5;margin:11px 0 0;line-height:1.5}.ok{color:var(--d2r-ready)}.bad{color:var(--d2r-stop)}#legend{position:fixed;bottom:15px;left:16px;background:#101b2de3;border:1px solid #34445a;border-radius:11px;padding:11px 14px;font-size:11px;color:#d9e5f3;max-width:420px;line-height:1.7}#legend b{color:#ffad6c}#notice{position:fixed;bottom:15px;right:16px;color:#a4b3c8;font-size:11px;background:#101b2dcf;padding:9px;border-radius:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f18a41;margin-right:6px}@media(max-width:650px){#hud{padding:11px;top:8px;left:8px;width:calc(100vw - 16px)}h1{font-size:15px}#legend{bottom:7px;left:8px;max-width:calc(100vw - 16px);font-size:10px}#notice{display:none}button{padding:7px}p{margin-bottom:7px}}
-
-#diagnostics{position:fixed;top:16px;right:16px;z-index:3;width:328px;max-height:calc(100vh - 32px);overflow:auto;background:#101b2df0;border:1px solid #34445a;border-radius:13px;padding:14px;box-shadow:0 16px 50px #0007}#diagnostics h2{margin:0 0 9px;font-size:14px}#diagnostics .sub{color:#93a6bb;font-size:10px;line-height:1.45;margin:7px 0}#diagnostics table{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}#diagnostics th{color:#9fb1c5;text-align:left;font-size:10px;font-weight:600;border-bottom:1px solid #3d5167;padding:7px 4px}#diagnostics td{border-bottom:1px solid #28384a;padding:6px 4px}#diagnostics td:nth-child(2){font-family:Consolas,monospace;color:#a7c3e4}#diagnostics .led{display:inline-block;width:9px;height:9px;border-radius:50%;background:#596777;box-shadow:inset 0 0 0 1px #a5b0bc55;margin-right:5px;vertical-align:middle}#diagnostics .led.on{background:#33d49e;box-shadow:0 0 8px #31d49e99}#diagnostics .led.err{background:#fa8c49;box-shadow:0 0 8px #fa8c49aa}#diagnostics .alarm{margin-top:8px;padding:9px;background:#2c3444;border:1px solid #52657a;border-radius:7px;font-size:11px;line-height:1.5}#diagnostics .section{color:#e99b5f;font-weight:700;font-size:10px;letter-spacing:.8px;margin:11px 0 5px}.sensor-sprite{pointer-events:none}@media(max-width:1000px){#diagnostics{top:auto;bottom:8px;right:8px;width:min(328px,calc(100vw - 16px));max-height:40vh}#legend{display:none}}@media(max-width:650px){#diagnostics{max-height:31vh;width:calc(100vw - 16px)}#hud{max-height:59vh;overflow:auto}#diagnostics .sub{display:none}}
-
-/* D2R UX v0.6: one scene, three independent control planes */
-#hud,#diagnostics,#legend,#notice{display:none!important}
-#ux-top,#viewbar,#simbar,#machine-hmi,#sidepanel,#microstatus{position:fixed;z-index:5;background:var(--d2r-panel);border:1px solid var(--d2r-border);box-shadow:var(--d2r-shadow-panel);border-radius:var(--d2r-radius-panel)}
-#ux-top{top:12px;left:14px;padding:10px 14px;display:flex;align-items:center;gap:12px}#ux-top strong{font-size:14px}#ux-top #topState{font-weight:800;white-space:nowrap}#topState[data-state="ready"]{color:var(--d2r-ready)}#topState[data-state="run"]{color:var(--d2r-run)}#topState[data-state="paused"]{color:var(--d2r-warning)}#topState[data-state="fault"]{color:var(--d2r-stop)}#ux-top small{font-size:10px;color:var(--d2r-text-muted)}#ux-top .brand{color:var(--d2r-brand);font-weight:900;letter-spacing:1px}
-#viewbar{top:80px;left:14px;padding:7px;display:flex;gap:4px}#simbar{bottom:15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:8px 10px}#machine-hmi{left:14px;right:auto;top:135px;width:186px;padding:12px}#microstatus{display:none!important}
-#sidepanel{right:14px;top:80px;bottom:15px;width:350px;max-width:calc(100vw - 28px);display:none;overflow:auto;padding:14px;background:var(--d2r-panel-raised)}#sidepanel.open{display:block}body.panel-open #machine-hmi{display:block}#sidepanel .section{color:#ef984d;font-size:10px;letter-spacing:1px;font-weight:700;margin:14px 0 6px}#sidepanel table{width:100%;border-collapse:collapse;font-size:11px}#sidepanel th{color:#8ba0b7;font-size:10px;text-align:left;padding:6px 3px;border-bottom:1px solid #384759}#sidepanel td{padding:7px 3px;border-bottom:1px solid #253448}#sidepanel td:nth-child(2){font-family:Consolas,monospace;color:#9fbada}#sidepanel .led{display:inline-block;width:9px;height:9px;border-radius:100%;background:#637285;margin-right:5px}#sidepanel .led.on{background:#32cda0;box-shadow:0 0 9px #32cda066}#sidepanel .alarm{padding:10px;border:1px solid #3b536c;background:#1d2a39;border-radius:8px;font-size:12px;line-height:1.5}#sidepanel .alarm.fault{background:#47281f;border-color:var(--d2r-stop)}
-.ux-icon{min-width:var(--d2r-control-size);height:var(--d2r-control-size);padding:6px;border-radius:8px;font-size:17px;display:inline-flex;align-items:center;justify-content:center}.ux-icon.active,.ux-icon.is-selected{background:var(--d2r-brand);color:var(--d2r-brand-contrast);border-color:var(--d2r-brand)}.ux-icon:disabled{opacity:.45;cursor:not-allowed}.short{font-size:10px;color:#9baebf}.ux-heading{font-size:11px;color:#e8eff9;letter-spacing:.8px;font-weight:800;margin-bottom:10px}.hmi-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.hmi-buttons button{padding:11px 3px;display:flex;flex-direction:column;gap:6px;align-items:center}.hmi-buttons #hmiStart b{color:var(--d2r-ready)!important}.hmi-buttons #hmiStop b{color:var(--d2r-stop)!important}.hmi-buttons span{font-size:10px}.hmi-leds{margin-top:11px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:10px}.hmi-leds .l{display:inline-block;width:9px;height:9px;border-radius:50%;background:#526172;margin-right:5px}.hmi-leds .l.on{background:var(--d2r-ready);box-shadow:0 0 8px #34d39970}#ledRun.on{background:var(--d2r-run);box-shadow:0 0 8px #18e8ff70}.hmi-leds .l.fault{background:var(--d2r-stop);box-shadow:0 0 8px #f47c6970}.hmi-counts{display:flex;justify-content:space-between;border-top:1px solid #34445a;margin-top:12px;padding-top:10px;gap:5px;font-size:10px;text-align:center}.hmi-counts b{display:block;font-size:17px;font-variant-numeric:tabular-nums;margin-bottom:4px}.hmi-counts small{color:#9daebe}.hmi-state{margin-top:10px;font-size:10px;line-height:1.45;color:#a7b9cd;min-height:28px}
-.nav-button{min-width:112px;height:var(--d2r-nav-height);padding:7px 11px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;letter-spacing:.35px}.nav-button.active{background:var(--d2r-brand);border-color:var(--d2r-brand);color:var(--d2r-brand-contrast)}.nav-button .nav-icon{font-size:16px}.sim-reset{min-width:76px;height:var(--d2r-nav-height);padding:3px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:8px;letter-spacing:.25px}.sim-reset b{font-size:16px;line-height:17px}.nav-separator{width:1px;height:25px;background:#405064;margin:0 1px;flex:none}.project-roadmap{display:grid;gap:8px;margin-top:10px}.project-roadmap article{padding:10px 11px;border:1px solid #2f4358;border-radius:8px;background:#172434}.project-roadmap a{display:block;color:inherit;text-decoration:none}.project-roadmap a:hover b{color:#f0a364;text-decoration:underline}.project-roadmap b{display:block;font-size:11px;color:#eaf1f8}.project-roadmap span{display:block;margin-top:4px;font-size:10px;color:#95a9bf}.project-note{margin:12px 0 0;padding:10px;border-left:2px solid #ef832e;background:#192636;color:#aebed0;font-size:11px;line-height:1.5}.hmi-detail{margin-top:3px;font-size:9px;line-height:1.35;color:#879cb2;min-height:13px}
-.ux-tabs{display:flex;gap:5px;margin:12px 0}.ux-tabs button{flex:1;padding:9px 3px}.ux-tabs button.active{background:var(--d2r-brand);color:var(--d2r-brand-contrast);border-color:var(--d2r-brand)}#diagnosticTabs[hidden],.ux-pane[hidden]{display:none!important}.ux-mini{font-size:10px;color:#8fa3b8;line-height:1.5}.ux-legend{margin-top:12px;font-size:11px;color:#a3b5c8}
-#documentOverlay{--d2r-brand:#ef832e;--d2r-brand-contrast:#10151c;--d2r-brand-soft:#f5a65a;--d2r-control:#1c2b3a;--d2r-control-border:#53687c;--d2r-control-hover:#30475d;--d2r-control-hover-border:#71879d;--d2r-text:#f2f6fa;--d2r-text-muted:#b5c4d2;--d2r-panel:#101923;position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#eaf0f4;color:#eaf0f6}#documentOverlay[hidden]{display:none!important}#documentToolbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:var(--d2r-panel);border-bottom:3px solid var(--d2r-brand);box-shadow:0 5px 20px #0003}.doc-shell-brand{display:flex;align-items:center;gap:10px;min-width:0}.doc-shell-brand strong{font-size:17px;color:var(--d2r-brand);letter-spacing:1px}.doc-shell-brand span{font-size:10px;letter-spacing:.12em;color:var(--d2r-text-muted);white-space:nowrap}.doc-shell-actions{display:flex;align-items:center;gap:7px}.doc-shell-actions button{height:36px;padding:6px 12px;border:1px solid var(--d2r-control-border);border-radius:var(--d2r-radius-control);background:var(--d2r-control);color:var(--d2r-text);font-size:10px;font-weight:800;white-space:nowrap;cursor:pointer}.doc-shell-actions button:not(:disabled):not([aria-pressed="true"]):hover{background:var(--d2r-control-hover)}.doc-shell-actions button:disabled{opacity:.45;cursor:wait}.doc-language-switch{display:flex;align-items:center;gap:2px;height:36px;padding:3px;border:1px solid var(--d2r-control-border);border-radius:var(--d2r-radius-control);background:var(--d2r-control)}.doc-language-switch button{height:26px;min-width:34px;padding:3px 7px;border:0;background:transparent;color:#b8c7d5;border-radius:5px}.doc-language-switch button[aria-pressed="true"]{background:var(--d2r-brand);color:var(--d2r-brand-contrast)}.doc-language-switch button:disabled{opacity:.45;cursor:wait}#documentFrame{display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;border:0;background:#eef2f5}
-@media(max-width:820px){#ux-top{left:8px;top:8px}#viewbar{top:70px;left:8px}#machine-hmi{top:120px;bottom:auto;left:8px;right:auto;width:155px;padding:8px}#sidepanel{top:70px;right:8px;bottom:74px}#simbar{bottom:7px;padding:6px}#microstatus{display:none}.hmi-buttons button{padding:7px 2px}}
-@media(max-width:530px){#ux-top small{display:none}#viewbar{gap:2px}#viewbar .ux-icon{min-width:var(--d2r-control-size-compact);height:var(--d2r-control-size-compact);font-size:14px}#machine-hmi{width:144px}.hmi-leds{gap:4px;font-size:9px}}
-@media(max-width:530px){#documentToolbar{padding:8px 9px;display:grid;grid-template-columns:1fr;gap:7px}.doc-shell-brand{justify-content:center}.doc-shell-actions{width:100%;gap:5px}.doc-shell-actions>button{flex:1;min-width:0;height:34px;padding:5px 7px;font-size:9px}.doc-language-switch{height:34px}.doc-language-switch button{height:24px;min-width:30px;padding:2px 5px;font-size:9px}}
-
-/* PLC Watch: one selected tag maps to one real 3D marker */
-#pane-watch tbody tr[data-sensor]{cursor:pointer}
-#pane-watch tbody tr[data-sensor]:hover{background:#243349}
-#pane-watch tbody tr.sensor-selected{background:var(--d2r-row-selected);outline:1px solid var(--d2r-row-selected-border);outline-offset:-1px}
-#watchSelection{margin:10px 0;padding:9px 10px;border-radius:7px;background:#1d2b3b;border:1px solid #31465a;font-size:11px;color:#e8f0f8}
-#watchSelection b{color:var(--d2r-brand-soft)}
-#pane-watch .type-tag{display:block;font-size:9px;color:#7e95b1;font-family:Consolas,monospace;margin-top:3px}
-#pane-watch .type-cell{font:10px Consolas,monospace;color:var(--d2r-brand-soft)!important}
-#pane-watch .numeric-val{text-align:right;white-space:nowrap;font:11px Consolas,monospace;color:#c9e8fb;font-variant-numeric:tabular-nums}
-#pane-watch td[data-io]{white-space:nowrap}
-button:focus-visible{outline:2px solid var(--d2r-brand-soft);outline-offset:2px}
-button:disabled{cursor:not-allowed}
-
-
-/* Independent command surfaces: diagnostic panels never cover machine commands. */
-#machine-hmi,#simbar{z-index:9}#simbar{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 28px);overflow-x:auto;overscroll-behavior:contain;white-space:nowrap}#simbar>*{flex-shrink:0}#sidepanel{bottom:82px;z-index:6}.hmi-buttons span{font-size:9px}#hmiPause{grid-column:1/-1}.hmi-buttons button:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:820px){#simbar{bottom:7px;padding:6px}}
-@media(max-width:530px){#machine-hmi{left:8px;right:8px;width:auto;top:126px;padding:7px}.ux-heading{margin-bottom:5px}.hmi-buttons{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.hmi-buttons button{flex-direction:row;justify-content:center;gap:4px;padding:4px;min-height:40px;white-space:nowrap}.hmi-buttons button b{font-size:12px!important;line-height:14px}.hmi-buttons span{font-size:9px}#hmiPause{grid-column:auto}.hmi-leds{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px;gap:3px;font-size:8px;white-space:nowrap}.hmi-leds .l{width:7px;height:7px;margin-right:3px}.hmi-counts{margin-top:6px;padding-top:5px}.hmi-counts b{font-size:14px;margin-bottom:2px}.hmi-counts small{font-size:8px}.hmi-state{min-height:14px;margin-top:4px;font-size:9px}.hmi-detail{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;min-height:0;margin-top:1px;font-size:8px;line-height:1.2}#sidepanel{left:8px;right:8px;top:auto;bottom:68px;width:auto;max-width:none;height:min(38vh,320px);padding:10px}#simbar{left:8px;right:8px;bottom:8px;transform:none;width:auto;max-width:none;padding:6px;gap:4px}.nav-button{min-width:0;flex:1;padding:6px 4px;font-size:9px}#simbar .nav-icon{font-size:14px}}
-@media(max-height:500px) and (min-width:531px){#ux-top{top:6px;left:8px;padding:6px 10px}#ux-top small{display:none}#viewbar{top:6px;left:242px;padding:4px}#viewbar .ux-icon{height:var(--d2r-control-size-short);min-width:var(--d2r-control-size-short);font-size:14px}#machine-hmi{left:8px;top:53px;bottom:auto;width:160px;max-height:calc(100vh - 61px);padding:8px;overflow:auto}.ux-heading{margin-bottom:5px}.hmi-buttons{gap:4px}.hmi-buttons button{padding:5px;min-height:28px}.hmi-buttons b{display:none}#hmiPause{grid-column:1/-1}.hmi-leds{margin-top:6px;gap:4px}.hmi-counts{margin-top:6px;padding-top:5px}.hmi-counts b{font-size:13px}.hmi-state{min-height:18px;margin-top:5px}.hmi-detail{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;min-height:0;margin-top:1px}#sidepanel .ux-tabs{margin:6px 0}#sidepanel .ux-mini{font-size:9px;line-height:1.25}#watchSelection{margin:6px 0;padding:6px;line-height:1.25;max-height:32px;overflow:hidden}#pane-watch .section{margin:6px 0 3px}#sidepanel{left:184px;right:8px;top:49px;bottom:66px;width:auto;max-width:none;padding:9px}#simbar{left:184px;right:8px;bottom:8px;transform:none;width:auto;max-width:none;padding:5px;gap:4px}#simbar .nav-button{min-width:0;flex:1;padding:5px 4px;font-size:9px}.sim-reset{min-width:64px}}
-
-.view-style-separator{width:1px;height:24px;background:#405064;margin:0 2px;flex:none}
-body.technical-view{--d2r-brand:#bd5b12;--d2r-brand-soft:#90551b;--d2r-ready:#197a56;--d2r-run:#147883;--d2r-warning:#9b5b10;--d2r-stop:#b7463c;--d2r-panel:#f8fbfbf2;--d2r-panel-raised:#f8fbfbf2;--d2r-border:#a9c0c3;--d2r-shadow-panel:0 10px 30px #23464a20;--d2r-text:#2c464c;--d2r-text-muted:#536d72;--d2r-control:#e7f0f1;--d2r-control-border:#a8c0c3;--d2r-control-hover:#dbe9ea;--d2r-control-hover-border:#78979a}
-body.technical-view #ux-top,body.technical-view #viewbar,body.technical-view #simbar,body.technical-view #machine-hmi,body.technical-view #sidepanel,body.technical-view #microstatus{background:var(--d2r-panel);border-color:var(--d2r-border);box-shadow:var(--d2r-shadow-panel);color:var(--d2r-text)}
-body.technical-view #ux-top small,body.technical-view #ux-top .short,body.technical-view .short,body.technical-view .hmi-state,body.technical-view .ux-mini{color:var(--d2r-text-muted)}
-body.technical-view .ux-heading,body.technical-view #sidepanel,body.technical-view #microstatus{color:var(--d2r-text)}body.technical-view .hmi-detail{color:var(--d2r-text-muted)}
-body.technical-view .ux-icon:not(.active):not(.is-selected),body.technical-view .hmi-buttons button:not(.is-selected),body.technical-view #panelClose,body.technical-view #sidepanel button:not(.active){background:var(--d2r-control);border-color:var(--d2r-control-border);color:var(--d2r-text)}
-body.technical-view #sidepanel .section{color:#397d86}body.technical-view #sidepanel th{color:#587176;border-bottom-color:#c5d5d7}body.technical-view #sidepanel td{border-bottom-color:#d7e2e3}body.technical-view #sidepanel td:nth-child(2){color:#416870}body.technical-view #watchSelection{background:var(--d2r-panel-raised);border-color:var(--d2r-border);color:var(--d2r-text)}body.technical-view #pane-watch tbody tr.sensor-selected{background:#d7ecee;outline-color:#50aab4}
-body.technical-view #pane-watch .type-cell{color:#a85e31!important}body.technical-view #pane-watch .numeric-val{color:#315e66}
-body.technical-view .view-style-separator{background:#a7bec1}body.technical-view #technicalToggle.is-selected{background:var(--d2r-technical-accent);border-color:#50aab4;color:#17343a}
-</style><link rel="icon" href="../../assets/brand/favicon.svg?v=d2r-1"><link rel="stylesheet" href="../../styles/brand.css"><link rel="stylesheet" href="../framework/engineering.css"></head><body><div id="ux-top"><span class="brand">D2R</span><div><strong>Inspection Cell</strong><small style="display:block">Engineering Lab · v1.0</small></div><span class="short" id="topState">● READY</span></div>
-<div id="viewbar" aria-label="Vistas 3D y estilo visual">
-<button class="ux-icon active" data-focus="all" title="General" aria-label="Vista general">▣</button><button class="ux-icon" data-focus="feed" title="Alimentación" aria-label="Alimentación">▤</button><button class="ux-icon" data-focus="inspect" title="Inspección" aria-label="Inspección">◎</button><button class="ux-icon" data-focus="sort" title="Expulsión y descarga" aria-label="Clasificación">⇥</button><button class="ux-icon" data-focus="cab" title="Cuadro eléctrico" aria-label="Cuadro eléctrico">▥</button><span class="view-style-separator" aria-hidden="true"></span><button id="technicalToggle" class="ux-icon" title="Activar vista técnica" aria-label="Activar vista técnica" aria-pressed="false">TÉC</button></div>
-<div id="machine-hmi" aria-label="HMI de máquina simulada"><div class="ux-heading">HMI <span class="short">· AUTO</span></div><div class="hmi-buttons"><button id="hmiStart" title="Marcha automática"><b style="color:var(--d2r-ready);font-size:16px">▶</b><span>START</span></button><button id="hmiStop" title="Parada al finalizar pieza"><b style="color:var(--d2r-stop);font-size:16px">■</b><span>FIN DE PIEZA</span></button><button id="hmiReset" title="RESET HMI · reinicio de máquina, no Safety"><b style="font-size:17px">↺</b><span>RESET HMI</span></button><button id="hmiAuto" title="Cambiar AUTO / PIEZA" aria-pressed="true" class="is-selected"><b style="font-size:15px">⚙</b><span>AUTO</span></button><button id="hmiPause" title="Pausar simulación" aria-label="Pausar simulación"><b>⏸</b><span>PAUSA</span></button></div><div class="hmi-leds"><div><i id="ledReady" class="l on"></i>READY</div><div><i id="ledRun" class="l"></i>RUN</div><div><i id="ledFault" class="l"></i>FAULT</div><div><i id="ledSafe" class="l on"></i>SAFETY*</div></div><div class="hmi-counts"><div><b id="okNum" style="color:var(--d2r-ready)">0</b><small>OK</small></div><div><b id="nokNum" style="color:var(--d2r-stop)">0</b><small>NOK</small></div><div><b id="totalNum">0/7</b><small>TOTAL</small></div></div><div class="hmi-state" id="hmiState">Preparado</div><div id="hmiDetail" class="hmi-detail" aria-live="polite">Inspección simulada · OK → A · NOK → B</div></div>
-<nav id="simbar" aria-label="Navegación y reinicio de la simulación"><button class="ux-icon nav-button" data-panel="watch" title="Abrir PLC Watch"><span class="nav-icon">≡</span><span>PLC WATCH</span></button><button class="ux-icon nav-button" data-panel="docs" title="Abrir documentación del proyecto"><span class="nav-icon">▤</span><span>DOCUMENTOS</span></button><span class="nav-separator" aria-hidden="true"></span><button class="ux-icon sim-reset" id="reset" title="RESET SIM · reiniciar escena y lote, incluso durante marcha" aria-label="Reiniciar simulación"><b>↺</b><span>RESET SIM</span></button></nav>
-<div id="microstatus"><div id="status" class="info" style="margin:0">Preparado</div><div id="signals" style="display:none"></div><div id="counters" style="display:none"></div><div id="batchStatus" style="display:none"></div></div>
-<aside id="sidepanel" aria-label="PLC Watch, alarmas y documentación"><div style="display:flex;align-items:center;justify-content:space-between"><strong id="panelTitle">PLC Watch</strong><button id="panelClose" class="ux-icon" aria-label="Cerrar panel" title="Cerrar">×</button></div><div class="ux-tabs" id="diagnosticTabs"><button class="active" data-view="watch">PLC WATCH</button><button data-view="alarms">ALARMAS</button></div>
-<section id="pane-watch" class="ux-pane"><div class="ux-mini">BOOL · INT · DINT · REAL · TIME · Simulado</div><div id="watchSelection" aria-live="polite">◎ Verde fijo = alimentación simulada · cian encendido = DI 1/pieza presente · cian apagado = DI 0.</div><div class="ux-tabs" id="ioFilters"><button class="active" data-filter="all">ALL</button><button data-filter="DI">DI</button><button data-filter="DQ">DQ</button><button data-filter="DB">DB</button></div><div class="section">ENTRADAS · DI</div><table><thead><tr><th>Variable</th><th>Tag</th><th>Estado</th></tr></thead><tbody id="diRows"></tbody></table><div class="section">SALIDAS · DQ</div><table><thead><tr><th>Variable</th><th>Tag</th><th>Estado</th></tr></thead><tbody id="dqRows"></tbody></table><div class="section">DB · ESTADOS LÓGICOS</div><table><thead><tr><th>Variable</th><th>Tag</th><th>Estado</th></tr></thead><tbody id="logicRows"></tbody></table><div class="section">DB · PROCESO / ANALÓGICAS</div><table><thead><tr><th>Variable</th><th>Tipo</th><th>Valor</th></tr></thead><tbody id="numericRows"></tbody></table><div class="ux-legend">🟢 A OK → lateral &nbsp; 🔴 B NOK → final</div><p class="ux-mini" style="margin-top:8px">* SAFETY = permiso supuesto, no Safety funcional implementado. I/Q conceptuales, sin direcciones TIA asignadas.</p></section>
-<section id="pane-alarms" class="ux-pane" hidden><div class="section">EVENTO ACTUAL</div><div id="alarm" class="alarm" role="status">Equipo preparado</div><div class="ux-mini" style="margin-top:12px">Alarmas didácticas, no dispositivos reales.</div></section>
-
-<section id="pane-docs" class="ux-pane" hidden><div class="ux-mini">DOCUMENTACIÓN DE INGENIERÍA · CASO DIDÁCTICO · ES / EN</div><div class="project-roadmap">
-<article><a id="briefOpenLink" data-document-link data-title-es="00 · Brief del cliente y requisitos iniciales" data-title-en="00 · Client brief and initial requirements" href="docs/engineering/00-BRIEF-CLIENTE.html"><b>00 · Brief del cliente y requisitos iniciales</b><span>Caso didáctico aprobado por D2R · no es cliente real · ES / EN</span></a></article>
-<article><a data-document-link data-title-es="01 · Especificación funcional" data-title-en="01 · Functional specification" href="docs/engineering/reader.html?doc=01"><b>01 · Especificación funcional</b><span>Documento didáctico aprobado · criterios SIM pendientes · ES / EN</span></a></article>
-<article><a data-document-link data-title-es="02 · Diseño mecánico, eléctrico y neumático" data-title-en="02 · Mechanical, electrical, and pneumatic design" href="docs/engineering/reader.html?doc=02"><b>02 · Diseño mecánico, eléctrico y neumático</b><span>Layout, mapa de E/S y circuito funcional · revisión B validada · ES / EN</span></a></article>
-<article><a data-document-link data-title-es="03 · Componentes, hardware y mapa de E/S" data-title-en="03 · Components, hardware, and I/O map" href="docs/engineering/reader.html?doc=03"><b>03 · Componentes, hardware y E/S</b><span>7 DI/4 DO, Watch y Cognex/DB · hardware pendiente · ES / EN</span></a></article>
-<article><a data-document-link data-title-es="04 · Safety Engineering" data-title-en="04 · Safety Engineering" href="docs/engineering/reader.html?doc=04"><b>04 · Safety Engineering</b><span>Registro de peligros y plantilla de validación · ES / EN</span></a></article>
-<article><a data-document-link data-title-es="05 · Arquitectura PLC" data-title-en="05 · PLC architecture" href="docs/engineering/reader.html?doc=05"><b>05 · Arquitectura PLC</b><span>Árbol de bloques, datos y ciclo OB1 · ES / EN</span></a></article>
-<article><a data-document-link data-title-es="06 · Programación, HMI y enlace de visión" data-title-en="06 · Programming, HMI, and vision interface" href="docs/engineering/reader.html?doc=06"><b>06 · Programación, HMI y visión</b><span>Ejemplos LAD/SCL, handshake y alarmas · ES / EN</span></a></article>
-<article><a data-document-link data-title-es="07 · Gestión del proyecto y commissioning" data-title-en="07 · Project management and commissioning" href="docs/engineering/reader.html?doc=07"><b>07 · Gestión del proyecto y commissioning</b><span>Roles, FAT/SAT y protocolos de puesta en marcha · ES / EN</span></a></article>
-</div><p class="project-note">Son borradores didácticos, no documentos aprobados por un cliente. No se han seleccionado equipos, conectado una cámara ni ejecutado pruebas físicas; la Safety real requiere evaluación y validación competentes.</p></section></aside>
-<div id="documentOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="docOverlayTitle"><header id="documentToolbar"><div class="doc-shell-brand"><strong>D2R</strong><span id="docOverlayTitle">DOCUMENTOS · 00 BRIEF DEL CLIENTE</span></div><div class="doc-shell-actions"><button id="docBack" data-es="← SIMULADOR" data-en="← SIMULATOR" type="button" title="Volver al simulador">← SIMULADOR</button><div class="doc-language-switch" role="group" aria-label="Idioma del documento"><button id="docLangEs" type="button" aria-label="Español" aria-pressed="true" disabled>ES</button><button id="docLangEn" type="button" aria-label="English" aria-pressed="false" disabled>EN</button></div><button id="docPrint" data-es="IMPRIMIR / GUARDAR PDF" data-en="PRINT / SAVE PDF" type="button" title="Imprimir o guardar el documento en PDF" disabled>IMPRIMIR / GUARDAR PDF</button></div></header><iframe id="documentFrame" title="Brief del cliente y requisitos iniciales"></iframe></div>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D2R-3D-001 v1.1 | Célula industrial</title><link rel="icon" href="../../assets/brand/favicon.svg?v=d2r-1"><link rel="stylesheet" href="../../styles/brand.css"><link rel="stylesheet" href="../framework/engineering.css"></head><body><template id="machine-presentation"><div id="stage" class="d2r-stage" tabindex="0"></div><div id="machine-hmi"><strong id="topState">READY</strong><div class="hmi-leds"><div><i id="ledReady" class="l on"></i>READY</div><div><i id="ledRun" class="l"></i>RUN</div><div><i id="ledFault" class="l"></i>FAULT</div><div><i id="ledSafe" class="l on"></i>SAFETY*</div></div><div class="hmi-counts"><div><b id="okNum" style="color:var(--d2r-ready)">0</b><small>OK</small></div><div><b id="nokNum" style="color:var(--d2r-stop)">0</b><small>NOK</small></div><div><b id="totalNum">0/7</b><small>TOTAL</small></div></div><div class="hmi-state" id="hmiState">Preparado</div><div id="hmiDetail" class="hmi-detail" aria-live="polite">Inspección simulada · OK → A · NOK → B</div><p id="status"></p><p id="signals"></p><p id="counters" hidden></p><p id="batchStatus" hidden></p></div><div class="hmi-buttons"><button id="hmiStart" title="Marcha automática"><b style="color:var(--d2r-ready);font-size:16px">▶</b><span>START</span></button><button id="hmiStop" title="Parada al finalizar pieza"><b style="color:var(--d2r-stop);font-size:16px">■</b><span>FIN DE PIEZA</span></button><button id="hmiReset" title="RESET HMI · reinicio de máquina, no Safety"><b style="font-size:17px">↺</b><span>RESET HMI</span></button><button id="hmiAuto" title="Cambiar AUTO / PIEZA" aria-pressed="true" class="is-selected"><b style="font-size:15px">⚙</b><span>AUTO</span></button></div><div id="simbar"><button id="hmiPause" title="Pausar simulación" aria-label="Pausar simulación"><b>⏸</b><span>PAUSA</span></button><button class="ux-icon sim-reset" id="reset" title="RESET SIM · reiniciar escena y lote, incluso durante marcha" aria-label="Reiniciar simulación"><b>↺</b><span>RESET SIM</span></button></div><div id="viewbar" aria-label="Vistas 3D y estilo visual">
+<button class="ux-icon active" data-focus="all" title="General" aria-label="Vista general">▣</button><button class="ux-icon" data-focus="feed" title="Alimentación" aria-label="Alimentación">▤</button><button class="ux-icon" data-focus="inspect" title="Inspección" aria-label="Inspección">◎</button><button class="ux-icon" data-focus="sort" title="Expulsión y descarga" aria-label="Clasificación">⇥</button><button class="ux-icon" data-focus="cab" title="Cuadro eléctrico" aria-label="Cuadro eléctrico">▥</button><span class="view-style-separator" aria-hidden="true"></span><button id="technicalToggle" class="ux-icon" title="Activar vista técnica" aria-label="Activar vista técnica" aria-pressed="false">TÉC</button></div></template>
 <script type="module">
 import { createMachineAdapter, createTrace } from '../framework/contract.js';
 import { createCameraController } from '../framework/camera.js';
@@ -94,19 +16,20 @@ import swSpec from './sw-project.js';
 import { makeSoftwareProject, softwareTools, withSoftwareProject } from '../framework/software.js';
 import engSpec from './eng-spec.js';
 import { engineeringGraph } from '../framework/engineering.js';
-import { dossierTool, drawingTool, makeEngineeringDossier, withEngineeringDossier } from '../framework/engineering-dossier.js';
+import { projectLibrary, drawingTool, makeEngineeringDossier, withEngineeringDossier } from '../framework/engineering-dossier.js';
 import { withHardwareDesign } from '../framework/hardware-design.js';
 import referenceSources from './sources.js';
 import { projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
 import { mountCodeViewer } from '../framework/code-viewer.js';
-import { hardwareEntries, hardwareTools, hardwareDossier } from '../framework/hardware.js';
+import { hardwareEntries, hardwareTools } from '../framework/hardware.js';
 import { notebookLink, experienceLabLink } from '../framework/learning.js';
+document.body.append(document.getElementById("machine-presentation").content);
 try {
 const THREE = await loadThree();
 const scene=new THREE.Scene();scene.background=new THREE.Color('#101923');scene.fog=new THREE.Fog('#101923',15,35);
 const camera=new THREE.PerspectiveCamera(44,innerWidth/innerHeight,.08,100);camera.position.set(7.4,5.2,7.8);camera.lookAt(0,1.3,0);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.appendChild(renderer.domElement);
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.getElementById("stage").appendChild(renderer.domElement);
 // Local studio softboxes: baked once into a filtered reflection environment.
 const studio=new THREE.Scene();studio.background=new THREE.Color('#303740');
 function softbox(x,y,z,w,h,color,strength){const material=new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(strength),side:THREE.DoubleSide});const panel=new THREE.Mesh(new THREE.PlaneGeometry(w,h),material);panel.position.set(x,y,z);panel.lookAt(0,1,0);studio.add(panel);}
@@ -278,15 +201,6 @@ const processRegistry=[
  ['Carrera C02','DB_PusherPos','REAL','mm'],
  ['Tiempo de etapa','DB_StageElapsed','TIME','ms'],
 ];
-const numericNodes={};
-function renderNumerics(values){
- for(const [desc,id,type,unit] of processRegistry){
-  const node=numericNodes[id];if(!node)continue;
-  const raw=values[id]??0;
-  const shown=type==='REAL'?Number(raw).toFixed(2):Math.trunc(raw).toLocaleString('es-ES');
-  node.textContent=shown+(unit?' '+unit:'');
- }
-}
 function processValues(){
  const p=running&&!betweenCycles?phase:-1;
  const conveyorRunning=Boolean(io.DO_ConveyorRun);
@@ -299,17 +213,12 @@ function processValues(){
  DB_BeltSpeed:conveyorRunning?0.10:0,DB_PieceX:xMM,DB_PusherPos:c02MM,
  DB_StageElapsed:p<0?0:elapsed*1000};
 }
-function publishNumerics(){renderNumerics(processValues());}
-
 const io=Object.fromEntries([...registry.di,...registry.dq,...registry.logic].map(a=>[a[1],false]));
-function drawTable(id,rows){document.getElementById(id).innerHTML=rows.map((r)=>`<tr data-sensor="${r[1]}"><td>${r[0]}</td><td>${r[1]}</td><td data-io="${r[1]}"><span class="led"></span>0</td></tr>`).join('')}
-drawTable('diRows',registry.di);drawTable('dqRows',registry.dq);drawTable('logicRows',registry.logic);
-document.getElementById('numericRows').innerHTML=processRegistry.map(([label,id,type])=>`<tr><td title="${id}">${label}<small class="type-tag">${id}</small></td><td class="type-cell">${type}</td><td class="numeric-val" data-numeric="${id}">—</td></tr>`).join('');
-for(const cell of document.querySelectorAll('[data-numeric]')) numericNodes[cell.dataset.numeric]=cell;
-const ioNodes=Object.fromEntries([...document.querySelectorAll('[data-io]')].map(el=>[el.dataset.io,el]));
-function publishSignals(next){Object.keys(io).forEach(k=>{io[k]=Boolean(next[k]);const e=ioNodes[k];e.innerHTML=`<span class="led ${io[k]?'on':''}"></span>${io[k]?1:0}`})}
+function publishSignals(next) {
+ Object.keys(io).forEach(key => { io[key] = Boolean(next[key]); });
+}
 let activeAlarmFault=false, currentEvent;
-function alarm(msg,isFault=false){currentEvent=msg;const el=document.getElementById('alarm');el.textContent=msg;activeAlarmFault=Boolean(isFault);el.classList.toggle('fault',activeAlarmFault)}
+function alarm(message, fault=false) { currentEvent=message; activeAlarmFault=Boolean(fault); }
 // Sensor housings are mounted to profiles or the actuator body; locations remain illustrative, not validated CAD.
 const sensorMarkers={};
 const sensorLedGeometry=new THREE.SphereGeometry(.012,10,8);
@@ -377,15 +286,13 @@ function applyVisualStyle(technical){
 }
 document.getElementById('technicalToggle').addEventListener('click',()=>applyVisualStyle(!technicalView));
 applyVisualStyle(new URLSearchParams(window.location.search).get('style')==='technical');
-document.querySelectorAll('#pane-watch tr[data-sensor]').forEach(row=>row.addEventListener('click',()=>{
- const id=row.dataset.sensor;
- if(!sensorMarkers[id]){document.getElementById('watchSelection').textContent=id+' · Señal lógica (sin sensor 3D)';return;}
- selectedSensor=selectedSensor===id?null:id;
- document.querySelectorAll('#pane-watch tr[data-sensor]').forEach(r=>r.classList.toggle('sensor-selected',r.dataset.sensor===selectedSensor));
- document.getElementById('watchSelection').textContent=selectedSensor?'◎ '+selectedSensor+' · Sensor resaltado':'◎ Verde fijo = alimentación simulada · cian encendido = DI 1/pieza presente · cian apagado = DI 0.';
- if(selectedSensor){const pos=sensorMarkers[selectedSensor].group.getWorldPosition(new THREE.Vector3());cameraController.focus(pos.add(new THREE.Vector3(0,.25,0)), Math.max(2.6, Math.min(cameraController.distance(), 5.5)));}
+function focusSensor(id) {
+ if (!sensorMarkers[id]) return;
+ selectedSensor=id;
+ const pos=sensorMarkers[id].group.getWorldPosition(new THREE.Vector3());
+ cameraController.focus(pos.add(new THREE.Vector3(0,.25,0)), Math.max(2.6, Math.min(cameraController.distance(), 5.5)));
  updateBeacons();
-}));
+}
 const poses={all:[7.4,5.2,7.8,0,1.4,0],feed:[-4.9,3.4,-4.6,-4.05,1.45,0],inspect:[-.8,3.55,3.5,-.65,1.5,0],sort:[6.1,3.6,-.8,1.25,1.35,.6],cab:[-5.9,3.35,5.8,-4.35,1.4,2.55]};
 const cameraController = createCameraController(camera, renderer.domElement, new THREE.Vector3(), {
   home: [[7.4,5.2,7.8],[0,1.3,0]], minRadius: 2, maxRadius: 20,
@@ -417,7 +324,7 @@ function clearPiece(){piece.position.set(-4,1.36,0);piece.rotation.set(0,0,0);pi
 function reset(){
  activeAlarmFault=false;
  running=false;paused=false;betweenCycles=0;stopAfterCycle=false;
- selectedSensor=null;document.querySelectorAll('#pane-watch tr.sensor-selected').forEach(r=>r.classList.remove('sensor-selected'));document.getElementById('watchSelection').textContent='◎ Verde fijo = alimentación simulada · cian encendido = DI 1/pieza presente · cian apagado = DI 0.';
+ selectedSensor=null;
  partIndex=0;okCount=0;nokCount=0;
  clearPiece();
  status.innerHTML='Estado: <b>Preparado</b>. Esperando START.';
@@ -454,7 +361,7 @@ function refreshIO(){
  DO_ConveyorRun:conv,DO_FeederValve:p===0&&q<.85,DO_PusherValve:pushing||retracting,
  DO_VisionTrigger:atVision,VisionReady:true,InspectionDone:(p>=3),
  InspectionValid:(p>=3),VisionOK:(p>=3)&&visionResult==='OK',SafetyReady:true});
- updateBeacons();publishNumerics();
+ updateBeacons();
 }
 function update(dt){if(!running||paused){refreshIO();return;}
   if(betweenCycles>0){betweenCycles-=dt;if(betweenCycles<=0){if(stopAfterCycle){running=false;paused=false;betweenCycles=0;stopAfterCycle=false;const reason='Parada normal al finalizar pieza';status.innerHTML=`<b class="ok">${reason}</b> · ${partIndex}/${workpieceBatch.length} clasificadas`;alarm(reason+' · OK '+okCount+' · NOK '+nokCount+'.');syncButtons();refreshIO();}else{startNextPiece();}}else{refreshIO();}return;}
@@ -488,37 +395,17 @@ function update(dt){if(!running||paused){refreshIO();return;}
  signals.textContent=`MOTOR ${motor} · CAM ${ph.cam} · C02 ${c02} · DESTINO ${visionResult?(visionResult==='OK'?'A':'B'):'PENDIENTE'}`;refreshIO();
 }
 
-// UX v0.6 presentation adapters; simulation state machine remains unchanged.
-const uxPanel=document.getElementById('sidepanel');let uxTab='watch';
-function activatePanelNav(name){const selected=name==='docs'?'docs':'watch';document.querySelectorAll('#simbar [data-panel]').forEach(b=>{const active=b.dataset.panel===selected;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});}
-function showPanel(name){uxTab=name;uxPanel.classList.add('open');document.body.classList.add('panel-open');document.getElementById('panelTitle').textContent=({watch:'PLC Watch',alarms:'Alarmas',docs:'Documentación del proyecto'})[name];document.getElementById('diagnosticTabs').hidden=name==='docs';document.querySelectorAll('.ux-pane').forEach(p=>p.hidden=p.id!=='pane-'+name);document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===name));activatePanelNav(name);}
-document.querySelectorAll('#simbar [data-panel]').forEach(b=>b.addEventListener('click',()=>{if(uxPanel.classList.contains('open')&&uxTab===b.dataset.panel){closePanel()}else showPanel(b.dataset.panel)}));
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.view)));
-function closePanel(){uxPanel.classList.remove('open');document.body.classList.remove('panel-open');document.querySelectorAll('#simbar [data-panel]').forEach(b=>{b.classList.remove('active');b.removeAttribute('aria-current')});}document.getElementById('panelClose').onclick=closePanel;
-
-const documentOverlay=document.getElementById('documentOverlay'),documentFrame=document.getElementById('documentFrame'),documentOpenLink=document.getElementById('briefOpenLink'),documentLinks=[...document.querySelectorAll('[data-document-link]')],documentBack=document.getElementById('docBack'),documentPrint=document.getElementById('docPrint'),documentLangEs=document.getElementById('docLangEs'),documentLangEn=document.getElementById('docLangEn'),documentOverlayTitle=document.getElementById('docOverlayTitle');
-let documentLanguage='es';try{documentLanguage=localStorage.getItem('d2r-document-language')||'es';}catch(error){}
-let activeDocumentLink=documentOpenLink,activeReaderDocId=null,documentReturnFocus;
-function activeReaderTitle(english){if(activeReaderDocId==='drawings')return english?'02 · Engineering drawings':'02 · Láminas de ingeniería';const link=activeReaderDocId && documentLinks.find(item=>new URL(item.href,location.href).searchParams.get('doc')===activeReaderDocId);return link?.dataset[english?'titleEn':'titleEs']||activeDocumentLink?.dataset[english?'titleEn':'titleEs']||'00 · Brief del cliente y requisitos iniciales';}
-function setReaderLanguage(language){documentLanguage=language==='en'?'en':'es';const english=documentLanguage==='en',title=activeReaderTitle(english);for(const button of [documentLangEs,documentLangEn]){button.setAttribute('aria-pressed',String(button===documentLangEn?english:!english));}documentBack.textContent=english?documentBack.dataset.en:documentBack.dataset.es;documentPrint.textContent=english?documentPrint.dataset.en:documentPrint.dataset.es;documentOverlayTitle.textContent=(english?'DOCUMENTS · ':'DOCUMENTOS · ')+title;documentFrame.title=title;try{localStorage.setItem('d2r-document-language',documentLanguage);}catch(error){}const readerWindow=documentFrame.contentWindow;if(readerWindow&&typeof readerWindow.setDocumentLanguage==='function'){const result=readerWindow.setDocumentLanguage(documentLanguage);if(result&&typeof result.then==='function'){documentPrint.disabled=true;result.then(()=>{if(documentFrame.contentWindow===readerWindow&&readerWindow.__d2rDocumentReady)documentPrint.disabled=false}).catch(()=>{});}}}
-function closeDocumentReader(){documentOverlay.hidden=true;document.body.classList.remove('document-reader-open');(documentReturnFocus||activeDocumentLink||documentOpenLink).focus();documentReturnFocus=null;}
-documentLangEs.addEventListener('click',()=>setReaderLanguage('es'));documentLangEn.addEventListener('click',()=>setReaderLanguage('en'));
-documentLinks.forEach(link=>link.addEventListener('click',event=>{event.preventDefault();activeDocumentLink=link;activeReaderDocId=null;const url=new URL(link.href,location.href);url.searchParams.set('embedded','1');url.searchParams.set('lang',documentLanguage);setReaderLanguage(documentLanguage);documentOverlay.hidden=false;document.body.classList.add('document-reader-open');documentBack.focus();if(documentFrame.src!==url.href){documentPrint.disabled=true;documentLangEs.disabled=true;documentLangEn.disabled=true;documentFrame.src=url.href}else{documentLangEs.disabled=false;documentLangEn.disabled=false;setReaderLanguage(documentLanguage);}}));
-documentFrame.addEventListener('load',()=>{if(!documentOverlay.hidden){const readerWindow=documentFrame.contentWindow;documentLangEs.disabled=false;documentLangEn.disabled=false;documentPrint.disabled=Boolean(readerWindow&&readerWindow.__d2rMarkdownReader);setReaderLanguage(documentLanguage);}try{documentFrame.contentDocument.addEventListener('keydown',event=>{if(event.key==='Escape'&&!documentOverlay.hidden)closeDocumentReader();});}catch(error){}});
-window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==documentFrame.contentWindow||event.data?.type!=='d2r-document-ready')return;activeReaderDocId=String(event.data.docId||'')||null;const english=event.data.language==='en',title=activeReaderTitle(english);documentOverlayTitle.textContent=(english?'DOCUMENTS · ':'DOCUMENTOS · ')+title;documentFrame.title=title;documentPrint.disabled=false;documentLangEs.disabled=false;documentLangEn.disabled=false;});
-documentBack.addEventListener('click',closeDocumentReader);
-documentPrint.addEventListener('click',()=>{if(documentFrame.contentWindow)documentFrame.contentWindow.print();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!documentOverlay.hidden)closeDocumentReader();});
 document.querySelectorAll('#viewbar [data-focus]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#viewbar [data-focus]').forEach(v=>v.classList.toggle('active',v===b))}));
-document.getElementById('hmiReset').onclick=()=>{if(running)return;reset();closePanel();};
+document.getElementById('hmiReset').onclick=()=>{if(running)return;reset();};
 document.getElementById('hmiAuto').onclick=()=>{if(running)return;automaticMode=!automaticMode;refreshUX();alarm(automaticMode?'Modo automático: lote continuo.':'Modo pieza: START ejecuta una pieza.');};
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(v=>v.classList.toggle('active',v===b));for(const [tbody,kind] of [['diRows','DI'],['dqRows','DQ'],['logicRows','DB']])document.getElementById(tbody).closest('table').parentElement.querySelectorAll('.section').forEach(()=>{});document.querySelectorAll('#pane-watch .section,#pane-watch table').forEach(e=>{const id=e.tagName==='TABLE'?e.querySelector('tbody')?.id:'';const type=id==='diRows'?'DI':id==='dqRows'?'DQ':(id==='logicRows'||id==='numericRows')?'DB':e.textContent.includes('ENTRADAS')?'DI':e.textContent.includes('SALIDAS')?'DQ':'DB';e.style.display=(b.dataset.filter==='all'||b.dataset.filter===type)?'':'none'})}));
 function commandState(id,label,title,disabled,selected=false){
  const button=document.getElementById(id),span=button.querySelector('span');
  if(span)span.textContent=label;else button.textContent=label;
  button.disabled=disabled;button.title=title;button.setAttribute('aria-label',title);button.setAttribute('aria-disabled',String(disabled));button.setAttribute('aria-pressed',String(selected));button.classList.toggle('is-selected',selected);
 }
+let workspaceLanguage = "es";
 function refreshUX(){
+ const en = workspaceLanguage === "en";
  document.getElementById('okNum').textContent=okCount;document.getElementById('nokNum').textContent=nokCount;document.getElementById('totalNum').textContent=partIndex+'/'+workpieceBatch.length;
  const active=running&&!paused;
  for(const [id,on] of [['ledRun',active],['ledReady',!running],['ledSafe',true]])document.getElementById(id).className='l'+(on?' on':'');
@@ -532,14 +419,13 @@ function refreshUX(){
  const startTitle=automaticMode?'START · ejecutar lote':'START · ejecutar una pieza';
  commandState('hmiStart','START',startTitle,running,active);
  const stopTitle=stopAfterCycle&&running?'FIN DE PIEZA solicitado':'STOP · finalizar pieza actual';
- commandState('hmiStop','FIN DE PIEZA',stopTitle,!running||stopAfterCycle,running&&stopAfterCycle);
+ commandState('hmiStop',en?'FINISH PART':'FIN DE PIEZA',en?'Finish the current part':stopTitle,!running||stopAfterCycle,running&&stopAfterCycle);
  const pauseTitle=paused?'Reanudar simulación':'Pausar simulación';
- commandState('hmiPause',paused?'REANUDAR':'PAUSA',pauseTitle,!running,running&&paused);
+ commandState('hmiPause',en?(paused?'RESUME':'PAUSE'):(paused?'REANUDAR':'PAUSA'),en?(paused?'Resume simulation':'Pause simulation'):pauseTitle,!running,running&&paused);
  document.getElementById('hmiPause').querySelector('b').textContent=paused?'▶':'⏸';
  const simReset=document.getElementById('reset');simReset.title='RESET SIM · reiniciar escena y lote, incluso durante marcha';simReset.setAttribute('aria-label','Reiniciar simulación');simReset.setAttribute('aria-disabled','false');
  commandState('hmiReset','RESET HMI',running?'RESET HMI · disponible al detenerse':'RESET HMI · reiniciar lote, no Safety',running);
- commandState('hmiAuto',automaticMode?'AUTO':'PIEZA','Cambiar AUTO / PIEZA',running,automaticMode);
- document.querySelector('#machine-hmi .ux-heading .short').textContent=automaticMode?'· AUTO':'· PIEZA';
+ commandState('hmiAuto',automaticMode?'AUTO':'PIEZA',en?'Switch AUTO / single part (PIEZA)':'Cambiar AUTO / PIEZA',running,automaticMode);
 }
 
 
@@ -566,19 +452,19 @@ const adapter = createMachineAdapter(manifest, {
   }),
 });
 const trace = createTrace();
-const documentEntries = [...document.querySelectorAll('[data-document-link]')].map((link, index) => ({
-  id: 'doc:' + String(index).padStart(2, '0'),
-  title: { es: link.dataset.titleEs, en: link.dataset.titleEn },
-  action: {
-    title: { es: 'Abrir documento', en: 'Open document' },
-    run: language => { documentLanguage=language; documentReturnFocus=document.querySelector('[data-d2r-shell] summary'); link.click(); },
-  },
+const documentEntries = [["00 · Brief del cliente y requisitos iniciales", "00 · Client brief and initial requirements", "docs/engineering/00-BRIEF-CLIENTE.html"], ["01 · Especificación funcional", "01 · Functional specification", "docs/engineering/reader.html?doc=01"], ["02 · Diseño mecánico, eléctrico y neumático", "02 · Mechanical, electrical, and pneumatic design", "docs/engineering/reader.html?doc=02"], ["03 · Componentes, hardware y mapa de E/S", "03 · Components, hardware, and I/O map", "docs/engineering/reader.html?doc=03"], ["04 · Safety Engineering", "04 · Safety Engineering", "docs/engineering/reader.html?doc=04"], ["05 · Arquitectura PLC", "05 · PLC architecture", "docs/engineering/reader.html?doc=05"], ["06 · Programación, HMI y enlace de visión", "06 · Programming, HMI, and vision interface", "docs/engineering/reader.html?doc=06"], ["07 · Gestión del proyecto y commissioning", "07 · Project management and commissioning", "docs/engineering/reader.html?doc=07"]].map(([es,en,path], index) => ({
+ id: 'doc:' + String(index).padStart(2,'0'), title: {es,en},
+ action: { title: {es:'Abrir documento', en:'Open document'}, run(language) {
+   const url = new URL(path, location.href);
+   url.searchParams.set('lang', language);
+   window.open(url, '_blank', 'noopener');
+ } },
 }));
 const sensors = Object.entries(sensorMarkers).map(([id]) => ({
   id: '3d:' + id, category: 'sensors', title: id, status: 'partial',
   action: {
     title: { es: 'Localizar en 3D', en: 'Locate in 3D' },
-    run: () => document.querySelector(`#pane-watch tr[data-sensor="${id}"]`)?.click(),
+    run: () => focusSensor(id),
   },
 }));
 const referenceCode = {
@@ -598,24 +484,29 @@ const softwareDesign = makeSoftwareProject({ design: hardwareDesign, sources: sw
 const engDossier = makeEngineeringDossier(engSpec, hardwareDesign, softwareDesign);
 const project = withDiagnosticCases(withEngineeringDossier(withSoftwareProject(withHardwareDesign(baseProject, hardwareDesign), softwareDesign), engDossier), 'IC');
 const engGraph = engineeringGraph(project, adapter.signalIds, adapter.entityIds);
-const engNodeIds = new Set([...engDossier.chapters, ...engDossier.drawings, ...engDossier.tests,
-  ...engDossier.requirements, ...engDossier.terminals].map(entry => entry.id));
 const contentBySpace = projectContent(project);
-mountEngineeringShell(adapter, { trace, project, diagnostic: { ...diagnosticContext, addresses: diagnosticAssignments(hardwareDesign) }, viewportControls: [
-  { title: { es: 'Vista general', en: 'Home view' }, run: () => document.querySelector('[data-focus="all"]').click() },
-  { title: { es: 'Vista técnica', en: 'Technical view' }, pressed: () => technicalView, run: () => applyVisualStyle(!technicalView) },
-], content: {
+const workspace = mountEngineeringShell(adapter, {
+  trace, project, diagnostic: { ...diagnosticContext, addresses: diagnosticAssignments(hardwareDesign) },
+  presentation: {
+    hardwareTabs: [drawingTool(engDossier), ...hardwareTools(hardwareDesign)],
+    setLanguage: language => { workspaceLanguage = language; refreshUX(); },
+    title: 'Inspection Cell', scene: document.getElementById('stage'), status: document.getElementById('machine-hmi'),
+    machineControls: document.querySelector('.hmi-buttons'), simulationControls: document.getElementById('simbar'),
+    cameraControls: document.getElementById('viewbar'),
+    pause: () => { if (running && !paused) document.getElementById('hmiPause').click(); },
+    select: id => focusSensor(id.slice(3)),
+  }, content: {
   diagnostics: [diagnoseTool('IC'), ...contentBySpace.diagnostics.filter(entry => entry.id !== 'doc:diag-r01' && entry.kind !== 'scenario')],
   simulation: [
     { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
     { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
   ],
-  hardware: [drawingTool(engDossier), ...hardwareTools(hardwareDesign), ...hardwareEntries([...sensors, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [documentEntries[2], documentEntries[3], documentEntries[4]])],
+  hardware: [...hardwareEntries([...sensors, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [documentEntries[2], documentEntries[3], documentEntries[4]])],
   software: [softwareTools(softwareDesign),documentEntries[5], documentEntries[6], ...contentBySpace.software.filter(entry => entry.kind === 'notebook'), {
     ...referenceCode,
   }, { ...plcExplorer(referenceSources, plcGroups, { adapter, initial: 'functions' }), id: 'plc:sequence' }],
-  project: [dossierTool(engDossier, documentEntries, project, engGraph), drawingTool(engDossier), hardwareDossier(hardwareDesign), ...contentBySpace.project.filter(entry =>
-    entry.id !== 'doc:hardware-design' && !engNodeIds.has(entry.id))],
+  project: [projectLibrary(engDossier, project, engGraph, { legacy: documentEntries,
+    image: '../../assets/images/labs/d2r-inspection-cell-cover.jpg' })],
 }});
 reset();
 const time = new THREE.Clock();
@@ -626,7 +517,7 @@ function animate() {
   const delta = Math.min(time.getDelta(), .04);
   if (running && !paused) modelTime += delta;
   update(delta);
-  publishNumerics();
+
   syncFeederVisual();
   updateActuatorRods();
   renderer.render(scene, camera);
@@ -640,9 +531,9 @@ function animate() {
 const stopPicking = selectComponent({
   three: THREE, canvas: renderer.domElement, camera,
   components: Object.fromEntries(Object.entries(sensorMarkers).map(([id, marker]) => [id, marker.group])),
-  select: id => document.querySelector(`#pane-watch tr[data-sensor="${id}"]`)?.click(),
+  select: id => workspace.goTo('3d:' + id),
 });
-const stopResize = resizeViewer(renderer, camera, document.documentElement);
+const stopResize = resizeViewer(renderer, camera, document.getElementById("stage"));
 manageViewer(renderer, scene, () => {
   cancelAnimationFrame(frameId);
   stopResize();

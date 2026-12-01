@@ -22,3 +22,9 @@ capacity arithmetic, signal directions, unique addresses, network reachability,
 bidirectional reference navigation and CSV contents. Distinguish these
 checks from electrical integration, TIA compilation, Safety validation and
 physical FAT/SAT.
+
+## Engineering Workspace UI V1.0
+
+Workspace UI acceptance requires the UI-01 through UI-12 gates and owner review. Include both machines at desktop, tablet and mobile sizes, runtime preservation, focus, state and downloads. Record render and browser limits, and verify that the publication artifact excludes the design references and unreleased DIAG-R01 payloads.
+
+[Visual specification](../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md) · [Acceptance gates](../design/d2r-engineering-workspace-ui-v1/ACCEPTANCE.md)

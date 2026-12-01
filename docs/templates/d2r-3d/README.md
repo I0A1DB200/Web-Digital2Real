@@ -56,3 +56,16 @@ referencias verificadas por el grafo. Modela una lectura desconocida con
 en el contenido del Experience Engine. Ejecuta el empaquetador preview y
 el validador para verificar el contenido. Mantén los casos de desarrollo
 fuera del catálogo publicado hasta completar revisión técnica y editorial.
+
+## Engineering Workspace UI V1.0
+
+Usa `workspace.mjs` para montar el shell compartido. Entrega al shell el título
+ES/EN, una región de escena, lecturas de estado y controles disponibles en la
+máquina. Omite las capacidades inexistentes. Conserva los nodos de cámara y los
+controles durante la navegación. Define la pausa segura y el enfoque desde
+referencias. Las vistas de ingeniería deben consumir los registros canónicos.
+
+La fixture `workspace.html` se ejecuta desde la raíz de un servidor HTTP local
+en `/docs/templates/d2r-3d/workspace.html`. Es un tercer proyecto estructural
+M0 que comparte el shell y queda fuera del catálogo. La especificación aprobada
+gobierna la composición de los cinco espacios. [UI V1.0](../../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md)

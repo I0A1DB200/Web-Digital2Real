@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-02 — Industrial Editorial V1 header navigation
+
+- Replaced the three active navigation artworks with the approved B3 SVGs. Preserved their geometry and changed only the provisional orange to the existing `#b36002` brand value.
+- Added the shared floating capsule and sliding active indicator, while keeping the existing routes, ES/EN labels, right-aligned logo, focus behavior and history. The header stays mounted between primary views so the active indicator can animate.
+- Kept the mobile capsule at the top after checking its clearance from Experience Lab and simulator controls. Reserved the Account SVG without adding a route or control. Archived the previous Notebook SVG and retained earlier raster assets.
+- Recorded source provenance and browser QA in `docs/implementation/industrial-editorial-v1/`.
+
 ## 2026-11-26 — Delegated engineering delivery
 
 - Govern end-to-end engineering on approved objectives by risk and require evidence before integration.

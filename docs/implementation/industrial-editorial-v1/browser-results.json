@@ -1,0 +1,971 @@
+{
+  "browser": "system Chromium via Playwright",
+  "checks": [
+    {
+      "name": "1440-en no horizontal clipping",
+      "passed": true,
+      "detail": 1440
+    },
+    {
+      "name": "1440-en 3 loaded approved icons",
+      "passed": true,
+      "detail": [
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "name": "1440-en nav touch target",
+      "passed": true,
+      "detail": [
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "1440-en language touch target",
+      "passed": true,
+      "detail": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "1440-en controls inside header",
+      "passed": true,
+      "detail": 72
+    },
+    {
+      "name": "1440-en localized names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-en keyboard focus",
+      "passed": true,
+      "detail": "<button type=\"button\" class=\"topbar__link topbar__link--icon is-active\" data-view=\"engineering-notes\" data-icon=\"true\" a"
+    },
+    {
+      "name": "desktop hover state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-en Lab route and active state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-en Lab begins at top",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "1440-en Lab content and simulator cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-en About route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-en Back restores Lab",
+      "passed": true,
+      "detail": "#experience-lab"
+    },
+    {
+      "name": "1440-en Forward restores About",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-en Notebook route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-en no runtime exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "1440-es no horizontal clipping",
+      "passed": true,
+      "detail": 1440
+    },
+    {
+      "name": "1440-es 3 loaded approved icons",
+      "passed": true,
+      "detail": [
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "name": "1440-es nav touch target",
+      "passed": true,
+      "detail": [
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "1440-es language touch target",
+      "passed": true,
+      "detail": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "1440-es controls inside header",
+      "passed": true,
+      "detail": 72
+    },
+    {
+      "name": "1440-es localized names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-es keyboard focus",
+      "passed": true,
+      "detail": "<button type=\"button\" class=\"topbar__link topbar__link--icon is-active\" data-view=\"engineering-notes\" data-icon=\"true\" a"
+    },
+    {
+      "name": "1440-es Lab route and active state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-es Lab begins at top",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "1440-es Lab content and simulator cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-es About route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-es Back restores Lab",
+      "passed": true,
+      "detail": "#experience-lab"
+    },
+    {
+      "name": "1440-es Forward restores About",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-es Notebook route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1440-es no runtime exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "768-en no horizontal clipping",
+      "passed": true,
+      "detail": 768
+    },
+    {
+      "name": "768-en 3 loaded approved icons",
+      "passed": true,
+      "detail": [
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "name": "768-en nav touch target",
+      "passed": true,
+      "detail": [
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "768-en language touch target",
+      "passed": true,
+      "detail": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "768-en controls inside header",
+      "passed": true,
+      "detail": 72
+    },
+    {
+      "name": "768-en localized names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-en keyboard focus",
+      "passed": true,
+      "detail": "<button type=\"button\" class=\"topbar__link topbar__link--icon is-active\" data-view=\"engineering-notes\" data-icon=\"true\" a"
+    },
+    {
+      "name": "768-en Lab route and active state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-en Lab begins at top",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "768-en Lab content and simulator cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-en About route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-en Back restores Lab",
+      "passed": true,
+      "detail": "#experience-lab"
+    },
+    {
+      "name": "768-en Forward restores About",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-en Notebook route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-en no runtime exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "768-es no horizontal clipping",
+      "passed": true,
+      "detail": 768
+    },
+    {
+      "name": "768-es 3 loaded approved icons",
+      "passed": true,
+      "detail": [
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "name": "768-es nav touch target",
+      "passed": true,
+      "detail": [
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "768-es language touch target",
+      "passed": true,
+      "detail": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "768-es controls inside header",
+      "passed": true,
+      "detail": 72
+    },
+    {
+      "name": "768-es localized names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-es keyboard focus",
+      "passed": true,
+      "detail": "<button type=\"button\" class=\"topbar__link topbar__link--icon is-active\" data-view=\"engineering-notes\" data-icon=\"true\" a"
+    },
+    {
+      "name": "768-es Lab route and active state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-es Lab begins at top",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "768-es Lab content and simulator cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-es About route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-es Back restores Lab",
+      "passed": true,
+      "detail": "#experience-lab"
+    },
+    {
+      "name": "768-es Forward restores About",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-es Notebook route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "768-es no runtime exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "390-en no horizontal clipping",
+      "passed": true,
+      "detail": 390
+    },
+    {
+      "name": "390-en 3 loaded approved icons",
+      "passed": true,
+      "detail": [
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "name": "390-en nav touch target",
+      "passed": true,
+      "detail": [
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "390-en language touch target",
+      "passed": true,
+      "detail": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "390-en controls inside header",
+      "passed": true,
+      "detail": 128
+    },
+    {
+      "name": "390-en localized names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-en keyboard focus",
+      "passed": true,
+      "detail": "<button type=\"button\" class=\"topbar__link topbar__link--icon is-active\" data-view=\"engineering-notes\" data-icon=\"true\" a"
+    },
+    {
+      "name": "390-en Lab route and active state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-en Lab begins at top",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "390-en Lab content and simulator cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mobile 3D simulator opens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mobile 3D simulator closes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mobile Environment opens",
+      "passed": true,
+      "detail": "#experience-lab/env/ENV-001"
+    },
+    {
+      "name": "mobile header clears Experience controls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mobile Experience preview opens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mobile Experience title clears header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-en About route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-en Back restores Lab",
+      "passed": true,
+      "detail": "#experience-lab/env/ENV-001/experience/EXP-SENSOR-SIGNAL-001"
+    },
+    {
+      "name": "390-en Forward restores About",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-en Notebook route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mobile Notebook article opens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-en no runtime exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "390-es no horizontal clipping",
+      "passed": true,
+      "detail": 390
+    },
+    {
+      "name": "390-es 3 loaded approved icons",
+      "passed": true,
+      "detail": [
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "name": "390-es nav touch target",
+      "passed": true,
+      "detail": [
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "390-es language touch target",
+      "passed": true,
+      "detail": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "390-es controls inside header",
+      "passed": true,
+      "detail": 128
+    },
+    {
+      "name": "390-es localized names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-es keyboard focus",
+      "passed": true,
+      "detail": "<button type=\"button\" class=\"topbar__link topbar__link--icon is-active\" data-view=\"engineering-notes\" data-icon=\"true\" a"
+    },
+    {
+      "name": "390-es Lab route and active state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-es Lab begins at top",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "390-es Lab content and simulator cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-es About route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-es Back restores Lab",
+      "passed": true,
+      "detail": "#experience-lab"
+    },
+    {
+      "name": "390-es Forward restores About",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-es Notebook route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "390-es no runtime exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "320-en no horizontal clipping",
+      "passed": true,
+      "detail": 320
+    },
+    {
+      "name": "320-en 3 loaded approved icons",
+      "passed": true,
+      "detail": [
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "name": "320-en nav touch target",
+      "passed": true,
+      "detail": [
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "320-en language touch target",
+      "passed": true,
+      "detail": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "320-en controls inside header",
+      "passed": true,
+      "detail": 128
+    },
+    {
+      "name": "320-en localized names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-en keyboard focus",
+      "passed": true,
+      "detail": "<button type=\"button\" class=\"topbar__link topbar__link--icon is-active\" data-view=\"engineering-notes\" data-icon=\"true\" a"
+    },
+    {
+      "name": "320-en Lab route and active state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-en Lab begins at top",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "320-en Lab content and simulator cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-en About route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-en Back restores Lab",
+      "passed": true,
+      "detail": "#experience-lab"
+    },
+    {
+      "name": "320-en Forward restores About",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-en Notebook route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-en no runtime exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "320-es no horizontal clipping",
+      "passed": true,
+      "detail": 320
+    },
+    {
+      "name": "320-es 3 loaded approved icons",
+      "passed": true,
+      "detail": [
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        },
+        {
+          "ok": true,
+          "w": 28,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "name": "320-es nav touch target",
+      "passed": true,
+      "detail": [
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ],
+        [
+          64,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "320-es language touch target",
+      "passed": true,
+      "detail": [
+        [
+          44,
+          44
+        ],
+        [
+          44,
+          44
+        ]
+      ]
+    },
+    {
+      "name": "320-es controls inside header",
+      "passed": true,
+      "detail": 128
+    },
+    {
+      "name": "320-es localized names",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-es keyboard focus",
+      "passed": true,
+      "detail": "<button type=\"button\" class=\"topbar__link topbar__link--icon is-active\" data-view=\"engineering-notes\" data-icon=\"true\" a"
+    },
+    {
+      "name": "320-es Lab route and active state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-es Lab begins at top",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "320-es Lab content and simulator cards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-es About route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-es Back restores Lab",
+      "passed": true,
+      "detail": "#experience-lab"
+    },
+    {
+      "name": "320-es Forward restores About",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-es Notebook route",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "320-es no runtime exceptions",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "live locale updates names without remount",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reduced motion disables pill transition",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "backdrop blur supported in tested Chromium",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "icons render at 24/28/32/40 px",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": 132,
+  "failed": 0
+}

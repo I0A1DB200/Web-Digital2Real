@@ -1,0 +1,48 @@
+{
+  "source_archive": "D2R-Industrial-Editorial-V1.zip",
+  "source_archive_sha256": "5444095da09dbcabf299f9d420656d17b8567edd6070194ade2bba88f33ade19",
+  "geometry_policy": "Only #DD8A27 replaced by #b36002; no path or structural edits.",
+  "brand_token": "--brand-primary: #b36002",
+  "assets": [
+    {
+      "name": "engineering-notebook",
+      "source_file": "engineering-notebook.svg",
+      "source_sha256": "9c18c1c3a8c21b3456c219ba12bd1b936d56fe71f9b463df154b4417915d9027",
+      "destination": "Frontend/assets/navigation/engineering-notebook.svg",
+      "runtime_sha256": "9d63dd3f316358c8e4444fe89a8132e90cb31044a0b1b800b3d20eea46847a00",
+      "use": "active",
+      "xml_valid": true,
+      "external_resources": false
+    },
+    {
+      "name": "experience-lab",
+      "source_file": "experience-lab.svg",
+      "source_sha256": "96df890d95f2781a5f62703505f913b0daacda6db6ad11f7491e290be826ba7a",
+      "destination": "Frontend/assets/navigation/experience-lab.svg",
+      "runtime_sha256": "1038169d776acccee917bb60fc3ca2e2dc5d5ec033c078cd91f01378ca04a5b4",
+      "use": "active",
+      "xml_valid": true,
+      "external_resources": false
+    },
+    {
+      "name": "about-d2r",
+      "source_file": "about-d2r.svg",
+      "source_sha256": "700499fbfcb98890f4232d71caf2ee340e15b3bb7c4f4db6722660e3b517f45a",
+      "destination": "Frontend/assets/navigation/about-d2r.svg",
+      "runtime_sha256": "1de35bbeb956e1e20e33f7dcbe1249e13aca52d64462ffe78ff12340f2bf50cb",
+      "use": "active",
+      "xml_valid": true,
+      "external_resources": false
+    },
+    {
+      "name": "engineering-account",
+      "source_file": "engineering-account.svg",
+      "source_sha256": "a4b2dd57a9c1e7c3203f5d658a6ac3451cd7bb42025dfe2f582e228248f6cc3e",
+      "destination": "assets/reserved/navigation/engineering-account.svg",
+      "runtime_sha256": "249876dba7eab44a088b68125fc07297335d6a8b7a457814bb4b17a32d030606",
+      "use": "reserved",
+      "xml_valid": true,
+      "external_resources": false
+    }
+  ]
+}

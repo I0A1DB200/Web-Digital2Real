@@ -12,6 +12,13 @@
   --color-page-gradient-start: #070707;
   --color-page-gradient-glow: rgba(179, 96, 2, 0.055);
   --color-navbar-bg: rgba(5, 5, 5, 0.76);
+  --color-navbar-solid: rgba(5, 5, 5, 0.96);
+  --color-floating-nav-bg: rgba(14, 17, 22, 0.86);
+  --color-floating-nav-solid: rgba(14, 17, 22, 0.97);
+  --color-floating-nav-border: rgba(222, 222, 222, 0.22);
+  --color-floating-nav-active-border: rgba(222, 222, 222, 0.16);
+  --color-floating-nav-active-bg: rgba(222, 222, 222, 0.15);
+  --color-floating-nav-hover: rgba(222, 222, 222, 0.08);
 
   /* Text */
   --color-ink: #f2f0ec;

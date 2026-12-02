@@ -60,6 +60,8 @@ with sync_playwright() as pw:
                 assert canvas.count() == 1
                 if space == "simulation":
                     assert page.locator(".d2r-status-summary").is_visible()
+                    if machine == "cobot":
+                        assert "Boxes stacked" in page.locator(".d2r-status-summary").inner_text()
                     assert page.locator(".d2r-status").get_attribute("open") is None
                     assert not page.locator(".d2r-pathways button").first.is_visible()
                 if space in ("simulation", "hardware"):

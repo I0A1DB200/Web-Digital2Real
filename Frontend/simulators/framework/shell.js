@@ -175,7 +175,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     for (const caption of controls.querySelectorAll("legend")) caption.textContent = caption.dataset[language];
     for (const control of languages.children) control.setAttribute("aria-pressed", String(control.dataset.d2rLang === language));
     for (const control of camera.children) control.textContent = control.dataset[language];
-    for (const region of [presentation.status, presentation.machineControls, presentation.simulationControls, presentation.cameraControls]) {
+    for (const region of [presentation.status, presentation.machineControls, presentation.simulationControls, presentation.cameraControls, statusSummary]) {
       for (const label of region?.querySelectorAll("[data-es][data-en]") ?? []) label.textContent = label.dataset[language];
     }
     if (cameraHelp) cameraHelp.replaceChildren(element("summary", language === "en" ? "Camera help" : "Ayuda de cámara"),

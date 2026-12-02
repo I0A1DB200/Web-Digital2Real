@@ -24,7 +24,11 @@ with sync_playwright() as pw:
         page.locator(start).click()
         spaces.select_option("diagnostics")
         expect(resume).to_be_visible()
-        reading = page.locator(f'tr[data-engineering-entity="{variable}"] td').nth(2)
+        reading = page.locator(f'tr[data-engineering-entity="{variable}"] td').first
+        watch = page.get_by_role("table", name="PLC Watch")
+        bounds = watch.locator("..").bounding_box()
+        value_header = watch.get_by_role("columnheader", name="Value").bounding_box()
+        assert value_header["x"] + value_header["width"] <= bounds["x"] + bounds["width"]
         paused = reading.inner_text()
         assert float(paused.replace(",", "")) >= 0
         resume.click()
@@ -34,7 +38,13 @@ with sync_playwright() as pw:
         expect(reading).to_have_text(paused)
         page.wait_for_timeout(650)
         expect(reading).to_have_text(paused)
+        page.get_by_text("Selected variables", exact=True).click()
+        selected = page.get_by_role("checkbox", name=variable, exact=True)
+        selected.uncheck()
+        expect(reading).to_be_hidden()
+        selected.check()
+        expect(reading).to_be_visible()
         if digital:
-            expect(page.locator(f'tr[data-engineering-entity="{digital}"] td').nth(2)).to_have_text(re.compile("^(TRUE|FALSE)$"))
+            expect(page.locator(f'tr[data-engineering-entity="{digital}"] td').first).to_have_text(re.compile("^(TRUE|FALSE)$"))
         print(f"{machine}: explicit resume, live {variable}, stable pause", flush=True)
         page.close()

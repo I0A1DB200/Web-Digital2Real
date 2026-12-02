@@ -1,9 +1,10 @@
 """Verify direct and embedded navigation, diagnostic context and the M0 fixture."""
 import json
+import re
 from pathlib import Path
 import sys
 import zipfile
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 url, destination = sys.argv[1:]
 out = Path(destination)
@@ -19,6 +20,13 @@ with sync_playwright() as pw:
     assert page.locator("#stage, .d2r-controls fieldset").count() == 0
     results["m0_fixture"] = True
     page.goto(url + "/Frontend/index.html#experience-lab")
+    preview_cases = page.locator(".experience-lab-cases > section").first.get_by_role("button")
+    expect(preview_cases).to_have_count(6)
+    preview_cases.first.click()
+    expect(page).to_have_url(re.compile(r"#experience-lab/scenario/IC-DIAG-01$"))
+    expect(page.get_by_role("link", name="Open read-only 3D context")).to_be_visible()
+    page.goto(url + "/Frontend/index.html#experience-lab")
+    results["preview_cases"] = 6
     card = page.locator(".simulator-card").first
     card.wait_for()
     card.click()

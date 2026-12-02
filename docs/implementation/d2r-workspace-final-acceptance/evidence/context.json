@@ -1,5 +1,6 @@
 {
   "m0_fixture": true,
+  "preview_cases": 6,
   "return_from_iframe": true,
   "d2r-inspection-cell": {
     "context": "IC-DIAG-01",

@@ -54,6 +54,7 @@ export function mountDiagnostics(host, { adapter, language, appendReferences, di
   if (executionControl) stage.append(executionControl);
   const search = control("input", t("filter"));
   search.type = "search";
+  search.placeholder = t("filter");
   search.value = selection.search ?? "";
   const group = control("select", bText("Tipo de dato", "Data type"));
   group.add(new Option(t("all"), "all"));
@@ -61,7 +62,7 @@ export function mountDiagnostics(host, { adapter, language, appendReferences, di
   group.value = selection.group ?? "all";
   const selectVariables = el("details");
   selectVariables.append(el("summary", t("selected")));
-  const watchKeys = ["variable", "address", "type", "value", "quality"];
+  const watchKeys = ["variable", "value", "type", "address", "quality"];
   const watch = grid(t("watch"), watchKeys.map(t));
   watch.className = "d2r-watch-grid";
   const readings = new Map(), selected = selection.signals ??= new Set(state.signals.map(signal => signal.id));
@@ -102,9 +103,9 @@ export function mountDiagnostics(host, { adapter, language, appendReferences, di
     row.append(name);
     row.dataset.engineeringEntity = signal.id;
     const assignment = diagnostic.addresses?.get(signal.id);
-    row.insertCell().textContent = assignment ?? "—";
-    row.insertCell().textContent = signal.type;
     const cell = row.insertCell();
+    row.insertCell().textContent = signal.type;
+    row.insertCell().textContent = assignment ?? "—";
     const quality = row.insertCell();
     readings.set(signal.id, { row, cell, quality, type: signal.type });
     const checkbox = el("input");

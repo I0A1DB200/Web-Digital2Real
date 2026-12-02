@@ -97,6 +97,7 @@ export function createExperienceWorkspace({
       player = nextPlayer;
       switchingLanguage = false;
       if (player) renderPlayer();
+      else if (navigator && view?.environmentId) show(navigator.element);
       else if (navigator) showCatalog();
       else await initialise();
       return true;
@@ -221,7 +222,10 @@ export function createExperienceWorkspace({
       await navigator.restoreView({ environmentId: resolved.environmentId,
         hotspotId: resolved.previewId ? item.editorialId : null,
         theorySectionIndex: resolved.theorySectionIndex ?? null });
-      if (!destroyed && revision === requestRevision) show(navigator.element);
+      if (!destroyed && revision === requestRevision) {
+        if (resolved.environmentId) show(navigator.element);
+        else showCatalog();
+      }
     }
     return resolved;
   }

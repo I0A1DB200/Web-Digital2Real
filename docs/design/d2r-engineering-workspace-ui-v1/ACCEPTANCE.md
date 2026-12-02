@@ -11,7 +11,7 @@ La aceptación exige evidencias reales y revisión humana; pasar CI no equivale 
 | UI-03 | Simulation con 3D dominante y controles reales no tapados | Capturas y pruebas de mandos/cámara, móvil y desktop |
 | UI-04 | Hardware seleccionable y trazabilidad preservada | Ida/vuelta objeto, ficha, canal, tag y plano |
 | UI-05 | Software de solo lectura, fuentes reales | Copia, búsqueda, descarga, ZIP histórico, tipos y referencias |
-| UI-06 | Diagnostics sin saturación, procedencia y capacidades correctas | Navegación instrumentos, Watch, trazas, eventos, estado desconocido |
+| UI-06 | Diagnostics sin saturación, procedencia y capacidades correctas | Watch compartido, control explícito de ejecución, filtros y estado desconocido |
 | UI-07 | Project como lista de descargas | Archivos reales 00–09, tamaños/formatos, ZIP, enlaces profundos |
 | UI-08 | Responsive sin solapamientos ni pérdida de funciones | Capturas y bounding boxes de controles, viewport/rotación/scroll |
 | UI-09 | Estado y foco preservados | Cambio de espacio/idioma, retorno, teclado, cierre, WebGL |

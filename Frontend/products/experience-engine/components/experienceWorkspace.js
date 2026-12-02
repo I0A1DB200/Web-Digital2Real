@@ -97,7 +97,7 @@ export function createExperienceWorkspace({
       player = nextPlayer;
       switchingLanguage = false;
       if (player) renderPlayer();
-      else if (navigator) show(navigator.element);
+      else if (navigator) showCatalog();
       else await initialise();
       return true;
     } catch {
@@ -344,7 +344,28 @@ export function createExperienceWorkspace({
       });
     });
     navigator = buildNavigator(locale);
-    show(navigator.element);
+    showCatalog();
+  }
+
+  function showCatalog() {
+    const cases = scenarios.filter(scenario => catalog.experiences.some(item =>
+      item.id === scenario.experience && item.access === "free"));
+    if (!cases.length) {
+      show(navigator.element);
+      return;
+    }
+    const root = createElement(documentRef, "div", "experience-lab-cases");
+    const casesSection = createElement(documentRef, "section", "experience-panel");
+    appendText(documentRef, casesSection, "h2", "", locale === "en" ? "Simulator diagnostic cases" : "Casos de diagnóstico de simuladores");
+    for (const scenario of cases) {
+      const open = createButton(documentRef, scenario.title[locale], "experience-action");
+      open.addEventListener("click", () => onNavigate
+        ? onNavigate({ view: "experience-lab", scenarioId: scenario.id })
+        : openExperience(scenario.experience));
+      casesSection.append(open);
+    }
+    root.append(casesSection, navigator.element);
+    show(root);
   }
 
   function buildNavigator(targetLocale) {

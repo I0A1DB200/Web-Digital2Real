@@ -63,7 +63,13 @@ with sync_playwright() as pw:
                     if machine == "cobot":
                         assert "Boxes stacked" in page.locator(".d2r-status-summary").inner_text()
                     assert page.locator(".d2r-status").get_attribute("open") is None
-                    assert not page.locator(".d2r-pathways button").first.is_visible()
+                    assert page.locator(".d2r-pathways, .d2r-limits").count() == 0
+                    stage = page.locator("#stage").bounding_box()
+                    bar = page.locator(".d2r-controls").bounding_box()
+                    assert abs(stage["x"] - bar["x"]) <= 1 and abs(stage["width"] - bar["width"]) <= 1
+                    assert page.get_by_role("button", name="Home view").locator("svg").count() == 1
+                    assert page.get_by_role("button", name="Technical view").locator("svg").count() == 1
+                    assert page.locator('[data-d2r-shell] > header img').get_attribute("src").endswith("d2r-logo-editorial-dark.png")
                 if space in ("simulation", "hardware"):
                     assert canvas.is_visible()
                     assert canvas.get_attribute("data-qa-identity") == "one"
@@ -109,21 +115,24 @@ with sync_playwright() as pw:
                     assert selected in inspector.inner_text()
                     assert inspector.locator("[data-engineering-ref]").count() > 0
                     if machine == "cobot":
-                        assert "Unavailable" in inspector.inner_text()
+                        assert "Unknown" in inspector.inner_text()
                     assert watch.get_by_text("BOOL", exact=True).first.evaluate("el => getComputedStyle(el).whiteSpace") == "nowrap"
                     inspector.get_by_role("button", name="Close details").click()
                     assert not inspector.is_visible()
                     assert watch.get_by_role("button", name=selected, exact=True).evaluate("el => el === document.activeElement")
                     watch.get_by_role("button", name=selected, exact=True).click()
-                    page.locator('[data-instrument="sequence"]').click()
-                    assert not watch.is_visible()
-                    page.locator('[data-instrument="watch"]').click()
+                    assert page.locator("[data-instrument], .d2r-trace-plot").count() == 0
+                    typed = page.get_by_role("combobox", name="Data type")
+                    typed.select_option("BOOL")
+                    assert all(row.locator("td").nth(1).inner_text() == "BOOL" for row in watch.locator("tbody tr:visible").all())
+                    typed.select_option("all")
                 if space == "project":
                     assert page.locator(".d2r-library [data-engineering-entity^='doc:']").count() == 10
                     assert page.locator(".d2r-library details, .d2r-library [data-engineering-ref]").count() == 0
                     with page.expect_download() as downloaded:
                         page.locator(".d2r-library li").first.get_by_role("button", name="Download", exact=True).click()
-                    assert downloaded.value.suggested_filename == "00.md"
+                    assert downloaded.value.suggested_filename == "00.pdf"
+                    assert Path(downloaded.value.path()).read_bytes().startswith(b"%PDF-")
                 page.evaluate("""() => new Promise(resolve => {
                     window.scrollTo(0, 0);
                     requestAnimationFrame(() => requestAnimationFrame(resolve));

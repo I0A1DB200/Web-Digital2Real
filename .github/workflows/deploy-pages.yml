@@ -71,7 +71,10 @@ jobs:
           test -z "$(find _site -mindepth 1 -name '.*' -print -quit)"
           test -z "$(find _site -type f ! -name '*.html' ! -name '*.js' ! -name '*.css' \
             ! -name '*.json' ! -name '*.md' ! -name '*.png' ! -name '*.jpg' \
-            ! -name '*.svg' ! -name '*.webp' ! -name '*.mp4' ! -name '*.ico' -print -quit)"
+            ! -name '*.pdf' ! -name '*.svg' ! -name '*.webp' ! -name '*.mp4' ! -name '*.ico' -print -quit)"
+          while IFS= read -r -d '' pdf; do
+            [[ "$pdf" =~ ^_site/simulators/(d2r-inspection-cell|cobot)/eng-r02/(es|en)/0[0-9]\.pdf$ ]] || exit 1
+          done < <(find _site -type f -name '*.pdf' -print0)
           touch _site/.nojekyll
           test -f _site/index.html
           test -f _site/app.js

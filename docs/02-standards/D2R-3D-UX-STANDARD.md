@@ -20,10 +20,12 @@ GPU resources and context-bound services when the page exits.
 
 ## Engineering Workspace UI V1.0
 
-Engineering Workspace UI V1.0 defines one header, machine status and controls around the 3D scene, hardware and PLC explorers, one diagnostics instrument at a time, and a flat Project library. Narrow screens use a persistent compact space selector and local scrolling for dense content.
+Engineering Workspace UI V1.0 defines one header, machine status and controls around the 3D scene, hardware and PLC explorers, a single PLC Watch in Diagnostics, and a flat Project library. Narrow screens use a persistent compact space selector and local scrolling for dense content.
 
 [Visual specification](../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md) · [Acceptance gates](../design/d2r-engineering-workspace-ui-v1/ACCEPTANCE.md)
 
 ### Progressive disclosure and tool ownership
 
-Apply progressive disclosure before adding panels. Keep the scene and essential commands in Simulation. Hardware starts with the selected component and a compact record. Software starts with the tree and source. Diagnostics starts with Watch and shows references after selection. Project presents downloads. Use the approved mockups for visual language within these limits.
+Apply progressive disclosure before adding panels. Keep the scene and essential commands in Simulation. Hardware starts with the selected component and a compact record. Software starts with the tree and source. Diagnostics contains only PLC Watch and shows references after selection. Project is the document library. Use the approved mockups for visual language within these limits.
+
+Match the Simulation toolbar's column and width to the 3D viewport. Reuse shared camera icons and controls, and keep machine-specific views where they aid an industrial task. Use the existing corporate brand asset, a compact return control and the shared ES/EN selector. Resolve ordinary presentation names from canonical registries, keep graph keys for linking, and offer 3D location where geometry exists. Keep M1 and limitations in Project and the catalog. Watch supports search, datatype filtering, selection, explicit runtime controls and contextual details. Distinguish unavailable and unknown observations from measured Boolean and numeric values.

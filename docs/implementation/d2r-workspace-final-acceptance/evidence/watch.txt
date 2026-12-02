@@ -1,0 +1,2 @@
+d2r-inspection-cell: explicit resume, live DB_StageElapsed, stable pause
+cobot: explicit resume, live DB_ScanIndex, stable pause

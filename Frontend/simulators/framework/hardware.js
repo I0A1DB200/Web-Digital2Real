@@ -116,11 +116,12 @@ export function hardwareCard(host, item, lang, design) {
   const supplemental = element("dl");
   const priority = new Set(["role", "maker", "model", "order", "scene"]);
   for (const [index, key] of partKeys.entries()) {
-    if (key === "part") continue;
+    if (["part", "id"].includes(key)) continue;
     const target = priority.has(key) ? data : supplemental;
     target.append(element("dt", words[key][lang]));
     const dd = element("dd");
     if (key === "source" && item.source) dd.append(sourceLink(item.source));
+    else if (key === "scene") dd.textContent = item.scene ? (lang === "en" ? "3D model available" : "Modelo 3D disponible") : values[index];
     else dd.textContent = values[index] ?? (lang === "es" ? "Por determinar" : "To be determined");
     target.append(dd);
   }
@@ -128,7 +129,7 @@ export function hardwareCard(host, item, lang, design) {
     for (const row of design.io.filter(row => row.hw === item.id)) {
       const bank = design.banks.find(bank => bank.id === row.bank);
       data.append(element("dt", lang === "en" ? "PLC assignment" : "Asignación PLC"),
-        element("dd", [row.tag, bank && ioAddress(bank, row.channel), row.block].filter(Boolean).join(" · ")));
+        element("dd", [row.tag, bank && ioAddress(bank, row.channel), design.parts.find(part => part.id === bank?.hw)?.title[lang], row.block].filter(Boolean).join(" · ")));
     }
   }
   advanced.append(supplemental);
@@ -171,11 +172,11 @@ export function hardwareTools(design) {
       detail.dataset.hardwareView = id;
       detail.append(element("summary", title[lang]));
       detail.append(element("p", design.limitations[lang]));
-      const name = hardwareId => design.parts.find(item => item.id === hardwareId)?.title[lang] ?? hardwareId;
+      const name = hardwareId => design.parts.find(item => item.id === hardwareId)?.title[lang] ?? tools.name?.(hardwareId) ?? "—";
       if (id === "bom") {
         exportButton(detail, design, id, lang, tools.references);
-        table(detail, title[lang], ["id", "part", "qty", "order", "selection"], design.parts.map(item => [
-          item.id, [item.id, item.title[lang], item.quantity, item.order, statuses[item.selection][lang]],
+        table(detail, title[lang], ["part", "qty", "order", "selection"], design.parts.map(item => [
+          item.id, [item.title[lang], item.quantity, item.order, statuses[item.selection][lang]],
         ]), lang, tools.appendReferences);
       }
       if (id === "configuration") {
@@ -186,12 +187,19 @@ export function hardwareTools(design) {
         table(detail, lang === "es" ? "Capacidad por banco" : "Capacity by bank",
           ["bank", "type", "used", "spare", "total"], design.banks.map(bank => {
             const { used, spare, total } = capacity(design, bank);
-            return [bank.id, [bank.id, bank.direction + " · " + bank.level, used, spare, total]];
+            return [bank.id, [name(bank.hw), bank.direction + " · " + bank.level, used, spare, total]];
           }), lang, tools.appendReferences, { entity: true });
       }
       if (id === "io") {
         exportButton(detail, design, id, lang, tools.references);
-        table(detail, title[lang], ioKeys, design.io.map(row => [row.id, ioValues(design, row, lang)]),
+        const visibleKeys = ioKeys.filter(key => key !== "id");
+        table(detail, title[lang], visibleKeys, design.io.map(row => {
+          const values = ioValues(design, row, lang);
+          return [row.id, visibleKeys.map(key => {
+            const value = values[ioKeys.indexOf(key)];
+            return ["device", "bank", "part", "scene"].includes(key) && value ? name(value) : value;
+          })];
+        }),
           lang, tools.appendReferences, { entity: true });
       }
       if (id === "network") {

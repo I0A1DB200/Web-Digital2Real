@@ -52,3 +52,7 @@ Engineering Workspace UI V1.0 is the versioned visual authority for all simulato
 ### Progressive disclosure and tool ownership
 
 Every workspace uses the shared shell and five engineering spaces. Before adding or promoting a persistent control, inventory it as KEEP, ON DEMAND, RELOCATE or REMOVE. Record its engineering purpose, source, equivalent controls and narrow-screen behavior. Preserve engineering records and relationships when changing presentation.
+
+### Final Workspace acceptance
+
+The shared toolbar aligns with the 3D viewport. The common header uses the current site brand, shared language controls and return navigation. Machine maturity and scope belong in Project, the catalog and machine metadata. Diagnostics contains only the read-only PLC Watch. Experience Lab provides eligible exercises under Experience Engine policy. Project contains the bilingual ENG-R02 library and retains the original engineering artifacts.

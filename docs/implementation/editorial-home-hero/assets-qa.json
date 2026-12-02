@@ -1,0 +1,35 @@
+[
+  {
+    "role": "source_png",
+    "path": "assets/editorial/home-hero/D2R-periodico.png",
+    "size": [
+      1122,
+      1402
+    ],
+    "bytes": 3692063,
+    "sha256": "ae7ab444eece15d7c21c3e6fac4096451780a1272f61e29b9baf1f16f4f7f514",
+    "exact_zip_copy": true
+  },
+  {
+    "role": "mockup",
+    "path": "assets/editorial/home-hero/D2R-boceto-hero.png",
+    "size": [
+      1781,
+      883
+    ],
+    "bytes": 1647227,
+    "sha256": "0267104118457ebaff68f7220ed86d71320a7908f50e62097055a4c3b78bb251",
+    "exact_zip_copy": true
+  },
+  {
+    "role": "runtime_webp",
+    "path": "Frontend/assets/images/d2r-editorial-newspaper.webp",
+    "size": [
+      1122,
+      1402
+    ],
+    "bytes": 659560,
+    "sha256": "d28c3e10d094132123b840f1f6af10c9f2644e0923f1aaf62e5450df10cef2a7",
+    "exact_zip_copy": true
+  }
+]

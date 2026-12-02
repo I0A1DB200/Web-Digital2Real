@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-02 — Industrial newspaper home hero
+
+- Added the supplied newspaper WebP as a decorative, darkened background to the Engineering Notebook home hero, following the supplied composition mockup.
+- Kept the localized HTML headline, navigation and scroll control. Archived the source PNG and mockup under `assets/editorial/home-hero/` and recorded browser QA under `docs/implementation/editorial-home-hero/`.
+
+## 2026-12-02 — Approved identity V1 and Favicon B
+
+- Replaced the right header image with the approved dark full mark, and its responsive image with the approved dark isotipo, without changing navigation or routing.
+- Replaced active browser icons with approved Favicon B assets and versioned the icon links. Archived the previous icon files and retained the approved source art.
+- Recorded source, visual and browser QA in `docs/implementation/identity-master-v1/`.
+
 ## 2026-12-02 — Industrial Editorial V1 header navigation
 
 - Replaced the three active navigation artworks with the approved B3 SVGs. Preserved their geometry and changed only the provisional orange to the existing `#b36002` brand value.

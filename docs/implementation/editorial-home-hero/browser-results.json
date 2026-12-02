@@ -1,0 +1,281 @@
+[
+  {
+    "name": "1440:image",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "1440:layout",
+    "passed": true,
+    "detail": {
+      "background": "linear-gradient(90deg, rgb(5, 5, 5) 0%, rgba(5, 5, 5, 0.76) 25%, rgba(5, 5, 5, 0.32) 72%), linear-gradient(rgba(5, 5, 5, 0.12) 0%, rgba(5, 5, 5, 0.22) 62%, rgb(5, 5, 5) 100%), url(\"http://127.0.0.1:8881/assets/images/d2r-editorial-newspaper.webp\")",
+      "scroll": 1440,
+      "title": "Learn Industrial Automation Through Real Engineering.Learn Industrial Automation Through Real Engineering.",
+      "heading": {
+        "x": 36,
+        "right": 1356,
+        "width": 1320,
+        "scrollWidth": 1320
+      },
+      "arrow": {
+        "x": 1316,
+        "y": 538.234375,
+        "width": 88,
+        "height": 105.59375,
+        "top": 538.234375,
+        "right": 1404,
+        "bottom": 643.828125,
+        "left": 1316
+      },
+      "hero": {
+        "x": 36,
+        "y": 108,
+        "width": 1368,
+        "height": 560.828125,
+        "top": 108,
+        "right": 1404,
+        "bottom": 668.828125,
+        "left": 36
+      }
+    }
+  },
+  {
+    "name": "1440:arrow",
+    "passed": true,
+    "detail": {
+      "x": 1316,
+      "y": 538.234375,
+      "width": 88,
+      "height": 105.59375,
+      "top": 538.234375,
+      "right": 1404,
+      "bottom": 643.828125,
+      "left": 1316
+    }
+  },
+  {
+    "name": "1440:errors",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "name": "768:image",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "768:layout",
+    "passed": true,
+    "detail": {
+      "background": "linear-gradient(90deg, rgb(5, 5, 5) 0%, rgba(5, 5, 5, 0.76) 25%, rgba(5, 5, 5, 0.32) 72%), linear-gradient(rgba(5, 5, 5, 0.12) 0%, rgba(5, 5, 5, 0.22) 62%, rgb(5, 5, 5) 100%), url(\"http://127.0.0.1:8881/assets/images/d2r-editorial-newspaper.webp\")",
+      "scroll": 768,
+      "title": "Learn Industrial Automation Through Real Engineering.Learn Industrial Automation Through Real Engineering.",
+      "heading": {
+        "x": 22,
+        "right": 746,
+        "width": 724,
+        "scrollWidth": 724
+      },
+      "arrow": {
+        "x": 692.25,
+        "y": 336.625,
+        "width": 53.75,
+        "height": 64.5,
+        "top": 336.625,
+        "right": 746,
+        "bottom": 401.125,
+        "left": 692.25
+      },
+      "hero": {
+        "x": 22,
+        "y": 108,
+        "width": 724,
+        "height": 309.484375,
+        "top": 108,
+        "right": 746,
+        "bottom": 417.484375,
+        "left": 22
+      }
+    }
+  },
+  {
+    "name": "768:arrow",
+    "passed": true,
+    "detail": {
+      "x": 692.25,
+      "y": 336.625,
+      "width": 53.75,
+      "height": 64.5,
+      "top": 336.625,
+      "right": 746,
+      "bottom": 401.125,
+      "left": 692.25
+    }
+  },
+  {
+    "name": "768:errors",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "name": "390:image",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "390:layout",
+    "passed": true,
+    "detail": {
+      "background": "linear-gradient(90deg, rgba(5, 5, 5, 0.95), rgba(5, 5, 5, 0.82)), linear-gradient(rgba(5, 5, 5, 0.16), rgb(5, 5, 5) 100%), url(\"http://127.0.0.1:8881/assets/images/d2r-editorial-newspaper.webp\")",
+      "scroll": 390,
+      "title": "Learn Industrial Automation Through Real Engineering.Learn Industrial Automation Through Real Engineering.",
+      "heading": {
+        "x": 14,
+        "right": 376,
+        "width": 362,
+        "scrollWidth": 362
+      },
+      "arrow": {
+        "x": 328,
+        "y": 407.46875,
+        "width": 48,
+        "height": 57.59375,
+        "top": 407.46875,
+        "right": 376,
+        "bottom": 465.0625,
+        "left": 328
+      },
+      "hero": {
+        "x": 14,
+        "y": 150,
+        "width": 362,
+        "height": 324.0625,
+        "top": 150,
+        "right": 376,
+        "bottom": 474.0625,
+        "left": 14
+      }
+    }
+  },
+  {
+    "name": "390:arrow",
+    "passed": true,
+    "detail": {
+      "x": 328,
+      "y": 407.46875,
+      "width": 48,
+      "height": 57.59375,
+      "top": 407.46875,
+      "right": 376,
+      "bottom": 465.0625,
+      "left": 328
+    }
+  },
+  {
+    "name": "390:errors",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "name": "en:heading",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "es:heading",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "es:image",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "arrow:scroll",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "arrow:focus",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "lab:route",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "lab:no-newspaper",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "320:image",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "320:layout",
+    "passed": true,
+    "detail": {
+      "background": "linear-gradient(90deg, rgba(5, 5, 5, 0.95), rgba(5, 5, 5, 0.82)), linear-gradient(rgba(5, 5, 5, 0.16), rgb(5, 5, 5) 100%), url(\"http://127.0.0.1:8881/assets/images/d2r-editorial-newspaper.webp\")",
+      "scroll": 320,
+      "title": "Learn Industrial Automation Through Real Engineering.Learn Industrial Automation Through Real Engineering.",
+      "heading": {
+        "x": 14,
+        "right": 306,
+        "width": 292,
+        "scrollWidth": 292
+      },
+      "arrow": {
+        "x": 258,
+        "y": 438.328125,
+        "width": 48,
+        "height": 57.59375,
+        "top": 438.328125,
+        "right": 306,
+        "bottom": 495.921875,
+        "left": 258
+      },
+      "hero": {
+        "x": 14,
+        "y": 150,
+        "width": 292,
+        "height": 354.921875,
+        "top": 150,
+        "right": 306,
+        "bottom": 504.921875,
+        "left": 14
+      }
+    }
+  },
+  {
+    "name": "320:arrow",
+    "passed": true,
+    "detail": {
+      "x": 258,
+      "y": 438.328125,
+      "width": 48,
+      "height": 57.59375,
+      "top": 438.328125,
+      "right": 306,
+      "bottom": 495.921875,
+      "left": 258
+    }
+  },
+  {
+    "name": "320:errors",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "name": "asset:http",
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "bytes": 659560
+    }
+  }
+]

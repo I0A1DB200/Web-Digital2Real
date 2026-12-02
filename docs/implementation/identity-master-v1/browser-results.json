@@ -1,0 +1,265 @@
+[
+  {
+    "name": "1440:title",
+    "passed": true,
+    "detail": "Digital2Real"
+  },
+  {
+    "name": "1440:image",
+    "passed": true,
+    "detail": "http://127.0.0.1:8881/assets/brand/d2r-logo-approved-dark.png"
+  },
+  {
+    "name": "1440:layout",
+    "passed": true,
+    "detail": {
+      "title": "Digital2Real",
+      "src": "http://127.0.0.1:8881/assets/brand/d2r-logo-approved-dark.png",
+      "complete": true,
+      "naturalWidth": 1185,
+      "box": {
+        "x": 1276,
+        "y": -0.5,
+        "width": 128,
+        "height": 72
+      },
+      "viewport": 1440,
+      "scroll": 1440,
+      "header": 72,
+      "nav": [
+        "Engineering Notes",
+        "Experience Lab",
+        "About"
+      ]
+    }
+  },
+  {
+    "name": "1440:nav",
+    "passed": true,
+    "detail": [
+      "Engineering Notes",
+      "Experience Lab",
+      "About"
+    ]
+  },
+  {
+    "name": "1440:console",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "name": "768:title",
+    "passed": true,
+    "detail": "Digital2Real"
+  },
+  {
+    "name": "768:image",
+    "passed": true,
+    "detail": "http://127.0.0.1:8881/assets/brand/d2r-isotipo-approved-dark.png"
+  },
+  {
+    "name": "768:layout",
+    "passed": true,
+    "detail": {
+      "title": "Digital2Real",
+      "src": "http://127.0.0.1:8881/assets/brand/d2r-isotipo-approved-dark.png",
+      "complete": true,
+      "naturalWidth": 755,
+      "box": {
+        "x": 666,
+        "y": 7.5,
+        "width": 80,
+        "height": 56
+      },
+      "viewport": 768,
+      "scroll": 768,
+      "header": 72,
+      "nav": [
+        "Engineering Notes",
+        "Experience Lab",
+        "About"
+      ]
+    }
+  },
+  {
+    "name": "768:nav",
+    "passed": true,
+    "detail": [
+      "Engineering Notes",
+      "Experience Lab",
+      "About"
+    ]
+  },
+  {
+    "name": "768:console",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "name": "390:title",
+    "passed": true,
+    "detail": "Digital2Real"
+  },
+  {
+    "name": "390:image",
+    "passed": true,
+    "detail": "http://127.0.0.1:8881/assets/brand/d2r-isotipo-approved-dark.png"
+  },
+  {
+    "name": "390:layout",
+    "passed": true,
+    "detail": {
+      "title": "Digital2Real",
+      "src": "http://127.0.0.1:8881/assets/brand/d2r-isotipo-approved-dark.png",
+      "complete": true,
+      "naturalWidth": 755,
+      "box": {
+        "x": 312,
+        "y": 70.5,
+        "width": 64,
+        "height": 48
+      },
+      "viewport": 390,
+      "scroll": 390,
+      "header": 128,
+      "nav": [
+        "Engineering Notes",
+        "Experience Lab",
+        "About"
+      ]
+    }
+  },
+  {
+    "name": "390:nav",
+    "passed": true,
+    "detail": [
+      "Engineering Notes",
+      "Experience Lab",
+      "About"
+    ]
+  },
+  {
+    "name": "390:console",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "name": "locale:en",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "locale:image",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "locale:es",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "brand:accessible_name",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "320:title",
+    "passed": true,
+    "detail": "Digital2Real"
+  },
+  {
+    "name": "320:image",
+    "passed": true,
+    "detail": "http://127.0.0.1:8881/assets/brand/d2r-isotipo-approved-dark.png"
+  },
+  {
+    "name": "320:layout",
+    "passed": true,
+    "detail": {
+      "title": "Digital2Real",
+      "src": "http://127.0.0.1:8881/assets/brand/d2r-isotipo-approved-dark.png",
+      "complete": true,
+      "naturalWidth": 755,
+      "box": {
+        "x": 242,
+        "y": 70.5,
+        "width": 64,
+        "height": 48
+      },
+      "viewport": 320,
+      "scroll": 320,
+      "header": 128,
+      "nav": [
+        "Engineering Notes",
+        "Experience Lab",
+        "About"
+      ]
+    }
+  },
+  {
+    "name": "320:nav",
+    "passed": true,
+    "detail": [
+      "Engineering Notes",
+      "Experience Lab",
+      "About"
+    ]
+  },
+  {
+    "name": "320:console",
+    "passed": true,
+    "detail": []
+  },
+  {
+    "name": "route:#engineering-notes",
+    "passed": true,
+    "detail": "http://127.0.0.1:8881/#engineering-notes"
+  },
+  {
+    "name": "route:#experience-lab",
+    "passed": true,
+    "detail": "http://127.0.0.1:8881/#experience-lab"
+  },
+  {
+    "name": "route:#about",
+    "passed": true,
+    "detail": "http://127.0.0.1:8881/#about"
+  },
+  {
+    "name": "icon:image/x-icon:",
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "bytes": 32038,
+      "href": "http://127.0.0.1:8881/assets/brand/favicon.ico?v=d2r-2"
+    }
+  },
+  {
+    "name": "icon:image/png:16x16",
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "bytes": 522,
+      "href": "http://127.0.0.1:8881/assets/brand/favicon-16x16.png?v=d2r-2"
+    }
+  },
+  {
+    "name": "icon:image/png:32x32",
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "bytes": 969,
+      "href": "http://127.0.0.1:8881/assets/brand/favicon-32x32.png?v=d2r-2"
+    }
+  },
+  {
+    "name": "icon:image/svg+xml:any",
+    "passed": true,
+    "detail": {
+      "status": 200,
+      "bytes": 674,
+      "href": "http://127.0.0.1:8881/assets/brand/favicon.svg?v=d2r-2"
+    }
+  }
+]

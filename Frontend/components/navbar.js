@@ -36,13 +36,19 @@ export function createNavbar(site, currentView, onNavigate, {
   brand.type = "button";
   brand.className = "brand brand--editorial";
   brand.dataset.view = site.navigation[0]?.view ?? "engineering-notes";
+  const picture = documentRef.createElement("picture");
+  picture.className = "brand__picture";
+  const compactLogo = documentRef.createElement("source");
+  compactLogo.media = "(max-width: 1080px)";
+  compactLogo.srcset = new URL("../assets/brand/d2r-isotipo-approved-dark.png", import.meta.url).href;
   const logo = documentRef.createElement("img");
   logo.className = "brand__image";
-  logo.src = new URL("../assets/brand/d2r-logo-editorial-dark.png", import.meta.url).href;
+  logo.src = new URL("../assets/brand/d2r-logo-approved-dark.png", import.meta.url).href;
   logo.alt = "Digital2Real";
-  logo.width = 2172;
-  logo.height = 724;
-  brand.appendChild(logo);
+  logo.width = 1185;
+  logo.height = 843;
+  picture.append(compactLogo, logo);
+  brand.appendChild(picture);
 
   const navigation = documentRef.createElement("nav");
   navigation.className = "topbar__nav floating-navigation";

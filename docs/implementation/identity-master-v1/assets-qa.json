@@ -1,0 +1,133 @@
+{
+  "assets": [
+    {
+      "name": "d2r-logo-approved-dark.png",
+      "exact_source": true,
+      "sha256": "b3436f581746dd0b173f3f456cce4b87868f3da6d00c1b3c189da7e94b32c7b8",
+      "size": [
+        1185,
+        843
+      ],
+      "alpha_bbox": [
+        44,
+        28,
+        1152,
+        817
+      ]
+    },
+    {
+      "name": "d2r-isotipo-approved-dark.png",
+      "exact_source": true,
+      "sha256": "a0e902d011b412200852d74a8025899f5ed91e13c3e8815d4a3fa445889b3925",
+      "size": [
+        755,
+        700
+      ],
+      "alpha_bbox": [
+        21,
+        20,
+        732,
+        675
+      ]
+    },
+    {
+      "name": "favicon.svg",
+      "exact_source": true,
+      "sha256": "5ef5dfbb00a9366ddb275edb3bdd1c0b8444b1e186dae7aaccf0743c0d0d6025",
+      "external_references": false
+    },
+    {
+      "name": "favicon-16x16.png",
+      "exact_source": true,
+      "sha256": "022caa9a6f9bd2dc68dbba2e725b30e8272808108c07dfe196f46284beb401db",
+      "size": [
+        16,
+        16
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    {
+      "name": "favicon-32x32.png",
+      "exact_source": true,
+      "sha256": "e3bae2bc8a480548e31d1ca4a9c7c996bc2ccbf41e40887eef7bf55d4038a973",
+      "size": [
+        32,
+        32
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        32,
+        32
+      ]
+    },
+    {
+      "name": "apple-touch-icon.png",
+      "exact_source": true,
+      "sha256": "0443ef842c9e33c8e5b8a7b189f898aca95528e9caf14dab694612ddec82a46f",
+      "size": [
+        180,
+        180
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        180,
+        180
+      ]
+    },
+    {
+      "name": "icon-192.png",
+      "exact_source": true,
+      "sha256": "d5ee96241f6865180469e585241deaa42acf9ca61274e3e03e04ed00f370ef29",
+      "size": [
+        192,
+        192
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        192,
+        192
+      ]
+    },
+    {
+      "name": "icon-512.png",
+      "exact_source": true,
+      "sha256": "1770d4ecc5285aa2b51e61ee066886ff1d3f64a811ea2a52cbaee536a337e6fc",
+      "size": [
+        512,
+        512
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        512,
+        512
+      ]
+    }
+  ],
+  "ico_frames": [
+    {
+      "size": 16,
+      "pixel_exact": true
+    },
+    {
+      "size": 32,
+      "pixel_exact": true
+    },
+    {
+      "size": 48,
+      "pixel_exact": true
+    },
+    {
+      "size": 64,
+      "pixel_exact": true
+    }
+  ]
+}

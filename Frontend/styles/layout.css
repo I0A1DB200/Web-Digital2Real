@@ -62,6 +62,8 @@
 }
 
 .editorial-hero h1 {
+  position: relative;
+  z-index: 1;
   max-width: 1320px;
   margin: 0;
   font-size: clamp(4rem, 9.3vw, 9.8rem);
@@ -72,8 +74,22 @@
 
 /* The bottom padding reserves a separate editorial gesture below the headline. */
 .editorial-hero { position: relative; }
+.editorial-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(68%, 980px);
+  background-image:
+    linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.76) 25%, rgba(5, 5, 5, 0.32) 72%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.12) 0%, rgba(5, 5, 5, 0.22) 62%, #050505 100%),
+    url("../assets/images/d2r-editorial-newspaper.webp");
+  background-size: cover;
+  background-position: center, center, center 18%;
+  pointer-events: none;
+}
 .editorial-hero__arrow {
   position: absolute;
+  z-index: 1;
   right: 0;
   bottom: clamp(8px, 2vw, 24px);
   width: clamp(48px, 7vw, 88px);
@@ -188,6 +204,15 @@
 
 @media (max-width: 700px) {
   .editorial-hero { min-height: auto; padding: 72px 0; }
+
+  .editorial-hero::before {
+    width: 100%;
+    background-image:
+      linear-gradient(90deg, rgba(5, 5, 5, 0.95), rgba(5, 5, 5, 0.82)),
+      linear-gradient(180deg, rgba(5, 5, 5, 0.16), #050505 100%),
+      url("../assets/images/d2r-editorial-newspaper.webp");
+    background-position: center, center, right 20% top;
+  }
 
   .editorial-hero h1 { font-size: clamp(3.2rem, 14vw, 5rem); }
 }

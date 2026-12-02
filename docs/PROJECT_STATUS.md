@@ -13,6 +13,14 @@
 |---|---|
 | In Progress | Repository physical migration |
 
+## 2026-12-02 — Visual identity and editorial home hero
+
+| State | Evidence and delivery |
+|---|---|
+| Implemented and validated | Approved Digital2Real identity V1, Favicon B and supplied newspaper illustration on the Engineering Notebook home hero. [Identity QA](implementation/identity-master-v1/INFORME_QA.md) and [hero QA](implementation/editorial-home-hero/INFORME_QA.md). |
+| Release gate | Shared suite: 639/639. Preview, publish and release-site validators passed. The owner authorized commit, push, merge and deploy; the Pages workflow verifies and publishes the merged `main` commit. |
+| Residual evidence | Headless Chromium verified icon bytes and URLs; a screenshot of the browser tab itself was unavailable. The editorial ZIP does not carry a separate license statement; the user provided the asset and authorized publication. |
+
 ## Production readiness workstream
 
 | State | Work, evidence and next gate |

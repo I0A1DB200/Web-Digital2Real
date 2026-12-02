@@ -58,12 +58,24 @@ with sync_playwright() as pw:
                 assert page.locator(f".d2r-space.d2r-{space}").is_visible()
                 assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
                 assert canvas.count() == 1
+                if space == "simulation":
+                    assert page.locator(".d2r-status-summary").is_visible()
+                    assert page.locator(".d2r-status").get_attribute("open") is None
+                    assert not page.locator(".d2r-pathways button").first.is_visible()
                 if space in ("simulation", "hardware"):
                     assert canvas.is_visible()
                     assert canvas.get_attribute("data-qa-identity") == "one"
                 if space == "hardware":
-                    assert page.locator(".d2r-hardware .d2r-inspector dl").is_visible()
-                    assert page.locator(".d2r-hardware-tabs [aria-pressed=true]").count() == 1
+                    record = page.locator(".d2r-hardware .d2r-inspector")
+                    assert record.locator("section > dl").is_visible()
+                    assert not record.locator("details dl").is_visible()
+                    tools = page.locator(".d2r-hardware-tabs")
+                    assert tools.get_attribute("open") is None
+                    assert not tools.locator("table").count()
+                    tools.locator(":scope > summary").click()
+                    tools.locator("[aria-pressed=true]").wait_for()
+                    assert tools.locator("table").count() > 0
+                    tools.locator(":scope > summary").click()
                 if space == "hardware" and machine == "d2r-inspection-cell":
                     assert page.locator("#topState").get_attribute("data-state") == "paused"
                 if space == "software":
@@ -78,7 +90,9 @@ with sync_playwright() as pw:
                     name = block.inner_text()
                     block.click()
                     assert page.locator(".d2r-center .d2r-code").is_visible()
-                    assert page.locator(".d2r-software .d2r-inspector h3").inner_text() == name
+                    assert page.locator(".d2r-software .d2r-center section > h3").inner_text() == name
+                    assert not page.get_by_role("button", name="Calls", exact=True).is_visible()
+                    page.get_by_text("Block details", exact=True).click()
                     page.get_by_role("button", name="Calls", exact=True).click()
                     assert page.get_by_role("button", name="Calls", exact=True).get_attribute("aria-pressed") == "true"
                     page.get_by_role("button", name="Variables", exact=True).click()
@@ -86,6 +100,7 @@ with sync_playwright() as pw:
                     watch = page.get_by_role("table", name="PLC Watch")
                     assert watch.is_visible()
                     assert watch.locator("[data-engineering-ref]").count() == 0
+                    assert not page.locator(".d2r-watch-layout .d2r-inspector").is_visible()
                     selected = "DI_BoxSensor" if machine == "cobot" else "DI_InspectionPresent"
                     watch.get_by_role("button", name=selected, exact=True).click()
                     inspector = page.locator(".d2r-watch-layout .d2r-inspector")
@@ -94,6 +109,10 @@ with sync_playwright() as pw:
                     if machine == "cobot":
                         assert "Unavailable" in inspector.inner_text()
                     assert watch.get_by_text("BOOL", exact=True).first.evaluate("el => getComputedStyle(el).whiteSpace") == "nowrap"
+                    inspector.get_by_role("button", name="Close details").click()
+                    assert not inspector.is_visible()
+                    assert watch.get_by_role("button", name=selected, exact=True).evaluate("el => el === document.activeElement")
+                    watch.get_by_role("button", name=selected, exact=True).click()
                     page.locator('[data-instrument="sequence"]').click()
                     assert not watch.is_visible()
                     page.locator('[data-instrument="watch"]').click()

@@ -168,15 +168,29 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   comparison.add(new Option("—", ""));
   const inspector = el("aside");
   inspector.className = "d2r-inspector";
+  inspector.hidden = true;
   const displayedQuality = el("p");
   const displayedValue = el("p");
   function inspect(signal) {
     selection.inspected = signal.id;
+    inspector.hidden = false;
+    layout.classList.add("has-inspector");
     for (const [id, entry] of readings) entry.row.setAttribute("aria-current", String(id === signal.id));
     inspector.replaceChildren(el("h3", signal.id), el("p", text(diagnostic.descriptions?.[signal.id], language) ?? (language === "es" ? text(signal.name, language) : undefined)), displayedValue, displayedQuality,
       el("p", t("address") + " · " + (diagnostic.addresses?.get(signal.id) ?? "—")),
       el("p", t("origin") + " · " + t(signal.origin === "unknown" ? "unknownOrigin" : signal.origin)));
     appendReferences(inspector, signal.id);
+    const dismiss = el("button", bText("Cerrar detalle", "Close details"));
+    dismiss.type = "button";
+    dismiss.onclick = () => {
+      selection.inspected = undefined;
+      inspector.hidden = true;
+      layout.classList.remove("has-inspector");
+      const entry = readings.get(signal.id);
+      entry.row.removeAttribute("aria-current");
+      entry.row.querySelector("button").focus();
+    };
+    inspector.append(dismiss);
   }
   for (const signal of state.signals) {
     const row = watch.tBodies[0].insertRow();
@@ -232,7 +246,7 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   layout.className = "d2r-watch-layout";
   layout.append(watchGrid, inspector);
   pane("watch").append(search, group, selectVariables, layout);
-  const initial = state.signals.find(signal => signal.id === selection.inspected) ?? state.signals[0];
+  const initial = state.signals.find(signal => signal.id === selection.inspected);
   if (initial) inspect(initial);
   const related = el("details");
   related.append(el("summary", t("trace")));

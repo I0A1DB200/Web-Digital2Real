@@ -74,3 +74,7 @@ For Home View, provide framing volumes around the installed geometry and
 exclude grounds, grids and decorative assets. Feed the canonical hardware
 and software records to the shared explorers. Keep Watch references in the
 inspector and project rows limited to downloads.
+
+### Progressive disclosure and tool ownership
+
+New tools require a teaching objective, an owner space, a source, a check for equivalents, a visibility decision and a mobile layout. Declare the core status nodes as statusSummary. Supply full technical content through the existing disclosures and contextual navigation. Demonstrate the default view and the route to advanced data in browser QA.

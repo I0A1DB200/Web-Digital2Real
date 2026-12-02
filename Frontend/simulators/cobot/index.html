@@ -486,6 +486,7 @@ const replayPositions = {
 const workspace = mountEngineeringShell(adapter, {
   trace, project, diagnostic: { ...diagnosticContext, samples: diagnosticSamples, addresses: diagnosticAssignments(hardwareDesign), descriptions: diagnosticDescriptions(hardwareDesign) },
   presentation: {
+    statusSummary: [$('s-state').closest('.metric'), $('s-boxes').closest('.metric')],
     hardwareDesign,
     hardwareTabs: [drawingTool(engDossier), ...hardwareTools(hardwareDesign)],
     setLanguage: language => { workspaceLanguage = language; updatePlaybackLabel(); updateReadouts(); $('load-info').textContent = language === "en" ? "Preparing 3D scene…" : "Preparando escenario 3D…"; },
@@ -507,7 +508,7 @@ const workspace = mountEngineeringShell(adapter, {
     ...contentBySpace.software.filter(entry => entry.kind === 'notebook'),
     { ...plcExplorer(SOURCES, plcGroups, { adapter, initialFile: 'blocks/FB_CellControl.scl' }), id: 'plc:cell-control' },
   ],
-  project: [projectLibrary(engDossier, project, engGraph, { title: 'Cobot Palletizing', image: '../../assets/images/d2r-cobot-palletizing-card.webp' })],
+  project: [projectLibrary(engDossier, project, engGraph, { image: '../../assets/images/d2r-cobot-palletizing-card.webp' })],
 }});
 $('technical-toggle').onclick = () => {
   if (!threeReady) return;

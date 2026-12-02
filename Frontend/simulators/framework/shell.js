@@ -92,9 +92,13 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
   const simulation = element("div");
   simulation.className = "d2r-simulation";
   const status = element("details");
-  status.open = !window.matchMedia("(max-width: 720px)").matches;
   status.className = "d2r-status";
   const stateTitle = element("summary");
+  const stateLabel = element("span");
+  stateTitle.append(stateLabel);
+  const statusSummary = element("div");
+  statusSummary.className = "d2r-status-summary";
+  statusSummary.append(...(presentation.statusSummary ?? []));
   status.append(stateTitle);
   if (presentation.status) status.append(presentation.status);
   const cameraHelp = scene && element("details");
@@ -159,7 +163,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     document.documentElement.lang = language;
     machine.textContent = localized(presentation.title, language) ?? manifest.id;
     back.textContent = language === "en" ? "Back to catalog" : "Volver al catálogo";
-    stateTitle.textContent = language === "en" ? "Machine status" : "Estado de máquina";
+    stateLabel.textContent = language === "en" ? "Machine status" : "Estado de máquina";
     compact.setAttribute("aria-label", language === "en" ? "Engineering space" : "Espacio de ingeniería");
     nav.setAttribute("aria-label", t("engineering"));
     for (const [id, control] of navigation) {
@@ -238,7 +242,14 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     if (item.hardware) hardwareCard(entry, item.hardware, language, presentation.hardwareDesign);
     if (item.render) item.render(entry, language, { references, appendReferences, ...slots });
     for (const child of item.items ?? []) appendEntry(entry, child);
-    if (item.id) appendReferences(entry, item.id);
+    if (item.id && references(item.id).length) {
+      if (item.hardware) {
+        const links = element("details");
+        links.append(element("summary", t("references")));
+        appendReferences(links, item.id);
+        entry.append(links);
+      } else if (!item.primaryTree) appendReferences(entry, item.id);
+    }
     host.append(entry);
   }
 
@@ -265,7 +276,12 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       area.className = "d2r-scene-layout";
       sceneSlot = area;
       if (scene) area.append(scene);
-      if (presentation.status) area.append(status);
+      if (presentation.status) {
+        const panel = element("aside");
+        panel.className = "d2r-status-region";
+        panel.append(statusSummary, status);
+        area.append(panel);
+      }
       simulation.replaceChildren(area, controls);
       const note = element("p", `${manifest.maturity} · ${localized(manifest.limitations, language)}`);
       note.className = "d2r-limits";
@@ -277,11 +293,11 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         else if (level === "diagnose" && diagnostic) goTo("doc:diag-r01");
         else (scene?.querySelector("canvas") ?? scene)?.focus({ preventScroll: true });
       }));
-      simulation.append(pathways);
       const resources = element("details");
       resources.append(element("summary", language === "en" ? "Learning resources" : "Recursos de aprendizaje"));
       for (const item of content.simulation ?? []) appendEntry(resources, item);
-      if ((content.simulation ?? []).length) simulation.append(resources);
+      resources.append(pathways);
+      simulation.append(resources);
       root.append(simulation);
     } else if (active === "hardware" || active === "software") {
       const tree = element("nav");
@@ -379,7 +395,8 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         if (activeBranch) activeBranch.open = true;
       }
       if (active === "hardware" && presentation.hardwareTabs?.length) {
-        const tabs = element("div");
+        const tabs = element("details");
+        tabs.append(element("summary", language === "en" ? "Engineering tools" : "Herramientas de ingeniería"));
         tabs.className = "d2r-hardware-tabs";
         const buttons = element("div");
         buttons.className = "d2r-tabbar";
@@ -402,7 +419,12 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         root.append(tabs);
         const context = entity?.kind === "drawing" ? drawingEntry :
           entity?.kind === "channel" ? presentation.hardwareTabs.at(-1) : null;
-        open(context || presentation.hardwareTabs.at(-1));
+        if (context) {
+          tabs.open = true;
+          open(context);
+        } else tabs.addEventListener("toggle", () => {
+          if (tabs.open && !detail.hasChildNodes()) open(presentation.hardwareTabs.at(-1));
+        });
       }
     } else if (active === "diagnostics" && ["available", "partial"].includes(manifest.spaces.diagnostics)) {
       live = mountDiagnostics(root, { adapter, trace, language, appendReferences, diagnostic, activeInstrument, selection: diagnosticSelection,

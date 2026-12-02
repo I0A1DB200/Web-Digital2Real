@@ -44,7 +44,7 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
 [data-d2r-shell] > main { padding: .8rem clamp(.65rem,2vw,2rem) max(1rem,env(safe-area-inset-bottom)); }
 [data-d2r-shell] button[aria-pressed="true"], [data-d2r-shell] button[aria-current="true"], [data-d2r-shell] button.active { color: var(--ws-accent); }
 [data-d2r-shell] :is(#hmiStart,#play,.d2r-primary):not(:disabled) { background: var(--ws-accent); border-color: var(--ws-accent); color: #17110b; font-weight: 650; }
-.d2r-scene-layout { display: grid; grid-template-columns: minmax(0,4fr) minmax(12rem,1fr); gap: .75rem; }
+.d2r-scene-layout { display: grid; grid-template-columns: minmax(0,5fr) minmax(11rem,1fr); gap: .75rem; }
 .d2r-stage, .d2r-status, .d2r-space > nav, .d2r-inspector, .d2r-instruments, .d2r-software .d2r-center {
   min-width: 0; border: 1px solid var(--ws-line); border-radius: 8px; background: var(--ws-panel);
 }
@@ -53,7 +53,10 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
 .d2r-stage :is(.overlay,.d2r-webgl-error) { position: absolute; inset: .6rem .6rem auto; }
 .d2r-stage .error:empty { display: none; }
 .d2r-webgl-error { padding: .7rem; color: #ffb4a9; background: #211b1a; }
-.d2r-status { align-self: start; padding: .7rem .85rem; }
+.d2r-status { padding: .45rem .65rem; }
+.d2r-status-region { min-width: 0; align-self: start; }
+.d2r-status-summary { padding: .5rem .65rem; background: var(--ws-panel); border-bottom: 1px solid var(--ws-line); }
+.d2r-status-summary :is(.metric,.hmi-counts) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem; }
 .d2r-status summary { font-weight: 700; margin-bottom: .45rem; }
 .d2r-status :is(.metric,.hmi-counts,.hmi-leds,.kv) { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: space-between; }
 .d2r-status .metric { padding-block: .3rem; border-bottom: 1px solid var(--ws-line); }
@@ -96,7 +99,8 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
 .d2r-watch-grid :is(th,td) { white-space: nowrap; }
 .d2r-watch-grid [aria-current="true"] { background: #2e2319; }
 [data-d2r-shell] .d2r-watch-grid button { background: transparent; border: 0; padding: 0; text-align: start; font-family: monospace; }
-.d2r-watch-layout { display: grid; grid-template-columns: minmax(0,2.4fr) minmax(13rem,1fr); gap: .7rem; }
+.d2r-watch-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: .7rem; }
+.d2r-watch-layout.has-inspector { grid-template-columns: minmax(0,2.4fr) minmax(13rem,1fr); }
 .d2r-trace-plot { display: block; max-width: min(100%,36rem); height: auto; background: #14202c; }
 .d2r-code { min-height: 14rem; max-height: 60dvh; overflow: auto; padding: .7rem; background: #101923; }
 .d2r-code-line { display: block; min-height: 1em; }
@@ -119,7 +123,8 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
 @media (max-width: 1080px) {
   .d2r-hardware,.d2r-software { grid-template-columns: minmax(10rem,1fr) minmax(0,3fr); }
   .d2r-hardware > .d2r-inspector,.d2r-software > .d2r-inspector { grid-column: 2; }
-  .d2r-watch-layout { grid-template-columns: minmax(0,1fr); }
+  .d2r-watch-layout.has-inspector { grid-template-columns: minmax(0,1fr); }
+  .d2r-watch-layout.has-inspector > aside { grid-row: 1; }
 }
 @media (max-width: 760px) {
   [data-d2r-shell] > header { padding-block: .45rem; gap: .4rem .65rem; }

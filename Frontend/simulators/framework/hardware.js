@@ -111,13 +111,18 @@ export function hardwareCard(host, item, lang, design) {
   const details = element("section");
   const data = element("dl");
   const values = partValues(item, lang);
+  const advanced = element("details");
+  advanced.append(element("summary", lang === "en" ? "Component properties" : "Propiedades del componente"));
+  const supplemental = element("dl");
+  const priority = new Set(["role", "maker", "model", "order", "scene"]);
   for (const [index, key] of partKeys.entries()) {
     if (key === "part") continue;
-    data.append(element("dt", words[key][lang]));
+    const target = priority.has(key) ? data : supplemental;
+    target.append(element("dt", words[key][lang]));
     const dd = element("dd");
     if (key === "source" && item.source) dd.append(sourceLink(item.source));
     else dd.textContent = values[index] ?? (lang === "es" ? "Por determinar" : "To be determined");
-    data.append(dd);
+    target.append(dd);
   }
   if (design) {
     for (const row of design.io.filter(row => row.hw === item.id)) {
@@ -126,7 +131,8 @@ export function hardwareCard(host, item, lang, design) {
         element("dd", [row.tag, bank && ioAddress(bank, row.channel), row.block].filter(Boolean).join(" · ")));
     }
   }
-  details.append(data);
+  advanced.append(supplemental);
+  details.append(data, advanced);
   host.append(details);
 }
 

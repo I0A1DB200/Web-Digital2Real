@@ -375,7 +375,7 @@ function printDrawing(svg, title) {
   document.body.append(frame);
 }
 
-export function projectLibrary(dossier, project, graph, { image, title, legacy = [], historical = [], historicalAssets = [] } = {}) {
+export function projectLibrary(dossier, project, graph, { image, legacy = [], historical = [], historicalAssets = [] } = {}) {
   const coverage = traceCoverage(project, graph, dossier);
   const files = dossierFiles(dossier, graph, coverage);
   const contextualDossier = dossierTool(dossier, legacy, project, graph);
@@ -386,7 +386,7 @@ export function projectLibrary(dossier, project, graph, { image, title, legacy =
       const hero = node("div");
       hero.className = "d2r-project-hero";
       const brief = node("div");
-      brief.append(node("h3", title ?? dossier.spec.id), node("p", en ? "Project engineering records · ENG-R01" : "Documentos de ingeniería · ENG-R01"));
+      brief.append(node("p", en ? "Project engineering records · ENG-R01" : "Documentos de ingeniería · ENG-R01"));
       const downloadZip = button(en ? "Download ENG-R01 ZIP" : "Descargar ZIP ENG-R01", async () => {
         const bundle = { ...files };
         await Promise.all([...historical.flatMap(Object.values), ...historicalAssets].map(async path => {

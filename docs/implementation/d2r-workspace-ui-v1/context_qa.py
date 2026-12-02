@@ -77,6 +77,7 @@ with sync_playwright() as pw:
             page.get_by_role("button", name="Download source", exact=True).click()
         assert word in Path(source.value.path()).read_text()
         if slug == "cobot":
+            page.get_by_text("Project downloads", exact=True).click()
             with page.expect_download() as historical:
                 page.get_by_role("button", name="Download 24 original sources").click()
             with zipfile.ZipFile(historical.value.path()) as archive:

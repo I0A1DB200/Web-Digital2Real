@@ -189,17 +189,18 @@ export function softwareTools(project, { initial = "OB1" } = {}) {
     id: "doc:sw-r01", primaryTree: true, title: b("SW-R01 · Proyecto PLC", "SW-R01 · PLC project"),
     render(host, lang, tools) {
       const en = lang === "en";
-      host.append(node("p", spec.scope[lang]));
-      host.append(control(en ? "Download SW-R01 ZIP" : "Descargar ZIP SW-R01", () =>
-        download(`${spec.id}-SW-R01.zip`, sourceArchive(softwareArchiveFiles(project)))));
-      if (Object.keys(project.historical).length > 1) host.append(control(
+      const downloads = node("details");
+      downloads.append(node("summary", en ? "Project downloads" : "Descargas del proyecto"), node("p", spec.scope[lang]),
+        control(en ? "Download SW-R01 ZIP" : "Descargar ZIP SW-R01", () =>
+          download(`${spec.id}-SW-R01.zip`, sourceArchive(softwareArchiveFiles(project)))));
+      if (Object.keys(project.historical).length > 1) downloads.append(control(
         en ? "Download 24 original sources" : "Descargar 24 fuentes originales", () =>
           download("cobot-original-24.zip", sourceArchive(project.historical))));
       const tree = node("section");
       tree.className = "d2r-plc-tree";
       tree.append(node("h3", en ? "PLC Project" : "Proyecto PLC"));
       const contents = node("div");
-      const details = node("div");
+      const details = node("details");
       const info = tools.inspector ?? node("aside");
       const controls = new Map();
       const verified = en ? "Static structure checked. TIA compilation and hardware testing pending."
@@ -208,16 +209,15 @@ export function softwareTools(project, { initial = "OB1" } = {}) {
         if (tools.selection) tools.selection.block = block.name;
         for (const [id, control] of controls) control.setAttribute("aria-current", String(id === block.id));
         const language = ["DB", "UDT"].includes(block.type) ? "STEP 7" : "SCL";
-        info.replaceChildren(node("h3", block.name), node("p", block.type + " · " + language),
+        info.replaceChildren(node("h3", en ? "Block summary" : "Resumen del bloque"), node("p", block.type + " · " + language),
           node("p", block.description[lang]), node("p", origins[block.origin][lang]),
-          node("p", (en ? "Dependencies" : "Dependencias") + " · " + (block.dependencies.join(", ") || "—")),
           node("p", verified));
         const source = node("section");
         source.dataset.engineeringEntity = block.id;
         source.append(node("h3", block.name));
         mountCodeViewer(source, { sources: { [block.path]: block.source }, language: lang });
         contents.replaceChildren(source);
-        details.replaceChildren();
+        details.replaceChildren(node("summary", en ? "Block details" : "Detalle del bloque"));
         technicalTabs(details, [
           [en ? "Variables" : "Variables", pane => {
             const declaration = node("pre", block.variables.map(v => `${v.section} · ${v.id} : ${v.type}`).join("\n"));
@@ -229,6 +229,7 @@ export function softwareTools(project, { initial = "OB1" } = {}) {
           [en ? "Verification" : "Verificación", pane => {
             pane.append(node("p", verified));
             for (const note of spec.notes) pane.append(node("h4", note.title[lang]), node("p", note.description[lang]));
+            tools.appendReferences(pane, "doc:sw-r01");
           }],
         ]);
       }
@@ -291,7 +292,7 @@ export function softwareTools(project, { initial = "OB1" } = {}) {
       const old = tools.tree?.querySelector(".d2r-plc-tree");
       old?.remove();
       (tools.tree ?? host).prepend(tree);
-      host.append(contents, details, tags);
+      host.append(contents, details, tags, downloads);
       if (!tools.inspector) host.append(info);
       tags.hidden = true;
       render(selected);

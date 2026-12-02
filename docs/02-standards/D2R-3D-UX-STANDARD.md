@@ -23,3 +23,7 @@ GPU resources and context-bound services when the page exits.
 Engineering Workspace UI V1.0 defines one header, machine status and controls around the 3D scene, hardware and PLC explorers, one diagnostics instrument at a time, and a flat Project library. Narrow screens use a persistent compact space selector and local scrolling for dense content.
 
 [Visual specification](../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md) · [Acceptance gates](../design/d2r-engineering-workspace-ui-v1/ACCEPTANCE.md)
+
+### Progressive disclosure and tool ownership
+
+Apply progressive disclosure before adding panels. Keep the scene and essential commands in Simulation. Hardware starts with the selected component and a compact record. Software starts with the tree and source. Diagnostics starts with Watch and shows references after selection. Project presents downloads. Use the approved mockups for visual language within these limits.

@@ -38,3 +38,7 @@ readouts and that selection places engineering links in the inspector.
 Measure the projected bounds of the industrial geometry at Home View.
 Preserve operator-selected views during resize. Confirm that each Project row
 offers one download with its actual format and byte count.
+
+### Progressive disclosure and tool ownership
+
+Run the necessity audit before editing. Measure visible controls, panels, tables and primary task geometry before and after at a controlled viewport. Verify that disclosures open the same canonical tools, that hidden tools are absent from initial presentation, that a contextual link opens its destination, and that keyboard focus returns after a diagnostic inspector closes. Confirm unchanged publication rules and retain comparative captures.

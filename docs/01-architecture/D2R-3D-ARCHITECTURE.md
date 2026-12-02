@@ -64,3 +64,7 @@ copying a second set of authored channel or tag records.
 The shared Workspace Shell owns the header, navigation, responsive regions and presentation lifecycle. Machine adapters and runtime modules own mechanics, commands and signals. A single scene moves between Simulation and Hardware. Leaving Simulation pauses operation where supported, and the user explicitly resumes.
 
 [Visual specification](../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md) · [Acceptance gates](../design/d2r-engineering-workspace-ui-v1/ACCEPTANCE.md)
+
+### Progressive disclosure and tool ownership
+
+The shared shell owns persistent navigation and disclosures. Machine adapters supply capabilities, status and source records. Engineering tools belong to one primary space. Contextual links open the owning tool with the relevant selection. Keep the status summary outside its disclosure so operators can read essential values while details are folded.

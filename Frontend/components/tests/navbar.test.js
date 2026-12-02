@@ -31,6 +31,11 @@ class ElementStub {
     this.listeners = new Map();
     this.dataset = {};
     this.classList = new ClassList(this);
+    const properties = new Map();
+    this.style = {
+      setProperty: (name, value) => properties.set(name, value),
+      getPropertyValue: name => properties.get(name) ?? ""
+    };
     this._className = "";
     this.textContent = "";
     this.id = "";
@@ -46,11 +51,15 @@ class ElementStub {
   }
   appendChild(child) { this.append(child); return child; }
   setAttribute(name, value) { this.attributes.set(name, String(value)); }
+  removeAttribute(name) { this.attributes.delete(name); }
   getAttribute(name) { return this.attributes.get(name) ?? null; }
   addEventListener(type, listener) {
     const listeners = this.listeners.get(type) ?? [];
     listeners.push(listener);
     this.listeners.set(type, listeners);
+  }
+  removeEventListener(type, listener) {
+    this.listeners.set(type, (this.listeners.get(type) ?? []).filter(item => item !== listener));
   }
   dispatchEvent(event) {
     if (!event.target) event.target = this;
@@ -62,7 +71,6 @@ class ElementStub {
   focus() { this.ownerDocument.activeElement = this; }
   contains(candidate) { return candidate === this || this.children.some(child => child.contains(candidate)); }
   closest(selector) {
-    if (selector === ".topbar__menu-toggle" && this.classList.contains("topbar__menu-toggle")) return this;
     if (selector === "button[data-view]" && this.tagName === "BUTTON" && this.dataset.view) return this;
     return this.parentNode?.closest?.(selector) ?? null;
   }
@@ -76,13 +84,6 @@ class DocumentStub {
     if (this.listeners.get(type) === listener) this.listeners.delete(type);
   }
   dispatchEvent(value) { this.listeners.get(value.type)?.(value); }
-}
-
-class MediaQueryStub {
-  constructor() { this.listeners = new Set(); }
-  addEventListener(type, listener) { if (type === "change") this.listeners.add(listener); }
-  removeEventListener(type, listener) { if (type === "change") this.listeners.delete(listener); }
-  change(matches) { this.listeners.forEach(listener => listener({ matches })); }
 }
 
 const site = {
@@ -105,58 +106,46 @@ function byView(root, view) {
 
 function setup() {
   const documentRef = new DocumentStub();
-  const media = new MediaQueryStub();
   const navigations = [];
   const header = createNavbar(site, "engineering-notes", view => navigations.push(view), {
-    documentRef,
-    windowRef: { matchMedia: () => media }
+    documentRef
   });
-  return { documentRef, media, navigations, header, toggle: byClass(header, "topbar__menu-toggle") };
+  return { documentRef, navigations, header, navigation: byClass(header, "topbar__nav") };
 }
 
-test("renders data-driven navigation and accessible collapsed menu state", () => {
-  const { header, toggle } = setup();
-  assert.equal(toggle.textContent, "☰");
-  assert.equal(toggle.getAttribute("aria-expanded"), "false");
-  assert.equal(toggle.getAttribute("aria-controls"), "main-navigation");
+test("renders approved icon links in a shared capsule with accessible names", () => {
+  const { header, navigation } = setup();
+  assert.equal(navigation.id, "main-navigation");
+  assert.equal(navigation.style.getPropertyValue("--nav-item-count"), "3");
+  assert.equal(navigation.style.getPropertyValue("--nav-active-shift"), "0%");
   assert.deepEqual(site.navigation.map(item => byView(header, item.view).getAttribute("aria-label")), site.navigation.map(item => item.label));
   assert.equal(byView(header, "engineering-notes").getAttribute("aria-current"), "page");
+  assert.ok(byView(header, "engineering-notes").children[0].src.endsWith("engineering-notebook.svg"));
+  assert.ok(byView(header, "experience-lab").children[0].src.endsWith("experience-lab.svg"));
+  assert.ok(byView(header, "about").children[0].src.endsWith("about-d2r.svg"));
+  assert.equal(all(header).filter(item => item.classList.contains("topbar__link")).length, 3);
 });
 
-test("toggles, closes on navigation and preserves the selected data view", () => {
-  const { header, toggle, navigations } = setup();
-  toggle.click();
-  assert.equal(toggle.getAttribute("aria-expanded"), "true");
-  assert.equal(header.classList.contains("is-menu-open"), true);
+test("moves the active capsule on the same DOM node and preserves routing", () => {
+  const { header, navigation, navigations } = setup();
+  header.setActiveView("about");
+  assert.equal(navigation.style.getPropertyValue("--nav-active-shift"), "200%");
+  assert.equal(byView(header, "engineering-notes").getAttribute("aria-current"), null);
+  assert.equal(byView(header, "about").getAttribute("aria-current"), "page");
   byView(header, "about").click();
   assert.deepEqual(navigations, ["about"]);
-  assert.equal(toggle.getAttribute("aria-expanded"), "false");
+  header.setActiveView("missing-account-route");
+  assert.equal(navigation.style.getPropertyValue("--nav-active-shift"), "200%");
+  assert.equal(byView(header, "about").getAttribute("aria-current"), "page");
 });
 
-test("closes on outside pointer, Escape and desktop resize", () => {
-  const { documentRef, media, header, toggle } = setup();
-  toggle.click();
-  documentRef.dispatchEvent(event("pointerdown", { target: new ElementStub("div", documentRef) }));
-  assert.equal(toggle.getAttribute("aria-expanded"), "false");
-
-  toggle.click();
-  const escape = event("keydown", { key: "Escape" });
-  header.dispatchEvent(escape);
-  assert.equal(escape.defaultPrevented, true);
-  assert.equal(documentRef.activeElement, toggle);
-
-  toggle.click();
-  media.change(false);
-  assert.equal(toggle.getAttribute("aria-expanded"), "false");
-});
-
-test("destroy removes document and viewport listeners", () => {
-  const { documentRef, media, header } = setup();
-  assert.equal(documentRef.listeners.has("pointerdown"), true);
-  assert.equal(media.listeners.size, 1);
+test("nested icon activates its existing button; destroy removes the handler", () => {
+  const { header, navigations } = setup();
+  byView(header, "experience-lab").children[0].click();
+  assert.deepEqual(navigations, ["experience-lab"]);
   header.destroy();
-  assert.equal(documentRef.listeners.has("pointerdown"), false);
-  assert.equal(media.listeners.size, 0);
+  byView(header, "about").click();
+  assert.deepEqual(navigations, ["experience-lab"]);
 });
 
 test("locale updates preserve all approved icon artwork", () => {
@@ -172,6 +161,6 @@ test("locale updates preserve all approved icon artwork", () => {
   updateNavigationLabel(notes, "Notas de ingeniería");
   assert.equal(notes.getAttribute("aria-label"), "Notas de ingeniería");
   assert.ok(notes.children[0].src.endsWith("engineering-notebook.svg"));
-  assert.equal(notes.children[1].textContent, "Notas de ingeniería");
+  assert.equal(notes.children.length, 1);
   assert.equal(all(header).filter(item => item.classList.contains("topbar__link")).length, 3);
 });

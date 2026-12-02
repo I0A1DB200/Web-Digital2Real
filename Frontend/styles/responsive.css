@@ -33,38 +33,45 @@
 @media (max-width: 700px) {
   :root {
     --container: calc(100vw - 28px);
-    --topbar-h: 66px;
+    --topbar-h: calc(128px + env(safe-area-inset-top));
   }
 
-  .topbar__menu-toggle {
+  /* The upper capsule stays clear of Lab and simulator controls near the bottom edge. */
+  .topbar__inner {
     display: grid;
-    place-items: center;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 56px 52px;
+    align-content: center;
+    column-gap: 12px;
+    row-gap: 6px;
+    padding-top: env(safe-area-inset-top);
   }
 
   .topbar__nav {
-    position: absolute;
-    top: calc(100% + 1px);
-    right: 0;
-    display: none;
-    width: min(300px, var(--container));
-    padding: 18px;
-    border: 1px solid var(--line);
-    background: var(--bg);
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    width: 204px;
   }
 
-  .topbar.is-menu-open .topbar__nav {
-    display: grid;
-    gap: 0;
+  .language-selector {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    margin-left: 0;
   }
 
-  .topbar__link {
-    min-height: 44px;
-    padding: 12px 4px;
-    font-size: .76rem;
-    text-align: left;
+  .language-selector__option {
+    min-width: 44px;
+    padding: 0 7px;
   }
 
-  .topbar__link::after { bottom: 4px; }
+  .topbar .brand--editorial {
+    grid-column: 2;
+    grid-row: 2;
+    width: min(156px, 40vw);
+    margin-left: 0;
+  }
 
   .app-main { padding-top: calc(var(--topbar-h) + 22px); }
 

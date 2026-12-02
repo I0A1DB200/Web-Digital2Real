@@ -162,8 +162,7 @@
 
 .about-block p + p { margin-top: 24px; }
 
-.brand:focus-visible,
-.topbar__link:focus-visible {
+.brand:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 7px;
 }

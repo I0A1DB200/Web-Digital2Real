@@ -158,6 +158,15 @@ async function renderRoute() {
     if (!route.environmentId || Math.abs(window.scrollY - position.scrollY) > 1) {
       window.scrollTo({ top: position.scrollY, left: 0, behavior: 'instant' });
     }
+    // Keep the preview position when entering an Experience, but expose a title
+    // that the taller mobile header would otherwise cover.
+    if (route.experienceId && target) {
+      const headerBottom = activeNavbar?.getBoundingClientRect().bottom ?? 0;
+      const titleTop = target.getBoundingClientRect().top;
+      if (titleTop < headerBottom + 8) {
+        window.scrollTo({ top: Math.max(0, window.scrollY + titleTop - headerBottom - 8), left: 0, behavior: 'instant' });
+      }
+    }
   } else if (!route.previewId) {
     const content = route.view === 'experience-lab' && (route.environmentId || route.scenarioId)
       ? activeExperienceWorkspace.element.querySelector('h1, h2') : app.querySelector('main');
@@ -198,10 +207,14 @@ function renderView(view) {
   currentView = view;
 
   main.appendChild(renderCurrentView());
-  activeNavbar?.destroy?.();
-  activeNavbar = createNavbar(site, currentView, navigateTo, { languageControl: languageControl.element });
-  activeFooter = createFooter(site);
-  app.replaceChildren(activeNavbar, main, activeFooter.element);
+  if (activeNavbar) {
+    activeNavbar.setActiveView(currentView);
+    app.querySelector('.app-main')?.replaceWith(main);
+  } else {
+    activeNavbar = createNavbar(site, currentView, navigateTo, { languageControl: languageControl.element });
+    activeFooter = createFooter(site);
+    app.replaceChildren(activeNavbar, main, activeFooter.element);
+  }
   updateFooterVisibility();
   updateNavigationLanguage();
   activeNotebookMotorHero?.initialise(main.querySelector(".notes-section"));
@@ -402,7 +415,6 @@ function updateNavigationLanguage() {
   }
   const es = localePreference.getLocale() === "es";
   activeNavbar?.querySelector(".brand")?.setAttribute("aria-label", es ? "Ir a notas de ingenier\u00eda" : "Go to Engineering Notes");
-  activeNavbar?.querySelector(".topbar__menu-toggle")?.setAttribute("aria-label", es ? "Abrir o cerrar navegaci\u00f3n principal" : "Toggle main navigation");
   activeNavbar?.querySelector(".topbar__nav")?.setAttribute("aria-label", es ? "Navegaci\u00f3n principal" : "Main navigation");
 }
 

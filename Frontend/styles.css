@@ -1,11 +1,11 @@
 @import url("./styles/variables.css");
 @import url("./styles/base.css");
-@import url("./styles/navbar.css");
-@import url("./styles/layout.css");
+@import url("./styles/navbar.css?v=d2r-identity-3");
+@import url("./styles/layout.css?v=d2r-identity-3");
 @import url("./styles/exhibition.css");
 @import url("./styles/viewer.css");
 @import url("./styles/notebook.css");
 @import url("./styles/about.css");
-@import url("./styles/responsive.css");
+@import url("./styles/responsive.css?v=d2r-identity-3");
 @import url("./products/experience-engine/styles/experience-workspace.css");
 @import url("./styles/footer.css");

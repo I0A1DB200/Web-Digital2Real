@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-02 — Header cache refresh and isotipo favicon
+
+- Replaced Favicon B with the approved dark D2R isotipo from the ZIP after visual feedback, composed over a dark square for browser contrast, and bumped icon URLs to `d2r-3`.
+- Versioned the SPA entrypoint, navbar module and changed CSS imports so a refreshed page loads the current logo and newspaper hero rather than cached modules.
+- Recorded the follow-up verification in `docs/implementation/identity-cache-followup/`.
+
 ## 2026-12-02 — Industrial newspaper home hero
 
 - Added the supplied newspaper WebP as a decorative, darkened background to the Engineering Notebook home hero, following the supplied composition mockup.

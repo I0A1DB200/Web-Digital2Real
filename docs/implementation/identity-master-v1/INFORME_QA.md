@@ -1,5 +1,7 @@
 # Identidad Digital2Real V1 y Favicon B — implementación y QA
 
+**Estado posterior:** tras la primera publicación, el usuario rechazó la apariencia del favicon B. Se restauró el favicon D2R anterior y se versionaron los recursos de entrada para evitar caché obsoleta. Véase [el seguimiento](../identity-cache-followup/INFORME_QA.md). El QA de este documento corresponde al primer corte de publicación.
+
 ## Alcance y fuentes
 
 Implementación local en `feat/identity-master-favicon-b`, basada en `origin/main` `1bc7822`. Fuente: ZIP maestro aportado por el usuario, SHA256 `3093cf1b890755cf09507d35a3d94f6e606392248637ca54cecf28657b27aba2`. Los archivos activos se tomaron de las referencias PNG fieles y de las salidas Favicon B aprobadas. No se modificaron el Engine, las Experiences, el Notebook, las rutas ni los iconos de navegación.

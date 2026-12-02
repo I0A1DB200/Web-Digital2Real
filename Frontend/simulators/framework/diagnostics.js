@@ -159,27 +159,54 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   group.value = selection.group ?? "all";
   const selectVariables = el("details");
   selectVariables.append(el("summary", t("selected")));
-  const watchKeys = ["variable", "type", "address", "value", "quality", "origin", "unit", "reference"];
+  const watchKeys = ["variable", "address", "type", "value", "quality"];
   const watch = grid(t("watch"), watchKeys.map(t));
   watch.className = "d2r-watch-grid";
   const readings = new Map(), selected = selection.signals ??= new Set(state.signals.map(signal => signal.id));
   const primary = control("select", t("trace"));
   const comparison = control("select", t("compare"));
   comparison.add(new Option("—", ""));
+  const inspector = el("aside");
+  inspector.className = "d2r-inspector";
+  inspector.hidden = true;
+  const displayedQuality = el("p");
+  const displayedValue = el("p");
+  function inspect(signal) {
+    selection.inspected = signal.id;
+    inspector.hidden = false;
+    layout.classList.add("has-inspector");
+    for (const [id, entry] of readings) entry.row.setAttribute("aria-current", String(id === signal.id));
+    inspector.replaceChildren(el("h3", signal.id), el("p", text(diagnostic.descriptions?.[signal.id], language) ?? (language === "es" ? text(signal.name, language) : undefined)), displayedValue, displayedQuality,
+      el("p", t("address") + " · " + (diagnostic.addresses?.get(signal.id) ?? "—")),
+      el("p", t("origin") + " · " + t(signal.origin === "unknown" ? "unknownOrigin" : signal.origin)));
+    appendReferences(inspector, signal.id);
+    const dismiss = el("button", bText("Cerrar detalle", "Close details"));
+    dismiss.type = "button";
+    dismiss.onclick = () => {
+      selection.inspected = undefined;
+      inspector.hidden = true;
+      layout.classList.remove("has-inspector");
+      const entry = readings.get(signal.id);
+      entry.row.removeAttribute("aria-current");
+      entry.row.querySelector("button").focus();
+    };
+    inspector.append(dismiss);
+  }
   for (const signal of state.signals) {
     const row = watch.tBodies[0].insertRow();
-    const name = el("th", signal.id);
+    const name = el("th");
+    const trigger = el("button", signal.id);
+    trigger.type = "button";
+    trigger.onclick = () => { inspect(signal); refresh(); };
+    name.append(trigger);
     name.scope = "row";
     row.append(name);
     row.dataset.engineeringEntity = signal.id;
-    row.insertCell().textContent = signal.type;
     const assignment = diagnostic.addresses?.get(signal.id);
     row.insertCell().textContent = assignment ?? "—";
+    row.insertCell().textContent = signal.type;
     const cell = row.insertCell();
     const quality = row.insertCell();
-    row.insertCell().textContent = t(signal.origin === "unknown" ? "unknownOrigin" : signal.origin);
-    row.insertCell().textContent = signal.unit || "—";
-    appendReferences(row.insertCell(), signal.id);
     readings.set(signal.id, { row, cell, quality });
     const checkbox = el("input");
     checkbox.type = "checkbox";
@@ -215,7 +242,12 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   watchGrid.setAttribute("role", "region");
   watchGrid.setAttribute("aria-label", t("watch"));
   watchGrid.append(watch);
-  pane("watch").append(search, group, selectVariables, watchGrid);
+  const layout = el("div");
+  layout.className = "d2r-watch-layout";
+  layout.append(watchGrid, inspector);
+  pane("watch").append(search, group, selectVariables, layout);
+  const initial = state.signals.find(signal => signal.id === selection.inspected);
+  if (initial) inspect(initial);
   const related = el("details");
   related.append(el("summary", t("trace")));
   const traceHost = el("div");
@@ -257,6 +289,10 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
       const readout = readings.get(signal.id);
       readout.cell.textContent = value(signal);
       readout.quality.textContent = signal.quality === "unknown" ? t("unknown") : t("observed");
+      if (selection.inspected === signal.id) {
+        displayedValue.textContent = t("value") + " · " + value(signal) + (signal.unit && signal.value != null ? " " + (language === "en" && signal.unit === "cajas" ? "boxes" : signal.unit) : "");
+        displayedQuality.textContent = t("quality") + " · " + readout.quality.textContent;
+      }
     }
     const samples = diagnostic.samples?.() ?? trace.recent().slice(-240);
     const received = samples.at(-1)?.time;
@@ -292,6 +328,10 @@ export function mountDiagnostics(host, { adapter, trace, language, appendReferen
   placeTrace();
   refresh();
   return refresh;
+}
+
+export function diagnosticDescriptions(hardware) {
+  return Object.fromEntries(hardware.io.filter(row => row.signal).map(row => [row.signal, row.title]));
 }
 
 export function diagnosticAssignments(hardware) {

@@ -1,3 +1,4 @@
+import { technicalTabs } from "./workspace-ui.js";
 import { bilingual as b, projectEntry } from "./engineering.js";
 import { csv, ioAddress } from "./hardware-design.js";
 import { download, mountCodeViewer, sourceArchive } from "./code-viewer.js";
@@ -185,65 +186,70 @@ function control(label, action) {
 export function softwareTools(project, { initial = "OB1" } = {}) {
   const { blocks, spec } = project;
   return {
-    id: "doc:sw-r01", title: b("SW-R01 · Proyecto PLC", "SW-R01 · PLC project"),
+    id: "doc:sw-r01", primaryTree: true, title: b("SW-R01 · Proyecto PLC", "SW-R01 · PLC project"),
     render(host, lang, tools) {
       const en = lang === "en";
-      host.append(node("p", spec.scope[lang]));
-      host.append(control(en ? "Download SW-R01 ZIP" : "Descargar ZIP SW-R01", () =>
-        download(`${spec.id}-SW-R01.zip`, sourceArchive(softwareArchiveFiles(project)))));
-      if (Object.keys(project.historical).length > 1) host.append(control(
+      const downloads = node("details");
+      downloads.append(node("summary", en ? "Project downloads" : "Descargas del proyecto"), node("p", spec.scope[lang]),
+        control(en ? "Download SW-R01 ZIP" : "Descargar ZIP SW-R01", () =>
+          download(`${spec.id}-SW-R01.zip`, sourceArchive(softwareArchiveFiles(project)))));
+      if (Object.keys(project.historical).length > 1) downloads.append(control(
         en ? "Download 24 original sources" : "Descargar 24 fuentes originales", () =>
           download("cobot-original-24.zip", sourceArchive(project.historical))));
-      const tree = node("details");
-      tree.dataset.swPanel = "architecture";
-      tree.append(node("summary", en ? "Call architecture" : "Arquitectura de llamadas"));
-      const code = node("details");
-      code.dataset.swPanel = "source";
-      code.append(node("summary", en ? "Project blocks and read-only source" : "Bloques y código de solo lectura"));
-      const options = node("select");
-      options.setAttribute("aria-label", en ? "PLC project block" : "Bloque de proyecto PLC");
-      for (const type of ["OB", "FB", "FC", "DB", "UDT"]) {
-        const group = node("optgroup");
-        group.label = type;
-        for (const block of blocks.filter(item => item.type === type)) group.append(new Option(block.name, block.name));
-        options.append(group);
-      }
-      options.value = blocks.find(block => block.id === tools.target)?.name ?? tools.selection?.block ?? initial;
+      const tree = node("section");
+      tree.className = "d2r-plc-tree";
+      tree.append(node("h3", en ? "PLC Project" : "Proyecto PLC"));
       const contents = node("div");
-      const render = () => {
-        const block = blocks.find(item => item.name === options.value) ?? blocks[0];
+      const details = node("details");
+      const info = tools.inspector ?? node("aside");
+      const controls = new Map();
+      const verified = en ? "Static structure checked. TIA compilation and hardware testing pending."
+        : "Estructura comprobada estáticamente. Compilación TIA y pruebas físicas pendientes.";
+      function render(block) {
         if (tools.selection) tools.selection.block = block.name;
-        const details = block.variables.filter(variable => variable.section !== "VAR_TEMP").map(variable =>
-          `${variable.section} · ${variable.id} : ${variable.type}`).join("\n");
-        contents.replaceChildren();
-        const info = tools.inspector ?? contents;
-        info.replaceChildren(node("h3", block.name), node("p", block.description[lang]), node("p", origins[block.origin][lang]),
-          node("p", ["DB", "UDT"].includes(block.type) ? (en ? "Language: STEP 7 text declaration" : "Lenguaje: declaración de texto STEP 7") : "SCL"),
-          node("p", en ? "Static structure checked; TIA compilation and hardware testing pending."
-            : "Estructura comprobada estáticamente; compilación TIA y pruebas físicas pendientes."));
-        const declaration = node("details");
-        const variables = node("pre", details);
-        variables.className = "d2r-plc-interface";
-        declaration.append(node("summary", en ? "Interface and declared variables" : "Interfaz y variables declaradas"), variables);
-        mountCodeViewer(contents, { sources: { [block.path]: block.source }, language: lang });
-        contents.append(declaration);
-        if (tools.inspector) tools.appendReferences(info, block.id);
-      };
-      code.append(options, contents);
-      options.addEventListener("change", render);
-      code.addEventListener("toggle", () => { if (code.open && !contents.hasChildNodes()) render(); });
-      for (const block of blocks) {
-        const row = node("article");
-        row.dataset.engineeringEntity = block.id;
-        row.append(node("h4", `${block.type} · ${block.name}`),
-          control(en ? "Open source" : "Abrir fuente", () => {
-            options.value = block.name;
-            code.open = true;
-            render();
-            options.focus();
-          }));
-        tools.appendReferences(row, block.id);
-        tree.append(row);
+        for (const [id, control] of controls) control.setAttribute("aria-current", String(id === block.id));
+        const language = ["DB", "UDT"].includes(block.type) ? "STEP 7" : "SCL";
+        info.replaceChildren(node("h3", en ? "Block summary" : "Resumen del bloque"), node("p", block.type + " · " + language),
+          node("p", block.description[lang]), node("p", origins[block.origin][lang]),
+          node("p", verified));
+        const source = node("section");
+        source.dataset.engineeringEntity = block.id;
+        source.append(node("h3", block.name));
+        mountCodeViewer(source, { sources: { [block.path]: block.source }, language: lang });
+        contents.replaceChildren(source);
+        details.replaceChildren(node("summary", en ? "Block details" : "Detalle del bloque"));
+        technicalTabs(details, [
+          [en ? "Variables" : "Variables", pane => {
+            const declaration = node("pre", block.variables.map(v => `${v.section} · ${v.id} : ${v.type}`).join("\n"));
+            declaration.className = "d2r-plc-interface";
+            pane.append(declaration);
+          }],
+          [en ? "Calls" : "Llamadas", pane => pane.append(node("p", block.dependencies.join(" · ") || "—"))],
+          [en ? "Cross-references" : "Referencias cruzadas", pane => tools.appendReferences(pane, block.id)],
+          [en ? "Verification" : "Verificación", pane => {
+            pane.append(node("p", verified));
+            for (const note of spec.notes) pane.append(node("h4", note.title[lang]), node("p", note.description[lang]));
+            tools.appendReferences(pane, "doc:sw-r01");
+          }],
+        ]);
+      }
+      const selected = blocks.find(block => block.id === tools.target || block.name === (tools.selection?.block ?? initial)) ?? blocks[0];
+      const groups = [
+        ["OB", "Organization blocks", "Bloques de organización"], ["FB", "Function blocks", "Bloques de función"],
+        ["FC", "Functions", "Funciones"], ["DB", "Data blocks", "Bloques de datos"], ["UDT", "PLC data types", "Tipos de datos PLC"],
+      ];
+      for (const [type, english, spanish] of groups) {
+        const members = blocks.filter(item => item.type === type);
+        if (!members.length) continue;
+        const group = node("details");
+        group.open = type === selected.type || type === "FB";
+        group.append(node("summary", type + " · " + (en ? english : spanish)));
+        for (const block of members) {
+          const item = control(block.name, () => { render(block); tags.hidden = true; contents.hidden = details.hidden = false; tools.closeExplorer?.(); });
+          controls.set(block.id, item);
+          group.append(item);
+        }
+        tree.append(group);
       }
       const tags = node("details");
       tags.dataset.swPanel = "tags";
@@ -276,14 +282,21 @@ export function softwareTools(project, { initial = "OB1" } = {}) {
       }
       region.append(table);
       tags.append(region);
-      host.append(code, tree, tags);
-      code.open = true;
-      render();
-      if (tools.target?.startsWith("tag:")) tags.open = true;
-      const docs = node("details");
-      docs.append(node("summary", en ? "Interfaces, commissioning and import" : "Interfaces, puesta en marcha e importación"));
-      for (const note of spec.notes) docs.append(node("h4", note.title[lang]), node("p", note.description[lang]));
-      host.append(docs);
+      const openTags = control("PLC Tags", () => {
+        contents.hidden = details.hidden = true;
+        tags.hidden = false;
+        tags.open = true;
+        tools.closeExplorer?.();
+      });
+      tree.append(openTags);
+      const old = tools.tree?.querySelector(".d2r-plc-tree");
+      old?.remove();
+      (tools.tree ?? host).prepend(tree);
+      host.append(contents, details, tags, downloads);
+      if (!tools.inspector) host.append(info);
+      tags.hidden = true;
+      render(selected);
+      if (tools.target?.startsWith("tag:")) openTags.click();
     },
   };
 }

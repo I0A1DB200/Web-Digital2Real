@@ -1,3 +1,4 @@
+import { workspaceIcon } from "./workspace-ui.js";
 import { mountDiagnostics } from "./diagnostics.js";
 import { findScenario } from "./diagnostic-scenarios.js";
 import { hardwareCard } from "./hardware.js";
@@ -91,11 +92,16 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
   const simulation = element("div");
   simulation.className = "d2r-simulation";
   const status = element("details");
-  status.open = !window.matchMedia("(max-width: 720px)").matches;
   status.className = "d2r-status";
   const stateTitle = element("summary");
+  const stateLabel = element("span");
+  stateTitle.append(stateLabel);
+  const statusSummary = element("div");
+  statusSummary.className = "d2r-status-summary";
+  statusSummary.append(...(presentation.statusSummary ?? []));
   status.append(stateTitle);
   if (presentation.status) status.append(presentation.status);
+  const cameraHelp = scene && element("details");
   const controls = element("div");
   controls.className = "d2r-controls";
   const camera = element("div");
@@ -122,6 +128,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     caption.dataset.es = es;
     caption.dataset.en = en;
     group.append(caption, content);
+    if (en === "View" && cameraHelp) group.append(cameraHelp);
     controls.append(group);
   }
   const compact = element("select");
@@ -156,17 +163,24 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     document.documentElement.lang = language;
     machine.textContent = localized(presentation.title, language) ?? manifest.id;
     back.textContent = language === "en" ? "Back to catalog" : "Volver al catálogo";
-    stateTitle.textContent = language === "en" ? "Machine status" : "Estado de máquina";
+    stateLabel.textContent = language === "en" ? "Machine status" : "Estado de máquina";
     compact.setAttribute("aria-label", language === "en" ? "Engineering space" : "Espacio de ingeniería");
     nav.setAttribute("aria-label", t("engineering"));
-    for (const [id, control] of navigation) control.textContent = t(id);
+    for (const [id, control] of navigation) {
+      const label = ["hardware", "software"].includes(id) ? id[0].toUpperCase() + id.slice(1) :
+        id === "project" ? (language === "en" ? "Project" : "Proyecto") : t(id);
+      control.replaceChildren(workspaceIcon(id), document.createTextNode(label));
+    }
     for (const option of compact.options) option.textContent = t(option.value);
     for (const caption of controls.querySelectorAll("legend")) caption.textContent = caption.dataset[language];
     for (const control of languages.children) control.setAttribute("aria-pressed", String(control.dataset.d2rLang === language));
     for (const control of camera.children) control.textContent = control.dataset[language];
-    for (const region of [presentation.status, presentation.machineControls, presentation.simulationControls, presentation.cameraControls]) {
+    for (const region of [presentation.status, presentation.machineControls, presentation.simulationControls, presentation.cameraControls, statusSummary]) {
       for (const label of region?.querySelectorAll("[data-es][data-en]") ?? []) label.textContent = label.dataset[language];
     }
+    if (cameraHelp) cameraHelp.replaceChildren(element("summary", language === "en" ? "Camera help" : "Ayuda de cámara"),
+      element("p", language === "en" ? "Drag to orbit. Scroll or pinch to zoom. Use arrow keys, +, − and Home when the scene has focus."
+        : "Arrastra para orbitar. Usa la rueda o dos dedos para acercar. Con la escena enfocada usa flechas, +, − e Inicio."));
     presentation.setLanguage?.(language);
   }
 
@@ -174,7 +188,10 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     const entity = graph?.byId.get(target);
     const space = entity?.kind === "drawing" && drawingEntry ? "hardware" : entity?.space ?? (adapter.signalIds.includes(target) ? "diagnostics" : "hardware");
     if (space === "hardware") selectedHardware = target;
-    if (space === "diagnostics") activeInstrument = target.startsWith("scenario:") || target === "doc:diag-r01" ? "experiences" : "watch";
+    if (space === "diagnostics") {
+      activeInstrument = target.startsWith("scenario:") || target === "doc:diag-r01" ? "experiences" : "watch";
+      if (adapter.signalIds.includes(target)) diagnosticSelection.inspected = target;
+    }
     pendingTarget = target;
     views.get(space)?.nodes[0].remove();
     views.delete(space);
@@ -198,6 +215,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       const entity = graph?.byId.get(target);
       const label = localized(entity?.title, language) ?? target;
       const link = button(label, () => goTo(target));
+      link.className = "d2r-reference";
       link.dataset.engineeringRef = target;
       const relation = graph?.relation(id, target);
       if (relation?.source) link.title = relation.meaning + " · " + relation.source;
@@ -209,8 +227,8 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     const entry = element("article");
     if (item.id) entry.dataset.engineeringEntity = item.id;
     entry.append(element("h3", localized(item.title, language)));
-    if (item.status) entry.append(element("p", t(item.status)));
-    if (item.description) entry.append(element("p", localized(item.description, language)));
+    if (item.status && !item.hardware) entry.append(element("p", t(item.status)));
+    if (item.description && !item.hardware) entry.append(element("p", localized(item.description, language)));
     for (const link of item.links ?? []) {
       const anchor = element("a", localized(link.title, language));
       anchor.href = localized(link.href, language);
@@ -221,10 +239,17 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
     if (item.action) entry.append(button(localized(item.action.title, language), () => {
       item.action.run(language);
     }));
-    if (item.hardware) hardwareCard(entry, item.hardware, language);
+    if (item.hardware) hardwareCard(entry, item.hardware, language, presentation.hardwareDesign);
     if (item.render) item.render(entry, language, { references, appendReferences, ...slots });
     for (const child of item.items ?? []) appendEntry(entry, child);
-    if (item.id) appendReferences(entry, item.id);
+    if (item.id && references(item.id).length) {
+      if (item.hardware) {
+        const links = element("details");
+        links.append(element("summary", t("references")));
+        appendReferences(links, item.id);
+        entry.append(links);
+      } else if (!item.primaryTree) appendReferences(entry, item.id);
+    }
     host.append(entry);
   }
 
@@ -251,18 +276,16 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       area.className = "d2r-scene-layout";
       sceneSlot = area;
       if (scene) area.append(scene);
-      if (presentation.status) area.append(status);
+      if (presentation.status) {
+        const panel = element("aside");
+        panel.className = "d2r-status-region";
+        panel.append(statusSummary, status);
+        area.append(panel);
+      }
       simulation.replaceChildren(area, controls);
       const note = element("p", `${manifest.maturity} · ${localized(manifest.limitations, language)}`);
       note.className = "d2r-limits";
       simulation.append(note);
-      if (scene) {
-        const help = element("details");
-        help.append(element("summary", language === "en" ? "Camera controls" : "Mandos de cámara"),
-          element("p", language === "en" ? "Drag to orbit. Scroll or pinch to zoom. On the focused scene use arrow keys, +, − and Home."
-            : "Arrastra para orbitar. Usa la rueda o dos dedos para acercar. Con la escena enfocada usa flechas, +, − e Inicio."));
-        simulation.append(help);
-      }
       const pathways = element("nav");
       pathways.className = "d2r-pathways";
       for (const level of levels) pathways.append(button(t(level), () => {
@@ -270,11 +293,11 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         else if (level === "diagnose" && diagnostic) goTo("doc:diag-r01");
         else (scene?.querySelector("canvas") ?? scene)?.focus({ preventScroll: true });
       }));
-      simulation.append(pathways);
       const resources = element("details");
       resources.append(element("summary", language === "en" ? "Learning resources" : "Recursos de aprendizaje"));
       for (const item of content.simulation ?? []) appendEntry(resources, item);
-      if ((content.simulation ?? []).length) simulation.append(resources);
+      resources.append(pathways);
+      simulation.append(resources);
       root.append(simulation);
     } else if (active === "hardware" || active === "software") {
       const tree = element("nav");
@@ -298,19 +321,31 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         disclose.setAttribute("aria-controls", tree.id);
         root.append(disclose);
       }
-      function show(item) {
+      function closeExplorer() {
+        if (!disclose || root.dataset.explorer !== "open") return;
+        root.dataset.explorer = "closed";
+        disclose.setAttribute("aria-expanded", "false");
+        center.tabIndex = -1;
+        center.focus();
+      }
+      function show(item, focus = true) {
         inspector.replaceChildren();
         for (const control of tree.querySelectorAll("button")) control.setAttribute("aria-current", String(control.textContent === localized(item.title, language)));
         if (active === "hardware" && item.id) {
           selectedHardware = item.id;
-          if (item.id.startsWith("3d:")) presentation.select?.(item.id);
+          const sceneId = item.id.startsWith("3d:") ? item.id : item.hardware?.scene;
+          if (sceneId) presentation.select?.(sceneId, focus);
         }
         const target = active === "hardware" ? inspector : center;
         if (active === "software") {
           center.replaceChildren();
           selectedSoftware = item;
         }
-        appendEntry(target, item, active === "software" ? { inspector, target: pendingTarget, selection: softwareSelection } : { target: pendingTarget });
+        const associated = active === "hardware" && item.id?.startsWith("3d:") ?
+          references(item.id).map(id => graph?.byId.get(id)).find(entry => entry?.hardware) : null;
+        if (associated) inspector.dataset.engineeringEntity = item.id;
+        else delete inspector.dataset.engineeringEntity;
+        appendEntry(target, associated ?? item, active === "software" ? { inspector, tree, target: pendingTarget, selection: softwareSelection, closeExplorer } : { target: pendingTarget });
         if (active === "software") {
           if (!inspector.hasChildNodes()) {
             inspector.append(element("h3", t("references")), element("p", localized(manifest.evidence, language)));
@@ -327,6 +362,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         }
       };
       for (const item of entries) {
+        if (item.primaryTree) continue;
         if (item.items?.length) {
           const category = element("details");
           category.append(element("summary", localized(item.title, language)));
@@ -337,12 +373,7 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         }
         const control = button(localized(item.title, language), () => {
           show(item);
-          if (disclose && root.dataset.explorer === "open") {
-            root.dataset.explorer = "closed";
-            disclose.setAttribute("aria-expanded", "false");
-            center.tabIndex = -1;
-            center.focus();
-          }
+          if (!item.primaryTree) closeExplorer();
         });
         control.dataset.entry = item.id ?? "";
         tree.append(control);
@@ -356,12 +387,19 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
       const entity = requested && graph?.byId.get(requested);
       const initial = exact || (active === "software" && entity ? entries[0] : null) ||
         (entity?.title && !["drawing", "channel"].includes(entity.kind) ? entity : (active === "software" && selectedSoftware) ||
-          entries.find(item => item.items?.length)?.items[0] || entries[0]);
-      if (initial) show(initial);
+          entries.flatMap(item => item.items ?? []).find(item => item.hardware?.scene) ||
+          entries.flatMap(item => item.items ?? []).find(item => item.hardware) || entries[0]);
+      if (initial) {
+        show(initial, Boolean(exact));
+        const activeBranch = tree.querySelector('[aria-current="true"]')?.closest("details");
+        if (activeBranch) activeBranch.open = true;
+      }
       if (active === "hardware" && presentation.hardwareTabs?.length) {
-        const tabs = element("div");
+        const tabs = element("details");
+        tabs.append(element("summary", language === "en" ? "Engineering tools" : "Herramientas de ingeniería"));
         tabs.className = "d2r-hardware-tabs";
         const buttons = element("div");
+        buttons.className = "d2r-tabbar";
         const detail = element("div");
         const tabControls = new Map();
         function open(item) {
@@ -381,7 +419,12 @@ export function mountEngineeringShell(adapter, { content, trace, viewportControl
         root.append(tabs);
         const context = entity?.kind === "drawing" ? drawingEntry :
           entity?.kind === "channel" ? presentation.hardwareTabs.at(-1) : null;
-        if (context) open(context);
+        if (context) {
+          tabs.open = true;
+          open(context);
+        } else tabs.addEventListener("toggle", () => {
+          if (tabs.open && !detail.hasChildNodes()) open(presentation.hardwareTabs.at(-1));
+        });
       }
     } else if (active === "diagnostics" && ["available", "partial"].includes(manifest.spaces.diagnostics)) {
       live = mountDiagnostics(root, { adapter, trace, language, appendReferences, diagnostic, activeInstrument, selection: diagnosticSelection,

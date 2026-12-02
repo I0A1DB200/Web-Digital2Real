@@ -63,3 +63,7 @@ FAT/SAT and safety pending until matching evidence exists.
 Project publishes the canonical ENG-R01 chapters with actual formats and byte lengths. The six UI illustrations are layout references stored in documentation. Machine identity, dimensions, addresses, readiness and source validation come from the canonical records. Diagnose keeps scenario results and unpublished assessment payloads within Experience Engine eligibility rules.
 
 [Visual specification](../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md) · [Acceptance gates](../design/d2r-engineering-workspace-ui-v1/ACCEPTANCE.md)
+
+### Progressive disclosure and tool ownership
+
+Hardware properties, PLC dependencies and diagnostic references are contextual projections of their canonical records. Download rows display actual format and byte count. Identify ENG-R01 summaries and historical originals explicitly and retain each format in the package.

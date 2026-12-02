@@ -59,6 +59,12 @@ with sync_playwright() as pw:
             assert archive.testzip() is None
             assert len([name for name in archive.namelist() if name.startswith("dossier/en/")]) == 10
             assert len([name for name in archive.namelist() if name.startswith("drawings/en/")]) == 7
+            historical = [name for name in archive.namelist() if name.startswith("historical/")]
+            if slug == "d2r-inspection-cell":
+                assert len(historical) == 21
+                assert len(archive.read("historical/00-BRIEF-CLIENTE.en.md")) > len(archive.read("dossier/en/00.md"))
+            else:
+                assert not historical
         page.locator('[data-engineering-space="software"]').click()
         code = page.locator(".d2r-code").first
         code.wait_for()
@@ -71,6 +77,7 @@ with sync_playwright() as pw:
             page.get_by_role("button", name="Download source", exact=True).click()
         assert word in Path(source.value.path()).read_text()
         if slug == "cobot":
+            page.get_by_text("Project downloads", exact=True).click()
             with page.expect_download() as historical:
                 page.get_by_role("button", name="Download 24 original sources").click()
             with zipfile.ZipFile(historical.value.path()) as archive:

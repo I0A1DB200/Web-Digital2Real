@@ -28,3 +28,17 @@ physical FAT/SAT.
 Workspace UI acceptance requires the UI-01 through UI-12 gates and owner review. Include both machines at desktop, tablet and mobile sizes, runtime preservation, focus, state and downloads. Record render and browser limits, and verify that the publication artifact excludes the design references and unreleased DIAG-R01 payloads.
 
 [Visual specification](../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md) · [Acceptance gates](../design/d2r-engineering-workspace-ui-v1/ACCEPTANCE.md)
+
+### Visual remediation checks
+
+For each screenshot assert that only the active engineering space is visible.
+Check that a named SW-R01 block can be selected in the PLC tree and that a
+technical tab changes the content. Verify that Watch cells contain compact
+readouts and that selection places engineering links in the inspector.
+Measure the projected bounds of the industrial geometry at Home View.
+Preserve operator-selected views during resize. Confirm that each Project row
+offers one download with its actual format and byte count.
+
+### Progressive disclosure and tool ownership
+
+Run the necessity audit before editing. Measure visible controls, panels, tables and primary task geometry before and after at a controlled viewport. Verify that disclosures open the same canonical tools, that hidden tools are absent from initial presentation, that a contextual link opens its destination, and that keyboard focus returns after a diagnostic inspector closes. Confirm unchanged publication rules and retain comparative captures.

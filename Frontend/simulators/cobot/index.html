@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D2R — Simulador de paletizado con cobot V3.6</title>
-<link rel="icon" href="../../assets/brand/favicon.svg?v=d2r-1"><link rel="stylesheet" href="../../styles/brand.css"><link rel="stylesheet" href="../framework/engineering.css"></head><body><template id="machine-presentation"><div id="stage" class="d2r-stage" tabindex="0"><span id="renderer-state" hidden></span><div id="load-info" role="status" class="overlay top-left">Preparando escenario 3D…</div><div id="render-error" class="overlay error"></div></div><div class="controls"><div class="row"><button class="primary" id="play">▶ Reproducir</button><button id="reset" data-es="↺ Reiniciar" data-en="↺ Reset">↺ Reiniciar</button><button id="step">Scan +1</button><button id="goto-pick">PICK</button><button id="goto-place">PLACE_01</button><label style="margin-left:auto">Velocidad <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div><input id="seek" type="range" min="0" max="203" value="0"></div><aside class="panel metrics"><div class="metric"><span data-es="Estado" data-en="State">Estado</span><b id="s-state">—</b></div><div class="metric"><span data-es="Robot" data-en="Robot">Robot</span><b id="s-robot">—</b></div><div class="metric"><span data-es="Posición" data-en="Position">Posición</span><b id="s-target">—</b></div><div class="metric"><span>CommandId</span><b id="s-command">—</b></div><div class="metric"><span>VacuumOk</span><b id="s-vac">—</b></div><div class="metric"><span data-es="Cajas apiladas" data-en="Boxes stacked">Cajas apiladas</span><b id="s-boxes">0 / 6</b></div><div class="progress"><div id="progress"></div></div><h2 data-es="Evento de la traza" data-en="Trace event">Evento de la traza</h2><p id="event" class="muted" style="min-height:55px;overflow-wrap:anywhere">—</p><div class="kv"><div class="stat"><div class="n" id="scans-count">204</div><div class="lab">Scans</div></div><div class="stat"><div class="n" id="commands-count">42</div><div class="lab">Comandos</div></div><div class="stat"><div class="n">6</div><div class="lab">Cajas</div></div></div></aside><div id="camera-controls"><button id="home-camera" data-es="↺ Vista" data-en="↺ Home view">↺ Vista</button><button id="technical-toggle" data-es="Vista técnica" data-en="Technical view" aria-pressed="false">Vista técnica</button></div></template>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>D2R — Simulador de paletizado con cobot V3.6</title>
+<link rel="icon" href="../../assets/brand/favicon.svg?v=d2r-1"><link rel="stylesheet" href="../../styles/brand.css"><link rel="stylesheet" href="../framework/engineering.css"></head><body><template id="machine-presentation"><div id="stage" class="d2r-stage" tabindex="0"><span id="renderer-state" hidden></span><div id="load-info" role="status" class="overlay top-left">Preparing 3D scene…</div><div id="render-error" class="overlay error"></div></div><div class="controls"><div class="row"><button class="primary" id="play">▶ Reproducir</button><button id="reset" data-es="↺ Reiniciar" data-en="↺ Reset">↺ Reiniciar</button><button id="step">Scan +1</button><button id="goto-pick">PICK</button><button id="goto-place">PLACE_01</button><label style="margin-left:auto"><span data-es="Velocidad" data-en="Speed">Velocidad</span> <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div><input id="seek" type="range" min="0" max="203" value="0"></div><aside class="panel metrics"><div class="metric"><span data-es="Estado" data-en="State">Estado</span><b id="s-state">—</b></div><div class="metric"><span data-es="Robot" data-en="Robot">Robot</span><b id="s-robot">—</b></div><div class="metric"><span data-es="Posición" data-en="Position">Posición</span><b id="s-target">—</b></div><div class="metric"><span>CommandId</span><b id="s-command">—</b></div><div class="metric"><span>VacuumOk</span><b id="s-vac">—</b></div><div class="metric"><span data-es="Cajas apiladas" data-en="Boxes stacked">Cajas apiladas</span><b id="s-boxes">0 / 6</b></div><div class="progress"><div id="progress"></div></div><h2 data-es="Evento de la traza" data-en="Trace event">Evento de la traza</h2><p id="event" class="muted" style="min-height:55px;overflow-wrap:anywhere">—</p><div class="kv"><div class="stat"><div class="n" id="scans-count">204</div><div class="lab">Scans</div></div><div class="stat"><div class="n" id="commands-count">42</div><div class="lab" data-es="Comandos" data-en="Commands">Comandos</div></div><div class="stat"><div class="n">6</div><div class="lab" data-es="Cajas" data-en="Boxes">Cajas</div></div></div></aside><div id="camera-controls"><button id="home-camera" data-es="↺ Vista" data-en="↺ Home view">↺ Vista</button><button id="technical-toggle" data-es="Vista técnica" data-en="Technical view" aria-pressed="false">Vista técnica</button></div></template>
 <script type="module">
 import { createMachineAdapter, createTrace } from '../framework/contract.js';
 import { createCameraController } from '../framework/camera.js';
 import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer.js';
-import { diagnoseTool, diagnosticAssignments, withDiagnosticCases } from '../framework/diagnostics.js';
+import { diagnoseTool, diagnosticAssignments, diagnosticDescriptions, withDiagnosticCases } from '../framework/diagnostics.js';
 import { diagnosticContext } from './diag-project.js';
 import { mountEngineeringShell } from '../framework/shell.js';
 import { loadThree, showViewerError } from '../framework/three.js';
@@ -138,6 +138,7 @@ function init3D(){
  for(const x of [-4.17,4.37]){bar(.06,.10,4.44,aluminium,x,-.01,.35)}
  for(const z of [-1.85,2.55]){bar(8.6,.10,.06,aluminium,.1,-.01,z)}
 
+ const groundObjects = new Set(scene.children);
  // conveyor structure
  const belt=box(3.9,.17,1.05,dark);belt.position.set(-1.42,.57,0);scene.add(belt);
  const beltTop=box(3.65,.035,.9,material(0x495963,.06,.87));beltTop.position.set(-1.42,.68,0);scene.add(beltTop);
@@ -269,8 +270,12 @@ function init3D(){
    // Tool geometry is positioned in draw() relative to box top, not inside the box.
    // All original joint/TCP motion calculations above are unchanged.
  };
+ const cameraBounds = new T.Box3();
+ const framingVolumes = scene.children.filter(object => !groundObjects.has(object)).map(object => new T.Box3().setFromObject(object));
+ for (const volume of framingVolumes) cameraBounds.union(volume);
  cameraController = createCameraController(camera, renderer.domElement, new T.Vector3(), {
-   home: [[6.3,4.6,7.6],[.1,1,0]], minRadius: 3.7, maxRadius: 15,
+   bounds: cameraBounds, volumes: framingVolumes,
+   home: [[6.3,4.6,7.6],[.1,1,0]], minRadius: 3.7, maxRadius: 25,
    minElevation: .16, maxElevation: 1.3, direction: 1,
    zoom: (radius, direction) => radius + direction * .5,
  });
@@ -280,7 +285,7 @@ function init3D(){
    components: Object.fromEntries(Object.entries(visualTargets).map(([id, entry]) => [id, entry.object])),
    select: id => workspace.goTo('3d:' + id),
  });
- const stopResize = resizeViewer(renderer, camera, stage);
+ const stopResize = resizeViewer(renderer, camera, stage, cameraController.resize);
  manageViewer(renderer, scene, () => {
    cancelAnimationFrame(frameId);
    stopResize();
@@ -352,12 +357,12 @@ function readWatchSnapshot(){
  const row=getRow();
  return {...readSignals(row),...readProcessValues(row,scanFloat)};
 }
-function selectWatchTag(tag) {
+function selectWatchTag(tag, focus = true) {
  const entry = watchByTag.get(tag);
  if (!entry?.visual || !threeReady || !visualTargets[entry.visual]) return;
  visualFocus=entry.visual;
  for (const [key,target] of Object.entries(visualTargets)) target.ring.visible=key===visualFocus;
- focusVisualObject(visualTargets[visualFocus].object);
+ if (focus) focusVisualObject(visualTargets[visualFocus].object);
 }
 function clearVisualMarker(){visualFocus=null;for(const target of Object.values(visualTargets))target.ring.visible=false;}
 function focusVisualObject(object){
@@ -365,7 +370,7 @@ function focusVisualObject(object){
  const pos = object.getWorldPosition(new T.Vector3());
  cameraController.setPose([pos.x + 1.9, pos.y + 1.35, pos.z + 2.15], pos.toArray());
 }
-function updateReadouts(){captureScan();const r=getRow();$('s-state').textContent=r.next_state;$('s-robot').textContent=r.robot_after;$('s-target').textContent=r.target;$('s-command').textContent=r.command_id;$('s-vac').textContent=r.vacuum_ok?'TRUE':'FALSE';$('s-boxes').textContent=`${r.box_count} / 6`;$('event').textContent=r.robot_events||'Sin evento nuevo en este scan';$('progress').style.width=`${r.box_count/6*100}%`;$('seek').value=String(Math.floor(scanFloat));}
+function updateReadouts(){captureScan();const r=getRow();$('s-state').textContent=r.next_state;$('s-robot').textContent=r.robot_after;$('s-target').textContent=r.target;$('s-command').textContent=r.command_id;$('s-vac').textContent=r.vacuum_ok?'TRUE':'FALSE';$('s-boxes').textContent=`${r.box_count} / 6`;$('event').textContent=r.robot_events||(workspaceLanguage === 'en' ? 'No new event in this scan' : 'Sin evento nuevo en este scan');$('progress').style.width=`${r.box_count/6*100}%`;$('seek').value=String(Math.floor(scanFloat));}
 function updatePlaybackLabel() {
   const en = workspaceLanguage === "en";
   $('play').textContent = playing ? (en ? '❚❚ Pause' : '❚❚ Pausar') : (en ? '▶ Play' : '▶ Reproducir');
@@ -479,16 +484,18 @@ const replayPositions = {
   },
 };
 const workspace = mountEngineeringShell(adapter, {
-  trace, project, diagnostic: { ...diagnosticContext, samples: diagnosticSamples, addresses: diagnosticAssignments(hardwareDesign) },
+  trace, project, diagnostic: { ...diagnosticContext, samples: diagnosticSamples, addresses: diagnosticAssignments(hardwareDesign), descriptions: diagnosticDescriptions(hardwareDesign) },
   presentation: {
+    statusSummary: [$('s-state').closest('.metric'), $('s-boxes').closest('.metric')],
+    hardwareDesign,
     hardwareTabs: [drawingTool(engDossier), ...hardwareTools(hardwareDesign)],
-    setLanguage: language => { workspaceLanguage = language; updatePlaybackLabel(); },
+    setLanguage: language => { workspaceLanguage = language; updatePlaybackLabel(); updateReadouts(); $('load-info').textContent = language === "en" ? "Preparing 3D scene…" : "Preparando escenario 3D…"; },
     title: 'Cobot Palletizing', scene: $('stage'), status: document.querySelector('.metrics'),
     simulationControls: document.querySelector('.controls'), cameraControls: $('camera-controls'),
     pause: () => { if (playing) $('play').click(); },
-    select: id => {
+    select: (id, focus) => {
       const match = watchEntries.find(entry => '3d:' + entry.visual === id);
-      if (match) selectWatchTag(match.tag);
+      if (match) selectWatchTag(match.tag, focus);
     },
   }, content: {
   diagnostics: [diagnoseTool('CB'), ...contentBySpace.diagnostics.filter(entry => entry.id !== 'doc:diag-r01' && entry.kind !== 'scenario')],

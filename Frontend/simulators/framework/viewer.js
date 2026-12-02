@@ -1,10 +1,11 @@
-export function resizeViewer(renderer, camera, viewport) {
+export function resizeViewer(renderer, camera, viewport, onResize) {
   const observer = new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = viewport;
     if (!width || !height) return;
     renderer.setSize(width, height);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    onResize?.();
   });
   observer.observe(viewport);
   return () => observer.disconnect();

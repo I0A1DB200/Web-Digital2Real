@@ -1,3 +1,4 @@
+import { workspaceIcon } from "./workspace-ui.js";
 import { bilingual as b, engineeringGraph, projectEntry } from "./engineering.js";
 import { drawingSVG, disciplines, engRevision, makeDrawings, terminalId } from "./engineering-drawings.js";
 import { acceptanceCases, dossierChapters } from "./dossier-spec.js";
@@ -374,7 +375,7 @@ function printDrawing(svg, title) {
   document.body.append(frame);
 }
 
-export function projectLibrary(dossier, project, graph, { image, legacy = [] } = {}) {
+export function projectLibrary(dossier, project, graph, { image, legacy = [], historical = [], historicalAssets = [] } = {}) {
   const coverage = traceCoverage(project, graph, dossier);
   const files = dossierFiles(dossier, graph, coverage);
   const contextualDossier = dossierTool(dossier, legacy, project, graph);
@@ -382,37 +383,59 @@ export function projectLibrary(dossier, project, graph, { image, legacy = [] } =
     title: b("Biblioteca ENG-R01", "ENG-R01 library"),
     render(host, lang, tools) {
       const en = lang === "en";
+      const hero = node("div");
+      hero.className = "d2r-project-hero";
+      const brief = node("div");
+      brief.append(node("p", en ? "Project engineering records · ENG-R01" : "Documentos de ingeniería · ENG-R01"));
+      const downloadZip = button(en ? "Download ENG-R01 ZIP" : "Descargar ZIP ENG-R01", async () => {
+        const bundle = { ...files };
+        await Promise.all([...historical.flatMap(Object.values), ...historicalAssets].map(async path => {
+          try {
+            const response = await fetch(path);
+            if (response.ok) bundle["historical/" + path.replace(/^docs\/engineering\//, "")] = await response.text();
+          } catch { /* Canonical archive remains available offline. */ }
+        }));
+        download(`${dossier.spec.id}-ENG-R01.zip`, sourceArchive(bundle));
+      });
+      downloadZip.className = "d2r-primary";
+      brief.append(downloadZip);
+      hero.append(brief);
       if (image) {
         const photo = node("img");
         photo.className = "d2r-project-image";
         photo.src = image;
         photo.alt = "";
-        host.append(photo);
+        hero.append(photo);
       }
-      host.append(button(en ? "Download ENG-R01 ZIP" : "Descargar ZIP ENG-R01", () =>
-        download(`${dossier.spec.id}-ENG-R01.zip`, sourceArchive(files))));
+      host.append(hero);
       const list = node("ul");
       list.className = "d2r-library";
-      function fileRow(id, label, path, prior) {
-        const text = files[path];
-        const name = path.split("/").at(-1);
-        const extension = name.split(".").at(-1).toUpperCase();
-        const size = new Intl.NumberFormat(lang).format(new TextEncoder().encode(text).length);
+      function fileRow(id, label, path, historicalPath) {
+        let contents = files[path];
+        let name = path.split("/").at(-1);
+        const type = name.split(".").at(-1).toUpperCase();
+        const metadata = node("span");
+        const measure = () => {
+          metadata.textContent = `${type} · ${new Intl.NumberFormat(lang).format(new TextEncoder().encode(contents).length)} B`;
+        };
+        measure();
         const row = node("li");
         if (id) row.dataset.engineeringEntity = id;
-        row.append(node("strong", label), node("span", `${extension} · ${size} B`),
-          button(en ? "Download" : "Descargar", () => download(name, text, { MD: "text/markdown", SVG: "image/svg+xml", CSV: "text/csv" }[extension])));
-        if (prior?.action) row.append(button(en ? "Read baseline" : "Leer fuente base", () => prior.action.run(lang)));
-        if (id && tools.references(id).length) {
-          const links = node("details");
-          links.append(node("summary", en ? "References" : "Referencias"));
-          tools.appendReferences(links, id);
-          row.append(links);
+        const action = button(en ? "Download" : "Descargar", () =>
+          download(name, contents, { MD: "text/markdown", SVG: "image/svg+xml", CSV: "text/csv" }[type]));
+        row.append(workspaceIcon("project"), node("strong", label), metadata, action);
+        if (historicalPath) {
+          action.disabled = true;
+          fetch(historicalPath).then(async response => {
+            if (!response.ok) return;
+            contents += "\n---\n\n" + (en ? "## Historical document" : "## Documento histórico") + "\n\n" + await response.text();
+            measure();
+          }).catch(() => {}).finally(() => { action.disabled = false; });
         }
         list.append(row);
       }
-      for (const doc of dossier.chapters) fileRow(doc.id, pretty(doc.id) + " · " + doc.title[lang],
-        `dossier/${lang}/${pretty(doc.id)}.md`, legacy.find(item => item.id === doc.id));
+      for (const [index, doc] of dossier.chapters.entries()) fileRow(doc.id, pretty(doc.id) + " · " + doc.title[lang],
+        `dossier/${lang}/${pretty(doc.id)}.md`, historical[index]?.[lang]);
       for (const drawing of dossier.drawings) fileRow(drawing.id, drawing.title[lang], `drawings/${lang}/${pretty(drawing.id)}.svg`);
       for (const [path, title] of [
         [`register/${lang}/requirements.csv`, en ? "Requirements" : "Requisitos"],

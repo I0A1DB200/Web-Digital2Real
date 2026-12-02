@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D2R-3D-001 v1.1 | Célula industrial</title><link rel="icon" href="../../assets/brand/favicon.svg?v=d2r-1"><link rel="stylesheet" href="../../styles/brand.css"><link rel="stylesheet" href="../framework/engineering.css"></head><body><template id="machine-presentation"><div id="stage" class="d2r-stage" tabindex="0"></div><div id="machine-hmi"><strong id="topState">READY</strong><div class="hmi-leds"><div><i id="ledReady" class="l on"></i>READY</div><div><i id="ledRun" class="l"></i>RUN</div><div><i id="ledFault" class="l"></i>FAULT</div><div><i id="ledSafe" class="l on"></i>SAFETY*</div></div><div class="hmi-counts"><div><b id="okNum" style="color:var(--d2r-ready)">0</b><small>OK</small></div><div><b id="nokNum" style="color:var(--d2r-stop)">0</b><small>NOK</small></div><div><b id="totalNum">0/7</b><small>TOTAL</small></div></div><div class="hmi-state" id="hmiState">Preparado</div><div id="hmiDetail" class="hmi-detail" aria-live="polite">Inspección simulada · OK → A · NOK → B</div><p id="status"></p><p id="signals"></p><p id="counters" hidden></p><p id="batchStatus" hidden></p></div><div class="hmi-buttons"><button id="hmiStart" title="Marcha automática"><b style="color:var(--d2r-ready);font-size:16px">▶</b><span>START</span></button><button id="hmiStop" title="Parada al finalizar pieza"><b style="color:var(--d2r-stop);font-size:16px">■</b><span>FIN DE PIEZA</span></button><button id="hmiReset" title="RESET HMI · reinicio de máquina, no Safety"><b style="font-size:17px">↺</b><span>RESET HMI</span></button><button id="hmiAuto" title="Cambiar AUTO / PIEZA" aria-pressed="true" class="is-selected"><b style="font-size:15px">⚙</b><span>AUTO</span></button></div><div id="simbar"><button id="hmiPause" title="Pausar simulación" aria-label="Pausar simulación"><b>⏸</b><span>PAUSA</span></button><button class="ux-icon sim-reset" id="reset" title="RESET SIM · reiniciar escena y lote, incluso durante marcha" aria-label="Reiniciar simulación"><b>↺</b><span>RESET SIM</span></button></div><div id="viewbar" aria-label="Vistas 3D y estilo visual">
-<button class="ux-icon active" data-focus="all" title="General" aria-label="Vista general">▣</button><button class="ux-icon" data-focus="feed" title="Alimentación" aria-label="Alimentación">▤</button><button class="ux-icon" data-focus="inspect" title="Inspección" aria-label="Inspección">◎</button><button class="ux-icon" data-focus="sort" title="Expulsión y descarga" aria-label="Clasificación">⇥</button><button class="ux-icon" data-focus="cab" title="Cuadro eléctrico" aria-label="Cuadro eléctrico">▥</button><span class="view-style-separator" aria-hidden="true"></span><button id="technicalToggle" class="ux-icon" title="Activar vista técnica" aria-label="Activar vista técnica" aria-pressed="false">TÉC</button></div></template>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>D2R-3D-001 v1.1 | Célula industrial</title><link rel="icon" href="../../assets/brand/favicon.svg?v=d2r-1"><link rel="stylesheet" href="../../styles/brand.css"><link rel="stylesheet" href="../framework/engineering.css"></head><body><template id="machine-presentation"><div id="stage" class="d2r-stage" tabindex="0"></div><div id="machine-hmi"><strong id="topState">READY</strong><div class="hmi-leds"><div><i id="ledReady" class="l on"></i>READY</div><div><i id="ledRun" class="l"></i>RUN</div><div><i id="ledFault" class="l"></i>FAULT</div><div><i id="ledSafe" class="l on"></i>SAFETY*</div></div><div class="hmi-counts"><div><b id="okNum" style="color:var(--d2r-ready)">0</b><small>OK</small></div><div><b id="nokNum" style="color:var(--d2r-stop)">0</b><small>NOK</small></div><div><b id="totalNum">0/7</b><small data-es="TOTAL" data-en="TOTAL">TOTAL</small></div></div><div class="hmi-state" id="hmiState">Preparado</div><div id="hmiDetail" class="hmi-detail" aria-live="polite">Inspección simulada · OK → A · NOK → B</div><p id="status" hidden></p><p id="signals" hidden></p><p id="counters" hidden></p><p id="batchStatus" hidden></p></div><div class="hmi-buttons"><button id="hmiStart" title="Marcha automática"><b style="color:var(--d2r-ready);font-size:16px">▶</b><span>START</span></button><button id="hmiStop" title="Parada al finalizar pieza"><b style="color:var(--d2r-stop);font-size:16px">■</b><span>FIN DE PIEZA</span></button><button id="hmiReset" title="RESET HMI · reinicio de máquina, no Safety"><b style="font-size:17px">↺</b><span>RESET HMI</span></button><button id="hmiAuto" title="Cambiar AUTO / PIEZA" aria-pressed="true" class="is-selected"><b style="font-size:15px">⚙</b><span>AUTO</span></button></div><div id="simbar"><button id="hmiPause" title="Pausar simulación" aria-label="Pausar simulación"><b>⏸</b><span>PAUSA</span></button><button class="ux-icon sim-reset" id="reset" title="RESET SIM · reiniciar escena y lote, incluso durante marcha" aria-label="Reiniciar simulación"><b>↺</b><span>RESET SIM</span></button></div><div id="viewbar" aria-label="Vistas 3D y estilo visual">
+<button class="ux-icon active" data-focus="all" title="General" aria-label="Vista general">▣</button><button class="ux-icon" data-focus="feed" title="Alimentación" aria-label="Alimentación">▤</button><button class="ux-icon" data-focus="inspect" title="Inspección" aria-label="Inspección">◎</button><button class="ux-icon" data-focus="sort" title="Expulsión y descarga" aria-label="Clasificación">⇥</button><button class="ux-icon" data-focus="cab" title="Cuadro eléctrico" aria-label="Cuadro eléctrico">▥</button><span class="view-style-separator" aria-hidden="true"></span><button id="technicalToggle" class="ux-icon" title="Activar vista técnica" aria-label="Activar vista técnica" aria-pressed="false" data-es="TÉC" data-en="TECH">TÉC</button></div></template>
 <script type="module">
 import { createMachineAdapter, createTrace } from '../framework/contract.js';
 import { createCameraController } from '../framework/camera.js';
 import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer.js';
-import { diagnoseTool, diagnosticAssignments, withDiagnosticCases } from '../framework/diagnostics.js';
+import { diagnoseTool, diagnosticAssignments, diagnosticDescriptions, withDiagnosticCases } from '../framework/diagnostics.js';
 import { diagnosticContext } from './diag-project.js';
 import { mountEngineeringShell } from '../framework/shell.js';
 import { loadThree, showViewerError } from '../framework/three.js';
@@ -173,7 +173,7 @@ for(const x of [-.43,.43]){
 }
 // A lateral crate and B at the end
 function crate(x,z,w=1.2,d=1){const g=new THREE.Group();g.position.set(x,.12,z);scene.add(g);box(g,0,.04,0,w,.08,d,dark);for(const xx of [-w/2,w/2])box(g,xx,.30,0,.055,.52,d,edge);for(const zz of [-d/2,d/2])box(g,0,.30,zz,w,.52,.055,edge);return g}
-crate(1.25,-2.38,1.22,1.12);crate(4.15,0,1.1,1.15);
+const bins = [crate(1.25,-2.38,1.22,1.12), crate(4.15,0,1.1,1.15)];
 // end of belt transition into B
 let tail=box(scene,3.68,1.04,0,.5,.07,1.15,steel);tail.rotation.z=-.15;
 // Independent control cabinet at side
@@ -218,7 +218,7 @@ function publishSignals(next) {
  Object.keys(io).forEach(key => { io[key] = Boolean(next[key]); });
 }
 let activeAlarmFault=false, currentEvent;
-function alarm(message, fault=false) { currentEvent=message; activeAlarmFault=Boolean(fault); }
+function alarm(es, en, fault=false) { currentEvent={es,en}; activeAlarmFault=Boolean(fault); }
 // Sensor housings are mounted to profiles or the actuator body; locations remain illustrative, not validated CAD.
 const sensorMarkers={};
 const sensorLedGeometry=new THREE.SphereGeometry(.012,10,8);
@@ -281,25 +281,30 @@ function applyVisualStyle(technical){
  technicalOutlines.forEach(lines=>{lines.visible=technicalView});
  document.body.classList.toggle('technical-view',technicalView);
  styleButton.classList.toggle('is-selected',technicalView);styleButton.setAttribute('aria-pressed',String(technicalView));
- styleButton.title=technicalView?'Volver a vista industrial':'Activar vista técnica';styleButton.setAttribute('aria-label',styleButton.title);
+ styleButton.title=(document.documentElement.lang === 'en') ? (technicalView?'Industrial view':'Technical view') : (technicalView?'Volver a vista industrial':'Activar vista técnica');styleButton.setAttribute('aria-label',styleButton.title);
  updateBeacons();
 }
 document.getElementById('technicalToggle').addEventListener('click',()=>applyVisualStyle(!technicalView));
 applyVisualStyle(new URLSearchParams(window.location.search).get('style')==='technical');
-function focusSensor(id) {
+function focusSensor(id, focus = true) {
  if (!sensorMarkers[id]) return;
  selectedSensor=id;
  const pos=sensorMarkers[id].group.getWorldPosition(new THREE.Vector3());
- cameraController.focus(pos.add(new THREE.Vector3(0,.25,0)), Math.max(2.6, Math.min(cameraController.distance(), 5.5)));
+ if (focus) cameraController.focus(pos.add(new THREE.Vector3(0,.25,0)), Math.max(2.6, Math.min(cameraController.distance(), 5.5)));
  updateBeacons();
 }
 const poses={all:[7.4,5.2,7.8,0,1.4,0],feed:[-4.9,3.4,-4.6,-4.05,1.45,0],inspect:[-.8,3.55,3.5,-.65,1.5,0],sort:[6.1,3.6,-.8,1.25,1.35,.6],cab:[-5.9,3.35,5.8,-4.35,1.4,2.55]};
+const cameraBounds = new THREE.Box3();
+const framingVolumes = [machine, feed, inspect, sort, ramp, cab, tail, ...bins].map(object => new THREE.Box3().setFromObject(object));
+for (const volume of framingVolumes) cameraBounds.union(volume);
 const cameraController = createCameraController(camera, renderer.domElement, new THREE.Vector3(), {
+  bounds: cameraBounds, volumes: framingVolumes,
   home: [[7.4,5.2,7.8],[0,1.3,0]], minRadius: 2, maxRadius: 20,
   minElevation: .04, maxElevation: Math.PI / 2 - .14, direction: -1,
   zoom: (radius, direction) => radius * (direction > 0 ? 1.09 : .91),
 });
 document.querySelectorAll('[data-focus]').forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.focus === "all") { cameraController.home(); return; }
   const pose = poses[button.dataset.focus];
   cameraController.setPose(pose.slice(0, 3), pose.slice(3));
 }));
@@ -310,13 +315,13 @@ const workpieceBatch=['OK','NOK','OK','NOK','OK','OK','NOK'];let partIndex=0, vi
 const batchStatus=document.getElementById('batchStatus');
 function updateBatchUI(){counters.textContent=`OK: ${okCount} · NOK: ${nokCount} · TOTAL: ${partIndex}/${workpieceBatch.length}`;batchStatus.textContent=partIndex>=workpieceBatch.length?'Lote finalizado · piezas clasificadas: '+partIndex: `Lote: ${partIndex} clasificadas · ${workpieceBatch.length-partIndex} pendientes${stopAfterCycle?' · parada solicitada':''}`;}
 const phases=[
- {id:'FEED',t:.8,title:'Liberación controlada',motor:0,cam:0},
- {id:'TRAVEL_VISION',t:2.2,title:'Transporte hasta inspección',motor:1,cam:0},
- {id:'INSPECT',t:1.5,title:'Cinta PARADA · Captura de cámara',motor:0,cam:1},
- {id:'TRAVEL_SORT',t:1.9,title:'Transporte hasta clasificación',motor:1,cam:0},
- {id:'SORT_STOP',t:.5,title:'Cinta PARADA · Confirmación de posición',motor:0,cam:0},
- {id:'DISCHARGE',t:2.2,title:'Salida de pieza',motor:null,cam:0},
- {id:'PUSH_RETRACT',t:1.1,title:'Retracción de expulsor / confirmación de salida',motor:0,cam:0}
+ {id:'FEED',t:.8,title:'Liberación controlada',en:'Controlled release',motor:0,cam:0},
+ {id:'TRAVEL_VISION',t:2.2,title:'Transporte hasta inspección',en:'Travel to inspection',motor:1,cam:0},
+ {id:'INSPECT',t:1.5,title:'Cinta PARADA · Captura de cámara',en:'Conveyor stopped · Camera capture',motor:0,cam:1},
+ {id:'TRAVEL_SORT',t:1.9,title:'Transporte hasta clasificación',en:'Travel to sorting',motor:1,cam:0},
+ {id:'SORT_STOP',t:.5,title:'Cinta PARADA · Confirmación de posición',en:'Conveyor stopped · Position confirmation',motor:0,cam:0},
+ {id:'DISCHARGE',t:2.2,title:'Salida de pieza',en:'Part discharge',motor:null,cam:0},
+ {id:'PUSH_RETRACT',t:1.1,title:'Retracción de expulsor / confirmación de salida',en:'Pusher retract / discharge confirmation',motor:0,cam:0}
 ];
 const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
 function syncButtons(){refreshUX();}
@@ -329,14 +334,14 @@ function reset(){
  clearPiece();
  status.innerHTML='Estado: <b>Preparado</b>. Esperando START.';
  signals.textContent='MOTOR 0 · CAM 0 · C02 RET · DESTINO PENDIENTE';
- alarm('Equipo preparado. Inicia el lote automático.');syncButtons();updateBatchUI();refreshIO();
+ alarm('Equipo preparado. Inicia el lote automático.', 'Cell ready. Start the automatic batch.');syncButtons();updateBatchUI();refreshIO();
 }
 function startNextPiece(){
  if(partIndex>=workpieceBatch.length){running=false;betweenCycles=0;syncButtons();updateBatchUI();return;}
  mode=workpieceBatch[partIndex]; // calidad oculta al alumno hasta la inspección
  clearPiece();betweenCycles=0;
  status.innerHTML=`En ciclo: <b>pieza ${partIndex+1}/${workpieceBatch.length}</b> · Liberación`;
- alarm(`Pieza ${partIndex+1} en proceso. Clasificación pendiente de cámara.`);
+ alarm(`Pieza ${partIndex+1} en proceso. Clasificación pendiente de cámara.`, `Part ${partIndex+1}/${workpieceBatch.length} in process. Awaiting camera classification.`);
  syncButtons();refreshIO();
 }
 function runAutomatic(){
@@ -347,7 +352,7 @@ function runAutomatic(){
 }
 document.getElementById('hmiStart').onclick=runAutomatic;
 document.getElementById('reset').onclick=()=>reset();
-document.getElementById('hmiStop').onclick=()=>{if(!running)return;stopAfterCycle=true;syncButtons();updateBatchUI();alarm('Parada solicitada: finalizará la pieza actual antes de detenerse.');};
+document.getElementById('hmiStop').onclick=()=>{if(!running)return;stopAfterCycle=true;syncButtons();updateBatchUI();alarm('Parada solicitada: finalizará la pieza actual antes de detenerse.', 'Stop requested. The current part will finish before stopping.');};
 document.getElementById('hmiPause').onclick=()=>{if(!running)return;paused=!paused;syncButtons();refreshIO()};
 function refreshIO(){
  const p=running&&!betweenCycles?phase:-1, q=p>=0?Math.min(1,elapsed/phases[phase].t):0;
@@ -364,9 +369,9 @@ function refreshIO(){
  updateBeacons();
 }
 function update(dt){if(!running||paused){refreshIO();return;}
-  if(betweenCycles>0){betweenCycles-=dt;if(betweenCycles<=0){if(stopAfterCycle){running=false;paused=false;betweenCycles=0;stopAfterCycle=false;const reason='Parada normal al finalizar pieza';status.innerHTML=`<b class="ok">${reason}</b> · ${partIndex}/${workpieceBatch.length} clasificadas`;alarm(reason+' · OK '+okCount+' · NOK '+nokCount+'.');syncButtons();refreshIO();}else{startNextPiece();}}else{refreshIO();}return;}
+  if(betweenCycles>0){betweenCycles-=dt;if(betweenCycles<=0){if(stopAfterCycle){running=false;paused=false;betweenCycles=0;stopAfterCycle=false;const reason='Parada normal al finalizar pieza';status.innerHTML=`<b class="ok">${reason}</b> · ${partIndex}/${workpieceBatch.length} clasificadas`;alarm(reason+' · OK '+okCount+' · NOK '+nokCount+'.', (partIndex>=workpieceBatch.length?'Batch complete':'Stopped after the current part')+' · OK '+okCount+' · NOK '+nokCount+'.');syncButtons();refreshIO();}else{startNextPiece();}}else{refreshIO();}return;}
  elapsed+=dt;
- let ph=phases[phase];if(elapsed>=ph.t){if(phase===2){visionResult=mode;alarm('CAM01: InspectionDone=1 · InspectionValid=1 · resultado '+visionResult+'. Ruta asignada automáticamente.')}elapsed-=ph.t;phase++;if(phase===phases.length){
+ let ph=phases[phase];if(elapsed>=ph.t){if(phase===2){visionResult=mode;alarm('CAM01: InspectionDone=1 · InspectionValid=1 · resultado '+visionResult+'. Ruta asignada automáticamente.', 'CAM01: InspectionDone=1 · InspectionValid=1 · result '+visionResult+'. Route assigned automatically.')}elapsed-=ph.t;phase++;if(phase===phases.length){
  if(mode==='OK')poseOKExit(1);else piece.position.set(4.15,.81,0);
  piece.visible=false;arm.position.z=0;partIndex++;
  if(mode==='OK')okCount++;else nokCount++;
@@ -376,10 +381,10 @@ function update(dt){if(!running||paused){refreshIO();return;}
   running=false;paused=false;betweenCycles=0;
   const reason=partIndex>=workpieceBatch.length?'Lote finalizado':'Parada normal al finalizar pieza';
   status.innerHTML=`<b class="ok">${reason}</b> · ${partIndex}/${workpieceBatch.length} clasificadas`;
-  alarm(reason+' · OK '+okCount+' · NOK '+nokCount+'.');syncButtons();refreshIO();return;
+  alarm(reason+' · OK '+okCount+' · NOK '+nokCount+'.', (partIndex>=workpieceBatch.length?'Batch complete':'Stopped after the current part')+' · OK '+okCount+' · NOK '+nokCount+'.');syncButtons();refreshIO();return;
  }
  betweenCycles=.9;status.innerHTML=`<b class="ok">Pieza ${partIndex} clasificada</b> · Preparando siguiente pieza`;
- alarm(`Clasificación confirmada. Próxima pieza ${partIndex+1}/${workpieceBatch.length}.`);syncButtons();refreshIO();return;
+ alarm(`Clasificación confirmada. Próxima pieza ${partIndex+1}/${workpieceBatch.length}.`, `Classification confirmed. Next part ${partIndex+1}/${workpieceBatch.length}.`);syncButtons();refreshIO();return;
 }ph=phases[phase]}
  const q=ease(elapsed/ph.t),p=piece.position;
  if(phase===0){const u=Math.max(0,Math.min(1,elapsed/ph.t));p.set(-4+ease(u/.45),1.36,0);gate.position.x=feederHome+feederStroke(u)}
@@ -397,7 +402,7 @@ function update(dt){if(!running||paused){refreshIO();return;}
 
 document.querySelectorAll('#viewbar [data-focus]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#viewbar [data-focus]').forEach(v=>v.classList.toggle('active',v===b))}));
 document.getElementById('hmiReset').onclick=()=>{if(running)return;reset();};
-document.getElementById('hmiAuto').onclick=()=>{if(running)return;automaticMode=!automaticMode;refreshUX();alarm(automaticMode?'Modo automático: lote continuo.':'Modo pieza: START ejecuta una pieza.');};
+document.getElementById('hmiAuto').onclick=()=>{if(running)return;automaticMode=!automaticMode;refreshUX();alarm(automaticMode?'Modo automático: lote continuo.':'Modo pieza: START ejecuta una pieza.', automaticMode?'Automatic mode: continuous batch.':'Single-part mode: START runs one part.');};
 function commandState(id,label,title,disabled,selected=false){
  const button=document.getElementById(id),span=button.querySelector('span');
  if(span)span.textContent=label;else button.textContent=label;
@@ -411,20 +416,25 @@ function refreshUX(){
  for(const [id,on] of [['ledRun',active],['ledReady',!running],['ledSafe',true]])document.getElementById(id).className='l'+(on?' on':'');
  document.getElementById('ledFault').className='l'+(activeAlarmFault?' fault':'');
  const topState=document.getElementById('topState');const topStateKey=activeAlarmFault?'fault':running?(paused?'paused':'run'):'ready';topState.dataset.state=topStateKey;topState.textContent=activeAlarmFault?'● FAULT':running?(paused?'● PAUSED':'● RUN'):'● READY';
- const stage=betweenCycles>0?'ENTRE PIEZAS':running?phases[phase]?.id:'';
- document.getElementById('hmiState').textContent=activeAlarmFault?'Alarma · revisar alarmas':paused?'PAUSA · '+stage:betweenCycles>0?'ENTRE PIEZAS':running&&stopAfterCycle?'FIN DE PIEZA · '+stage:running?`Pieza ${partIndex+1}/${workpieceBatch.length} · ${stage}`:partIndex>=workpieceBatch.length?'Lote completo':automaticMode?'Preparado · AUTO':'Preparado · PIEZA';
- const phaseDetail=running&&betweenCycles<=0&&phase<phases.length?phases[phase]:null;
- const inspectionDetail=visionResult?` · Inspección ${visionResult==='OK'?'5/5 · OK':'4/5 · NOK'}`:'';
- document.getElementById('hmiDetail').textContent=phaseDetail?phaseDetail.title+inspectionDetail:betweenCycles>0?'Preparando siguiente pieza':partIndex>=workpieceBatch.length?`Lote de ${workpieceBatch.length} piezas completado`:'Inspección simulada · OK → A · NOK → B';
- const startTitle=automaticMode?'START · ejecutar lote':'START · ejecutar una pieza';
- commandState('hmiStart','START',startTitle,running,active);
+ const words = (es, english) => en ? english : es;
+ const stage = betweenCycles>0 ? words("ENTRE PIEZAS", "BETWEEN PARTS") : running ? phases[phase]?.id : "";
+ document.getElementById('hmiState').textContent = activeAlarmFault ? words("Alarma · revisar alarmas", "Alarm · check alarms")
+   : paused ? words("PAUSA", "PAUSED") + " · " + stage
+   : betweenCycles>0 ? stage : running&&stopAfterCycle ? words("FIN DE PIEZA", "FINISH PART") + " · " + stage
+   : running ? `${words("Pieza", "Part")} ${partIndex+1}/${workpieceBatch.length} · ${stage}`
+   : partIndex>=workpieceBatch.length ? words("Lote completo", "Batch complete") : words("Preparado", "Ready") + (automaticMode ? " · AUTO" : " · PIEZA");
+ const phaseDetail=running&&betweenCycles<=0 ? phases[phase] : null;
+ const inspectionDetail=visionResult ? " · " + words("Inspección", "Inspection") + " " + (visionResult==='OK'?'5/5 · OK':'4/5 · NOK') : "";
+ document.getElementById('hmiDetail').textContent=phaseDetail ? (en ? phaseDetail.en : phaseDetail.title)+inspectionDetail
+   : betweenCycles>0 ? words("Preparando siguiente pieza", "Preparing the next part") : words("Inspección simulada", "Simulated inspection") + " · OK → A · NOK → B";
+ commandState('hmiStart','START',automaticMode?words("START · ejecutar lote", "START · run batch"):words("START · ejecutar una pieza", "START · run one part"),running,active);
  const stopTitle=stopAfterCycle&&running?'FIN DE PIEZA solicitado':'STOP · finalizar pieza actual';
  commandState('hmiStop',en?'FINISH PART':'FIN DE PIEZA',en?'Finish the current part':stopTitle,!running||stopAfterCycle,running&&stopAfterCycle);
  const pauseTitle=paused?'Reanudar simulación':'Pausar simulación';
  commandState('hmiPause',en?(paused?'RESUME':'PAUSE'):(paused?'REANUDAR':'PAUSA'),en?(paused?'Resume simulation':'Pause simulation'):pauseTitle,!running,running&&paused);
  document.getElementById('hmiPause').querySelector('b').textContent=paused?'▶':'⏸';
- const simReset=document.getElementById('reset');simReset.title='RESET SIM · reiniciar escena y lote, incluso durante marcha';simReset.setAttribute('aria-label','Reiniciar simulación');simReset.setAttribute('aria-disabled','false');
- commandState('hmiReset','RESET HMI',running?'RESET HMI · disponible al detenerse':'RESET HMI · reiniciar lote, no Safety',running);
+ const simReset=document.getElementById('reset');simReset.title=words('RESET SIM · reiniciar escena y lote','RESET SIM · reset scene and batch');simReset.setAttribute('aria-label',simReset.title);simReset.setAttribute('aria-disabled','false');
+ commandState('hmiReset','RESET HMI',running?words('RESET HMI · disponible al detenerse', 'RESET HMI · available when stopped'):words('RESET HMI · reiniciar lote, no Safety', 'RESET HMI · reset batch, not safety'),running);
  commandState('hmiAuto',automaticMode?'AUTO':'PIEZA',en?'Switch AUTO / single part (PIEZA)':'Cambiar AUTO / PIEZA',running,automaticMode);
 }
 
@@ -447,7 +457,7 @@ const adapter = createMachineAdapter(manifest, {
   read: () => ({
     time: { value: Math.round(modelTime * 1000), unit: 'ms SIM' },
     sequence: running && betweenCycles <= 0 ? phases[phase]?.id : null,
-    event: { es: currentEvent },
+    event: currentEvent,
     values: { ...io, ...processValues() },
   }),
 });
@@ -486,15 +496,35 @@ const project = withDiagnosticCases(withEngineeringDossier(withSoftwareProject(w
 const engGraph = engineeringGraph(project, adapter.signalIds, adapter.entityIds);
 const contentBySpace = projectContent(project);
 const workspace = mountEngineeringShell(adapter, {
-  trace, project, diagnostic: { ...diagnosticContext, addresses: diagnosticAssignments(hardwareDesign) },
+  trace, project, diagnostic: { ...diagnosticContext, addresses: diagnosticAssignments(hardwareDesign), descriptions: diagnosticDescriptions(hardwareDesign) },
   presentation: {
+    statusSummary: [document.getElementById('topState'), document.querySelector('.hmi-counts')],
+    hardwareDesign,
     hardwareTabs: [drawingTool(engDossier), ...hardwareTools(hardwareDesign)],
-    setLanguage: language => { workspaceLanguage = language; refreshUX(); },
+    setLanguage(language) {
+      workspaceLanguage = language;
+      const viewLabels = {
+        all: { es: 'Vista general', en: 'Home view' }, feed: { es: 'Alimentación', en: 'Feeding' },
+        inspect: { es: 'Inspección', en: 'Inspection' }, sort: { es: 'Clasificación', en: 'Sorting' },
+        cab: { es: 'Cuadro eléctrico', en: 'Electrical cabinet' },
+      };
+      for (const control of document.querySelectorAll('#viewbar [data-focus]')) {
+        const name = viewLabels[control.dataset.focus][language];
+        control.title = name;
+        control.setAttribute('aria-label', name);
+      }
+      const techLabel = language === "en" ? (technicalView ? "Industrial view" : "Technical view")
+        : (technicalView ? "Volver a vista industrial" : "Activar vista técnica");
+      const styleButton = document.getElementById("technicalToggle");
+      styleButton.title = techLabel;
+      styleButton.setAttribute("aria-label", techLabel);
+      refreshUX();
+    },
     title: 'Inspection Cell', scene: document.getElementById('stage'), status: document.getElementById('machine-hmi'),
     machineControls: document.querySelector('.hmi-buttons'), simulationControls: document.getElementById('simbar'),
     cameraControls: document.getElementById('viewbar'),
     pause: () => { if (running && !paused) document.getElementById('hmiPause').click(); },
-    select: id => focusSensor(id.slice(3)),
+    select: (id, focus) => focusSensor(id.slice(3), focus),
   }, content: {
   diagnostics: [diagnoseTool('IC'), ...contentBySpace.diagnostics.filter(entry => entry.id !== 'doc:diag-r01' && entry.kind !== 'scenario')],
   simulation: [
@@ -505,7 +535,13 @@ const workspace = mountEngineeringShell(adapter, {
   software: [softwareTools(softwareDesign),documentEntries[5], documentEntries[6], ...contentBySpace.software.filter(entry => entry.kind === 'notebook'), {
     ...referenceCode,
   }, { ...plcExplorer(referenceSources, plcGroups, { adapter, initial: 'functions' }), id: 'plc:sequence' }],
-  project: [projectLibrary(engDossier, project, engGraph, { legacy: documentEntries,
+  project: [projectLibrary(engDossier, project, engGraph, { legacy: documentEntries, historical: [{"es": "docs/engineering/00-BRIEF-CLIENTE.md", "en": "docs/engineering/00-BRIEF-CLIENTE.en.md"}, {"es": "docs/engineering/01-ESPECIFICACION-FUNCIONAL.md", "en": "docs/engineering/01-FUNCTIONAL-SPECIFICATION.en.md"}, {"es": "docs/engineering/02-DISENO-MECANICO-ELECTRICO-NEUMATICO.md", "en": "docs/engineering/02-MECHANICAL-ELECTRICAL-PNEUMATIC-DESIGN.en.md"}, {"es": "docs/engineering/03-COMPONENTES-HARDWARE-IO.md", "en": "docs/engineering/03-COMPONENTS-HARDWARE-IO.en.md"}, {"es": "docs/engineering/04-SAFETY-ENGINEERING.md", "en": "docs/engineering/04-SAFETY-ENGINEERING.en.md"}, {"es": "docs/engineering/05-ARQUITECTURA-PLC.md", "en": "docs/engineering/05-PLC-ARCHITECTURE.en.md"}, {"es": "docs/engineering/06-PROGRAMACION-HMI-VISION.md", "en": "docs/engineering/06-PROGRAMMING-HMI-VISION.en.md"}, {"es": "docs/engineering/07-PROYECTO-COMMISSIONING-FAT-SAT.md", "en": "docs/engineering/07-PROJECT-MANAGEMENT-COMMISSIONING-FAT-SAT.en.md"}],
+    historicalAssets: [
+      'docs/engineering/drawings/E-02-001-arquitectura-electrica-conceptual.svg',
+      'docs/engineering/drawings/M-02-001-layout-conceptual.svg',
+      'docs/engineering/drawings/P-02-001-circuito-neumatico-conceptual.svg',
+      'docs/engineering/drawings/README.md', 'docs/engineering/drawings/README.en.md',
+    ],
     image: '../../assets/images/labs/d2r-inspection-cell-cover.jpg' })],
 }});
 reset();
@@ -533,7 +569,7 @@ const stopPicking = selectComponent({
   components: Object.fromEntries(Object.entries(sensorMarkers).map(([id, marker]) => [id, marker.group])),
   select: id => workspace.goTo('3d:' + id),
 });
-const stopResize = resizeViewer(renderer, camera, document.getElementById("stage"));
+const stopResize = resizeViewer(renderer, camera, document.getElementById("stage"), cameraController.resize);
 manageViewer(renderer, scene, () => {
   cancelAnimationFrame(frameId);
   stopResize();

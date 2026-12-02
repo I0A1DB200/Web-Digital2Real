@@ -1,10 +1,10 @@
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
 export function createCameraController(camera, canvas, target, {
-  home, minRadius, maxRadius, minElevation, maxElevation, direction, zoom,
+  home, bounds, volumes = [bounds], minRadius, maxRadius, minElevation, maxElevation, direction, zoom,
 }) {
   const events = new AbortController();
-  let angle, elevation, radius, drag;
+  let angle, elevation, radius, drag, homeActive = true;
   const fingers = new Map();
   const separation = () => {
     const [left, right] = fingers.values();
@@ -18,8 +18,10 @@ export function createCameraController(camera, canvas, target, {
       target.z + horizontal * Math.cos(angle),
     );
     camera.lookAt(target);
+    canvas.dataset.cameraFit = homeActive ? "home" : "manual";
   };
   const setPose = (position, center) => {
+    homeActive = false;
     target.set(...center);
     const [x, y, z] = position.map((value, index) => value - center[index]);
     radius = Math.hypot(x, y, z);
@@ -28,11 +30,46 @@ export function createCameraController(camera, canvas, target, {
     update();
   };
   const focus = (point, distance = radius) => {
+    homeActive = false;
     target.copy(point);
     radius = distance;
     update();
   };
-  setPose(...home);
+  function fitHome() {
+    setPose(...home);
+    homeActive = true;
+    if (!bounds || bounds.isEmpty()) return;
+    bounds.getCenter(target);
+    const forward = camera.position.clone().set(
+      Math.cos(elevation) * Math.sin(angle), Math.sin(elevation), Math.cos(elevation) * Math.cos(angle));
+    const right = forward.clone().set(Math.cos(angle), 0, -Math.sin(angle));
+    const up = forward.clone().cross(right);
+    const vertical = Math.tan(camera.fov * Math.PI / 360) * .86;
+    const horizontal = vertical * camera.aspect;
+    let distance = minRadius;
+    const corners = [];
+    for (const box of volumes.filter(volume => volume && !volume.isEmpty())) {
+      for (const x of [box.min.x, box.max.x]) {
+        for (const y of [box.min.y, box.max.y]) {
+          for (const z of [box.min.z, box.max.z]) {
+            const corner = forward.clone().set(x, y, z);
+            corners.push(corner);
+            const point = corner.clone().sub(target);
+            distance = Math.max(distance, point.dot(forward) + Math.max(
+              camera.near, Math.abs(point.dot(right)) / horizontal, Math.abs(point.dot(up)) / vertical));
+          }
+        }
+      }
+    }
+    radius = clamp(distance, minRadius, maxRadius);
+    update();
+    camera.updateMatrixWorld();
+    canvas.dataset.cameraExtent = JSON.stringify(corners.reduce(([mx, my], point) => {
+      point.project(camera);
+      return [Math.max(mx, Math.abs(point.x)), Math.max(my, Math.abs(point.y))];
+    }, [0, 0]));
+  }
+  fitHome();
 
   const listen = (type, callback, options) => canvas.addEventListener(type, callback, { signal: events.signal, ...options });
   listen("pointerdown", event => {
@@ -49,6 +86,7 @@ export function createCameraController(camera, canvas, target, {
     });
   }
   listen("pointermove", event => {
+    if (drag?.id === event.pointerId || fingers.size > 1) homeActive = false;
     if (fingers.has(event.pointerId)) {
       const previous = separation();
       fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
@@ -76,6 +114,7 @@ export function createCameraController(camera, canvas, target, {
     update();
   });
   listen("wheel", event => {
+    homeActive = false;
     event.preventDefault();
     radius = clamp(zoom(radius, Math.sign(event.deltaY)), minRadius, maxRadius);
     update();
@@ -90,12 +129,13 @@ export function createCameraController(camera, canvas, target, {
       case "ArrowDown": elevation = clamp(elevation - .1, minElevation, maxElevation); break;
       case "+": case "=": radius = clamp(zoom(radius, -1), minRadius, maxRadius); break;
       case "-": radius = clamp(zoom(radius, 1), minRadius, maxRadius); break;
-      case "Home": setPose(...home); break;
+      case "Home": event.preventDefault(); fitHome(); return;
       default: return;
     }
     event.preventDefault();
+    homeActive = false;
     update();
   });
 
-  return { setPose, focus, home: () => setPose(...home), distance: () => radius, dispose: () => events.abort() };
+  return { setPose, focus, home: fitHome, resize: () => { if (homeActive) fitHome(); }, distance: () => radius, dispose: () => events.abort() };
 }

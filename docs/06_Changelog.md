@@ -1,8 +1,8 @@
 # Changelog
 
-## 2026-12-02 — Header cache refresh and favicon correction
+## 2026-12-02 — Header cache refresh and isotipo favicon
 
-- Restored the previous D2R tab icon after visual feedback and bumped browser icon URLs to `d2r-3`.
+- Replaced Favicon B with the approved dark D2R isotipo from the ZIP after visual feedback, composed over a dark square for browser contrast, and bumped icon URLs to `d2r-3`.
 - Versioned the SPA entrypoint, navbar module and changed CSS imports so a refreshed page loads the current logo and newspaper hero rather than cached modules.
 - Recorded the follow-up verification in `docs/implementation/identity-cache-followup/`.
 

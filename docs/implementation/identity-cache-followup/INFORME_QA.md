@@ -6,15 +6,15 @@ La captura del usuario muestra `#about`: el periódico del hero solo corresponde
 
 ## Corrección
 
-- Restaurar los siete iconos de navegador desde `assets/brand/identity-previous/` como copias exactas. El favicon B queda preservado en el historial Git y sus fuentes SVG permanecen en `assets/brand/identity-v1/`.
-- Cambiar la versión de sus enlaces a `?v=d2r-3`.
+- Usar el isotipo oscuro aprobado del ZIP como favicon, según la preferencia posterior del usuario. Los PNG de 32, 64, 256 y 1024 px se conservan como copias exactas en `assets/brand/identity-v1/`. Los iconos de navegador colocan ese isotipo proporcionalmente sobre un cuadrado redondeado `#101113`, sin retocar sus trazos. El SVG activo incrusta el PNG de 64 px; no se presenta como vector puro.
+- Cambiar la versión de los enlaces de iconos a `?v=d2r-3`. El favicon B permanece en el historial y sus fuentes SVG en `assets/brand/identity-v1/`.
 - Versionar `app.js`, su import del módulo `navbar.js` y las importaciones CSS de `navbar.css`, `layout.css` y `responsive.css` con `d2r-identity-3`. Una recarga obtiene URL nuevas para los recursos que controlan logo y periódico.
 - Mantener el logo V1 aprobado y el periódico en el hero del Notebook. No añadir el periódico a Acerca de D2R.
 
 ## QA
 
-- Los siete iconos activos coinciden byte a byte con los archivos anteriores archivados. [Comparación visual 32 px ampliada](screenshots/favicon-comparison.png).
-- Chromium local a 1900 y 390 px: logo correcto, iconos `d2r-3` HTTP 200, hero con WebP, sin errores JavaScript. [Cabecera en Acerca de](screenshots/about-header-1900.png).
+- PNG de 16, 32, 180, 192 y 512 px válidos; ICO con frames de 16/32/48/64 px. SVG parseable con imagen incrustada, sin recursos externos. Los cuatro isotipos fuente coinciden byte a byte con el ZIP. [Comparación visual de iconos ampliados](screenshots/favicon-comparison.png).
+- Chromium local a 1900 y 390 px: logo correcto, iconos `d2r-3` HTTP 200, hero con WebP, sin errores JavaScript. El SVG con isotipo incrustado se decodificó y renderizó. [Cabecera en Acerca de](screenshots/about-header-1900.png).
 - Copia estática bajo `/Digital2Real/`, ruta `#about` y recarga: logo aprobado, app y CSS versionados, navegación activa correcta.
 - `node --check Frontend/app.js`, 8/8 tests focalizados, suite compartida 639/639 y `git diff --check`: PASS.
 

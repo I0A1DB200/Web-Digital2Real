@@ -1,6 +1,6 @@
 # Identidad Digital2Real V1 y Favicon B — implementación y QA
 
-**Estado posterior:** tras la primera publicación, el usuario rechazó la apariencia del favicon B. Se restauró el favicon D2R anterior y se versionaron los recursos de entrada para evitar caché obsoleta. Véase [el seguimiento](../identity-cache-followup/INFORME_QA.md). El QA de este documento corresponde al primer corte de publicación.
+**Estado posterior:** tras la primera publicación, el usuario rechazó la apariencia del favicon B y eligió el isotipo D2R del ZIP. Se integró como icono de pestaña y se versionaron los recursos de entrada para evitar caché obsoleta. Véase [el seguimiento](../identity-cache-followup/INFORME_QA.md). El QA de este documento corresponde al primer corte de publicación.
 
 ## Alcance y fuentes
 

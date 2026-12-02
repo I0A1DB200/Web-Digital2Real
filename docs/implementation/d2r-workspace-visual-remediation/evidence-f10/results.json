@@ -1,0 +1,56 @@
+[
+  {
+    "machine": "d2r-inspection-cell",
+    "viewport": [
+      1440,
+      900
+    ],
+    "spaces": 5,
+    "errors": []
+  },
+  {
+    "machine": "d2r-inspection-cell",
+    "viewport": [
+      1024,
+      768
+    ],
+    "spaces": 5,
+    "errors": []
+  },
+  {
+    "machine": "d2r-inspection-cell",
+    "viewport": [
+      390,
+      844
+    ],
+    "spaces": 5,
+    "errors": []
+  },
+  {
+    "machine": "cobot",
+    "viewport": [
+      1440,
+      900
+    ],
+    "spaces": 5,
+    "errors": []
+  },
+  {
+    "machine": "cobot",
+    "viewport": [
+      1024,
+      768
+    ],
+    "spaces": 5,
+    "errors": []
+  },
+  {
+    "machine": "cobot",
+    "viewport": [
+      390,
+      844
+    ],
+    "spaces": 5,
+    "errors": []
+  }
+]

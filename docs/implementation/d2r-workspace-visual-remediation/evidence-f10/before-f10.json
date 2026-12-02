@@ -1,0 +1,106 @@
+{
+  "d2r-inspection-cell": {
+    "simulation": {
+      "buttons": 15,
+      "panels": 1,
+      "tables": 0,
+      "navigationGroups": 1,
+      "navigationDepth": 2,
+      "repeatedLabels": 0,
+      "taskWidth": 1096,
+      "taskHeight": 549
+    },
+    "hardware": {
+      "buttons": 125,
+      "panels": 4,
+      "tables": 1,
+      "navigationGroups": 2,
+      "navigationDepth": 3,
+      "repeatedLabels": 60,
+      "taskWidth": 791,
+      "taskHeight": 549
+    },
+    "software": {
+      "buttons": 23,
+      "panels": 4,
+      "tables": 0,
+      "navigationGroups": 2,
+      "navigationDepth": 3,
+      "repeatedLabels": 1,
+      "taskWidth": 764,
+      "taskHeight": 224
+    },
+    "diagnostics": {
+      "buttons": 36,
+      "panels": 2,
+      "tables": 1,
+      "navigationGroups": 1,
+      "navigationDepth": 2,
+      "repeatedLabels": 2,
+      "taskWidth": 779,
+      "taskHeight": 1285
+    },
+    "project": {
+      "buttons": 22,
+      "panels": 0,
+      "tables": 0,
+      "navigationGroups": 0,
+      "navigationDepth": 1,
+      "repeatedLabels": 0,
+      "taskWidth": 1120,
+      "taskHeight": 1147
+    }
+  },
+  "cobot": {
+    "simulation": {
+      "buttons": 10,
+      "panels": 2,
+      "tables": 0,
+      "navigationGroups": 1,
+      "navigationDepth": 2,
+      "repeatedLabels": 0,
+      "taskWidth": 1096,
+      "taskHeight": 549
+    },
+    "hardware": {
+      "buttons": 75,
+      "panels": 6,
+      "tables": 1,
+      "navigationGroups": 2,
+      "navigationDepth": 3,
+      "repeatedLabels": 28,
+      "taskWidth": 791,
+      "taskHeight": 549
+    },
+    "software": {
+      "buttons": 28,
+      "panels": 4,
+      "tables": 0,
+      "navigationGroups": 2,
+      "navigationDepth": 3,
+      "repeatedLabels": 1,
+      "taskWidth": 764,
+      "taskHeight": 540
+    },
+    "diagnostics": {
+      "buttons": 28,
+      "panels": 2,
+      "tables": 1,
+      "navigationGroups": 1,
+      "navigationDepth": 2,
+      "repeatedLabels": 2,
+      "taskWidth": 779,
+      "taskHeight": 794
+    },
+    "project": {
+      "buttons": 22,
+      "panels": 0,
+      "tables": 0,
+      "navigationGroups": 0,
+      "navigationDepth": 1,
+      "repeatedLabels": 0,
+      "taskWidth": 1120,
+      "taskHeight": 1147
+    }
+  }
+}

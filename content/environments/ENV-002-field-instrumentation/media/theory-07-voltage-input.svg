@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="system-ui,sans-serif">
+  <title>ENV-002 · voltage-input</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#42666e"/></marker></defs>
+  <rect width="760" height="310" rx="8" fill="#f7f4ed"/>
+  <g><rect x="89" y="96" width="143" height="112" rx="7" fill="#e8f0f0" stroke="#41636c" stroke-width="2"/><rect x="526" y="96" width="143" height="112" rx="7" fill="#e8f0f0" stroke="#41636c" stroke-width="2"/><text x="159" y="157" text-anchor="middle" font-size="28" fill="#283c46">Tx</text><text x="597" y="157" text-anchor="middle" font-size="28" fill="#283c46">AI</text><path d="M231 112h295 M231 194h295" fill="none" stroke="#42666e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="378" y="98" text-anchor="middle" font-size="23" fill="#283c46">U</text><text x="378" y="228" text-anchor="middle" font-size="23" fill="#283c46">COM</text></g>
+</svg>

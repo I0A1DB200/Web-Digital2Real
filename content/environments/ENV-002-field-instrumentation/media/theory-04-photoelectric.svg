@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="system-ui,sans-serif">
+  <title>ENV-002 · photoelectric</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#42666e"/></marker></defs>
+  <rect width="760" height="310" rx="8" fill="#f7f4ed"/>
+  <g><rect x="57" y="92" width="77" height="105" rx="7" fill="#e8f0f0" stroke="#41636c" stroke-width="2"/><rect x="621" y="92" width="77" height="105" rx="7" fill="#e8f0f0" stroke="#41636c" stroke-width="2"/><text x="95" y="150" text-anchor="middle" font-size="23" fill="#283c46">Tx</text><text x="661" y="150" text-anchor="middle" font-size="23" fill="#283c46">Rx</text><path d="M141 144h180" fill="none" stroke="#42666e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><path d="M445 144h168" fill="none" stroke="#859a9a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/><rect x="332" y="83" width="98" height="125" rx="7" fill="#efc5aa" stroke="#aa5429" stroke-width="2"/><text x="381" y="249" text-anchor="middle" font-size="25" fill="#283c46">①</text></g>
+</svg>

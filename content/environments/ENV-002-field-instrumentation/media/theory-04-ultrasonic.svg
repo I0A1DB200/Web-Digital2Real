@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="system-ui,sans-serif">
+  <title>ENV-002 · ultrasonic</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#42666e"/></marker></defs>
+  <rect width="760" height="310" rx="8" fill="#f7f4ed"/>
+  <g><rect x="64" y="96" width="98" height="114" rx="7" fill="#e8f0f0" stroke="#41636c" stroke-width="2"/><text x="113" y="158" text-anchor="middle" font-size="20" fill="#283c46">Tx/Rx</text><rect x="626" y="72" width="23" height="163" rx="7" fill="#b0c1c5" stroke="#41636c" stroke-width="2"/><path d="M179 133q28-30 56 0t56 0t56 0t56 0t56 0t56 0t56 0h44" fill="none" stroke="#42666e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><path d="M611 170q-28 30-56 0t-56 0t-56 0t-56 0t-56 0t-56 0t-56 0h-24" fill="none" stroke="#42666e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><path d="M164 248v22 M164 259h459 M623 248v22" fill="none" stroke="#42666e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="393.5" y="245" text-anchor="middle" font-size="20" fill="#283c46">d</text></g>
+</svg>

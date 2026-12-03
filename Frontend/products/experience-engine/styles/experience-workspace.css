@@ -1215,3 +1215,109 @@
     animation: none;
   }
 }
+
+.theory-book__cover,
+.theory-book__chapter {
+  width: min(100%, 55rem);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.theory-book__cover h1 {
+  font-size: clamp(2.2rem, 6vw, 4.7rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  margin-block: .45em;
+}
+
+.theory-book__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.theory-book__intro,
+.theory-book__objectives {
+  max-width: 68ch;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.theory-book__chapter .environment-theory__content {
+  color: var(--ink);
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  line-height: 1.72;
+  overflow-wrap: break-word;
+}
+
+.theory-book__chapter :is(h2, h3, h4) {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.theory-book__chapter h2 {
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+  margin: .4em 0 .7em;
+}
+
+.theory-book__chapter h3 { margin-top: 2em; }
+.theory-book__chapter p { max-width: 70ch; }
+
+.environment-theory__content figure {
+  margin: 2rem 0;
+}
+
+.theory-book__chapter figcaption {
+  max-width: 70ch;
+  margin-top: .65rem;
+  color: var(--ink-soft);
+  font-size: .92em;
+}
+
+.theory-book__chapter img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.theory-book__index {
+  margin-block: 1.5rem 2.5rem;
+  padding-block: .75rem;
+  border-block: 1px solid var(--line);
+}
+
+.theory-book__index summary { cursor: pointer; }
+
+.theory-book__chapter-link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: .18rem .3rem;
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.theory-book__chapter-link[aria-current] { font-weight: 700; }
+
+.theory-example,
+.theory-formula {
+  border-inline-start: 2px solid var(--accent);
+  margin-block: 1.7rem;
+  padding: .15rem 1rem;
+}
+
+.theory-formula code {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.theory-table { overflow-x: auto; margin-block: 1.75rem; }
+.theory-table table { width: 100%; border-collapse: collapse; }
+.theory-table caption { text-align: start; font-weight: 650; }
+.theory-table :is(td, th) { text-align: start; padding: .45em; border-bottom: 1px solid var(--line); }
+.theory-notebook a { color: inherit; text-underline-offset: .18em; }
+.environment-theory__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.environment-theory__section:not(.theory-book__chapter) .environment-theory__content p { white-space: pre-line; }

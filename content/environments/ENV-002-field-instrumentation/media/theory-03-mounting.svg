@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="system-ui,sans-serif">
+  <title>ENV-002 · mounting</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#42666e"/></marker></defs>
+  <rect width="760" height="310" rx="8" fill="#f7f4ed"/>
+  <g><rect x="60" y="123" width="98" height="120" rx="7" fill="#b0c1c5" stroke="#41636c" stroke-width="2"/><rect x="232" y="123" width="96" height="120" rx="7" fill="#b0c1c5" stroke="#41636c" stroke-width="2"/><rect x="430" y="174" width="270" height="69" rx="7" fill="#b0c1c5" stroke="#41636c" stroke-width="2"/><rect x="158" y="123" width="74" height="120" rx="7" fill="#e8f0f0" stroke="#41636c" stroke-width="2"/><rect x="519" y="76" width="74" height="167" rx="7" fill="#e8f0f0" stroke="#41636c" stroke-width="2"/><path d="M60 123h268 M430 174h270" fill="none" stroke="#42666e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/><text x="194" y="276" text-anchor="middle" font-size="25" fill="#283c46">①</text><text x="555" y="276" text-anchor="middle" font-size="25" fill="#283c46">②</text><path d="M169 122q26-74 52 0 M530 76q26-65 52 0" fill="none" stroke="#42666e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

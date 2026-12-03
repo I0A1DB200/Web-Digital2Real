@@ -237,7 +237,7 @@ async function resolveEnvironments({ environmentRoot, experienceEditorialIds, mo
     if (!environmentEligible(definition, mode)) continue;
     const packageDirectory = path.dirname(file);
     const theory = definition.contract_version === "2.0.0"
-      ? await resolveTheory(definition, packageDirectory)
+      ? await resolveTheory(definition, packageDirectory, root)
       : null;
     const validation = validateEnvironmentDefinition(definition, {
       experienceEditorialIds: [...experienceEditorialIds],
@@ -260,7 +260,7 @@ async function resolveEnvironments({ environmentRoot, experienceEditorialIds, mo
   return environments;
 }
 
-async function resolveTheory(definition, packageDirectory) {
+async function resolveTheory(definition, packageDirectory, root) {
   const source = path.resolve(packageDirectory, definition.theory);
   assertInside(packageDirectory, source);
   const canonical = parseExperienceYaml(await readFile(source, "utf8"));
@@ -271,11 +271,21 @@ async function resolveTheory(definition, packageDirectory) {
     assertInside(packageDirectory, localeSource);
     locales[locale] = parseExperienceYaml(await readFile(localeSource, "utf8"));
   }
+  const notebookSlugs = new Set(canonical.sections.flatMap(section =>
+    section.blocks?.filter(block => block.type === "notebook").map(block => block.slug) ?? []));
+  if (notebookSlugs.size) {
+    const notebookUrl = pathToFileURL(path.join(root, "content", "notebooks", "notebook.js"));
+    const { notebook } = await import(notebookUrl.href);
+    const available = new Set(notebook.map(entry => entry.slug));
+    for (const slug of notebookSlugs) {
+      if (!available.has(slug)) throw new Error(`Unknown Theory Notebook reference: ${slug}.`);
+    }
+  }
   const artifacts = { [canonical.default_locale]: createTheoryArtifact(definition, canonical, null, canonical.default_locale) };
   for (const [locale, localized] of Object.entries(locales)) {
     artifacts[locale] = createTheoryArtifact(definition, canonical, localized, locale);
   }
-  const referencedIds = new Set(canonical.sections.flatMap(section => section.media_ids ?? []));
+  const referencedIds = theoryMediaIds(canonical);
   for (const item of canonical.media ?? []) {
     const declaredSource = path.resolve(packageDirectory, item.src);
     assertInside(packageDirectory, declaredSource);
@@ -293,24 +303,45 @@ async function resolveTheory(definition, packageDirectory) {
 function createTheoryArtifact(definition, canonical, localized, locale) {
   const localizedSections = new Map((localized?.sections ?? []).map(item => [item.id, item]));
   const localizedMedia = new Map((localized?.media ?? []).map(item => [item.id, item]));
-  const referencedIds = new Set(canonical.sections.flatMap(section => section.media_ids ?? []));
+  const referencedIds = theoryMediaIds(canonical);
+  const book = localized?.book ?? canonical.book;
   return {
     theory_artifact_version: canonical.version,
     environment_id: definition.environment.id,
     locale,
+    ...(book ? { book: { title: book.title, introduction: book.introduction, objectives: book.objectives } } : {}),
     sections: canonical.sections.map(section => ({
       id: section.id,
       title: localizedSections.get(section.id)?.title ?? section.title,
-      body: localizedSections.get(section.id)?.body ?? section.body,
-      media_ids: [...section.media_ids]
+      ...(section.blocks
+        ? { blocks: (localizedSections.get(section.id)?.blocks ?? section.blocks).map(projectTheoryBlock) }
+        : { body: localizedSections.get(section.id)?.body ?? section.body, media_ids: [...section.media_ids] })
     })),
     media: canonical.media.filter(item => referencedIds.has(item.id)).map(item => ({
       id: item.id,
       type: item.type,
       src: `environments/${definition.environment.id}/media/${path.basename(item.src)}`,
-      alt: localizedMedia.get(item.id)?.alt ?? item.alt
+      alt: localizedMedia.get(item.id)?.alt ?? item.alt,
+      ...(item.caption ? { caption: localizedMedia.get(item.id)?.caption ?? item.caption, kind: item.kind } : {})
     }))
   };
+}
+
+function projectTheoryBlock({ type, id, text, title, expression, slug, headers, rows }) {
+  switch (type) {
+    case "figure": return { type, id };
+    case "table": return { type, title, headers, rows };
+    case "notebook": return { type, slug, text };
+    case "formula": return { type, expression, text };
+    case "example": return { type, title, text };
+    default: return { type, text };
+  }
+}
+
+function theoryMediaIds(canonical) {
+  return new Set(canonical.sections.flatMap(section => section.blocks
+    ? section.blocks.filter(block => block.type === "figure").map(block => block.id)
+    : section.media_ids ?? []));
 }
 
 async function writeJson(location, value) {

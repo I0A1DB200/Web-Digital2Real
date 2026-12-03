@@ -1,3 +1,4 @@
+import { renderTheoryBlocks } from "./theoryEditorial.js";
 import { environmentUiCopy } from "./experienceLocale.js";
 import { chooseEnvironmentPopoverPlacement } from "./environmentPopoverPosition.js";
 import { createEnvironmentProgressStore } from "./environmentProgressStore.js";
@@ -176,44 +177,82 @@ export function createEnvironmentNavigator({
     const back = createButton(documentRef, ui.backToEnvironment, "experience-action experience-action--quiet");
     back.addEventListener("click", () => requestView({ environmentId: environment.id }));
     shell.appendChild(back);
-    const header = createElement(documentRef, "header", "experience-workspace__catalog-header");
+    const language = theory.locale ?? locale;
+    const editorial = Boolean(theory.book);
+    const header = createElement(documentRef, "header",
+      editorial ? "theory-book__cover" : "experience-workspace__catalog-header");
+    header.setAttribute("lang", language);
     appendText(documentRef, header, "span", "experience-workspace__eyebrow", `${environment.id} · ${ui.theory}`);
-    appendText(documentRef, header, "h1", "", environmentTitle(environment));
-    appendText(documentRef, header, "p", "experience-workspace__lede", ui.theoryLede);
+    appendText(documentRef, header, "h1", "", theory.book?.title ?? environmentTitle(environment));
+    if (editorial && initialSectionIndex === 0) {
+      const cover = createElement(documentRef, "img", "theory-book__image");
+      cover.src = `${baseUrl}/${environment.background}`;
+      cover.alt = "";
+      cover.width = environment.width;
+      cover.height = environment.height;
+      header.appendChild(cover);
+      appendText(documentRef, header, "p", "theory-book__intro", theory.book.introduction);
+      const objectives = createElement(documentRef, "ul", "theory-book__objectives");
+      for (const text of theory.book.objectives) appendText(documentRef, objectives, "li", "", text);
+      header.appendChild(objectives);
+    } else if (!editorial) appendText(documentRef, header, "p", "experience-workspace__lede", ui.theoryLede);
     shell.appendChild(header);
     const mediaById = new Map(theory.media.map(item => [item.id, item]));
+    const figureIds = theory.sections.flatMap(section =>
+      section.blocks?.filter(block => block.type === "figure").map(block => block.id) ?? []);
+    const figureNumbers = new Map([...new Set(figureIds)].map((id, index) => [id, index + 1]));
     let sectionIndex = Math.min(initialSectionIndex, theory.sections.length - 1);
+    const turnTo = (index, advance = false) => {
+      if (advance) onTheorySectionCompleted?.(environment.id, theory.sections[sectionIndex].id);
+      const next = index >= theory.sections.length ? { environmentId: environment.id }
+        : { environmentId: environment.id, theorySectionIndex: index };
+      if (onNavigate) return requestView(next);
+      if (next.theorySectionIndex === undefined) renderEnvironment(environment.id);
+      else {
+        sectionIndex = index;
+        renderSection();
+      }
+      scrollWorkspaceToTop(windowRef, element);
+    };
     const content = createElement(documentRef, "div", "");
     shell.appendChild(content);
     const renderSection = () => {
       theorySectionIndex = sectionIndex;
       const section = theory.sections[sectionIndex];
-      const panel = createElement(documentRef, "section", "experience-panel environment-theory__section");
+      const panel = createElement(documentRef, editorial ? "article" : "section", editorial
+        ? "environment-theory__section theory-book__chapter" : "experience-panel environment-theory__section");
       const sectionContent = createElement(documentRef, "div", "environment-theory__content");
-      sectionContent.setAttribute("lang", theory.locale ?? locale);
+      sectionContent.setAttribute("lang", language);
+      if (editorial) {
+        const indexLabel = language === "es" ? "Índice de capítulos" : "Chapter contents";
+        const index = createElement(documentRef, "details", "theory-book__index");
+        index.open = sectionIndex === 0;
+        appendText(documentRef, index, "summary", "", indexLabel);
+        const chapterList = createElement(documentRef, "ol", "");
+        theory.sections.forEach((chapter, position) => {
+          const item = createElement(documentRef, "li", "");
+          const button = createButton(documentRef, chapter.title, "theory-book__chapter-link");
+          if (position === sectionIndex) button.setAttribute("aria-current", "step");
+          button.addEventListener("click", () => turnTo(position));
+          item.appendChild(button);
+          chapterList.appendChild(item);
+        });
+        index.appendChild(chapterList);
+        sectionContent.appendChild(index);
+      }
       appendText(documentRef, sectionContent, "span", "experience-panel__label", `${ui.theory} ${sectionIndex + 1} / ${theory.sections.length}`);
       appendText(documentRef, sectionContent, "h2", "", section.title);
-      appendText(documentRef, sectionContent, "p", "experience-stage__situation", section.body);
-      section.media_ids.forEach(id => {
-        const media = mediaById.get(id);
-        if (!media) return;
-        const image = createElement(documentRef, "img", "experience-media__asset");
-        image.src = `${baseUrl}/${media.src}`;
-        image.alt = media.alt;
-        sectionContent.appendChild(image);
-      });
+      sectionContent.appendChild(renderTheoryBlocks(documentRef, section, mediaById, figureNumbers, baseUrl, language));
       panel.appendChild(sectionContent);
       const actions = createElement(documentRef, "div", "environment-theory__actions");
+      if (editorial && sectionIndex > 0) {
+        const previous = createButton(documentRef, language === "es" ? "Capítulo anterior" : "Previous chapter",
+          "experience-action experience-action--quiet");
+        previous.addEventListener("click", () => turnTo(sectionIndex - 1));
+        actions.appendChild(previous);
+      }
       const next = createButton(documentRef, sectionIndex === theory.sections.length - 1 ? ui.completeTheory : ui.continueTheory, "experience-action experience-action--primary");
-      next.addEventListener("click", () => {
-        onTheorySectionCompleted?.(environment.id, section.id);
-        if (onNavigate) return requestView(sectionIndex === theory.sections.length - 1
-          ? { environmentId: environment.id }
-          : { environmentId: environment.id, theorySectionIndex: sectionIndex + 1 });
-        if (sectionIndex === theory.sections.length - 1) renderEnvironment(environment.id);
-        else { sectionIndex += 1; renderSection(); }
-        scrollWorkspaceToTop(windowRef, element);
-      });
+      next.addEventListener("click", () => turnTo(sectionIndex + 1, true));
       actions.appendChild(next);
       panel.appendChild(actions);
       content.replaceChildren(panel);

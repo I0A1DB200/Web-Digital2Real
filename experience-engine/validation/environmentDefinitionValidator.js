@@ -63,7 +63,9 @@ export function validateEnvironmentDefinition(candidate, {
 function validateTheory(theory, locales, add) {
   if (!requireObject(theory, "$.theory_document", add)) return;
   requireFields(theory, EnvironmentDefinitionV2Schema.required.theory, "$.theory_document", add);
-  if (theory.version !== EnvironmentDefinitionV2Schema.theoryVersion) add("error", "THEORY_VERSION_UNSUPPORTED", "$.theory_document.version", "Unsupported Theory contract version.");
+  const editorial = theory.version === EnvironmentDefinitionV2Schema.editorialTheoryVersion;
+  if (editorial) validateBook(theory.book, "$.theory_document.book", add);
+  if (!editorial && theory.version !== EnvironmentDefinitionV2Schema.theoryVersion) add("error", "THEORY_VERSION_UNSUPPORTED", "$.theory_document.version", "Unsupported Theory contract version.");
   if (theory.default_locale !== "es") add("error", "THEORY_DEFAULT_LOCALE_INVALID", "$.theory_document.default_locale", "Pilot Theory default locale must be es.");
   if (!Array.isArray(theory.supported_locales)
     || theory.supported_locales.length !== EnvironmentDefinitionV2Schema.supportedLocales.length
@@ -78,12 +80,13 @@ function validateTheory(theory, locales, add) {
     requireFields(item, EnvironmentDefinitionV2Schema.required.media, path, add);
     requirePattern(item.id, v2Patterns.mediaId, `${path}.id`, "THEORY_MEDIA_ID_INVALID", add);
     requireEnum(item.type, EnvironmentDefinitionV2Schema.mediaTypes, `${path}.type`, "THEORY_MEDIA_TYPE_INVALID", add);
-    requirePattern(item.src, v2Patterns.mediaSource, `${path}.src`, "THEORY_MEDIA_SOURCE_INVALID", add);
+    if (editorial) for (const key of ["caption", "source", "purpose", "kind"]) requireText(item[key], `${path}.${key}`, add);
+    requirePattern(item.src, editorial ? /^media\/[A-Za-z0-9][A-Za-z0-9._-]*\.(png|jpe?g|webp|svg)$/ : v2Patterns.mediaSource, `${path}.src`, "THEORY_MEDIA_SOURCE_INVALID", add);
     requireText(item.alt, `${path}.alt`, add);
     if (mediaIds.has(item.id)) add("error", "THEORY_MEDIA_ID_DUPLICATE", `${path}.id`, `Duplicate Theory media ID ${item.id}.`);
     mediaIds.add(item.id);
   });
-  const sectionIds = validateSections(theory.sections, mediaIds, "$.theory_document.sections", add);
+  const sectionIds = validateSections(theory.sections, mediaIds, "$.theory_document.sections", add, editorial);
   for (const locale of theory.supported_locales ?? []) {
     if (locale === theory.default_locale) continue;
     const document = locales[locale];
@@ -91,32 +94,105 @@ function validateTheory(theory, locales, add) {
     if (!requireObject(document, path, add)) continue;
     requireFields(document, EnvironmentDefinitionV2Schema.required.locale, path, add);
     if (document.locale !== locale) add("error", "THEORY_LOCALE_IDENTITY_INVALID", `${path}.locale`, `Theory locale must be ${locale}.`);
-    const localizedIds = validateSections(document.sections, mediaIds, `${path}.sections`, add);
+    const localizedIds = validateSections(document.sections, mediaIds, `${path}.sections`, add, editorial);
+    if (editorial) {
+      validateBook(document.book, `${path}.book`, add);
+      if (document.book?.objectives?.length !== theory.book?.objectives?.length) {
+        add("error", "THEORY_LOCALE_OBJECTIVES_MISMATCH", `${path}.book.objectives`, "Localized objectives must preserve their count.");
+      }
+      if (JSON.stringify(editorialShape(document.sections)) !== JSON.stringify(editorialShape(theory.sections))) {
+        add("error", "THEORY_LOCALE_BLOCKS_MISMATCH", `${path}.sections`, "Localized blocks must preserve order, figures, references, formulas and table dimensions.");
+      }
+      const localMediaIds = Array.isArray(document.media) ? document.media.map(item => item?.id) : [];
+      if (localMediaIds.length !== mediaIds.size || new Set(localMediaIds).size !== mediaIds.size) {
+        add("error", "THEORY_LOCALE_MEDIA_MISMATCH", `${path}.media`, "Every editorial figure requires one translation.");
+      }
+    }
     if (localizedIds.join("|") !== sectionIds.join("|")) add("error", "THEORY_LOCALE_SECTIONS_MISMATCH", `${path}.sections`, "Localized Theory sections must preserve canonical IDs and order.");
     if (!Array.isArray(document.media)) add("error", "THEORY_LOCALE_MEDIA_INVALID", `${path}.media`, "Localized Theory media must be an array.");
     else document.media.forEach((item, index) => {
       if (!requireObject(item, `${path}.media[${index}]`, add)) return;
       requireText(item.id, `${path}.media[${index}].id`, add); requireText(item.alt, `${path}.media[${index}].alt`, add);
+      if (editorial) requireText(item.caption, `${path}.media[${index}].caption`, add);
       if (!mediaIds.has(item.id)) add("error", "THEORY_LOCALE_MEDIA_UNKNOWN", `${path}.media[${index}].id`, `Unknown localized Theory media ${item.id}.`);
     });
   }
 }
 
-function validateSections(sections, mediaIds, path, add) {
+function validateSections(sections, mediaIds, path, add, editorial) {
   if (!Array.isArray(sections) || !sections.length) { add("error", "THEORY_SECTIONS_REQUIRED", path, "Theory requires at least one section."); return []; }
   const ids = new Set();
   return sections.map((section, index) => {
     const itemPath = `${path}[${index}]`;
     if (!requireObject(section, itemPath, add)) return null;
-    requireFields(section, EnvironmentDefinitionV2Schema.required.section, itemPath, add);
+    requireFields(section, editorial ? ["id", "title", "blocks"] : EnvironmentDefinitionV2Schema.required.section, itemPath, add);
     requirePattern(section.id, v2Patterns.sectionId, `${itemPath}.id`, "THEORY_SECTION_ID_INVALID", add);
-    requireText(section.title, `${itemPath}.title`, add); requireText(section.body, `${itemPath}.body`, add);
+    requireText(section.title, `${itemPath}.title`, add);
+    if (!editorial) requireText(section.body, `${itemPath}.body`, add);
     if (ids.has(section.id)) add("error", "THEORY_SECTION_ID_DUPLICATE", `${itemPath}.id`, `Duplicate Theory section ID ${section.id}.`);
     ids.add(section.id);
-    if (!Array.isArray(section.media_ids)) add("error", "THEORY_SECTION_MEDIA_INVALID", `${itemPath}.media_ids`, "Section media_ids must be an array.");
+    if (editorial) validateBlocks(section.blocks, mediaIds, `${itemPath}.blocks`, add);
+    else if (!Array.isArray(section.media_ids)) add("error", "THEORY_SECTION_MEDIA_INVALID", `${itemPath}.media_ids`, "Section media_ids must be an array.");
     else section.media_ids.forEach(id => { if (!mediaIds.has(id)) add("error", "THEORY_SECTION_MEDIA_UNKNOWN", `${itemPath}.media_ids`, `Unknown Theory media ${id}.`); });
     return section.id;
   }).filter(Boolean);
+}
+
+function validateBook(book, path, add) {
+  if (!requireObject(book, path, add)) return;
+  requireText(book.title, `${path}.title`, add);
+  requireText(book.introduction, `${path}.introduction`, add);
+  if (!Array.isArray(book.objectives) || !book.objectives.length) {
+    add("error", "THEORY_OBJECTIVES_REQUIRED", `${path}.objectives`, "The editorial book requires objectives.");
+  } else book.objectives.forEach((text, index) => requireText(text, `${path}.objectives[${index}]`, add));
+}
+
+function validateBlocks(blocks, mediaIds, path, add) {
+  if (!Array.isArray(blocks) || !blocks.length) {
+    add("error", "THEORY_BLOCKS_REQUIRED", path, "Chapter requires ordered blocks.");
+    return;
+  }
+  blocks.forEach((block, index) => {
+    const location = `${path}[${index}]`;
+    if (!requireObject(block, location, add)) return;
+    switch (block.type) {
+      case "heading":
+      case "paragraph":
+        requireText(block.text, `${location}.text`, add);
+        break;
+      case "example":
+        requireText(block.title, `${location}.title`, add);
+        requireText(block.text, `${location}.text`, add);
+        break;
+      case "formula":
+        requireText(block.expression, `${location}.expression`, add);
+        requireText(block.text, `${location}.text`, add);
+        break;
+      case "figure":
+        if (!mediaIds.has(block.id)) add("error", "THEORY_BLOCK_MEDIA_UNKNOWN", location, "Unknown editorial figure.");
+        break;
+      case "notebook":
+        requirePattern(block.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `${location}.slug`, "THEORY_NOTEBOOK_SLUG_INVALID", add);
+        requireText(block.text, `${location}.text`, add);
+        break;
+      case "table":
+        requireText(block.title, `${location}.title`, add);
+        if (!Array.isArray(block.headers) || !block.headers.length || !Array.isArray(block.rows) || !block.rows.length
+          || block.rows.some(row => !Array.isArray(row) || row.length !== block.headers.length)) {
+          add("error", "THEORY_TABLE_INVALID", location, "Table requires headers and rows with matching widths.");
+        } else [block.headers, ...block.rows].flat().forEach((value, cell) => requireText(value, `${location}.cells[${cell}]`, add));
+        break;
+      default:
+        add("error", "THEORY_BLOCK_TYPE_INVALID", location, "Unsupported editorial block.");
+    }
+  });
+}
+
+function editorialShape(sections) {
+  if (!Array.isArray(sections)) return null;
+  return sections.map(section => Array.isArray(section?.blocks) ? section.blocks.map(block => [
+    block?.type, block?.id, block?.slug, block?.expression, block?.headers?.length, block?.rows?.length
+  ]) : null);
 }
 
 function validateIdentity(environment, add) {

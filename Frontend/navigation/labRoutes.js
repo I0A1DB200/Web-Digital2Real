@@ -48,6 +48,8 @@ export function parentRoute(route) {
 export function preserveLabViewport(previous, next) {
   if (previous.view !== 'experience-lab' || next.view !== 'experience-lab'
     || !next.environmentId || next.environmentId !== previous.environmentId) return false;
+  if (previous.theorySectionIndex !== next.theorySectionIndex
+    && (Number.isInteger(previous.theorySectionIndex) || Number.isInteger(next.theorySectionIndex))) return false;
   return (!next.experienceId && !previous.experienceId)
     || Boolean(previous.previewId && next.experienceId === previous.previewId);
 }

@@ -42,3 +42,10 @@ test('Lab entry starts at page top; only related ENV and preview transitions pre
  assert.equal(preserveLabViewport(preview,{...experience,environmentId:'OTHER'}),false);
  assert.equal(preserveLabViewport(experience,preview),false); // Browser history owns restoration on return.
 });
+
+test('turning a Theory chapter starts a new reading position', () => {
+ const env = {view:'experience-lab', environmentId:'ENV-002'};
+ assert.equal(preserveLabViewport(env, {...env, theorySectionIndex:0}), false);
+ assert.equal(preserveLabViewport({...env, theorySectionIndex:0}, {...env, theorySectionIndex:1}), false);
+ assert.equal(preserveLabViewport({...env, theorySectionIndex:0}, {...env, theorySectionIndex:0}), true);
+});

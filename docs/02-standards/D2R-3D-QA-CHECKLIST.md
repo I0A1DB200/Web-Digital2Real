@@ -42,3 +42,5 @@ offers one download with its actual format and byte count.
 ### Progressive disclosure and tool ownership
 
 Run the necessity audit before editing. Measure visible controls, panels, tables and primary task geometry before and after at a controlled viewport. Verify that disclosures open the same canonical tools, that hidden tools are absent from initial presentation, that a contextual link opens its destination, and that keyboard focus returns after a diagnostic inspector closes. Confirm unchanged publication rules and retain comparative captures.
+
+Measure viewport and toolbar edges at desktop, tablet and mobile widths. Check shared branding, camera actions, canonical Hardware labels and trace links. Exercise Watch during real runtime or replay, including explicit pause and resume, type filters, unknown and unavailable values. Verify both languages, PDF integrity and archive contents. Simulate a missing required file and check that Project reports it without issuing an archive. Confirm that the release artifact permits only the explicitly scoped ENG-R02 PDFs and excludes the six unpublished cases.

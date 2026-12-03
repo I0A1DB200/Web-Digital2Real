@@ -146,3 +146,13 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
 @media (min-width: 1081px) {
   .d2r-hardware > .d2r-inspector { max-height: 61dvh; align-self: start; overflow: auto; }
 }
+.d2r-scene-layout > .d2r-controls { grid-column: 1; min-width: 0; width: 100%; margin-top: 0; }
+.d2r-status-region { grid-column: 2; grid-row: 1 / span 2; }
+.d2r-context { grid-column: 1 / -1; }
+.d2r-diagnostics { display: block; }
+[data-d2r-shell] .d2r-catalog-return { display: inline-flex; gap: .35rem; align-items: center; padding: .35rem .6rem; border: 1px solid var(--ws-line); border-radius: 6px; }
+[data-d2r-shell] .d2r-language [aria-pressed="true"] { background: var(--ws-accent); color: var(--ws-bg); }
+[data-d2r-shell] .d2r-camera-button { width: 2.4rem; display: inline-grid; place-items: center; }
+@media (max-width: 760px) {
+  .d2r-status-region { grid-column: 1; grid-row: auto; }
+}

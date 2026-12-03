@@ -17,8 +17,8 @@ Cabecera única con identidad D2R, retorno al catálogo, máquina activa, cinco 
 | 01_Simulation.png | 3D dominante, estado lateral compacto, barra inferior agrupada; desktop y móvil | No robot en Inspection; AUTO/PIEZA real, no MAN. Cobot replay, no control físico. Separar reset HMI y SIM. No controles ni cuentas ficticias. |
 | 02_Hardware.png | Árbol de componentes, 3D seleccionado, ficha lateral, pestañas inferiores | HW-R01 real; no copiar sensor, asignación, dimensiones, pinout o PDF ilustrados. |
 | 03_Software.png | Árbol PLC, visor fuente, información lateral, pestañas de variables/llamadas/referencias | SW-R01 real; solo lectura, verificación estática no compilación; no inventar OB, LAD/FBD, direcciones ni líneas. |
-| 04_Diagnostics.png | Menú compacto, Watch principal, traza plegable, resumen lateral | No copiar telemetría/alarma ilustrativa. Secuencia, dispositivos y Experiences accesibles. Mostrar instrumentos bajo demanda. |
-| 05_Project.png | Biblioteca de descargas con título e imagen, lista única | Mantener capítulos 00–09 ENG-R01 reales, formatos y tamaños reales, ZIP. Sin visor permanente ni gestión de aprobación. |
+| 04_Diagnostics.png | Menú compacto, Watch principal, traza plegable, resumen lateral | Presentar exclusivamente PLC Watch. Conservar los contratos internos de datos y el acceso a ejercicios elegibles en Experience Lab. |
+| 05_Project.png | Biblioteca de descargas con título e imagen, lista única | Mantener capítulos 00–09 ENG-R02 en PDF ES/EN, formatos y tamaños reales, ZIP. Sin visor permanente ni gestión de aprobación. |
 | 06_Responsive.png | Tablet horizontal y móvil vertical, mismo lenguaje visual | Aplicar a todos los espacios; no copiar nombres/archivos ficticios. Navegación y controles accesibles sin ocultar funcionalidad. |
 
 ## Distribución por espacio
@@ -29,7 +29,7 @@ Hardware: árbol a izquierda, escena o configuración seleccionada al centro, fi
 
 Software: árbol, código, detalle, pestañas de información. En pantallas estrechas, árbol y código son vistas sucesivas con retorno, sin perder selección. Fuente monoespaciada, scroll local, números de línea. Descargas reales. El estado de validación visible debe corresponder al artefacto.
 
-Diagnostics: PLC Watch por defecto, un instrumento principal. Trazas, secuencia, alarmas/eventos, dispositivos y Experiences seleccionables. Resúmenes opcionales y plegables. Mantener procedencia/calidad visibles o accesibles en la fila. Sin datos/acciones ficticios. Los casos en revisión siguen sujetos a las reglas de publicación.
+Diagnostics presenta exclusivamente PLC Watch con búsqueda, filtros de tipo, selección, calidad, procedencia y detalle contextual. Reanudar un runtime pausado al entrar requiere una acción explícita. Los ejercicios elegibles se encuentran en Experience Lab.
 
 Project: lista plana, sin paneles laterales, estados de aprobación o visor permanente. Cada fila: título real, formato, tamaño si conocido, descarga; paquete completo destacado sin duplicar archivos. Mantener vínculos profundos mediante ancla/descarga o vista contextual de planos existente, no perder grafo. PDF si generado y comprobado; formatos reales en otro caso. No inventar metadatos.
 

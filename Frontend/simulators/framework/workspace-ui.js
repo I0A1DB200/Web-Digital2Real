@@ -1,4 +1,7 @@
 const paths = {
+  home: "M3 11l9-8 9 8 M6 10v10h12V10 M10 20v-6h4v6",
+  technical: "M4 5h16v14H4z M4 10h16 M10 5v14",
+  back: "M20 12H4 M10 6l-6 6 6 6",
   simulation: "M5 3l15 9-15 9z",
   hardware: "M3 4h18v12H3z M9 20h6 M12 16v4",
   software: "M8 5l-6 7 6 7 M16 5l6 7-6 7 M14 4l-4 16",

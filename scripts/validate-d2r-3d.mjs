@@ -1,3 +1,4 @@
+import { chapterSource } from "../Frontend/simulators/framework/engineering-r02.js";
 import { parseExperienceYaml } from "../experience-engine/adapter/yamlExperienceAdapter.js";
 import { scenarios, scenarioRoute } from "../Frontend/simulators/framework/diagnostic-scenarios.js";
 import { withDiagnosticCases } from "../Frontend/simulators/framework/diagnostics.js";
@@ -11,7 +12,7 @@ import cobotSW from "../Frontend/simulators/cobot/sw-sources.js";
 import inspectionSpec from "../Frontend/simulators/d2r-inspection-cell/sw-project.js";
 import cobotSpec from "../Frontend/simulators/cobot/sw-project.js";
 import { createHash } from "node:crypto";
-import { readFile, access } from "node:fs/promises";
+import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { validateManifest } from "../Frontend/simulators/framework/contract.js";
 import { threeVersion } from "../Frontend/simulators/framework/three.js";
 import inspection from "../Frontend/simulators/d2r-inspection-cell/manifest.js";
@@ -27,6 +28,7 @@ import inspectionSources from "../Frontend/simulators/d2r-inspection-cell/source
 import cobotSources from "../Frontend/simulators/cobot/sources.js";
 import { getNotebook } from "../Frontend/generated/notebooks/notebook.js";
 
+const exportR02 = process.argv.includes("--export-eng-r02");
 const root = new URL("../Frontend/simulators/", import.meta.url);
 const errors = [];
 const vendor = new URL(`d2r-inspection-cell/vendor/three-${threeVersion}/`, root);
@@ -89,6 +91,25 @@ for (const [path, manifest, project, sources, sourceCount, design] of projects) 
     }
     const graph = engineeringGraph(integrated, signals, scene);
     const coverage = traceCoverage(integrated, graph, dossier);
+    const pdfIndex = exportR02 ? null : JSON.parse(await readFile(new URL(`${path}/eng-r02/index.json`, root), "utf8"));
+    for (const language of ["es", "en"]) {
+      const folder = new URL(`${path}/eng-r02/${language}/`, root);
+      if (exportR02) await mkdir(folder, { recursive: true });
+      for (let index = 0; index < dossier.chapters.length; index++) {
+        const name = String(index).padStart(2, "0");
+        const md = new URL(name + ".md", folder);
+        const source = chapterSource(dossier, index, language);
+        if (exportR02) {
+          await writeFile(md, source);
+          continue;
+        }
+        const file = await readFile(new URL(name + ".pdf", folder));
+        const digest = createHash("sha256").update(file).digest("hex");
+        const entry = pdfIndex[language]?.[name];
+        if (await readFile(md, "utf8") !== source || !file.subarray(0, 5).equals(Buffer.from("%PDF-")) ||
+            entry?.bytes !== file.length || entry?.sha256 !== digest) errors.push(`${path}: ENG-R02 mismatch ${language}/${name}`);
+      }
+    }
     console.log(JSON.stringify({ machine, graphNodes: graph.byId.size, graphEdges: integrated.edges.length,
       diagnosticCases: cases.length, dossierCoverage: coverage.counts }));
     errors.push(...validateEngineeringDossier(dossier, integrated, signals, scene)

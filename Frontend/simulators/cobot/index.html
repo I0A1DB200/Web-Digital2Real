@@ -5,7 +5,7 @@
 import { createMachineAdapter, createTrace } from '../framework/contract.js';
 import { createCameraController } from '../framework/camera.js';
 import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer.js';
-import { diagnoseTool, diagnosticAssignments, diagnosticDescriptions, withDiagnosticCases } from '../framework/diagnostics.js';
+import { diagnosticAssignments, diagnosticDescriptions, withDiagnosticCases } from '../framework/diagnostics.js';
 import { diagnosticContext } from './diag-project.js';
 import { mountEngineeringShell } from '../framework/shell.js';
 import { loadThree, showViewerError } from '../framework/three.js';
@@ -21,7 +21,7 @@ import { projectLibrary, drawingTool, makeEngineeringDossier, withEngineeringDos
 import { withHardwareDesign } from '../framework/hardware-design.js';
 import { projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
 import { hardwareEntries, hardwareTools } from '../framework/hardware.js';
-import { notebookLink, experienceLabLink } from '../framework/learning.js';
+import { notebookLink } from '../framework/learning.js';
 import SOURCES from './sources.js';
 
 'use strict';
@@ -484,7 +484,7 @@ const replayPositions = {
   },
 };
 const workspace = mountEngineeringShell(adapter, {
-  trace, project, diagnostic: { ...diagnosticContext, samples: diagnosticSamples, addresses: diagnosticAssignments(hardwareDesign), descriptions: diagnosticDescriptions(hardwareDesign) },
+  project, diagnostic: { ...diagnosticContext, samples: diagnosticSamples, addresses: diagnosticAssignments(hardwareDesign), descriptions: diagnosticDescriptions(hardwareDesign) },
   presentation: {
     statusSummary: [$('s-state').closest('.metric'), $('s-boxes').closest('.metric')],
     hardwareDesign,
@@ -492,23 +492,22 @@ const workspace = mountEngineeringShell(adapter, {
     setLanguage: language => { workspaceLanguage = language; updatePlaybackLabel(); updateReadouts(); $('load-info').textContent = language === "en" ? "Preparing 3D scene…" : "Preparando escenario 3D…"; },
     title: 'Cobot Palletizing', scene: $('stage'), status: document.querySelector('.metrics'),
     simulationControls: document.querySelector('.controls'), cameraControls: $('camera-controls'),
+    cameraHome: $('home-camera'), cameraTechnical: $('technical-toggle'),
+    isRunning: () => playing,
+    canResume: () => scanFloat < TRACE.length - 1,
+    resume: () => { if (!playing && scanFloat < TRACE.length - 1) $('play').click(); },
     pause: () => { if (playing) $('play').click(); },
     select: (id, focus) => {
       const match = watchEntries.find(entry => '3d:' + entry.visual === id);
       if (match) selectWatchTag(match.tag, focus);
     },
   }, content: {
-  diagnostics: [diagnoseTool('CB'), ...contentBySpace.diagnostics.filter(entry => entry.id !== 'doc:diag-r01' && entry.kind !== 'scenario')],
-  simulation: [
-    { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
-    { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
-  ],
   hardware: [...hardwareEntries([...hardware, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [replayPositions])],
-  software: [softwareTools(softwareDesign),
+  software: [softwareTools(softwareDesign), { title: notebookLink.title, links: [notebookLink] },
     ...contentBySpace.software.filter(entry => entry.kind === 'notebook'),
     { ...plcExplorer(SOURCES, plcGroups, { adapter, initialFile: 'blocks/FB_CellControl.scl' }), id: 'plc:cell-control' },
   ],
-  project: [projectLibrary(engDossier, project, engGraph, { image: '../../assets/images/d2r-cobot-palletizing-card.webp' })],
+  project: [projectLibrary(engDossier, project, engGraph, { limitations: manifest.limitations, image: '../../assets/images/d2r-cobot-palletizing-card.webp' })],
 }});
 $('technical-toggle').onclick = () => {
   if (!threeReady) return;

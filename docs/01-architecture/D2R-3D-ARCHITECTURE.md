@@ -6,7 +6,7 @@ consume native ES modules in `Frontend/simulators/framework/`.
 | Module | Responsibility |
 | --- | --- |
 | contract.js | Manifest validation, model adapter, signal provenance, symmetric reference index and bounded time series |
-| shell.js | Space navigation, bilingual labels, capability inventory, common Watch, recent trace and current model event |
+| shell.js | Space navigation, bilingual labels, capability inventory, common PLC Watch and explicit execution handoff |
 | camera.js | Orbit, wheel zoom, Shift-drag and middle-button pan, poses, focus and handler disposal |
 | viewer.js | Resizing, mesh selection, WebGL context feedback and viewer disposal |
 | three.js | Pinned loader and initialization feedback |
@@ -68,3 +68,5 @@ The shared Workspace Shell owns the header, navigation, responsive regions and p
 ### Progressive disclosure and tool ownership
 
 The shared shell owns persistent navigation and disclosures. Machine adapters supply capabilities, status and source records. Engineering tools belong to one primary space. Contextual links open the owning tool with the relevant selection. Keep the status summary outside its disclosure so operators can read essential values while details are folded.
+
+The shell pauses an active runtime when entering Diagnostics. The operator may explicitly resume the same runtime from Watch, then pause it again. Leaving Watch pauses the runtime. Adapters keep their existing trace, event and quality contracts. Project resolves libraries with machine-relative URLs and validates ENG-R02 files against their declared lengths and digests before download. Archive generation requires every listed artifact.

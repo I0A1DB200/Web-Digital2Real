@@ -1,9 +1,10 @@
 """Verify direct and embedded navigation, diagnostic context and the M0 fixture."""
 import json
+import re
 from pathlib import Path
 import sys
 import zipfile
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 url, destination = sys.argv[1:]
 out = Path(destination)
@@ -19,6 +20,13 @@ with sync_playwright() as pw:
     assert page.locator("#stage, .d2r-controls fieldset").count() == 0
     results["m0_fixture"] = True
     page.goto(url + "/Frontend/index.html#experience-lab")
+    preview_cases = page.locator(".experience-lab-cases > section").first.get_by_role("button")
+    expect(preview_cases).to_have_count(6)
+    preview_cases.first.click()
+    expect(page).to_have_url(re.compile(r"#experience-lab/scenario/IC-DIAG-01$"))
+    expect(page.get_by_role("link", name="Open read-only 3D context")).to_be_visible()
+    page.goto(url + "/Frontend/index.html#experience-lab")
+    results["preview_cases"] = 6
     card = page.locator(".simulator-card").first
     card.wait_for()
     card.click()
@@ -54,17 +62,29 @@ with sync_playwright() as pw:
         assert not page.get_by_role("status").filter(has_text="WebGL interrupted").is_visible()
         page.locator('[data-engineering-space="project"]').click()
         with page.expect_download() as package:
-            page.get_by_role("button", name="Download ENG-R01 ZIP").click()
+            page.get_by_role("button", name="Download ENG-R02 ZIP").click()
         with zipfile.ZipFile(package.value.path()) as archive:
             assert archive.testzip() is None
             assert len([name for name in archive.namelist() if name.startswith("dossier/en/")]) == 10
             assert len([name for name in archive.namelist() if name.startswith("drawings/en/")]) == 7
+            assert sum(name.startswith("eng-r02/") and name.endswith(".pdf") for name in archive.namelist()) == 20
+            assert archive.read("eng-r02/en/00.pdf").startswith(b"%PDF-")
             historical = [name for name in archive.namelist() if name.startswith("historical/")]
             if slug == "d2r-inspection-cell":
                 assert len(historical) == 21
                 assert len(archive.read("historical/00-BRIEF-CLIENTE.en.md")) > len(archive.read("dossier/en/00.md"))
             else:
                 assert not historical
+        if slug == "d2r-inspection-cell":
+            missing = "**/docs/engineering/00-BRIEF-CLIENTE.en.md"
+            page.route(missing, lambda route: route.fulfill(status=404, body="Unavailable"))
+            blocked = []
+            page.on("download", lambda download: blocked.append(download.suggested_filename))
+            page.get_by_role("button", name="Download ENG-R02 ZIP").click()
+            page.get_by_text("Download unavailable. Required file could not be verified:", exact=False).wait_for()
+            assert "00-BRIEF-CLIENTE.en.md" in page.locator(".d2r-project-hero [role=status]").inner_text()
+            assert not blocked
+            page.unroute(missing)
         page.locator('[data-engineering-space="software"]').click()
         code = page.locator(".d2r-code").first
         code.wait_for()

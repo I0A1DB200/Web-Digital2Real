@@ -109,7 +109,7 @@ export function sourceArchive(sources) {
       throw new Error(`Unsafe source path: ${path}`);
     }
     const name = encoder.encode(path);
-    const bytes = encoder.encode(content);
+    const bytes = content instanceof Uint8Array ? content : encoder.encode(content);
     const local = header(30, 0x04034b50);
     local.setUint16(4, 20, true);
     local.setUint16(12, 33, true);

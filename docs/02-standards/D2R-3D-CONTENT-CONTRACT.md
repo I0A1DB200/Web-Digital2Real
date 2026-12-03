@@ -60,10 +60,12 @@ FAT/SAT and safety pending until matching evidence exists.
 
 ## Engineering Workspace UI V1.0
 
-Project publishes the canonical ENG-R01 chapters with actual formats and byte lengths. The six UI illustrations are layout references stored in documentation. Machine identity, dimensions, addresses, readiness and source validation come from the canonical records. Diagnose keeps scenario results and unpublished assessment payloads within Experience Engine eligibility rules.
+Project distributes the canonical ENG-R02 PDF chapters with actual formats and byte lengths. The six UI illustrations are layout references stored in documentation. Machine identity, dimensions, addresses, readiness and source validation come from the canonical records. Diagnose keeps scenario results and unpublished assessment payloads within Experience Engine eligibility rules.
 
 [Visual specification](../design/d2r-engineering-workspace-ui-v1/SPECIFICATION.md) · [Acceptance gates](../design/d2r-engineering-workspace-ui-v1/ACCEPTANCE.md)
 
 ### Progressive disclosure and tool ownership
 
-Hardware properties, PLC dependencies and diagnostic references are contextual projections of their canonical records. Download rows display actual format and byte count. Identify ENG-R01 summaries and historical originals explicitly and retain each format in the package.
+Hardware properties, PLC dependencies and diagnostic references are contextual projections of their canonical records. Download rows display actual format and byte count. Identify the ENG-R02 chapters, ENG-R01 records and historical originals explicitly. Preserve each original format in the package.
+
+ENG-R02 uses ten chapters in both languages: client brief, functional specification, engineering design, hardware and I/O, Safety engineering, PLC architecture, programming, commissioning, maintenance and handover. Review each chapter for purpose, evidence, technical sufficiency, revision, scope and limitations. Maintain canonical Markdown, derived PDF and an integrity index. Retain SVG, CSV, SCL, original engineering documents and the complete ZIP. Document TIA, FAT, SAT and Safety checks as pending until evidence exists. Keep unreleased Experience content subject to the existing publication rules.

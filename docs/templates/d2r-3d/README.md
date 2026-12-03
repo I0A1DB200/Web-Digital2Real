@@ -78,3 +78,7 @@ inspector and project rows limited to downloads.
 ### Progressive disclosure and tool ownership
 
 New tools require a teaching objective, an owner space, a source, a check for equivalents, a visibility decision and a mobile layout. Declare the core status nodes as statusSummary. Supply full technical content through the existing disclosures and contextual navigation. Demonstrate the default view and the route to advanced data in browser QA.
+
+### Final Workspace acceptance
+
+Use the common shell for the viewport-aligned toolbar, header, camera controls and read-only PLC Watch. Supply adapter operations for a supported explicit resume from Watch. Keep learning cases in Experience Lab. Resolve visible Hardware names from canonical records and retain traceability keys internally. Provide the ten ENG-R02 chapters in Markdown and PDF for ES and EN, with technical sufficiency reviewed against their evidence. Generate the integrity index with the PDF renderer and preserve original files in Project. An incomplete archive must report the missing artifact.

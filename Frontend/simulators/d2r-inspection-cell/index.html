@@ -4,7 +4,7 @@
 import { createMachineAdapter, createTrace } from '../framework/contract.js';
 import { createCameraController } from '../framework/camera.js';
 import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer.js';
-import { diagnoseTool, diagnosticAssignments, diagnosticDescriptions, withDiagnosticCases } from '../framework/diagnostics.js';
+import { diagnosticAssignments, diagnosticDescriptions, withDiagnosticCases } from '../framework/diagnostics.js';
 import { diagnosticContext } from './diag-project.js';
 import { mountEngineeringShell } from '../framework/shell.js';
 import { loadThree, showViewerError } from '../framework/three.js';
@@ -22,7 +22,7 @@ import referenceSources from './sources.js';
 import { projectContent, plcExplorer, plcGroups } from '../framework/engineering.js';
 import { mountCodeViewer } from '../framework/code-viewer.js';
 import { hardwareEntries, hardwareTools } from '../framework/hardware.js';
-import { notebookLink, experienceLabLink } from '../framework/learning.js';
+import { notebookLink } from '../framework/learning.js';
 document.body.append(document.getElementById("machine-presentation").content);
 try {
 const THREE = await loadThree();
@@ -496,7 +496,7 @@ const project = withDiagnosticCases(withEngineeringDossier(withSoftwareProject(w
 const engGraph = engineeringGraph(project, adapter.signalIds, adapter.entityIds);
 const contentBySpace = projectContent(project);
 const workspace = mountEngineeringShell(adapter, {
-  trace, project, diagnostic: { ...diagnosticContext, addresses: diagnosticAssignments(hardwareDesign), descriptions: diagnosticDescriptions(hardwareDesign) },
+  project, diagnostic: { ...diagnosticContext, addresses: diagnosticAssignments(hardwareDesign), descriptions: diagnosticDescriptions(hardwareDesign) },
   presentation: {
     statusSummary: [document.getElementById('topState'), document.querySelector('.hmi-counts')],
     hardwareDesign,
@@ -523,19 +523,17 @@ const workspace = mountEngineeringShell(adapter, {
     title: 'Inspection Cell', scene: document.getElementById('stage'), status: document.getElementById('machine-hmi'),
     machineControls: document.querySelector('.hmi-buttons'), simulationControls: document.getElementById('simbar'),
     cameraControls: document.getElementById('viewbar'),
+    cameraHome: document.querySelector('[data-focus=all]'), cameraTechnical: document.getElementById('technicalToggle'),
+    isRunning: () => running && !paused,
+    resume: () => { if (running && paused) document.getElementById('hmiPause').click(); },
     pause: () => { if (running && !paused) document.getElementById('hmiPause').click(); },
     select: (id, focus) => focusSensor(id.slice(3), focus),
   }, content: {
-  diagnostics: [diagnoseTool('IC'), ...contentBySpace.diagnostics.filter(entry => entry.id !== 'doc:diag-r01' && entry.kind !== 'scenario')],
-  simulation: [
-    { title: { es: 'Conocimiento reutilizable', en: 'Reusable knowledge' }, links: [notebookLink] },
-    { title: { es: 'Ejercicios y evaluación', en: 'Exercises and assessment' }, links: [experienceLabLink] },
-  ],
   hardware: [...hardwareEntries([...sensors, ...contentBySpace.hardware.filter(entry => entry.kind === 'hardware')], [documentEntries[2], documentEntries[3], documentEntries[4]])],
-  software: [softwareTools(softwareDesign),documentEntries[5], documentEntries[6], ...contentBySpace.software.filter(entry => entry.kind === 'notebook'), {
+  software: [softwareTools(softwareDesign), { title: notebookLink.title, links: [notebookLink] },documentEntries[5], documentEntries[6], ...contentBySpace.software.filter(entry => entry.kind === 'notebook'), {
     ...referenceCode,
   }, { ...plcExplorer(referenceSources, plcGroups, { adapter, initial: 'functions' }), id: 'plc:sequence' }],
-  project: [projectLibrary(engDossier, project, engGraph, { legacy: documentEntries, historical: [{"es": "docs/engineering/00-BRIEF-CLIENTE.md", "en": "docs/engineering/00-BRIEF-CLIENTE.en.md"}, {"es": "docs/engineering/01-ESPECIFICACION-FUNCIONAL.md", "en": "docs/engineering/01-FUNCTIONAL-SPECIFICATION.en.md"}, {"es": "docs/engineering/02-DISENO-MECANICO-ELECTRICO-NEUMATICO.md", "en": "docs/engineering/02-MECHANICAL-ELECTRICAL-PNEUMATIC-DESIGN.en.md"}, {"es": "docs/engineering/03-COMPONENTES-HARDWARE-IO.md", "en": "docs/engineering/03-COMPONENTS-HARDWARE-IO.en.md"}, {"es": "docs/engineering/04-SAFETY-ENGINEERING.md", "en": "docs/engineering/04-SAFETY-ENGINEERING.en.md"}, {"es": "docs/engineering/05-ARQUITECTURA-PLC.md", "en": "docs/engineering/05-PLC-ARCHITECTURE.en.md"}, {"es": "docs/engineering/06-PROGRAMACION-HMI-VISION.md", "en": "docs/engineering/06-PROGRAMMING-HMI-VISION.en.md"}, {"es": "docs/engineering/07-PROYECTO-COMMISSIONING-FAT-SAT.md", "en": "docs/engineering/07-PROJECT-MANAGEMENT-COMMISSIONING-FAT-SAT.en.md"}],
+  project: [projectLibrary(engDossier, project, engGraph, { limitations: manifest.limitations, legacy: documentEntries, historical: [{"es": "docs/engineering/00-BRIEF-CLIENTE.md", "en": "docs/engineering/00-BRIEF-CLIENTE.en.md"}, {"es": "docs/engineering/01-ESPECIFICACION-FUNCIONAL.md", "en": "docs/engineering/01-FUNCTIONAL-SPECIFICATION.en.md"}, {"es": "docs/engineering/02-DISENO-MECANICO-ELECTRICO-NEUMATICO.md", "en": "docs/engineering/02-MECHANICAL-ELECTRICAL-PNEUMATIC-DESIGN.en.md"}, {"es": "docs/engineering/03-COMPONENTES-HARDWARE-IO.md", "en": "docs/engineering/03-COMPONENTS-HARDWARE-IO.en.md"}, {"es": "docs/engineering/04-SAFETY-ENGINEERING.md", "en": "docs/engineering/04-SAFETY-ENGINEERING.en.md"}, {"es": "docs/engineering/05-ARQUITECTURA-PLC.md", "en": "docs/engineering/05-PLC-ARCHITECTURE.en.md"}, {"es": "docs/engineering/06-PROGRAMACION-HMI-VISION.md", "en": "docs/engineering/06-PROGRAMMING-HMI-VISION.en.md"}, {"es": "docs/engineering/07-PROYECTO-COMMISSIONING-FAT-SAT.md", "en": "docs/engineering/07-PROJECT-MANAGEMENT-COMMISSIONING-FAT-SAT.en.md"}],
     historicalAssets: [
       'docs/engineering/drawings/E-02-001-arquitectura-electrica-conceptual.svg',
       'docs/engineering/drawings/M-02-001-layout-conceptual.svg',

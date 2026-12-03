@@ -102,7 +102,7 @@ with sync_playwright() as pw:
                     frame.get_by_role("button", name="Download ENG-R02 ZIP").click()
                 with zipfile.ZipFile(io.BytesIO(downloaded_zip.value.path().read_bytes())) as archive:
                     assert len([name for name in archive.namelist() if name.endswith(".pdf")]) == 20
-            frame.get_by_role("button", name="Back to catalog").click()
+            frame.get_by_role("link", name="Back to catalog").click()
             expect(page.locator(".simulator-card a")).to_have_count(2)
         assert not bad_local_requests, bad_local_requests
         assert not page_errors, page_errors

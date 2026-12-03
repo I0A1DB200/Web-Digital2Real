@@ -60,7 +60,7 @@ Observación pública 2026-12-03 ~08:46 UTC, [Google DoH](https://dns.google/res
 
 | Capa | Evidencia |
 |---|---|
-| Automatizada | Suite Node 24, empaquetadores y validadores 3D; ver resumen en este directorio. |
+| Automatizada | Suite Node 24, empaquetadores y validadores 3D; ver [ejecución y límites](QA.md). |
 | Navegador | Chromium real a 390/768/1440, con origen raíz y subruta de Pages, ES/EN, teclado, link de correo, rutas, Workshop 3D, PDF y ZIP según matriz de QA. |
 | Artefacto | `node scripts/package-corporate-site.mjs`: inventario y SHA-256 de catálogo; comparación con fuente publish, ausencia de casos no elegibles, exclusiones y comprobación de firmas de credenciales. |
 | Red real | Resolución pública observada arriba; publicación/correo/certificados de la candidata no probados antes de activar. |

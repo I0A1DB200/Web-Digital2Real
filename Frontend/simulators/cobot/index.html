@@ -10,7 +10,7 @@ import { diagnosticContext } from './diag-project.js';
 import { mountEngineeringShell } from '../framework/shell.js';
 import { loadThree, showViewerError } from '../framework/three.js';
 import manifest from './manifest.js';
-import { project as baseProject } from './project.js';
+import { layoutDrawing, project as baseProject } from './project.js';
 import { hardwareDesign } from './hardware-design.js';
 import swSources from './sw-sources.js';
 import swSpec from './sw-project.js';
@@ -507,7 +507,7 @@ const workspace = mountEngineeringShell(adapter, {
     ...contentBySpace.software.filter(entry => entry.kind === 'notebook'),
     { ...plcExplorer(SOURCES, plcGroups, { adapter, initialFile: 'blocks/FB_CellControl.scl' }), id: 'plc:cell-control' },
   ],
-  project: [projectLibrary(engDossier, project, engGraph, { limitations: manifest.limitations, image: '../../assets/images/d2r-cobot-palletizing-card.webp' })],
+  project: [projectLibrary(engDossier, project, engGraph, { limitations: manifest.limitations, originalDrawings: [layoutDrawing], image: '../../assets/images/d2r-cobot-palletizing-card.webp' })],
 }});
 $('technical-toggle').onclick = () => {
   if (!threeReady) return;

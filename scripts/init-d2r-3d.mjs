@@ -1,11 +1,19 @@
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
-import { resolve, join, relative, dirname } from "node:path";
+import { cp, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import { resolve, join, relative, dirname, basename, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const target = process.argv[2];
 if (!target) throw new Error("Usage: node scripts/init-d2r-3d.mjs <new-directory>");
-const destination = resolve(target);
+const requested = resolve(target);
+const destination = join(await realpath(dirname(requested)), basename(requested));
+const publishedRoot = await realpath(join(root, "Frontend"));
+const publishedPath = relative(publishedRoot, destination);
+if (!publishedPath || (!isAbsolute(publishedPath) && !publishedPath.startsWith(".." + sep) && publishedPath !== "..")) {
+  throw new Error("Generate M0 projects outside the Pages publication root (Frontend).");
+}
+const id = basename(destination);
+if (!/^[a-z][a-z0-9-]*$/.test(id)) throw new Error("Use a lowercase, hyphenated project directory name.");
 await mkdir(destination);
 for (const key of ["requirements", "scene", "simulation", "hardware", "electrical", "pneumatic", "mechanical",
   "plc/OB", "plc/FB", "plc/FC", "plc/DB", "plc/UDT", "plc/tags", "hmi", "networks",
@@ -13,16 +21,16 @@ for (const key of ["requirements", "scene", "simulation", "hardware", "electrica
   await mkdir(join(destination, key), { recursive: true });
 }
 const template = join(root, "docs/templates/d2r-3d");
-await cp(join(template, "manifest.yaml"), join(destination, "manifest.yaml"));
+const manifest = await readFile(join(template, "manifest.yaml"), "utf8");
+await writeFile(join(destination, "manifest.yaml"), manifest.replace("id: example-machine", `id: ${id}`), { flag: "wx" });
+await cp(join(template, "acceptance.json"), join(destination, "acceptance.json"));
 await cp(join(template, "README.md"), join(destination, "README.md"));
 const adapter = join(destination, "simulation/adapter.mjs");
-const framework = relative(dirname(adapter), join(root, "Frontend/simulators/framework/contract.js"));
-await writeFile(adapter, `import { createMachineAdapter } from ${JSON.stringify(framework.startsWith(".") ? framework : "./" + framework)};
-export const scaffold = manifest => createMachineAdapter(manifest, {
-  signals: [],
-  read: () => ({ time: null, sequence: null, values: {} }),
-});
-`, { flag: "wx" });
+const framework = relative(dirname(adapter), join(root, "Frontend/simulators/framework/contract.js")).replaceAll("\\", "/");
+const adapterTemplate = await readFile(join(template, "adapter.mjs"), "utf8");
+await writeFile(adapter, adapterTemplate
+  .replace("../../../Frontend/simulators/framework/contract.js", framework)
+  .replace('id: "example-machine"', `id: "${id}"`), { flag: "wx" });
 const project = join(destination, "references/project.mjs");
 const graphRelative = relative(dirname(project), join(root, "Frontend/simulators/framework/engineering.js"));
 await writeFile(project, `import { engineeringGraph } from ${JSON.stringify(graphRelative.startsWith(".") ? graphRelative : "./" + graphRelative)};
@@ -50,3 +58,7 @@ const workspace = await readFile(join(template, "workspace.mjs"), "utf8");
 const workspaceFramework = relative(destination, join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
 await writeFile(join(destination, "workspace.mjs"),
   workspace.replaceAll("../../../Frontend/simulators/framework", workspaceFramework), { flag: "wx" });
+const launcher = await readFile(join(template, "workspace.html"), "utf8");
+await writeFile(join(destination, "workspace.html"), launcher
+  .replace("../../../Frontend/simulators/framework", workspaceFramework)
+  .replace("./adapter.mjs", "./simulation/adapter.mjs"), { flag: "wx" });

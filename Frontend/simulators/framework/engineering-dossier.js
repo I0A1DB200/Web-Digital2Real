@@ -32,7 +32,9 @@ export function makeEngineeringDossier(spec, hardware, software) {
     id: chapterId(index), title: dossierChapters[index],
     objective: b("Estudiar " + dossierChapters[index].es.toLowerCase() + " del proyecto.",
       "Study the project's " + dossierChapters[index].en.toLowerCase() + "."),
-    body, scope, refs: [...refs[index], ...(spec.notebook?.chapter === index ? [spec.notebook.id] : [])], revision: engRevision,
+    body, scope, revision: engRevision,
+    refs: [...refs[index], ...(spec.chapterReferences?.[index] ?? []),
+      ...(spec.notebook?.chapter === index ? [spec.notebook.id] : [])],
     source: index === 3 ? "HW-R01" : [5, 6].includes(index) ? "SW-R01 / HW-R01" : "ENG-R01 / HW-R01 / SW-R01",
   }));
   const terminals = hardware.io.map(row => {
@@ -376,7 +378,12 @@ function printDrawing(svg, title) {
   document.body.append(frame);
 }
 
-export function projectLibrary(dossier, project, graph, { image, legacy = [], historical = [], historicalAssets = [], limitations } = {}) {
+export function originalDrawingFiles(hardware, additional = []) {
+  return [...new Set([...hardware.drawings.map(drawing => drawing.file), ...additional])]
+    .map(path => [`original-drawings/${path}`, path]);
+}
+
+export function projectLibrary(dossier, project, graph, { image, legacy = [], historical = [], historicalAssets = [], originalDrawings = [], limitations } = {}) {
   const coverage = traceCoverage(project, graph, dossier);
   const files = dossierFiles(dossier, graph, coverage);
   const contextualDossier = dossierTool(dossier, legacy, project, graph);
@@ -428,6 +435,9 @@ export function projectLibrary(dossier, project, graph, { image, legacy = [], hi
         const bundle = { ...files };
         await Promise.all([...historical.flatMap(Object.values), ...historicalAssets].map(async path => {
           bundle["historical/" + path.replace(/^docs\/engineering\//, "")] = await (await get(path)).text();
+        }));
+        await Promise.all(originalDrawingFiles(dossier.hardware, originalDrawings).map(async ([name, path]) => {
+          bundle[name] = new Uint8Array(await (await get(path)).arrayBuffer());
         }));
         await Promise.all(["es", "en"].flatMap(language => dossier.chapters.map(async doc => {
           const key = pretty(doc.id);

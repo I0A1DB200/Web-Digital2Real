@@ -17,7 +17,9 @@ export const manifest = {
   publication: { es: "No publicado.", en: "Unpublished." },
 };
 
-export const adapter = createMachineAdapter(manifest, {
+export const scaffold = projectManifest => createMachineAdapter(projectManifest, {
   signals: [],
   read: () => ({ time: null, sequence: null, values: {} }),
 });
+
+export const adapter = scaffold(manifest);

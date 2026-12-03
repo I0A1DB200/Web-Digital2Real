@@ -56,3 +56,25 @@ Every workspace uses the shared shell and five engineering spaces. Before adding
 ### Final Workspace acceptance
 
 The shared toolbar aligns with the 3D viewport. The common header uses the current site brand, shared language controls and return navigation. Machine maturity and scope belong in Project, the catalog and machine metadata. Diagnostics contains only the read-only PLC Watch. Experience Lab provides eligible exercises under Experience Engine policy. Project contains the bilingual ENG-R02 library and retains the original engineering artifacts.
+
+### Accumulated engineering standard
+
+Review each new machine against the engineering inventory of the existing
+reference machines. Compare documents, source artifacts, structures,
+procedures and capabilities. Classify each difference as COMMON,
+CONDITIONAL, MACHINE-SPECIFIC, GAP or NOT APPLICABLE. Record the evidence
+and applicability rationale. A missing required input remains a GAP with
+a blocker, even when the current maturity permits a pending state.
+
+Promote reusable improvements into the existing shared implementation,
+this Blueprint, the scaffold and acceptance checks. The initializer provides
+the current acceptance inventory and launches the shared shell at M0.
+Development projects stay outside the publication root until explicit catalog
+adoption. Check a freshly generated M0 with the same framework.
+
+Project ZIPs include all original drawings registered in the hardware design
+and any separately referenced machine drawing explicitly declared for
+handover. Store these originals byte-for-byte, alongside generated ENG
+drawings and the applicable historical corpus. Missing declared files block
+the complete ZIP. Legacy documents and technology-specific procedures
+apply only where their underlying assets, system or evidence exist.

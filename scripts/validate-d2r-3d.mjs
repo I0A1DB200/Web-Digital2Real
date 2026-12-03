@@ -2,7 +2,7 @@ import { chapterSource } from "../Frontend/simulators/framework/engineering-r02.
 import { parseExperienceYaml } from "../experience-engine/adapter/yamlExperienceAdapter.js";
 import { scenarios, scenarioRoute } from "../Frontend/simulators/framework/diagnostic-scenarios.js";
 import { withDiagnosticCases } from "../Frontend/simulators/framework/diagnostics.js";
-import { makeEngineeringDossier, traceCoverage, validateEngineeringDossier, withEngineeringDossier } from "../Frontend/simulators/framework/engineering-dossier.js";
+import { makeEngineeringDossier, originalDrawingFiles, traceCoverage, validateEngineeringDossier, withEngineeringDossier } from "../Frontend/simulators/framework/engineering-dossier.js";
 import { engRevision } from "../Frontend/simulators/framework/engineering-drawings.js";
 import inspectionEng from "../Frontend/simulators/d2r-inspection-cell/eng-spec.js";
 import cobotEng from "../Frontend/simulators/cobot/eng-spec.js";
@@ -23,7 +23,7 @@ import { hardwareDesign as inspectionHardware } from "../Frontend/simulators/d2r
 import { hardwareDesign as cobotHardware } from "../Frontend/simulators/cobot/hardware-design.js";
 import { engineeringGraph } from "../Frontend/simulators/framework/engineering.js";
 import { project as inspectionProject } from "../Frontend/simulators/d2r-inspection-cell/project.js";
-import { project as cobotProject } from "../Frontend/simulators/cobot/project.js";
+import { layoutDrawing, project as cobotProject } from "../Frontend/simulators/cobot/project.js";
 import inspectionSources from "../Frontend/simulators/d2r-inspection-cell/sources.js";
 import cobotSources from "../Frontend/simulators/cobot/sources.js";
 import { getNotebook } from "../Frontend/generated/notebooks/notebook.js";
@@ -52,6 +52,11 @@ for (const [path, manifest, project, sources, sourceCount, design] of projects) 
   const scenePattern = manifest.model === "trace-replay" ? /registerVisualTarget\('([^']+)'/g : /sensorBeacon\('([^']+)'/g;
   const ids = pattern => [...html.matchAll(pattern)].map(match => match[1]);
   try {
+    for (const [, file] of originalDrawingFiles(design, path === "cobot" ? [layoutDrawing] : [])) {
+      if (!(await readFile(new URL(`${path}/${file}`, root), "utf8")).includes("<svg")) {
+        errors.push(`${path}: invalid original drawing ${file}`);
+      }
+    }
     const signals = ids(signalPattern);
     const scene = ids(scenePattern).map(id => "3d:" + id);
     const blocks = project.nodes.filter(node => node.kind === "software").map(node => node.id);

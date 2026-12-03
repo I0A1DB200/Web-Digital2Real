@@ -20,3 +20,9 @@
   text-decoration: underline;
   text-underline-offset: .18em;
 }
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+}

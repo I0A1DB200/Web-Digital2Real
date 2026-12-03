@@ -5,6 +5,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { scenarios } from "../Frontend/simulators/framework/diagnostic-scenarios.js";
 
+import { corporateLegalPages, writeCorporateLegalPages } from "./corporate-legal-pages.mjs";
+
 const scriptRoot = fileURLToPath(new URL("../", import.meta.url));
 const diagnosticsPath = "simulators/framework/diagnostic-scenarios.js";
 const extensions = new Set([".html", ".js", ".css", ".json", ".md", ".png", ".jpg",
@@ -58,7 +60,8 @@ async function transfer(source, target, files) {
   }
 }
 
-export async function packageCorporateSite(repositoryRoot = scriptRoot) {
+export async function packageCorporateSite(repositoryRoot = scriptRoot, { production = false, environment = {} } = {}) {
+  const legalPages = corporateLegalPages({ production, environment });
   const root = path.resolve(repositoryRoot);
   const target = path.join(root, "_site");
   const frontend = path.join(root, "Frontend");
@@ -95,6 +98,7 @@ export async function packageCorporateSite(repositoryRoot = scriptRoot) {
   if (!scenarioDeclaration.test(diagnosticSource)) throw new Error("Unknown diagnostic scenario source format.");
   await writeFile(path.join(target, diagnosticsPath), diagnosticSource.replace(scenarioDeclaration,
     () => `export const scenarios = ${JSON.stringify(scenarios.filter(item => publicIDs.has(item.experience)), null, 2)};`));
+  await writeCorporateLegalPages(target, legalPages);
   await writeFile(path.join(target, ".nojekyll"), "");
 
   const files = (await listFiles(target)).sort();
@@ -108,5 +112,7 @@ export async function packageCorporateSite(repositoryRoot = scriptRoot) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
-  console.log(JSON.stringify(await packageCorporateSite(), null, 2));
+  const production = process.argv.includes("--production");
+  const result = await packageCorporateSite(scriptRoot, { production, environment: process.env });
+  console.log(production ? "Corporate Pages release artifact assembled." : JSON.stringify(result, null, 2));
 }

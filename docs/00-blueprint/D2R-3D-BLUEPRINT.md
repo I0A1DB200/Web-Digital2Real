@@ -78,3 +78,14 @@ handover. Store these originals byte-for-byte, alongside generated ENG
 drawings and the applicable historical corpus. Missing declared files block
 the complete ZIP. Legacy documents and technology-specific procedures
 apply only where their underlying assets, system or evidence exist.
+
+### Documentary sufficiency
+
+Use ten equivalent engineering chapters in ES and EN. Each chapter defines
+its purpose, scope, revision, review method, technical application and evidence
+limits. Derive BOM, representations of I/O and network details from canonical
+records. Document the expected result, decision and evidence required for
+operation, troubleshooting and acceptance procedures. Include technology-specific
+interfaces and original figures where applicable. Preserve complete historical
+inputs with provenance and distinguish them from current design decisions.
+Review both implementations before promoting a new documentary requirement.

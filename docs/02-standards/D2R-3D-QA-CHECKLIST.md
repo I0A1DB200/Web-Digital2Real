@@ -54,3 +54,10 @@ input. Check that the generated M0 inherits `acceptance.json`, supplies its
 own stable ID, opens the shared shell from `workspace.html` and stays outside
 the public artifact. Track unresolved requirements and record the tests that
 apply to the machine's technology and maturity.
+
+Compare technical content in all ten ES/EN chapter pairs and verify that
+figures resolve in the archive. Check PDF hashes, extracted headings and
+page bounds, then inspect the rendered pages for readability. Exercise
+individual downloads and ZIP integrity. Check that the generated M0 can
+export through the shared chapter engine and PDF renderer, with its own
+maturity and absent evidence explicitly stated.

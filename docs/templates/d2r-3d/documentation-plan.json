@@ -1,0 +1,28 @@
+{
+  "languages": ["es", "en"],
+  "chapters": [
+    "00-client-brief",
+    "01-functional-specification",
+    "02-engineering-design",
+    "03-hardware-and-io",
+    "04-safety-engineering",
+    "05-plc-architecture",
+    "06-programming",
+    "07-project-and-commissioning",
+    "08-maintenance-and-troubleshooting",
+    "09-project-handover"
+  ],
+  "common": [
+    "source revision and document scope",
+    "canonical tables and trace references",
+    "technical application and review",
+    "editable source and PDF with integrity index",
+    "complete ZIP with original declared inputs"
+  ],
+  "conditional": [
+    "mechanical, electrical, pneumatic and network drawings applicable to the machine",
+    "complete historical inputs where available",
+    "technology-specific operating and diagnostic procedures",
+    "physical protocols with blocked results until evidence is available"
+  ]
+}

@@ -434,7 +434,7 @@ export function projectLibrary(dossier, project, graph, { image, legacy = [], hi
       const downloadZip = button(en ? "Download ENG-R02 ZIP" : "Descargar ZIP ENG-R02", () => request(downloadZip, async () => {
         const bundle = { ...files };
         await Promise.all([...historical.flatMap(Object.values), ...historicalAssets].map(async path => {
-          bundle["historical/" + path.replace(/^docs\/engineering\//, "")] = await (await get(path)).text();
+          bundle["historical/" + path.replace(/^docs\/engineering\//, "")] = new Uint8Array(await (await get(path)).arrayBuffer());
         }));
         await Promise.all(originalDrawingFiles(dossier.hardware, originalDrawings).map(async ([name, path]) => {
           bundle[name] = new Uint8Array(await (await get(path)).arrayBuffer());

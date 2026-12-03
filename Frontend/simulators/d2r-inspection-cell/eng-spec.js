@@ -1,7 +1,10 @@
+import development from "./documentation.js";
 import { bilingual as b } from "../framework/engineering.js";
 import { group as g, requirement as req } from "../framework/dossier-spec.js";
 
 export default {
+  development,
+  designFigure: { file: "docs/engineering/drawings/M-02-001-layout-conceptual.svg", archive: "historical/drawings/M-02-001-layout-conceptual.svg", title: b("Layout mecánico conceptual de la célula de inspección", "Conceptual mechanical layout of the inspection cell") },
   prefix: "IC", id: "inspection-cell", title: b("Célula de inspección", "Inspection Cell"),
   fluidLinks: [[0, 1], [0, 2]],
   layoutLinks: [[0, 1], [1, 2], [2, 3], [2, 4]],

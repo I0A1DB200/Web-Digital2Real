@@ -290,6 +290,18 @@ test("the initializer inherits the acceptance inventory and generates a private 
     assert.match(launcher, /import .* from "\.\/simulation\/adapter\.mjs"/);
     const { mountWorkspace } = await import(pathToFileURL(join(destination, "workspace.mjs")));
     assert.equal(typeof mountWorkspace, "function");
+    const { draftChapter } = await import(pathToFileURL(join(destination, "documentation/chapter-source.mjs")));
+    const { hardwareDesign } = await import(pathToFileURL(join(destination, "hardware/design.mjs")));
+    const { buildSoftwareProject } = await import(pathToFileURL(join(destination, "software/project.mjs")));
+    const { buildEngineeringDossier } = await import(pathToFileURL(join(destination, "documentation/engineering-project.mjs")));
+    const dossier = buildEngineeringDossier(hardwareDesign, buildSoftwareProject(hardwareDesign));
+    const plan = JSON.parse(await readFile(join(destination, "documentation/plan.json"), "utf8"));
+    assert.deepEqual(plan.languages, adapter.manifest.languages);
+    assert.equal(plan.chapters.length, dossier.chapters.length);
+    for (const language of plan.languages) {
+      assert.match(draftChapter(dossier, 3, language), /ENG-R02 · M0/);
+      assert.match(draftChapter(dossier, 3, language), /\| --- \|/);
+    }
     const publication = new URL("../../Frontend/parity-m0", import.meta.url);
     assert.throws(() => execFileSync(process.execPath, [fileURLToPath(initializer), fileURLToPath(publication)], { stdio: "pipe" }),
       error => error.stderr.toString().includes("outside the Pages publication root"));

@@ -69,3 +69,12 @@ Project distributes the canonical ENG-R02 PDF chapters with actual formats and b
 Hardware properties, PLC dependencies and diagnostic references are contextual projections of their canonical records. Download rows display actual format and byte count. Identify the ENG-R02 chapters, ENG-R01 records and historical originals explicitly. Preserve each original format in the package.
 
 ENG-R02 uses ten chapters in both languages: client brief, functional specification, engineering design, hardware and I/O, Safety engineering, PLC architecture, programming, commissioning, maintenance and handover. Review each chapter for purpose, evidence, technical sufficiency, revision, scope and limitations. Maintain canonical Markdown, derived PDF and an integrity index. Retain SVG, CSV, SCL, original engineering documents and the complete ZIP. Document TIA, FAT, SAT and Safety checks as pending until evidence exists. Keep unreleased Experience content subject to the existing publication rules.
+
+The technical application section makes the expected engineering review,
+procedure or acceptance decision explicit for each chapter. Maintain paired
+ES/EN source text. For chapter 03 derive component and I/O tables from HW-R01.
+For chapter 02 link an applicable diagram already registered for delivery.
+Use the archive-relative asset link in Markdown and preserve the original.
+The shared PDF renderer resolves the source path and includes the conceptual
+caption. Physical and installation evidence is outside the
+scope of the web result unless independently verified.

@@ -1,7 +1,10 @@
+import development from "./documentation.js";
 import { bilingual as b } from "../framework/engineering.js";
 import { group as g, requirement as req } from "../framework/dossier-spec.js";
 
 export default {
+  development,
+  designFigure: { file: "conceptual-layout.svg", archive: "original-drawings/conceptual-layout.svg", title: b("Layout conceptual de recogida, robot y depósito", "Conceptual pick, robot and placement layout") },
   prefix: "CB", id: "cobot-palletizing", title: b("Paletizado con cobot", "Cobot Palletizing"),
   fluidLinks: [[0, 1], [1, 2]],
   layoutLinks: [[0, 1], [1, 2]],

@@ -69,6 +69,10 @@ for (const [path, manifest, project, sources, sourceCount, design] of projects) 
     const baseline = withSoftwareProject(withHardwareDesign(project, design), sw);
     engineeringGraph(baseline, signals, scene);
     const dossier = makeEngineeringDossier(engineering[path], design, sw);
+    if (dossier.spec.development?.length !== dossier.chapters.length ||
+        dossier.spec.development.some(section => !section.es?.trim() || !section.en?.trim())) {
+      errors.push(`${path}: every chapter requires bilingual technical application and review content`);
+    }
     if (manifest.engineeringRevision !== engRevision) errors.push(`${path}: engineering revision mismatch`);
     const machine = path.startsWith("d2r") ? "IC" : "CB";
     const integrated = withDiagnosticCases(withEngineeringDossier(baseline, dossier), machine);

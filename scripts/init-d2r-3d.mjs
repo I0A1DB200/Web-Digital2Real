@@ -50,6 +50,10 @@ const dossier = join(destination, "documentation/engineering-project.mjs");
 const dossierTemplate = await readFile(join(template, "engineering-project.mjs"), "utf8");
 const dossierFramework = relative(dirname(dossier), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");
 await writeFile(dossier, dossierTemplate.replaceAll("../../../Frontend/simulators/framework", dossierFramework), { flag: "wx" });
+const chapterTemplate = await readFile(join(template, "chapter-source.mjs"), "utf8");
+await writeFile(join(destination, "documentation/chapter-source.mjs"),
+  chapterTemplate.replaceAll("../../../Frontend/simulators/framework", dossierFramework), { flag: "wx" });
+await cp(join(template, "documentation-plan.json"), join(destination, "documentation/plan.json"));
 const diagnosticTemplate = await readFile(join(template, "diagnostic-project.mjs"), "utf8");
 const diagnosticFile = join(destination, "diagnostics/project.mjs");
 const diagnosticFramework = relative(dirname(diagnosticFile), join(root, "Frontend/simulators/framework")).replaceAll("\\", "/");

@@ -98,3 +98,15 @@ registry, pass an explicit `originalDrawings` list to the shared Project library
 Check their exact bytes in the ZIP alongside the generated drawings and
 applicable historical artifacts. The synthetic fixtures are structural examples
 with no physical evidence. Pending criteria apply until supported by evidence.
+
+### Documentary consolidation
+
+Generated projects inherit `documentation/plan.json` and
+`documentation/chapter-source.mjs`. Build the dossier from the scaffold's
+hardware and software records, write the ten Markdown chapters to
+`es/00.md`–`09.md` and `en/00.md`–`09.md` using `draftChapter`, and render
+with `python scripts/render-eng-r02.py --folder <dossier> --maturity M0`.
+Use ReportLab, PyMuPDF and DejaVu Sans. Set the project scope and technical
+review sections from evidence before proposing promotion. The example
+records remain synthetic and the generated project remains excluded from
+publication.

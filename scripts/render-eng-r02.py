@@ -4,10 +4,10 @@ from hashlib import sha256
 import json
 from io import BytesIO
 import re
+from subprocess import check_output
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-import fitz
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
@@ -75,10 +75,10 @@ def render(source, maturity):
         figure = re.fullmatch(r"!\[([^\]]+)\]\([^)]+\) <!-- source: ([^ ]+) -->", line)
         if figure:
             caption, asset = figure.groups()
-            with fitz.open(str(source.parent / asset)) as svg:
-                pixmap = svg[0].get_pixmap(matrix=fitz.Matrix(1.5, 1.5), alpha=False)
-            image = Image(BytesIO(pixmap.tobytes("png")))
-            scale = min(486 / image.imageWidth, 190 / image.imageHeight)
+            png = check_output(["inkscape", str((source.parent / asset).resolve()),
+                                "--export-type=png", "--export-filename=-", "--export-width=1400"])
+            image = Image(BytesIO(png))
+            scale = min(486 / image.imageWidth, 240 / image.imageHeight)
             image.drawWidth = image.imageWidth * scale
             image.drawHeight = image.imageHeight * scale
             story.append(KeepTogether([image, Paragraph(escape(caption), BODY)]))

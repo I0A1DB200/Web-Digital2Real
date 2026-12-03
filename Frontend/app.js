@@ -200,7 +200,7 @@ function renderView(view) {
   const viewRenderers = {
     "engineering-notes": renderEngineeringNotesView,
     "experience-lab": renderExperienceLabView,
-    about: () => { const about = createAbout(site); about.lang = "en"; return about; }
+    about: () => createAbout(site)
   };
 
   const renderCurrentView = viewRenderers[view] ?? viewRenderers["engineering-notes"];
@@ -402,6 +402,11 @@ localePreference.subscribe((locale, pending) => {
       element.textContent = text;
       if (selector === ".editorial-hero h1") applyCharacterReveal(element, { stagger: 32, duration: 480 });
     }
+  }
+  if (currentView === 'about') {
+    disconnectRevealObserver();
+    app.querySelector('.about-view')?.replaceWith(createAbout(site));
+    initialiseRevealAnimations();
   }
   app.querySelector('.editorial-hero__arrow')?.setAttribute('aria-label', site.home.notebookLabel);
   updateNavigationLanguage();

@@ -6,6 +6,22 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_corporate_site:
+        description: Publish the approved corporate artifact from main
+        required: true
+        type: boolean
+        default: false
+      confirm_reviewed_legal_copy:
+        description: Confirm that the final Legal Notice and Privacy copy has been approved
+        required: false
+        type: boolean
+        default: false
+      acknowledge_public_legal_artifact:
+        description: Accept that signed-in readers can download the Pages artifact containing the legal identification
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -58,37 +74,12 @@ jobs:
           node scripts/validate-d2r-3d.mjs
           node scripts/package-experience-engine.mjs --mode=publish
           node scripts/validate-d2r-3d.mjs --mode=publish
-          node scripts/package-experience-engine.mjs --mode=preview --release-site
-          node scripts/validate-d2r-3d.mjs --mode=release-site
-
-      - name: Prepare Pages publication root
-        run: |
-          rm -rf _site
-          mkdir -p _site
-          tar -C Frontend --exclude=tests -cf - . | tar -C _site -xf -
-          test -z "$(find _site -name tests -print -quit)"
-          test -z "$(find _site -type l -print -quit)"
-          test -z "$(find _site -mindepth 1 -name '.*' -print -quit)"
-          test -z "$(find _site -type f ! -name '*.html' ! -name '*.js' ! -name '*.css' \
-            ! -name '*.json' ! -name '*.md' ! -name '*.png' ! -name '*.jpg' \
-            ! -name '*.pdf' ! -name '*.svg' ! -name '*.webp' ! -name '*.mp4' ! -name '*.ico' -print -quit)"
-          while IFS= read -r -d '' pdf; do
-            [[ "$pdf" =~ ^_site/simulators/(d2r-inspection-cell|cobot)/eng-r02/(es|en)/0[0-9]\.pdf$ ]] || exit 1
-          done < <(find _site -type f -name '*.pdf' -print0)
-          touch _site/.nojekyll
-          test -f _site/index.html
-          test -f _site/app.js
-          test -f _site/generated/experience-engine/catalog.json
-
-      - name: Upload static site
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        with:
-          path: _site
+          node scripts/package-corporate-site.mjs
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_corporate_site == true
     permissions:
+      contents: read
       pages: write
       id-token: write
     needs: build
@@ -97,8 +88,45 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Confirm reviewed notices and approved artifact audience
+        env:
+          D2R_LEGAL_COPY_APPROVED: ${{ inputs.confirm_reviewed_legal_copy }}
+          D2R_SOURCE_IS_PRIVATE: ${{ github.event.repository.private }}
+          D2R_PUBLIC_LEGAL_ARTIFACT_APPROVED: ${{ inputs.acknowledge_public_legal_artifact }}
+        shell: bash
+        run: |
+          if [[ "$D2R_LEGAL_COPY_APPROVED" != true ]]; then
+            echo "::error::Release stopped: final Legal Notice and Privacy copy must be approved first."
+            exit 1
+          fi
+          if [[ "$D2R_SOURCE_IS_PRIVATE" != true && "$D2R_PUBLIC_LEGAL_ARTIFACT_APPROVED" != true ]]; then
+            echo "::error::Release stopped: public repository readers could download the Pages artifact containing legal identification."
+            exit 1
+          fi
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Checkout approved main commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - name: Generate the approved public projection
+        run: |
+          node scripts/package-notebook.mjs
+          node scripts/package-experience-engine.mjs --mode=publish
+      - name: Assemble release with approved legal identification
+        env:
+          D2R_LEGAL_TAX_ID: ${{ secrets.D2R_LEGAL_TAX_ID }}
+          D2R_LEGAL_POSTAL_ADDRESS: ${{ secrets.D2R_LEGAL_POSTAL_ADDRESS }}
+        run: node scripts/package-corporate-site.mjs --production
+      - name: Upload the approved Pages artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: _site
+          retention-days: 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

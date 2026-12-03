@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 · Corporate Production Launch V1 (candidata)
+
+- GitHub Pages ensambla desde la proyección `publish` de práctica gratuita, sin copiar el catálogo o los casos de revisión.
+- Un despacho explícito sobre `main` habilita el despliegue; merge y PR solo ejecutan validaciones.
+- Se documentan DNS/TLS, alcance editorial, validación y rollback en [Corporate Production Launch V1](implementation/d2r-corporate-production-launch-v1/README.md).
+
 ## 2026-12-02 — Header cache refresh and isotipo favicon
 
 - Replaced Favicon B with the approved dark D2R isotipo from the ZIP after visual feedback, composed over a dark square for browser contrast, and bumped icon URLs to `d2r-3`.

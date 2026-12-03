@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_corporate_site:
+        description: Publish the approved corporate artifact from main
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -58,36 +64,16 @@ jobs:
           node scripts/validate-d2r-3d.mjs
           node scripts/package-experience-engine.mjs --mode=publish
           node scripts/validate-d2r-3d.mjs --mode=publish
-          node scripts/package-experience-engine.mjs --mode=preview --release-site
-          node scripts/validate-d2r-3d.mjs --mode=release-site
-
-      - name: Prepare Pages publication root
-        run: |
-          rm -rf _site
-          mkdir -p _site
-          tar -C Frontend --exclude=tests -cf - . | tar -C _site -xf -
-          test -z "$(find _site -name tests -print -quit)"
-          test -z "$(find _site -type l -print -quit)"
-          test -z "$(find _site -mindepth 1 -name '.*' -print -quit)"
-          test -z "$(find _site -type f ! -name '*.html' ! -name '*.js' ! -name '*.css' \
-            ! -name '*.json' ! -name '*.md' ! -name '*.png' ! -name '*.jpg' \
-            ! -name '*.pdf' ! -name '*.svg' ! -name '*.webp' ! -name '*.mp4' ! -name '*.ico' -print -quit)"
-          while IFS= read -r -d '' pdf; do
-            [[ "$pdf" =~ ^_site/simulators/(d2r-inspection-cell|cobot)/eng-r02/(es|en)/0[0-9]\.pdf$ ]] || exit 1
-          done < <(find _site -type f -name '*.pdf' -print0)
-          touch _site/.nojekyll
-          test -f _site/index.html
-          test -f _site/app.js
-          test -f _site/generated/experience-engine/catalog.json
+          node scripts/package-corporate-site.mjs
 
       - name: Upload static site
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_corporate_site == true
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: _site
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish_corporate_site == true
     permissions:
       pages: write
       id-token: write

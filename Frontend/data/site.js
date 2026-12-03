@@ -25,6 +25,42 @@ export function getSite(locale) {
     navigation: site.navigation.map(item => ({ ...item, label: ({ "engineering-notes": "Notas de ingeniería", "experience-lab": "Experience Lab", about: "Acerca de" })[item.view] ?? item.label })),
     home: { ...site.home, title: "Aprende automatización industrial a través de la ingeniería real.", notebookLabel: "Ir a Engineering Notebook" },
     engineeringNotes: { title: "Notas de ingeniería" },
+    about: {
+      eyebrow: "Acerca de Digital2Real",
+      title: "La ingeniería empieza por problemas reales.",
+      introduction: [
+        "Digital2Real nace de una observación sencilla: la automatización industrial se suele enseñar con manuales de software, instrucciones aisladas y cursos largos de teoría.",
+        "Las fábricas reales no funcionan así.",
+        "En planta, máquinas, sensores, PLC, accionamientos, HMI, redes y sistemas de producción interactúan continuamente. Entender esas relaciones vale más que memorizar una secuencia de menús.",
+        "Digital2Real existe para conectar la teoría con el trabajo real."
+      ],
+      blocks: [
+        {
+          title: "Nuestro enfoque",
+          paragraphs: [
+            "Cada nota de ingeniería parte de una situación industrial.",
+            "Un transportador parado.\nUn variador que ha perdido la comunicación.\nUna secuencia que no responde como se esperaba.\nUna máquina que necesita ser más segura, clara o fácil de mantener.",
+            "Además de mostrar una solución, explicamos el razonamiento: qué revisar, qué suposiciones cuestionar y cómo plantear una solución de automatización robusta."
+          ]
+        },
+        {
+          title: "Qué estamos construyendo",
+          paragraphs: [
+            "Digital2Real es una publicación técnica sobre automatización industrial.",
+            "Las notas de ingeniería ofrecen conocimiento conciso a partir de problemas prácticos.",
+            "Cada publicación conecta un problema con el criterio de ingeniería que permite entenderlo y resolverlo.",
+            "Distintos formatos, un mismo objetivo: ayudar a pensar con claridad sobre automatización."
+          ]
+        },
+        {
+          title: "Quién está detrás",
+          paragraphs: [
+            "Digital2Real es un proyecto de un ingeniero de automatización con experiencia en mantenimiento industrial, programación PLC, SCADA, comunicaciones industriales y entornos de producción.",
+            "El proyecto se apoya en el diagnóstico de averías y en decisiones de ingeniería reales, con el compromiso de compartir conocimiento con claridad, rigor y respeto por el tiempo de quien lo lee."
+          ]
+        }
+      ]
+    },
     simulators: localizeSimulators("es")
   };
 }

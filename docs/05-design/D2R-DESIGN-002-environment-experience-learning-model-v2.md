@@ -59,6 +59,41 @@ Theory belongs exclusively to its ENV and prepares the learner for that Environm
 
 Theory teaches; it MUST NOT become an examination by default. This design does not define a Theory schema or technical dependency from Theory to Experience.
 
+### Engineering Theory editorial contract
+
+Environment contract `2.0.0` supports Theory `1.0.0` and `1.1.0`. The latter
+adds a localized book title, introduction and objectives. It uses the existing
+ENV background as a decorative cover. Chapter IDs and reading order are
+canonical. Each chapter defines ordered `blocks`:
+
+| Type | Authoring fields |
+|---|---|
+| `heading`, `paragraph` | `text` |
+| `figure` | registered media `id` |
+| `formula` | `expression`, `text` |
+| `table` | `title`, `headers`, `rows` |
+| `example` | `title`, `text` |
+| `notebook` | article `slug`, link `text` |
+
+Chapter structure, figure and article references, formula expressions and
+table dimensions match across ES and EN. Each editorial figure records its
+stable ID, local `media/` path, kind, origin, purpose, caption and alt text.
+The EN locale supplies its own caption and alt text. The same bytes can
+serve both locales. The packager verifies local files and Notebook slugs,
+projects only supported fields and emits only figures referenced by a
+chapter. Notebook entries are optional further reading. The chapter retains
+independent scope and meaning. Browser output uses semantic elements and
+text nodes. Display equations are plain Unicode, so YAML carries no HTML
+and the reader needs no math runtime.
+
+The same renderer adapts Theory 1.0 paragraph text and trailing media to
+the reading flow. Environment eligibility still controls preview/publish.
+Route indices identify chapters within the edition. Previous and index
+navigation leave completion untouched. The explicit Continue or Complete
+action records the current chapter. New or substantially rescoped chapters
+use new IDs to prevent prior completion from being carried over without
+evidence. Experience results use their existing identifiers.
+
 ## 5. Experience contract V2
 
 A V2 Experience has exactly four principal learning phases:

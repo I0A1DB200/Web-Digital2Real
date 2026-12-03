@@ -7,6 +7,7 @@ const freeze = value => {
 export const EnvironmentDefinitionV2Schema = freeze({
   contractVersion: "2.0.0",
   theoryVersion: "1.0.0",
+  editorialTheoryVersion: "1.1.0",
   supportedLocales: ["es", "en"],
   required: {
     environmentRoot: ["contract_version", "environment", "visual", "hotspots", "theory"],

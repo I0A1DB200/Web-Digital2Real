@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03 — Engineering Theory editorial reader
+
+- Added compatible ordered Theory blocks, chapter navigation and bilingual editorial books.
+- Authored the ten-chapter ENV-002 instrumentation book and recorded the visual and technical QA in the [pilot report](implementation/engineering-theory-v1/README.md).
+
 ## 2026-12-02 — Header cache refresh and isotipo favicon
 
 - Replaced Favicon B with the approved dark D2R isotipo from the ZIP after visual feedback, composed over a dark square for browser contrast, and bumped icon URLs to `d2r-3`.

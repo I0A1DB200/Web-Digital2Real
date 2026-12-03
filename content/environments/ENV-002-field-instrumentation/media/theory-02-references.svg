@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="system-ui,sans-serif">
+  <title>ENV-002 · references</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#42666e"/></marker></defs>
+  <rect width="760" height="310" rx="8" fill="#f7f4ed"/>
+  <g><path d="M110 245v-192" fill="none" stroke="#42666e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/><path d="M110 245h500 M110 174h500 M110 73h500" fill="none" stroke="#42666e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M390 73h23 M401 73v101 M390 174h23" fill="none" stroke="#b65326" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="207" y="66" text-anchor="middle" font-size="25" fill="#283c46">Pₐᵦₛ</text><text x="207" y="166" text-anchor="middle" font-size="25" fill="#283c46">Pₐₜₘ</text><text x="203" y="277" text-anchor="middle" font-size="21" fill="#283c46">0 Pa</text><text x="485" y="129" text-anchor="middle" font-size="26" fill="#283c46">Δp</text></g>
+</svg>

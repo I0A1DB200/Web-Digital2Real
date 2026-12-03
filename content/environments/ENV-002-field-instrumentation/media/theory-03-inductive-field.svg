@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="system-ui,sans-serif">
+  <title>ENV-002 · inductive-field</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 Z" fill="#42666e"/></marker></defs>
+  <rect width="760" height="310" rx="8" fill="#f7f4ed"/>
+  <g><rect x="81" y="85" width="178" height="140" rx="7" fill="#e8f0f0" stroke="#41636c" stroke-width="2"/><path d="M160 112q-30 15 0 30t0 31t0 30" fill="none" stroke="#b65326" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M225 124C430 18 430 292 225 192" fill="none" stroke="#42666e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M225 133C468 42 468 268 225 183" fill="none" stroke="#42666e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M225 142C506 66 506 244 225 174" fill="none" stroke="#42666e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M225 151C544 90 544 220 225 165" fill="none" stroke="#42666e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="443" y="99" width="68" height="107" rx="7" fill="#b0c1c5" stroke="#41636c" stroke-width="2"/><text x="478" y="250" text-anchor="middle" font-size="25" fill="#283c46">Fe</text></g>
+</svg>

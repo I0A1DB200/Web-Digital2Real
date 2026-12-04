@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-04 — Transparent V3 header variant
+
+- Removed the white rectangle around the V3 header logo and responsive isotipo using transparent variants derived from the supplied PNGs. Changed charcoal lettering to warm paper ivory while preserving the original orange pixels and geometry.
+- Updated the main header and both simulator headers; kept navigation, dimensions, original V3 files and active favicon unchanged. Recorded visual QA under `docs/implementation/identity-v3-dark-header/`.
+
 ## 2026-12-04 — Identity V3 (PR candidate)
 
 - Integrated the supplied V3 raster logo, isotipo and favicon files without redrawing them. The full header and simulator logo use the new artwork; the responsive header uses the new isotipo.

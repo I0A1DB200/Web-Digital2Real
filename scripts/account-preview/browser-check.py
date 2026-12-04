@@ -1,6 +1,7 @@
 """Chromium staging smoke test using the real bundled SDK and synthetic HTTP replies."""
 import base64
 import functools
+import hashlib
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -34,22 +35,36 @@ with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=roo
         browser = pw.chromium.launch(**args)
         base = f'http://127.0.0.1:{srv.server_port}'
         for width in (390,768,1440):
-            page = browser.new_page(viewport={'width':width,'height':900})
+            viewport = {'width':width,'height':900}
+            context = browser.new_context(viewport=viewport)
+            page = context.new_page()
             calls, errors = [], []
+            challenges = {}
+            signup_code = 'abc00000-0000-4000-8000-000000000001'
+            recover_code = 'abc00000-0000-4000-8000-000000000002'
             access = [{'sku':'pase-de-prueba','ends_at':None}]
+            context.on('page', lambda p: p.on('pageerror', lambda e: errors.append(str(e))))
             page.on('pageerror', lambda e: errors.append(str(e)))
             def api(route):
                 req = route.request
                 path = urlparse(req.url).path
                 req_data = req.post_data_json if req.method in ('POST','PUT') and req.post_data else {}
                 calls.append((path, req.method))
-                if path == '/auth/v1/signup': body, status = {**user,'email_confirmed_at':None}, 200
-                elif path == '/auth/v1/recover': body, status = {}, 200
-                elif path == '/auth/v1/verify':
+                if path in ('/auth/v1/signup','/auth/v1/recover'):
                     assert req_data['email'] == user['email']
-                    if req_data['token']=='123456': body, status = session(), 200
-                    else: body,status={'code':'otp_expired','msg':'Invalid'},400
-                elif path == '/auth/v1/token': body,status=session(),200
+                    assert req_data['code_challenge_method'] == 's256'
+                    from urllib.parse import parse_qs
+                    assert parse_qs(urlparse(req.url).query)['redirect_to'] == [base+'/mi-d2r/']
+                    is_signup = path.endswith('signup')
+                    challenges[signup_code if is_signup else recover_code] = req_data['code_challenge']
+                    body,status=({**user,'email_confirmed_at':None} if is_signup else {}),200
+                elif path == '/auth/v1/token':
+                    if 'grant_type=pkce' in req.url:
+                        verifier = req_data['code_verifier']
+                        digest = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip('=')
+                        expected = challenges.pop(req_data['auth_code'], None)
+                        assert digest == expected
+                    body,status=session(),200
                 elif path == '/auth/v1/user':
                     if req.method == 'PUT': assert req_data['password']=='Nuevo password 123'
                     body, status = user,200
@@ -58,7 +73,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=roo
                 else: raise AssertionError(path)
                 headers={'access-control-allow-origin':base,'content-type':'application/json'}
                 route.fulfill(status=status, headers=headers, body=json.dumps(body) if body is not None else '')
-            page.route('http://127.0.0.1:54321/**',api)
+            context.route('http://127.0.0.1:54321/**',api)
             page.goto(base)
             page.get_by_role('link',name='My D2R').click()
             page.get_by_role('button',name='ES',exact=True).click()
@@ -68,12 +83,20 @@ with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=roo
             page.get_by_label('Correo electrónico').fill(user['email'])
             page.get_by_label('Contraseña',exact=True).fill('Prueba password 123')
             page.get_by_role('button',name='Crear cuenta',exact=True).click()
-            page.get_by_label('Código del correo').fill('654321')
-            page.get_by_role('button',name='Verificar código').click()
-            page.get_by_text('Código no válido',exact=False).wait_for()
-            page.get_by_label('Código del correo').fill('123456')
-            page.get_by_role('button',name='Verificar código').click()
+            page.get_by_text('Abre el enlace',exact=False).wait_for()
+            wrong = browser.new_context()
+            outside = wrong.new_page()
+            outside.goto(base+'/mi-d2r/?code='+signup_code)
+            outside.get_by_text('Could not verify the link',exact=False).wait_for()
+            assert '?code=' not in outside.url
+            wrong.close()
+            page.close()
+            page = context.new_page()
+            page.goto(base+'/mi-d2r/?code='+signup_code)
             page.get_by_text('pase-de-prueba', exact=False).wait_for()
+            assert page.url == base+'/mi-d2r/'
+            assert page.evaluate("localStorage.getItem('d2r-account-preview-session') === null")
+            assert page.evaluate("localStorage.getItem('d2r-account-preview-session-code-verifier') === null")
             page.reload()
             page.get_by_text('pase-de-prueba', exact=False).wait_for()
             access.clear()
@@ -82,10 +105,13 @@ with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=roo
             page.get_by_role('button',name='Cerrar sesión').click()
             page.get_by_role('button',name='Recuperar contraseña',exact=True).click()
             page.get_by_label('Correo electrónico').fill(user['email'])
-            page.get_by_role('button',name='Enviar código').click()
-            page.get_by_label('Código del correo').fill('123456')
-            page.get_by_role('button',name='Verificar código').click()
+            page.get_by_role('button',name='Enviar enlace').click()
+            page.get_by_text('Abre el enlace',exact=False).wait_for()
+            page.close()
+            page = context.new_page()
+            page.goto(base+'/mi-d2r/?code='+recover_code)
             page.get_by_label('Nueva contraseña').wait_for()
+            assert page.url == base+'/mi-d2r/'
             page.reload()
             page.get_by_label('Nueva contraseña').fill('Nuevo password 123')
             page.get_by_role('button',name='Guardar nueva contraseña').click()
@@ -97,7 +123,7 @@ with ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=roo
             assert ('/auth/v1/token','POST') in calls and not errors, errors
             if width==390 and os.getenv('D2R_SCREENSHOT'):
                 page.screenshot(path=os.environ['D2R_SCREENSHOT'],full_page=True)
-            page.close()
-            print(f'Chromium {width}: nav ES/EN, alta, código inválido/válido, sesión, pase, baja del acceso, salida y recuperación.')
+            context.close()
+            print(f'Chromium {width}: nav ES/EN, alta, PKCE en nueva pestaña, sin sesión entre perfiles, sesión, pase, baja del acceso, salida y recuperación.')
     finally:
         srv.shutdown()

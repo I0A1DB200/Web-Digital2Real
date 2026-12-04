@@ -6,48 +6,65 @@ const dictionary = {
     title: 'Mi D2R', kicker: 'Digital2Real / Cuenta', languages: 'Idioma', login: 'Entrar',
     signup: 'Crear cuenta', recover: 'Recuperar contraseña', reset: 'Guardar nueva contraseña',
     confirm: 'Confirmar correo', email: 'Correo electrónico', password: 'Contraseña', newPassword: 'Nueva contraseña',
-    code: 'Código del correo', send: 'Enviar código', verify: 'Verificar código', back: 'Volver a entrar', resend: 'Reenviar código',
+    send: 'Enviar enlace', back: 'Volver a entrar', resend: 'Reenviar enlace',
     signinHelp: 'Entra para ver tu acceso. El Notebook y el Experience Lab siguen abiertos sin cuenta.',
-    signHelp: 'Usa al menos 12 caracteres. Te enviaremos un código para confirmar el correo.',
-    codeHelp: 'Introduce el código del mensaje que recibiste. No lo compartas.',
-    recoveryHelp: 'Si hay una cuenta para ese correo, recibirás un código para cambiar la contraseña.',
+    signHelp: 'Usa al menos 12 caracteres. Te enviaremos un enlace para confirmar el correo.',
+    linkHelp: 'Abre el enlace del correo en el mismo navegador y dispositivo. Si no llega, revisa el correo no deseado.',
+    recoveryHelp: 'Si hay una cuenta para ese correo, recibirás un enlace para cambiar la contraseña.',
     confirmed: 'Correo confirmado.', changed: 'Contraseña actualizada. Entra con la nueva contraseña.',
     badLogin: 'No se pudo entrar. Revisa tus datos y confirma el correo si acabas de registrarte.',
-    badCode: 'Código no válido o caducado. Solicita otro y vuelve a intentarlo.',
+    badLink: 'El enlace no se pudo validar. Solicita uno nuevo y ábrelo en el mismo navegador y dispositivo.',
     badPassword: 'Usa al menos 12 caracteres y no más de 72 bytes.',
     retry: 'No se pudo completar. Espera un momento y vuelve a intentarlo.',
     unavailable: 'El área de cuenta no está disponible en este momento.',
     access: 'Mi acceso', none: 'No tienes pases activos.', accessError: 'No se pudo consultar tu acceso. Vuelve a intentarlo.',
     until: 'Hasta', noExpiry: 'Sin fecha de fin', refresh: 'Actualizar acceso', logout: 'Cerrar sesión',
     removed: 'Has cerrado sesión.', requestDeletion: 'Solicitar baja de la cuenta', viewLab: 'Volver al Experience Lab',
-    preview: 'Entorno de pruebas. No uses datos personales reales.'
+    preview: 'Entorno de pruebas. Usa exclusivamente la cuenta autorizada del equipo.'
   },
   en: {
     title: 'My D2R', kicker: 'Digital2Real / Account', languages: 'Language', login: 'Sign in',
     signup: 'Create account', recover: 'Reset password', reset: 'Save new password',
     confirm: 'Verify email', email: 'Email address', password: 'Password', newPassword: 'New password',
-    code: 'Email code', send: 'Send code', verify: 'Verify code', back: 'Back to sign in', resend: 'Resend code',
+    send: 'Send link', back: 'Back to sign in', resend: 'Resend link',
     signinHelp: 'Sign in to see your access. The Notebook and Experience Lab remain open without an account.',
-    signHelp: 'Use at least 12 characters. We’ll email a code to verify your address.',
-    codeHelp: 'Enter the code from your email. Do not share it.',
-    recoveryHelp: 'If that email has an account, you’ll receive a code to change your password.',
+    signHelp: 'Use at least 12 characters. We’ll email a link to verify your address.',
+    linkHelp: 'Open the email link on the same browser and device. Check spam if it does not arrive.',
+    recoveryHelp: 'If that email has an account, you’ll receive a link to change your password.',
     confirmed: 'Email verified.', changed: 'Password updated. Sign in with your new password.',
     badLogin: 'Could not sign in. Check your details and verify your email if you just signed up.',
-    badCode: 'Invalid or expired code. Request another one and try again.',
+    badLink: 'Could not verify the link. Request a new one and open it on the same browser and device.',
     badPassword: 'Use at least 12 characters and no more than 72 bytes.',
     retry: 'Could not complete the request. Wait a moment and try again.',
     unavailable: 'The account area is currently unavailable.',
     access: 'My access', none: 'You have no active passes.', accessError: 'Could not load your access. Please try again.',
     until: 'Until', noExpiry: 'No expiry', refresh: 'Refresh access', logout: 'Sign out',
     removed: 'Signed out.', requestDeletion: 'Request account deletion', viewLab: 'Back to Experience Lab',
-    preview: 'Test environment. Do not use real personal data.'
+    preview: 'Test environment. Use the approved team account only.'
   }
 };
 const locale = createLocalePreference();
 const cfg = __D2R_ACCOUNT_CONFIG__;
+const storageKey = 'd2r-account-preview-session';
+const callback = new URL('./', location.href);
+const callbackParams = new URLSearchParams(location.search);
+const authCode = callbackParams.get('code');
+const callbackError = callbackParams.has('error') || callbackParams.has('error_code')
+  || /(?:^#|[&#])(?:error|error_code|access_token|refresh_token)=/.test(location.hash);
+if (authCode || callbackError || callbackParams.has('code')) {
+  history.replaceState(null, '', callback.pathname);
+}
+// A mail client usually opens a new tab. Share only the one-time verifier
+// across tabs; never store the actual session in localStorage.
+const authStorage = {
+  getItem(key) { return shelf(key).getItem(key); },
+  setItem(key, value) { shelf(key).setItem(key, value); },
+  removeItem(key) { shelf(key).removeItem(key); }
+};
+const shelf = key => key === storageKey + '-code-verifier' ? localStorage : sessionStorage;
 const auth = createClient(cfg.url, cfg.publicKey, {
-  auth: { storage: sessionStorage, persistSession: true, autoRefreshToken: true,
-    detectSessionInUrl: false, flowType: 'pkce', storageKey: 'd2r-account-preview-session' }
+  auth: { storage: authStorage, persistSession: true, autoRefreshToken: true,
+    detectSessionInUrl: false, flowType: 'pkce', storageKey }
 });
 const recoveryKey = 'd2r-account-preview-recovery';
 const root = document.querySelector('#account-content');
@@ -86,7 +103,6 @@ function button(label, fn) {
 function line(key) { return el('p', msg(key)); }
 function field(name) {
   const props = name === 'email' ? { type:'email', autocomplete:'email', maxlength:'254', value:mail } :
-    name === 'code' ? { type:'text', autocomplete:'one-time-code', inputmode:'numeric', pattern:'[0-9]{6,8}', maxlength:'8' } :
       { type:'password', autocomplete:screen === 'login' ? 'current-password' : 'new-password',
         ...(screen === 'login' ? {} : {minlength:'12'}), maxlength:'72' };
   const entry = el('input', '', { name, required:'', ...props });
@@ -124,7 +140,7 @@ async function openAccount(status = '') {
   go('account', status);
 }
 async function signUp(data) {
-  const r = await auth.auth.signUp({email:mail,password:String(data.get('password'))});
+  const r = await auth.auth.signUp({email:mail,password:String(data.get('password')),options:{emailRedirectTo:callback.href}});
   if (r.error?.code === 'weak_password') return fail('badPassword');
   if (r.error && r.error.status !== 422) return fail('retry');
   // Fail closed on a project misconfigured to confirm automatically.
@@ -132,15 +148,20 @@ async function signUp(data) {
   go('confirm');
 }
 async function requestRecovery() {
-  const r = await auth.auth.resetPasswordForEmail(mail);
+  const r = await auth.auth.resetPasswordForEmail(mail,{redirectTo:callback.href});
   if (r.error && ![400,404,422].includes(r.error.status)) return fail('retry');
-  go('recoveryCode');
+  go('recoveryLink');
 }
-async function confirmCode(data, recovery) {
-  const r = await auth.auth.verifyOtp({email:mail,token:String(data.get('code')),type:recovery?'recovery':'email'});
-  if (r.error || !r.data.session) return fail('badCode');
-  if (recovery) { sessionStorage.setItem(recoveryKey,r.data.user.id); go('reset'); }
-  else await openAccount('confirmed');
+async function handleCallback() {
+  if (callbackError || (authCode !== null && !/^[a-z0-9_-]{16,256}$/i.test(authCode))) return go('login','badLink');
+  if (!authCode) return openAccount();
+  const r = await auth.auth.exchangeCodeForSession(authCode);
+  if (r.error || !r.data.session || !r.data.user) return go('login','badLink');
+  if (r.data.redirectType === 'recovery') {
+    sessionStorage.setItem(recoveryKey,r.data.user.id);
+    return go('reset');
+  }
+  await openAccount('confirmed');
 }
 function render() {
   const language = locale.getLocale();
@@ -168,15 +189,16 @@ function render() {
     content.push(line('signHelp'),form(['email','password'],'signup',signUp),tools(button('back',back)));
   } else if (screen === 'confirmEmail') {
     content.push(form(['email'],'resend',async () => {
-      const r = await auth.auth.resend({type:'signup',email:mail});
+      const r = await auth.auth.resend({type:'signup',email:mail,options:{emailRedirectTo:callback.href}});
       if (r.error && ![400,404,422].includes(r.error.status)) return fail('retry');
       go('confirm');
     }),tools(button('back',back)));
   } else if (screen === 'recover') {
     content.push(line('recoveryHelp'),form(['email'],'send',requestRecovery),tools(button('back',back)));
-  } else if (screen === 'confirm' || screen === 'recoveryCode') {
-    const recovery = screen === 'recoveryCode';
-    content.push(line(recovery?'recoveryHelp':'codeHelp'),el('p',mail),form(['code'],'verify',d=>confirmCode(d,recovery)),
+  } else if (screen === 'confirm' || screen === 'recoveryLink') {
+    const recovery = screen === 'recoveryLink';
+    if (recovery) content.push(line('recoveryHelp'));
+    content.push(line('linkHelp'),
       tools(button('resend',()=>go(recovery?'recover':'confirmEmail')),button('back',back)));
   } else if (screen === 'reset') {
     content.push(form(['newPassword'],'reset',async d => {
@@ -213,4 +235,4 @@ for (const b of document.querySelectorAll('[data-locale]')) {
   b.addEventListener('click', async () => { if (!busy) { await locale.setLocale(b.dataset.locale); render(); } });
 }
 render();
-run(() => openAccount());
+run(handleCallback);

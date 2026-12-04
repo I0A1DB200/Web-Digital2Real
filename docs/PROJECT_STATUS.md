@@ -13,6 +13,13 @@
 |---|---|
 | In Progress | Repository physical migration |
 
+## 2026-12-04 — Transparent V3 header variant
+
+| State | Evidence and delivery |
+|---|---|
+| Implemented for review | Transparent warm-ivory variants replace the white-backed V3 artwork in the main and simulator headers. Supplied masters and favicon remain intact; [QA evidence](implementation/identity-v3-dark-header/INFORME_QA.md). |
+| Release gate | Validate the scoped PR before integration and deployment. |
+
 ## 2026-12-04 — Identity V3
 
 | State | Evidence and delivery |

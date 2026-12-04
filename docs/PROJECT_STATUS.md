@@ -13,6 +13,13 @@
 |---|---|
 | In Progress | Repository physical migration |
 
+## 2026-12-04 — Identity V3
+
+| State | Evidence and delivery |
+|---|---|
+| PR candidate | Supplied raster identity V3 integrated in the header, simulator header and favicons. Source preserved under `assets/brand/identity-v3/`; [implementation and QA](implementation/identity-v3/INFORME_QA.md). |
+| Release gate | Branch review and PR checks; no merge or deployment authorized for this package. |
+
 ## 2026-12-02 — Visual identity and editorial home hero
 
 | State | Evidence and delivery |

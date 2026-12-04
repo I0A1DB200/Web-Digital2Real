@@ -4,7 +4,7 @@ import { createLanguageSelector } from "./components/languageSelector.js";
 import { getNotebook } from "./generated/notebooks/notebook.js";
 
 import { createFooter } from "./components/footer.js";
-import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-identity-3";
+import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-identity-4";
 import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js";
 import { createNotebookMotorHero } from "./products/notebook/components/notebookMotorHero.js";
 import { createArticleViewer } from "./components/articleViewer.js";

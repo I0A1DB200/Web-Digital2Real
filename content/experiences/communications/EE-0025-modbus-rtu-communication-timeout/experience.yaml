@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -558,8 +558,9 @@ private:
       - Contadores de timeout y error a cero.
       - Dato de proceso actualizado y estable.
   technical_validation:
-    status: pass
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - El buffer confirma timeout y ausencia de respuesta válida.
       - La comparación documenta la paridad Even esperada y Odd real.
       - La corrección alinea la paridad sin alterar otros parámetros.

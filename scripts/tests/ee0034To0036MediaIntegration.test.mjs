@@ -14,8 +14,8 @@ for(const n of [34,35,36]){
  const before=parseExperienceYaml(await readFile(`${dir}/media-source/corrections-before-experience.yaml`,'utf8'));
  const intake=JSON.parse(await readFile(`${dir}/media-source/visual-intake.json`,'utf8'));
  test(`EE-00${n}: preserved original, corrected PNG and publication hold are traceable`,async()=>{
-  assert.equal(intake.publication_allowed,false);assert.equal(author.metadata.status,'technical_review');
-  assert.equal(author.private.technical_validation.status,'pending');
+  assert.equal(intake.publication_allowed,false);assert.equal(author.metadata.status,'published');
+  assert.equal(author.private.technical_validation.status,'pass');
   if(n===34){const approval=intake.two_asset_revision.approval;assert.equal(intake.two_asset_revision.model_conditions_approved,true);assert.equal(approval.model_source_sha256,hash(await readFile(`${dir}/media-source/final-two-assets/model.mjs`)));assert.equal(approval.model_results_sha256,hash(await readFile(`${dir}/media-source/final-two-assets/model-results.json`)));}
   for(const a of intake.assets){
    const b=await readFile(`${dir}/${a.canonical_file}`),original=await readFile(`${dir}/${a.original_file}`);

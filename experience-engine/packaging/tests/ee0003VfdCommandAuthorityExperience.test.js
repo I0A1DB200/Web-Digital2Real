@@ -128,14 +128,14 @@ test("EE-0003 ES/EN preserve all twelve retries, safe acquisition and neutral in
   }
 });
 
-test("EE-0003 is a technically validated technical-review Authoring V2 Experience with one authority per stage", async () => {
+test("EE-0003 is a technically validated published Authoring V2 Experience with one authority per stage", async () => {
   const authoring = await readYaml("experience.yaml");
   const validation = validateExperienceDefinition(authoring);
   assert.equal(validation.valid, true);
   assert.equal(validation.profile, "authoring_v2");
   assert.equal(authoring.metadata.id, "EXP-VFD-AUTHORITY-003");
   assert.equal(authoring.metadata.editorial_id, "EE-0003");
-  assert.equal(authoring.metadata.status, "technical_review");
+  assert.equal(authoring.metadata.status, "published");
   assert.equal(authoring.private.technical_validation.status, "pass");
   assert.equal(authoring.public.stages.length, 6);
   assert.equal(authoring.public.decisions.length, 18);

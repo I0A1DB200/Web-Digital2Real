@@ -6,7 +6,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 
 localization:
@@ -505,4 +505,4 @@ private:
     recovery: ["Restaurar el ajuste previsto con práctica segura.", "Confirmar velocidad y carrera completas.", "Confirmar ExtendedLS dentro de la ventana.", "Repetir ciclos representativos sin timeout."]
   technical_validation:
     status: "pass"
-    evidence: ["La historia mantiene actuación Y1, presión general y movimiento parcial como condiciones confirmadas.", "La causa raíz es únicamente la restricción excesiva del escape durante la extensión.", "ART-006 acompaña la inspección D4; EVID-07 y ART-007 se adquieren únicamente tras la verificación D6."]
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "La historia mantiene actuación Y1, presión general y movimiento parcial como condiciones confirmadas.", "La causa raíz es únicamente la restricción excesiva del escape durante la extensión.", "ART-006 acompaña la inspección D4; EVID-07 y ART-007 se adquieren únicamente tras la verificación D6."]

@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -552,7 +552,8 @@ private:
       - Orden de palabra alto-bajo conservado.
       - Sin excepción Modbus ni cambios de escala.
   technical_validation:
-    status: pending
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - 'Caso simulado definido por el contrato ENV-003: dos registros Modbus TCP forman un REAL32 y el error es el orden de palabra.'
       - Valores de ejemplo 0x41C8, 0x0000 y 25.0 bar quedan explicitados como datos del caso, pendientes de validación visual y de fuente del dispositivo.

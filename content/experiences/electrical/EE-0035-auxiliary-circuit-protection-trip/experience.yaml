@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -543,8 +543,9 @@ private:
     recovery:
       - "Tras sustituir el tramo y corregir la protección mecánica del cable en el escenario simulado, se verifican ramal, función y actuación selectiva según procedimiento. Se conserva la coordinación prevista y se documenta la reparación; desconectar Y2 sin registrar no cierra el caso."
   technical_validation:
-    status: "pending"
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - "Fuente: ENV-004_Master_Content_ES.md, propuesta editorial v1.0; datos didácticos simulados."
       - "Imágenes de evidencia pendientes: previsión editorial 6–7 por Experience; no se registran rutas ficticias."
       - "Traducción EN nueva, pendiente de revisión técnica humana."

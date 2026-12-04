@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -537,8 +537,9 @@ private:
     recovery:
       - "El registro simulado posterior a sustitución autorizada de KM2 establece comprobación trifásica, arranque y protección conforme al procedimiento. Se revisa la causa del daño, incluidos desgaste, terminales y coordinación; la recuperación se apoya en esa verificación, no en el patrón idealizado inicial."
   technical_validation:
-    status: "pending"
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - "Fuente: ENV-004_Master_Content_ES.md, propuesta editorial v1.0; datos didácticos simulados."
       - "Seis ilustraciones disponibles en preview; revisión local ART-004/005 con modelo calculado y fuente Siemens Control Kit. Aprobación técnica humana pendiente."
       - "Traducción EN nueva, pendiente de revisión técnica humana."

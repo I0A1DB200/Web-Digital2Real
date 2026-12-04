@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -584,4 +584,4 @@ private:
     recovery: ["Retirar el residuo de forma segura.", "Confirmar B3 FALSE y TransferClear TRUE.", "Verificar T40, S41, comandos y ciclos repetidos."]
   technical_validation:
     status: "pass"
-    evidence: ["La cadena causal conserva los tags canónicos.", "B3 funciona correctamente ante un objeto real.", "No se inventan direcciones ni comportamiento interno de GRAPH."]
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "La cadena causal conserva los tags canónicos.", "B3 funciona correctamente ante un objeto real.", "No se inventan direcciones ni comportamiento interno de GRAPH."]

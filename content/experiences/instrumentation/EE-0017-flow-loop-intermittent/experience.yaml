@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -551,5 +551,5 @@ private:
     correct_reasoning: ["Conservar el síntoma y comparar con referencia independiente.", "Separar proceso, indicador local y representación HMI.", "Medir corriente en las dos fronteras del lazo.", "Localizar el terminal sin alterar el escalado.", "Reterminar la conexión y asegurarla según procedimiento.", "Verificar varios puntos de caudal a través de toda la cadena."]
     recovery: ["Terminal de campo reterminado y asegurado.", "Escalado y equipos sustituidos solo si la evidencia posterior lo justificase; en este caso permanecen sin cambios.", "Puntos bajo, medio y alto coherentes sin nueva intermitencia."]
   technical_validation:
-    status: pass_with_warnings
-    evidence: ["Caso genérico de lazo 4–20 mA; no se atribuyen terminales, alimentación, módulo o procedimiento a una marca concreta.", "La cadena proceso → transmisor → corriente → terminal → entrada → PLC → HMI queda separada por fronteras.", "La intervención requiere el método de aislamiento y los puntos de prueba definidos por la instalación real.", "Las fotografías son ilustrativas; los diagramas y la evidencia authored gobiernan el diagnóstico."]
+    status: "pass"
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Caso genérico de lazo 4–20 mA; no se atribuyen terminales, alimentación, módulo o procedimiento a una marca concreta.", "La cadena proceso → transmisor → corriente → terminal → entrada → PLC → HMI queda separada por fronteras.", "La intervención requiere el método de aislamiento y los puntos de prueba definidos por la instalación real.", "Las fotografías son ilustrativas; los diagramas y la evidencia authored gobiernan el diagnóstico."]

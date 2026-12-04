@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -564,7 +564,8 @@ private:
       - DataChangeNotification recibida mediante Publish.
       - Calidad adecuada y timestamps de origen y servidor coherentes en lecturas repetidas.
   technical_validation:
-    status: pending
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - 'Hipótesis técnica revisada según la semántica OPC UA de MonitoringMode: un monitored item en Sampling puede muestrear y poner valores en cola sin reportar las DataChangeNotification normales hasta pasar a Reporting mediante SetMonitoringMode; la aceptación se comprueba con el resultado del servicio y las notificaciones observadas.'
       - Los parámetros de red y temporización son valores propuestos para una simulación, no hechos de una instalación real; la unidad queda pendiente de assets visuales aprobados.

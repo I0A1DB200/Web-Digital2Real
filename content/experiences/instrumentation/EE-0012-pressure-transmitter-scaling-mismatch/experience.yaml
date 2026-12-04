@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -409,6 +409,6 @@ private:
     correct_reasoning: ["Comparar proceso e indicación local.","Medir e interpretar la corriente.","Inspeccionar la conversión a unidades.","Corregir la escala localizada.","Verificar varios puntos hasta HMI."]
     recovery: ["Corregir la escala.","Verificar varios puntos."]
   technical_validation:
-    status: "pass_with_warnings"
-    evidence: ["Valores authored comprobados por cálculo lineal.","No se asume rango bruto, terminal, cable, tolerancia ni código de fabricante.","Contexto: SRC-000043, SRC-000045 y SRC-000046; permanecen discovered."]
+    status: "pass"
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Valores authored comprobados por cálculo lineal.","No se asume rango bruto, terminal, cable, tolerancia ni código de fabricante.","Contexto: SRC-000043, SRC-000045 y SRC-000046; permanecen discovered."]
 

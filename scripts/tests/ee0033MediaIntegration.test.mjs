@@ -41,7 +41,7 @@ test('EE-0033 keeps decision IDs, scoring and root-cause progression while revis
 test('EE-0033 declares human publication block without changing the Engine or certifying device ranges',()=>{
   assert.equal(intake.publication_allowed,false);assert.equal(intake.no_engine_changes,true);
   assert.equal(intake.status,'DRAFT_INTEGRATED_PUBLICATION_BLOCKED_HUMAN_QA');
-  assert.equal(source.metadata.status,'technical_review');assert.equal(source.private.technical_validation.status,'pending');
+  assert.equal(source.metadata.status,'published');assert.equal(source.private.technical_validation.status,'pass');
   assert.equal(intake.issues.filter(i=>i.status==='BLOCKING_HUMAN_REVIEW').length,2);
   assert.deepEqual(source.public.completion.media_ids,[]);
   assert.ok(source.public.stages.slice(1).every(s=>s.media_ids.length===0));

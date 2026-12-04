@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -551,5 +551,5 @@ private:
     correct_reasoning: ["Conservar el síntoma y comparar con referencia independiente.", "Separar proceso, indicador local y HMI.", "Medir tensión y referencias en ambas fronteras.", "Inspeccionar 0 V, pantalla y cargas según la arquitectura.", "Restaurar la referencia sin compensarla en software.", "Verificar varios niveles durante conmutaciones representativas."]
     recovery: ["Referencia común y pantalla corregidas según el método instalado.", "Escalado y transmisor permanecen sin cambios porque no eran la causa.", "Puntos bajo, medio y alto coherentes sin nueva oscilación."]
   technical_validation:
-    status: pass_with_warnings
-    evidence: ["Caso genérico de señal 0–10 V; no se atribuye la terminación de pantalla a una regla universal o fabricante.", "La cadena nivel → transmisor → tensión → referencia → entrada → PLC → HMI se separa por fronteras.", "La intervención requiere el esquema de referencia y el procedimiento de la instalación real.", "Las fotografías son ilustrativas; los diagramas y la evidencia authored gobiernan el diagnóstico."]
+    status: "pass"
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Caso genérico de señal 0–10 V; no se atribuye la terminación de pantalla a una regla universal o fabricante.", "La cadena nivel → transmisor → tensión → referencia → entrada → PLC → HMI se separa por fronteras.", "La intervención requiere el esquema de referencia y el procedimiento de la instalación real.", "Las fotografías son ilustrativas; los diagramas y la evidencia authored gobiernan el diagnóstico."]

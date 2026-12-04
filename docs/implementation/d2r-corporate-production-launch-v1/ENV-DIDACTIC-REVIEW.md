@@ -17,11 +17,11 @@ Alcance aprobado por el titular: cuatro entornos juntos como simulaciones didác
 | EE-0039 | Interpreta el registro bajo carga de 1,4 A. 6,8 V a través del punto son ≈4,9 Ω en ese estado; si todas las medidas son simultáneas, 24,1−16,9−6,8 = 0,4 V quedan en el resto del lazo. | La lectura sin carga no demuestra recuperación ni define tolerancias, par de apriete o potencia admisible. |
 | EE-0040 | Acota el problema al circuito EH1 a partir de registros simulados de aislamiento y protección. | La humedad no identifica si falla el cable, caja o calefactor. No se asigna un umbral universal ni una tensión de prueba. |
 
-## Firma pendiente
+## Aceptación técnica registrada · 4 de diciembre de 2026
 
-La revisión humana debe comparar las pistas, figuras y criterios de recuperación con la versión exacta de este contenido en ES/EN. Aceptar únicamente la validez como ejercicios de diagnóstico en un modelo; indicar reservas por ID, especialmente si una imagen contradice lo que se enseña. No se pide repetir la aprobación editorial de los originales. Las pruebas de navegador y del reproductor verifican funcionamiento, no equivalen a revisión humana.
+El titular de D2R confirmó la validación técnica del PR #35 en `3d3b64e8c6832962b598b4eec949b658566b189e`, dentro del alcance de simulación didáctica revisado en ES/EN. La confirmación no valida procedimientos, mediciones ni instalaciones reales. Los estados de las 38 prácticas pendientes dejan referencia a esta aceptación; las dos ya publicadas conservan su historial.
 
-Solo después registrar la revisión y promover los contenidos aptos con su evidencia, ejecutar el artefacto `publish` y confirmar los 40 casos gratuitos, cuatro mapas de diez puntos, recursos archivados excluidos, privacidad aprobada y retirada de reclamos de instalación. Sin promoción no hay despliegue de ENV.
+La salida objetivo contiene solo las 40 prácticas gratuitas y los cuatro mapas de diez puntos. Se conservan las 65 imágenes visibles aprobadas de ENV-004, se excluyen archivos sin uso didáctico del paquete web, y se incluye Aviso legal y Privacidad ES/EN con el progreso local aprobado. El despliegue se registra aparte después del QA de `publish`.
 
 ## Privacidad y prueba de empaquetado
 

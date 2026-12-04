@@ -80,7 +80,7 @@ test("EE-0005 is valid Authoring V2 with one private authority per stage", async
   assert.equal(validation.profile, "authoring_v2");
   assert.equal(authoring.contract_version, "2.0.0");
   assert.equal(authoring.metadata.editorial_id, "EE-0005");
-  assert.equal(authoring.metadata.status, "technical_review");
+  assert.equal(authoring.metadata.status, "published");
   assert.equal(authoring.public.stages.length, 6);
   assert.equal(authoring.private.decision_logic.filter(item => item.is_correct).length, 6);
   assert.equal(authoring.private.decision_logic.filter(item => !item.is_correct).every(item => item.retry_feedback && item.evidence_revealed.length === 0), true);

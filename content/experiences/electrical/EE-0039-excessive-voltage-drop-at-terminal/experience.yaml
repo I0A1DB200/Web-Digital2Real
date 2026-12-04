@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -573,8 +573,9 @@ private:
     recovery:
       - "Tras reparar la conexión y revisar su causa en el caso simulado, se verifica caída de tensión bajo carga, registro de tensión estable, calentamiento y estado del borne según especificación. No se inventa una tolerancia numérica ni se cierra con solo 24 V en vacío."
   technical_validation:
-    status: "pending"
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - "Fuente: ENV-004_Master_Content_ES.md, propuesta editorial v1.0; datos didácticos simulados."
       - "Doce recursos registrados, 6 visibles y originales defectuosos ocultos; QA y procedencia en media-source/production. Revisión humana pendiente."
       - "Traducción EN nueva, pendiente de revisión técnica humana."

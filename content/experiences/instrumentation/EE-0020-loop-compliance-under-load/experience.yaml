@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -551,5 +551,5 @@ private:
     correct_reasoning: ["Conservar el síntoma y comparar la referencia.","Medir corriente y tensión en las fronteras bajo carga.","Comparar fuente, recorrido, carga y transmisor.","Localizar la resistencia o carga añadida sin editar parámetros.","Restaurar el recorrido conforme al procedimiento.","Verificar varios puntos desde corriente hasta HMI."]
     recovery: ["Fuente, cableado y carga corregidos según la instalación.","Escalado y transmisor permanecen sin cambios porque la evidencia no justificó sustituirlos.","Puntos bajo, medio y alto coherentes con margen eléctrico conservado."]
   technical_validation:
-    status: "pass_with_warnings"
-    evidence: ["Caso genérico de lazo 4–20 mA de dos hilos; no atribuye fuente, carga, módulo o procedimiento a una marca concreta.","La cadena fuente → cableado → transmisor → entrada → PLC → HMI queda separada por fronteras eléctricas.","La intervención requiere el método de desenergización, prueba y modificación definido por la instalación real.","Las fotografías son ilustrativas; las gráficas, las mediciones y la evidencia authored gobiernan el diagnóstico."]
+    status: "pass"
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Caso genérico de lazo 4–20 mA de dos hilos; no atribuye fuente, carga, módulo o procedimiento a una marca concreta.","La cadena fuente → cableado → transmisor → entrada → PLC → HMI queda separada por fronteras eléctricas.","La intervención requiere el método de desenergización, prueba y modificación definido por la instalación real.","Las fotografías son ilustrativas; las gráficas, las mediciones y la evidencia authored gobiernan el diagnóstico."]

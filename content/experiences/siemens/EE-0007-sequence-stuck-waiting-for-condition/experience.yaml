@@ -6,7 +6,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 
 localization:
@@ -545,4 +545,4 @@ private:
     recovery: ["Cambiar T40 a PartAtStop_Sensor.", "Confirmar T40 satisfecha.", "Confirmar S40 a S41.", "Repetir ciclos sin forcing."]
   technical_validation:
     status: "pass"
-    evidence: ["PartAtStop_Sensor conserva únicamente %I0.5.", "S40, T40 y S41 mantienen sus roles GRAPH.", "La causa se establece después de inspección física, monitorización y comparación de referencias.", "ART-003 permanece registrado sin presentación por mostrar S50 en lugar del S41 canónico.", "Solo D7 adquiere EVID-07 tras corrección y verificación; las imágenes no prueban repetibilidad."]
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "PartAtStop_Sensor conserva únicamente %I0.5.", "S40, T40 y S41 mantienen sus roles GRAPH.", "La causa se establece después de inspección física, monitorización y comparación de referencias.", "ART-003 permanece registrado sin presentación por mostrar S50 en lugar del S41 canónico.", "Solo D7 adquiere EVID-07 tras corrección y verificación; las imágenes no prueban repetibilidad."]

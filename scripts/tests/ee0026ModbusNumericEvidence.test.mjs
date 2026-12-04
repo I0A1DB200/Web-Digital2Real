@@ -21,5 +21,5 @@ test('EE-0026 swapped and corrected IEEE-754 examples agree with ES/EN and origi
     const art = localized.public.visual.assets.find(x => x.id === 'ART-002');
     assert.match(art.alt, /2\.36e-41/i);
   }
-  assert.equal(authored.private.technical_validation.status, 'pending');
+  assert.equal(authored.private.technical_validation.status, 'pass');
 });

@@ -6,7 +6,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 
 localization:
@@ -544,5 +544,5 @@ private:
     correct_reasoning: ["Contrastar criterios de aceptación y geometría.", "Separar actuación del desviador y orden upstream.", "Comparar 214 mm con 280–320 mm.", "Correlacionar Q1 OFF con Sensor_Q1 FALSE.", "Restaurar 180–250 mm con save/readback compatible.", "Verificar muestras, reinicio, expulsor y corrida nueva."]
     recovery: ["Ventana aprobada 180–250 mm, 214 mm dentro y Q1 ON.", "Entrada PLC TRUE y clasificación correlacionada.", "Prueba representativa y Nº Reject = 0 tras reset manual."]
   technical_validation:
-    status: "pass_with_warnings"
-    evidence: ["Contrato EE-0015 y seis hashes del manifiesto verificados contra los PNG copiados sin modificación.", "La cadena técnica 214 mm → ventana 280–320 mm → Q1 OFF → Sensor_Q1 FALSE → rechazo está explícita.", "La cadena corregida 214 mm → ventana 180–250 mm → Q1 ON → Sensor_Q1 TRUE → aceptación está explícita.", "Advertencia: la variante exacta del DT50-2 y el comportamiento de persistencia/readback de SOPAS ET requieren revisión de documentación SICK; la documentación externa no estuvo disponible en este entorno."]
+    status: "pass"
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Contrato EE-0015 y seis hashes del manifiesto verificados contra los PNG copiados sin modificación.", "La cadena técnica 214 mm → ventana 280–320 mm → Q1 OFF → Sensor_Q1 FALSE → rechazo está explícita.", "La cadena corregida 214 mm → ventana 180–250 mm → Q1 ON → Sensor_Q1 TRUE → aceptación está explícita.", "Advertencia: la variante exacta del DT50-2 y el comportamiento de persistencia/readback de SOPAS ET requieren revisión de documentación SICK; la documentación externa no estuvo disponible en este entorno."]

@@ -6,7 +6,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 
 localization:
@@ -474,5 +474,5 @@ private:
     correct_reasoning: ["Confirmar la orden.", "Seguir la actuación.", "Comprobar el suministro.", "Inspeccionar la conexión local con energías controladas.", "Reconectar.", "Verificar movimiento y feedback."]
     recovery: ["Restaurar la conexión local.", "Verificar extensión y ExtendedLS TRUE mediante una prueba funcional controlada."]
   technical_validation:
-    status: "pass_with_warnings"
-    evidence: ["Caso técnico definido explícitamente por el encargo EE-0013.", "No se inventan tiempos, procedimientos de aislamiento, componentes concretos ni límites normativos.", "Las imágenes ilustran estados; la evidencia authored establece la verificación funcional."]
+    status: "pass"
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Caso técnico definido explícitamente por el encargo EE-0013.", "No se inventan tiempos, procedimientos de aislamiento, componentes concretos ni límites normativos.", "Las imágenes ilustran estados; la evidencia authored establece la verificación funcional."]

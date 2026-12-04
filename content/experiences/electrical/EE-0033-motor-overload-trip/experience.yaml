@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -538,8 +538,9 @@ private:
     recovery:
       - "Tras reparar el rodillo R1 en el caso simulado, el registro posreparación aporta 3,5 A en L1 frente a 3,8 A nominales y protección operativa según procedimiento. F2 conserva el ajuste documentado de 3,8 A. Se verifica la recuperación bajo carga; borrar la alarma, rearmar reiteradamente o reducir velocidad sin investigar no acredita recuperación."
   technical_validation:
-    status: "pending"
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - "Fuente histórica: ENV-004_Master_Content_ES.md; revisión de datos autorizada por EE0033_Codex/FICHA_TECNICA.md. Datos didácticos simulados."
       - "Seis PNG originales registrados para preview; publicación bloqueada por QA humano según EE0033_Codex/QA_PENDIENTE.md."
       - "Traducción EN nueva, pendiente de revisión técnica humana."

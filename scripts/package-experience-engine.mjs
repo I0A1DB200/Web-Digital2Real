@@ -70,7 +70,7 @@ export async function packageExperienceEngine({
       continue;
     }
 
-    const project = draft => retainReleaseMedia(packageExperience(draft), authoring.metadata.editorial_id);
+    const project = draft => retainReleaseMedia(packageExperience(draft), authoring.metadata.editorial_id, mode);
     const localized = await resolvePackageLocales(authoring, path.dirname(file));
     const defaultAuthoring = localized
       ? resolveExperienceLocalization(
@@ -385,10 +385,11 @@ async function validateAssetReferences(authoring, packageDirectory) {
   }
 }
 
-// These two source registries retain archived originals for traceability. The
-// preview/publish site may only project the media actively bound to these cases.
-function retainReleaseMedia(artifact, editorialId) {
-  if (editorialId !== "EE-0039" && editorialId !== "EE-0040") return artifact;
+// Production must not serve files that are not tied to authored learner views.
+// Preview retains the existing review inventory except for the two electrical
+// cases whose source registries explicitly contain archived originals.
+export function retainReleaseMedia(artifact, editorialId, mode) {
+  if (mode !== "publish" && editorialId !== "EE-0039" && editorialId !== "EE-0040") return artifact;
   const content = artifact.public;
   if (!content.visual) return artifact;
   const associated = new Set([

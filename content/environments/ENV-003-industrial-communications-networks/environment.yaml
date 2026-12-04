@@ -4,7 +4,7 @@ environment:
   id: "ENV-003"
   slug: "industrial-communications-networks"
   title: "Industrial Communications & Networks"
-  lifecycle: "preview"
+  lifecycle: "published"
   version: "1.0"
   capacity: 10
   presentation:

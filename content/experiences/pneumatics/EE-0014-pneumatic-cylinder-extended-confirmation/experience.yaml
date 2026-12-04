@@ -6,7 +6,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 
 localization:
@@ -464,8 +464,9 @@ private:
       - "Confirmar la indicación local y DI_Extended."
       - "Confirmar ExtendedFb, Step_Extended y varios ciclos."
   technical_validation:
-    status: "pass_with_warnings"
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - "La authoring definition, las relaciones de decisión y los siete medios siguen el contrato vigente."
       - "Los siete PNG son independientes y byte-identical entre media y assets."
       - "ART-005: el recorte original permite reconocer el LED encendido; solo ilustra la indicación local, no delimita zona de conmutación ni confirma la entrada PLC."

@@ -51,10 +51,10 @@ test('EE-0032 binds voltage after D2 and isolated continuity only after the conf
   assert.match(source.public.stages[3].situation,/desenergización, consignación y ausencia de tensión/);
 });
 
-test('EE-0032 shows corrected ART-005 only after final verification and retains human review status',()=>{
+test('EE-0032 shows corrected ART-005 only after final verification and preserves the historical intake annotation',()=>{
   assert.equal(intake.publication_allowed,false);
   assert.equal(intake.runtime_registered_assets,5);assert.equal(intake.runtime_presented_assets,5);
-  assert.equal(source.private.technical_validation.status,'pending');
+  assert.equal(source.private.technical_validation.status,'pass');
   assert.equal(intake.assets[4].technical_status,'S1_LABELS_CORRECTED_DEVICE_VALIDATION_PENDING');
   assert.equal(intake.assets[4].runtime_presented,true);
   assert.equal(source.public.visual.assets.find(a=>a.id==='ART-005').purpose,'completion');

@@ -43,7 +43,7 @@ test('EE-0031 original binding preserves decisions and checks ZIP binary provena
   assert.equal(hash(JSON.stringify(source.public.decisions)),correction.preserved_decisions_sha256);
   assert.equal(hash(JSON.stringify(source.private.decision_logic)),correction.preserved_decision_logic_sha256);
   assert.equal(source.public.stages.length,5);assert.equal(source.public.decisions.length,15);
-  assert.equal(source.private.technical_validation.status,'pending');
+  assert.equal(source.private.technical_validation.status,'pass');
   for(const asset of correction.assets){
     const bytes=await readFile(`${dir}/${asset.file}`);
     assert.equal(hash(bytes),asset.sha256);

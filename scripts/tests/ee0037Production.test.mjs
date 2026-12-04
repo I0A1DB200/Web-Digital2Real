@@ -27,7 +27,7 @@ test('EE37 final binaries, localized alt/caption and disclosure agree with manif
   const text=l.translations.stages['STAGE-03-DIAGNOSIS'].situation;
   assert.match(text,loc==='es'?/ausencia de tensión verificada/:/absence of voltage verified/);
  }
- assert.equal(a.metadata.status,'technical_review');assert.equal(a.private.technical_validation.status,'pending');assert.equal(m.publication_allowed,false);
+ assert.equal(a.metadata.status,'published');assert.equal(a.private.technical_validation.status,'pass');assert.equal(m.publication_allowed,false);
 });
 
 // Reconstruct conductive paths from actual SVG segments, excluding each contact's mechanical drawing.

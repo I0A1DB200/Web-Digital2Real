@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -550,7 +550,8 @@ private:
       - Datos cíclicos válidos y estables.
       - Sin nuevo error de configuración PDO/Sync Manager.
   technical_validation:
-    status: pending
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - 'Caso definido por el contrato ENV-003: un esclavo EtherCAT detectado no alcanza OP por un desajuste de PDO mapping.'
       - La unidad textual queda pendiente de revisión técnica y de assets visuales aprobados.

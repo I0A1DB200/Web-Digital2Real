@@ -6,7 +6,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 
 localization:
@@ -558,5 +558,5 @@ private:
     correct_reasoning: ["Separar proceso y HMI con una referencia independiente.", "Comprobar tipo de entrada y diagnóstico del módulo.", "Inspeccionar la extensión bajo aislamiento autorizado.", "Interpretar polaridad cruzada antes de sustituir componentes.", "Restaurar la conexión física sin compensarla en software.", "Verificar tendencia y coherencia en varios puntos."]
     recovery: ["Polaridad prevista restaurada y terminales asegurados.", "Referencia, módulo, PLC y HMI siguen la misma tendencia.", "Rampa térmica controlada sin alarma de entrada ni forzados."]
   technical_validation:
-    status: "pass_with_warnings"
-    evidence: ["Caso authored para diagnóstico genérico de termopar tipo K; no se atribuyen colores de cable universales ni un fabricante concreto.", "La cadena proceso → termopar → extensión → módulo → PLC → HMI está separada por fronteras.", "La polaridad cruzada es causa authored y debe contrastarse con la documentación del módulo y del cable instalado antes de producción.", "Los assets fotográficos son ilustrativos; los valores y conclusiones pertenecen a la evidencia authored y a los diagramas controlados."]
+    status: "pass"
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Caso authored para diagnóstico genérico de termopar tipo K; no se atribuyen colores de cable universales ni un fabricante concreto.", "La cadena proceso → termopar → extensión → módulo → PLC → HMI está separada por fronteras.", "La polaridad cruzada es causa authored y debe contrastarse con la documentación del módulo y del cable instalado antes de producción.", "Los assets fotográficos son ilustrativos; los valores y conclusiones pertenecen a la evidencia authored y a los diagramas controlados."]

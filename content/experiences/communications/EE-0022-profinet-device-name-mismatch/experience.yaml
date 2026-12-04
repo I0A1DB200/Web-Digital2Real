@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -561,8 +561,9 @@ private:
       - Intercambio cíclico confirmado.
       - I/O y función de línea verificadas.
   technical_validation:
-    status: pass
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - La estación conserva alimentación y enlace mientras la identidad no coincide.
       - PRONETA y TIA Portal muestran una diferencia entre identidad descubierta y esperada.
       - La corrección solo se aplica después de validar la posición en la topología.

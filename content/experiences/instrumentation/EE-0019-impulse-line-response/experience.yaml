@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -551,5 +551,5 @@ private:
     correct_reasoning: ["Conservar el síntoma y comparar con una referencia independiente.","Separar referencia aguas arriba, variable del transmisor y tendencia de control.","Realizar una prueba dinámica en la frontera del manifold.","Localizar la restricción sin editar parámetros ni forzar valores.","Aislar y acondicionar la línea según el procedimiento.","Verificar varios cambios a través de toda la cadena."]
     recovery: ["Camino de presión aislado y acondicionado conforme al procedimiento.","Escalado y equipos permanecen sin cambios porque la evidencia no justificó sustituirlos.","Cambios bajo, medio y alto coherentes sin retraso visible."]
   technical_validation:
-    status: "pass_with_warnings"
-    evidence: ["Caso genérico de transmisor diferencial y líneas de impulso; no atribuye válvulas, materiales, módulos o procedimientos a una marca concreta.","La referencia es independiente y la cadena física va de las tomas de proceso a líneas de impulso/manifold, transmisor diferencial, entrada, PLC y HMI.","La intervención requiere el método de aislamiento y descarga definido por la instalación real.","Las fotografías son ilustrativas; las gráficas y la evidencia authored gobiernan el diagnóstico."]
+    status: "pass"
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Caso genérico de transmisor diferencial y líneas de impulso; no atribuye válvulas, materiales, módulos o procedimientos a una marca concreta.","La referencia es independiente y la cadena física va de las tomas de proceso a líneas de impulso/manifold, transmisor diferencial, entrada, PLC y HMI.","La intervención requiere el método de aislamiento y descarga definido por la instalación real.","Las fotografías son ilustrativas; las gráficas y la evidencia authored gobiernan el diagnóstico."]

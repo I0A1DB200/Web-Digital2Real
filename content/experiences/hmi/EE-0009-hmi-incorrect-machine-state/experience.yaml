@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -475,4 +475,4 @@ private:
     recovery: ["Asociar BoxAtStop_HMI a DB_HMI.BoxAtStop.", "Verificar DETECTED y estado físico coincidente."]
   technical_validation:
     status: "pass"
-    evidence: ["Estado físico y PLC verificados.", "Comunicación PLC-HMI operativa.", "Error limitado al mapeo del tag HMI."]
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Estado físico y PLC verificados.", "Comunicación PLC-HMI operativa.", "Error limitado al mapeo del tag HMI."]

@@ -3,7 +3,7 @@ translations:
   title: "Caída del lazo 4–20 mA bajo carga"
   summary: "Localiza por qué un lazo 4–20 mA pierde margen cuando trabaja con su carga siguiendo fuente, cableado, transmisor, entrada analógica, PLC y HMI."
   scenario:
-    initial_context: "La referencia de proceso y la indicación local son estables, pero al conectar la carga normal la corriente y la HMI caen."
+    initial_context: "Simulación didáctica; no es un procedimiento de campo. La referencia de proceso y la indicación local son estables, pero al conectar la carga normal la corriente y la HMI caen."
     operational_state: "La primera discrepancia puede estar en la fuente de 24 VDC, el cableado, los bornes, la carga, el transmisor, la entrada analógica o la representación."
     initiating_event: "Al conectar una carga o una entrada adicional, el lazo pierde corriente y el valor de control se separa de la referencia."
     learner_role: "Técnico de instrumentación responsable de localizar el límite eléctrico sin cambiar el escalado ni sustituir equipos sin evidencia."
@@ -137,10 +137,10 @@ translations:
       caption: "Incidente: la carga cambia la condición eléctrica aunque el proceso siga estable."
     ART-003:
       alt: "Dos polímetros conectados a puntos de prueba de un transmisor de dos hilos sin personas."
-      caption: "La medición separa corriente del lazo y tensión disponible en el dispositivo."
+      caption: "Ilustración conceptual del lazo simulado; no es un esquema de montaje."
     ART-004:
       alt: "Diagrama de fuente de 24 VDC, cableado, transmisor de dos hilos y entrada analógica con puntos de medición."
-      caption: "La frontera donde cae la tensión es más útil que otra lectura de HMI."
+      caption: "Ilustración didáctica; no prescribe un punto de prueba, conexionado o intervención."
     ART-005:
       alt: "Interfaz ilustrativa de software externo de puesta en marcha que muestra estado del dispositivo, corriente y margen de tensión."
       caption: "El software aporta contexto de diagnóstico; la medición eléctrica gobierna la decisión."

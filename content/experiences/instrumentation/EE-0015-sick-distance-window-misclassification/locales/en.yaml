@@ -3,7 +3,7 @@ translations:
   title: "Rejects caused by an incorrect distance window"
   summary: "Locate why valid boxes are rejected by tracing the chain from measured distance through Q1, the PLC, the diverter and the HMI."
   scenario:
-    initial_context: "A packaging conveyor rejects valid boxes after an overnight interruption. The HMI shows Nº Reject = 20."
+    initial_context: "Educational simulation; not a field procedure. A packaging conveyor rejects valid boxes after an overnight interruption. The HMI shows Nº Reject = 20."
     operational_state: "The distance sensor reads 214 mm and the station continues ejecting; the first abnormal condition is not yet located."
     initiating_event: "Production reports rejected boxes that meet acceptance criteria. The overnight interruption is temporal context, not a demonstrated cause."
     learner_role: "Automation technician responsible for separating measurement, classification, PLC input, pneumatic action and verifiable recovery."
@@ -54,7 +54,7 @@ translations:
       content: "The approved 180–250 mm window is restored; 214 mm is inside and Q1 changes to ON. Parameters are saved and read back with the compatible SICK procedure."
     EVID-06-RECOVERY:
       source: "Representative station test"
-      content: "Recovery is established by a stable reading, Q1-to-PLC correlation, representative accepted and rejected boxes, correct diverter action and saved parameters persisting through an approved restart. The counter is then manually reset and a verified fresh run shows Nº Reject = 0."
+      content: "In the simulated record, recovery is established by a stable reading, Q1-to-PLC correlation, representative accepted and rejected boxes, correct diverter action and a simulated record of saved parameters read back after the case restart, without asserting persistence for any commercial variant. The counter is then manually reset and a verified fresh run shows Nº Reject = 0."
   decisions:
     DEC-01-REPLACE-DIVERTER:
       action: "Replace the reject cylinder because boxes are being rejected; available evidence does not yet justify that intervention."
@@ -134,13 +134,13 @@ translations:
       caption: "The diverter performs the physical action; investigate the command next."
     ART-004:
       alt: "SOPAS ET showing 214 mm, a 280–320 mm window and Q1 OFF."
-      caption: "The first demonstrated abnormal condition is in the applied window."
+      caption: "Simulated display: 214 mm is outside 280–320 mm and Q1 is OFF in the model; it does not identify firmware or device variant."
     ART-005:
       alt: "TIA Portal showing Sensor_Q1 FALSE, S7-1200 CPU RUN and active reject logic."
       caption: "The PLC input reflects Q1 OFF; it does not prove a CPU fault."
     ART-006:
       alt: "SOPAS ET showing 214 mm inside 180–250 mm and Q1 ON."
-      caption: "The approved window is restored and the output changes state."
+      caption: "Simulated display: 214 mm is inside 180–250 mm and Q1 is ON. This image does not show saving, persistence or readback after restart."
     ART-007:
       alt: "Recovered station with HMI Nº Reject = 0 after a verified run."
       caption: "Representative run result after resetting the counter."

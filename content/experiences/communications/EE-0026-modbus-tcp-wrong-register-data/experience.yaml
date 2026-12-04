@@ -33,7 +33,7 @@ public:
   summary: Diagnostica un valor Modbus TCP incorrecto separando transporte, mapa de registros, orden de palabra y conversión REAL32 antes de verificar una referencia conocida.
   estimated_duration: 20
   scenario:
-    initial_context: Un PLC recibe respuestas Modbus TCP normales, pero la HMI muestra una magnitud imposible para el proceso.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. Un PLC recibe respuestas Modbus TCP normales, pero la HMI muestra una magnitud imposible para el proceso.
     operational_state: El PLC permanece en RUN y la conexión TCP está establecida. La petición FC03 devuelve dos registros consecutivos, pero el valor REAL32 mostrado no coincide con la referencia del proceso.
     initiating_event: La HMI muestra 2.36e-41 bar mientras el operador dispone de una referencia de aproximadamente 25.0 bar. No se debe cambiar la escala ni el dispositivo hasta separar comunicación, mapa y reconstrucción.
     learner_role: Técnico de automatización responsable de demostrar si el dato está mal recibido, mal direccionado o mal interpretado antes de modificar el bloque PLC.
@@ -124,7 +124,7 @@ public:
     - id: EVID-02-VALID-RESPONSE
       type: diagnostic
       source: Cliente Modbus TCP y diagnóstico PLC
-      content: La petición FC03 recibe una respuesta normal, con byte count 04 y sin excepción Modbus. La comunicación y el transporte están activos; el problema está después de recibir los registros.
+      content: La petición FC03 recibe una respuesta normal, con byte count 04 y sin excepción Modbus. Esta transacción FC03 respondió; el problema del caso está después de recibir los registros.
       reliability: confirmed
       revealed_by:
         - DEC-01-COMPARE-STATUS
@@ -133,7 +133,7 @@ public:
     - id: EVID-03-REGISTER-MAP
       type: documentation
       source: Mapa de registros del dispositivo
-      content: Holding registers 40001 y 40002 forman un REAL32 en orden de palabra alto-bajo. 40001 contiene la palabra alta, 40002 la palabra baja y la escala es 1.0 bar por unidad.
+      content: En el mapa didáctico de este dispositivo, los holding registers 40001 y 40002 forman un REAL32 en orden alto-bajo; este orden no es universal. 40001 contiene la palabra alta, 40002 la palabra baja y la escala es 1.0 bar por unidad.
       reliability: confirmed
       revealed_by:
         - DEC-02-COMPARE-MAP
@@ -156,7 +156,7 @@ public:
     - id: EVID-06-RECOVERY
       type: functional_test
       source: Lecturas repetidas y referencia calibrada
-      content: Cinco lecturas FC03 consecutivas reconstruyen 0x41C80000 y muestran 25.0 bar dentro de la tolerancia acordada, con respuesta normal y sin excepción.
+      content: En la verificación simulada, cinco lecturas FC03 consecutivas reconstruyen 0x41C80000 y muestran 25.0 bar dentro de la tolerancia acordada, con respuesta normal y sin excepción.
       reliability: confirmed
       revealed_by:
         - DEC-05-CHECK-REFERENCE
@@ -229,30 +229,30 @@ public:
         type: image
         src: assets/EXP-MODBUS-TCP-026/01-installation-context.png
         alt: Fotografía de una instalación industrial con un PLC Siemens S7-1500 y cableado de comunicación conectado.
-        caption: La instalación aporta el contexto físico del caso antes de analizar la respuesta Modbus TCP.
+        caption: Fotografía contextual; no acredita el montaje ni identifica el dispositivo de la simulación.
         purpose: catalog_cover
       - id: ART-002
         type: image
         src: assets/EXP-MODBUS-TCP-026/02-wrong-pressure.png
-        alt: Captura de TIA Portal con MB_CLIENT conectado, registros 0x41C8 y 0x0000 y Pressure igual a 2.36E-41.
-        caption: El transporte está activo, pero la magnitud REAL32 mostrada no coincide con la referencia de 25.0 bar.
+        alt: Vista simulada tipo TIA Portal con MB_CLIENT conectado, registros 0x41C8 y 0x0000 y Pressure igual a 2.36E-41.
+        caption: El intercambio del ejemplo responde, pero el REAL32 mostrado no coincide con la referencia de 25.0 bar.
         purpose: evidence
       - id: ART-003
         type: image
         src: assets/EXP-MODBUS-TCP-026/03-wireshark-fc03.png
-        alt: Captura de Wireshark con una respuesta Modbus TCP FC03, byte count 4 y datos 41 C8 00 00.
+        alt: Traza simulada tipo Wireshark con una respuesta Modbus TCP FC03, byte count 4 y datos 41 C8 00 00.
         caption: La respuesta FC03 contiene cuatro bytes y no muestra una excepción Modbus.
         purpose: evidence
       - id: ART-004
         type: image
         src: assets/EXP-MODBUS-TCP-026/04-modscan-registers.png
-        alt: Captura de ModScan64 con los registros 40001 igual a 0x41C8 y 40002 igual a 0x0000.
-        caption: Los dos registros consecutivos recibidos conservan la palabra alta en 40001 y la baja en 40002.
+        alt: Vista simulada tipo ModScan64 con los registros 40001 igual a 0x41C8 y 40002 igual a 0x0000.
+        caption: En el mapa simulado, 40001 identifica la palabra alta y 40002 la baja; son referencias de registro, no direcciones del PDU.
         purpose: evidence
       - id: ART-005
         type: image
         src: assets/EXP-MODBUS-TCP-026/05-recovery-value.png
-        alt: Captura de TIA Portal con los registros 0x41C8 y 0x0000 y Pressure igual a 25.0.
+        alt: Vista simulada tipo TIA Portal con los registros 0x41C8 y 0x0000 y Pressure igual a 25.0.
         caption: Tras corregir WORD_SWAP, el valor reconstruido coincide con la referencia conocida.
         purpose: evidence
   completion:
@@ -264,7 +264,7 @@ public:
       - Separar palabra alta, palabra baja, byte order y escala.
       - Corregir WORD_SWAP según la documentación.
       - Repetir lecturas y comparar con la referencia conocida.
-    lesson: Una respuesta Modbus TCP sin excepción demuestra transporte y función, no que el PLC haya interpretado correctamente los registros. Un valor de 32 bits exige conservar el orden de palabras definido por el dispositivo.
+    lesson: Una respuesta Modbus TCP sin excepción confirma esa transacción, no que el PLC haya interpretado correctamente los registros. Un valor de 32 bits exige conservar el orden de palabras definido por el dispositivo.
     avoided_errors:
       - Cambiar la escala para que el número parezca correcto.
       - Desplazar el offset sin comprobar el mapa.
@@ -282,7 +282,7 @@ private:
     recovery_conditions:
       - 40001 y 40002 se conservan como palabra alta y palabra baja según el mapa.
       - WORD_SWAP queda desactivado y la escala permanece en 1.0.
-      - Cinco lecturas FC03 consecutivas reconstruyen 25.0 bar dentro de la tolerancia acordada.
+      - En la verificación simulada, cinco lecturas FC03 consecutivas reconstruyen 25.0 bar dentro de la tolerancia acordada.
       - Las respuestas siguen siendo normales y sin excepciones Modbus.
   diagnostic_model:
     hypotheses:
@@ -352,7 +352,7 @@ private:
       next_stage: STAGE-02-VERIFY-MAP
       score_effect: -5
       safety_effect: 0
-      retry_feedback: La comunicación está activa y el valor aún no prueba un fallo del sensor. Separa transporte e interpretación.
+      retry_feedback: El intercambio del caso responde y el valor aún no demuestra fallo del sensor. Separa transporte e interpretación.
     - decision_id: DEC-02-CHANGE-ENDIAN
       stage_id: STAGE-02-VERIFY-MAP
       is_correct: false

@@ -3,7 +3,7 @@ translations:
   title: OPC UA Data Not Updating
   summary: Diagnose a connected OPC UA client whose monitored value does not change because the monitored item is in MonitoringMode=Sampling when it should be Reporting, separating session, subscription, quality and timestamps before correction.
   scenario:
-    initial_context: An OPC UA client maintains its server connection, but a monitored process variable does not update as the operator expects.
+    initial_context: Educational simulation; not a field procedure. An OPC UA client maintains its server connection, but a monitored process variable does not update as the operator expects.
     operational_state: The OPC UA session appears connected, the subscription has PublishingEnabled=true and the client keeps the correct node and Value attribute, but the monitored item is in MonitoringMode=Sampling. The server can sample and queue values without sending normal change notifications while the item remains outside Reporting.
     initiating_event: The client screen keeps an old value while operation requires current data. Before restarting the session, changing the endpoint or forcing the variable, check session, subscription, NodeId, Value attribute, MonitoringMode, effective sampling and publishing parameters, quality and timestamps.
     learner_role: Automation technician responsible for separating OPC UA connectivity, subscription behaviour and data quality before intervening in the server or variable.
@@ -52,7 +52,7 @@ translations:
       media_ids: ["ART-003"]
     EVID-04-SAMPLING-PUBLISHING:
       source: Subscription and monitored item parameters
-      content: The simulation requests a 250 ms sampling interval, 1000 ms publishing interval and queue size 10; the server-revised values must be checked. These intervals do not replace MonitoringMode=Reporting, and a publishing subscription does not report this item while it remains in Sampling.
+      content: The simulation requests a 250 ms sampling interval, 1000 ms publishing interval and queue size 10; the server-revised values must be checked. These intervals do not replace MonitoringMode=Reporting, and with no triggering configured in this case, the subscription does not report normal change notifications for this item in Sampling.
       media_ids: ["ART-004"]
     EVID-05-DATA-QUALITY:
       source: OPC UA client DataValue
@@ -125,7 +125,7 @@ translations:
   assets:
     ART-001:
       alt: Didactic UaExpert-style view with an established OPC UA session, reachable endpoint, and a retained monitored value.
-      caption: 'Session: the client is connected and retains a visible value while the missing update is investigated.'
+      caption: 'Simulated session: the screen retains a value. Security None and the Float type are illustrative, not deployment guidance or evidence of the actual type.'
     ART-002:
       alt: Didactic OPC UA subscription panel with PublishingEnabled=True and the associated monitored item.
       caption: 'Subscription: PublishingEnabled is active and must be separated from the general session state.'
@@ -140,10 +140,10 @@ translations:
       caption: 'Quality: StatusCode Good is visible, but the image alone does not demonstrate the current value.'
     ART-006:
       alt: Didactic DataValue with value 750.0, StatusCode Good, and different SourceTimestamp and ServerTimestamp values.
-      caption: 'Timestamps: value, quality, and source/server times are read together without assuming they are equal.'
+      caption: 'Compare value, quality and timestamps. Float and Double in the illustrations do not establish the node data type.'
     ART-007:
       alt: Didactic recovery view with MonitoringMode=Reporting, value 780.0, and a received DataChangeNotification log entry.
-      caption: 'Recovery: SetMonitoringMode=Reporting succeeds and Publish delivers a DataChangeNotification.'
+      caption: 'Simulated recovery: verify that SetMonitoringMode accepts Reporting and Publish delivers a DataChangeNotification.'
   completion:
     title: Technical debrief
     summary: The OPC UA session and subscription were active, but the monitored item remained in MonitoringMode=Sampling instead of Reporting. After applying SetMonitoringMode=Reporting and checking the service result, the client received DataChangeNotification with suitable quality and coherent timestamps.

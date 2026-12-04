@@ -3,7 +3,7 @@ translations:
   title: "Pressure Transmitter Scaling Mismatch"
   summary: "Locate a 4–20 mA discrepancy across process, transmitter, loop, analog input, PLC and HMI."
   scenario:
-    initial_context: "The process reference and PT-201 indicate 6.0 bar, while the HMI shows 3.0 bar."
+    initial_context: "Educational simulation; not a field procedure. The process reference and PT-201 indicate 6.0 bar, while the HMI shows 3.0 bar."
     operational_state: "The process is stable. The discrepancy boundary is unknown."
     initiating_event: "HMI pressure differs from the local indication."
     learner_role: "Instrumentation technician locating the first discrepancy without unsupported replacement or reconfiguration."
@@ -105,13 +105,13 @@ translations:
       caption: "Initial discrepancy without revealing its cause."
     ART-003:
       alt: "13.6 mA measurement and authored 0–10 bar range."
-      caption: "Acquired loop measurement result."
+      caption: "Illustrated 13.6 mA reading in the simulated case; not a wiring diagram."
     ART-004:
       alt: "Input at 60%, PLC scale 0–5 bar and value 3.0 bar."
       caption: "The incompatible scale is localized."
     ART-005:
-      alt: "Three coherent points across pressure, current, PLC and HMI."
-      caption: "Recovery verified."
+      alt: "Midpoint of the simulated case: 6.0 bar and 13.6 mA."
+      caption: "The image illustrates only the midpoint, 6.0 bar and 13.6 mA. The simulated exercise record lists all three verification points."
     ART-006:
       alt: "PLC scaling corrected from 0–5 bar to 0–10 bar, with verification pending."
       caption: "The configuration is corrected; recovery still requires verification."

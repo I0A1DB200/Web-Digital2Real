@@ -28,7 +28,7 @@ public:
   summary: Localiza por qué un nivel estable oscila en PLC y HMI siguiendo proceso, transmisor, señal 0–10 V, referencia común, entrada analógica y verificación.
   estimated_duration: 18
   scenario:
-    initial_context: El nivel de un depósito permanece estable según una referencia independiente, pero la HMI oscila y genera falsas alarmas.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. El nivel de un depósito permanece estable según una referencia independiente, pero la HMI oscila y genera falsas alarmas.
     operational_state: La primera discrepancia puede estar en el proceso, el transmisor, la señal 0–10 V, su referencia común, la entrada analógica o la representación PLC/HMI.
     initiating_event: La supervisión de nivel genera una alarma intermitente cuando conmuta una carga cercana.
     learner_role: Técnico de instrumentación responsable de separar magnitud física, transmisor, tensión, referencia, entrada y HMI sin cambiar el escalado sin evidencia.
@@ -247,7 +247,7 @@ public:
         type: image
         src: assets/EXP-LEVEL-REFERENCE-018/ART-005-reference-noise.png
         alt: Diagrama de referencia común, pantalla y carga próxima que introduce ruido.
-        caption: La inspección localiza el camino que acopla perturbación a la entrada.
+        caption: "Diagrama conceptual de la perturbación del caso. No prescribe la terminación de pantallas ni la puesta a tierra."
         purpose: evidence
       - id: ART-006
         type: image

@@ -3,7 +3,7 @@ translations:
   title: Nodo CANopen sin comunicación
   summary: Diagnostica una alarma de supervisión heartbeat en un nodo CANopen separando la ausencia de heartbeat de una pérdida total del bus CAN antes de restaurar la configuración del productor.
   scenario:
-    initial_context: El controlador informa de una alarma de supervisión CANopen y los valores del nodo dejan de actualizarse de forma fiable.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. El controlador informa de una alarma de supervisión CANopen y los valores del nodo dejan de actualizarse de forma fiable.
     operational_state: El bus CAN sigue presente y se observan tramas de otros participantes, pero el nodo supervisado no produce su heartbeat mientras el consumidor mantiene activa la vigilancia; el controlador genera un timeout de supervisión.
     initiating_event: El diagnóstico online muestra un fallo de heartbeat. Antes de cambiar terminación, cableado o dirección hay que comparar la configuración productor/consumidor, las tramas observadas y el estado NMT.
     learner_role: Técnico de automatización responsable de distinguir una pérdida de supervisión CANopen de una pérdida completa de comunicación antes de restaurar el nodo.
@@ -60,7 +60,7 @@ translations:
       media_ids: ["ART-005"]
     EVID-06-RECOVERY:
       source: Monitor CANopen y datos de proceso
-      content: Tras restaurar la producción de heartbeat, aparecen pulsos periódicos del nodo, desaparece el timeout, el estado NMT permanece operativo según la configuración y los datos se actualizan en lecturas repetidas.
+      content: Tras restaurar la producción de heartbeat, se observan tramas heartbeat periódicas del nodo, desaparece el timeout, el estado NMT permanece operativo según la configuración y los datos se actualizan en lecturas repetidas.
       media_ids: ["ART-006"]
   decisions:
     DEC-01-READ-DIAGNOSTIC:
@@ -120,23 +120,23 @@ translations:
     educational_purpose: Revelar progresivamente el timeout del consumidor, la configuración productor/consumidor, las tramas CAN, el estado NMT y la recuperación del heartbeat.
   assets:
     ART-001:
-      alt: Vista CODESYS estilo CANopen con timeout de heartbeat del nodo supervisado y actividad de otros participantes.
+      alt: Vista simulada CODESYS estilo CANopen con timeout de heartbeat del nodo supervisado y actividad de otros participantes.
       caption: 'Incidente: el consumidor informa de un timeout mientras el bus conserva actividad visible.'
     ART-002:
       alt: Configuración CANopen donde la producción de heartbeat del nodo está deshabilitada.
       caption: 'Productor: la función de heartbeat aparece deshabilitada en la configuración del nodo.'
     ART-003:
       alt: Configuración del consumidor CANopen con la supervisión heartbeat habilitada para el nodo.
-      caption: 'Consumidor: la vigilancia permanece activa y conserva la expectativa que debe compararse.'
+      caption: 'El consumidor vigila al nodo 5; el productor local mostrado en el panel inferior no es el productor del nodo 5.'
     ART-004:
       alt: Traza CAN con tráfico de otros nodos y ausencia del heartbeat del nodo supervisado en la observación.
       caption: 'Tramas: la ausencia de un heartbeat concreto no demuestra que todo el bus esté desconectado.'
     ART-005:
       alt: Panel CANopen con consulta SDO y estado NMT del nodo supervisado.
-      caption: 'NMT y SDO: la interfaz es ilustrativa y sirve para separar estado consultable de supervisión periódica.'
+      caption: 'La consulta SDO y el estado NMT son datos separados; leer el objeto 0x1000 no demuestra por sí solo el estado NMT ni el heartbeat periódico.'
     ART-006:
       alt: Monitor CANopen con heartbeat recuperado, estado NMT operativo y actividad de datos.
-      caption: 'Recuperación: el heartbeat vuelve y la aceptación exige comprobar también el estado y los datos.'
+      caption: 'La traza simulada muestra el heartbeat 0x705 del nodo 5. Las otras tramas no prueban una actualización de sus datos de aplicación.'
   completion:
     title: Debrief técnico
     summary: El controlador vigilaba el heartbeat del nodo, pero el productor estaba deshabilitado. El bus seguía mostrando actividad de otros participantes, por lo que no había evidencia suficiente para declarar una pérdida completa de comunicación CAN. Tras restaurar el productor se verificaron heartbeat, estado NMT y datos válidos.

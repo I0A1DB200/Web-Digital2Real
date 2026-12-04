@@ -33,7 +33,7 @@ public:
   summary: Diagnostica un esclavo EtherCAT detectado pero fuera de OP separando enlace, estado AL, diagnóstico del maestro y compatibilidad del PDO mapping antes de restaurar el intercambio cíclico.
   estimated_duration: 25
   scenario:
-    initial_context: Un esclavo EtherCAT aparece en la red, pero no alcanza el estado OP y el controlador no recibe datos cíclicos válidos.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. Un esclavo EtherCAT aparece en la red, pero no alcanza el estado OP y el controlador no recibe datos cíclicos válidos.
     operational_state: El maestro detecta el dispositivo y el enlace físico está disponible. La transición PREOP → SAFEOP es rechazada por una incompatibilidad de configuración de proceso y el esclavo queda en PREOP + Error.
     initiating_event: El diagnóstico online muestra un esclavo visible pero no operativo. Antes de cambiar cableado, ciclo o hardware hay que comparar el estado AL y el PDO mapping esperado y configurado.
     learner_role: Técnico de automatización responsable de localizar la frontera entre comunicación, estado EtherCAT y configuración de datos de proceso antes de corregir el esclavo.
@@ -225,38 +225,38 @@ public:
       - id: ART-001
         type: image
         src: assets/EXP-ETHERCAT-SLAVE-027/01-incident.png
-        alt: Vista estilo TwinCAT de un esclavo EtherCAT detectado pero fuera del intercambio de datos operativo.
+        alt: Vista simulada estilo TwinCAT de un esclavo EtherCAT detectado pero fuera del intercambio de datos operativo.
         caption: 'Contexto del incidente: el esclavo es visible, pero todavía no entrega datos cíclicos válidos.'
         purpose: catalog_cover
       - id: ART-002
         type: image
         src: assets/EXP-ETHERCAT-SLAVE-027/02-al-diagnostic.png
-        alt: Vista estilo TwinCAT del estado AL y del diagnóstico del esclavo EtherCAT.
-        caption: 'Diagnóstico del estado: la imagen ayuda a localizar la transición que debe correlacionarse con la evidencia del maestro.'
+        alt: Vista simulada estilo TwinCAT del estado AL y del diagnóstico del esclavo EtherCAT.
+        caption: 'Diagnóstico simulado: ilustra el rechazo de PREOP a SAFEOP, no el código AL real del equipo.'
         purpose: evidence
       - id: ART-003
         type: image
         src: assets/EXP-ETHERCAT-SLAVE-027/03-expected-pdo.png
-        alt: Vista estilo TwinCAT del RxPDO y TxPDO esperados en el proyecto del maestro.
-        caption: 'Asignación esperada: compara índices, orden y longitud con la descripción del dispositivo antes de intervenir.'
+        alt: Vista simulada estilo TwinCAT del RxPDO y TxPDO esperados en el proyecto del maestro.
+        caption: 'Asignación esperada del ejemplo; los índices y longitudes de la imagen no certifican el ESI de un EL7041.'
         purpose: evidence
       - id: ART-004
         type: image
         src: assets/EXP-ETHERCAT-SLAVE-027/04-actual-pdo.png
-        alt: Vista estilo TwinCAT de la asignación PDO activa en el esclavo EtherCAT.
-        caption: 'Asignación configurada: la comparación con el proyecto permite localizar la incompatibilidad de proceso.'
+        alt: Vista simulada estilo TwinCAT de la asignación PDO activa en el esclavo EtherCAT.
+        caption: 'Asignación configurada en la simulación: ilustra la diferencia respecto al proyecto, no la asignación real de un EL7041.'
         purpose: evidence
       - id: ART-005
         type: image
         src: assets/EXP-ETHERCAT-SLAVE-027/05-master-diagnostic.png
-        alt: Vista estilo TwinCAT del diagnóstico del maestro EtherCAT durante la transición del esclavo.
-        caption: 'Diagnóstico del maestro: conserva el contexto del evento mientras el enlace físico permanece disponible.'
+        alt: Vista simulada estilo TwinCAT del diagnóstico del maestro EtherCAT durante la transición del esclavo.
+        caption: 'Historial simulado del maestro: apoya el relato del desajuste; sus mensajes y códigos no son un registro TwinCAT real.'
         purpose: evidence
       - id: ART-006
         type: image
         src: assets/EXP-ETHERCAT-SLAVE-027/06-recovery.png
-        alt: Vista estilo TwinCAT de un esclavo EtherCAT recuperado en OP con intercambio cíclico.
-        caption: 'Recuperación: la aceptación exige OP y datos cíclicos válidos repetidos.'
+        alt: Vista simulada estilo TwinCAT de un esclavo EtherCAT recuperado en OP con intercambio cíclico.
+        caption: 'Recuperación simulada: el estado OP debe acompañarse de datos cíclicos válidos en observaciones repetidas.'
         purpose: evidence
   completion:
     title: Debrief técnico

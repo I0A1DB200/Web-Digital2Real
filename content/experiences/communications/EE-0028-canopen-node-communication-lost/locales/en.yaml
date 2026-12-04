@@ -3,7 +3,7 @@ translations:
   title: CANopen Node Communication Lost
   summary: Diagnose a CANopen heartbeat supervision alarm by separating a missing heartbeat from a total CAN-bus communication loss before restoring the producer configuration.
   scenario:
-    initial_context: The controller reports a CANopen supervision alarm and the node values stop updating reliably.
+    initial_context: Educational simulation; not a field procedure. The controller reports a CANopen supervision alarm and the node values stop updating reliably.
     operational_state: The CAN bus remains present and frames from other participants are visible, but the supervised node does not produce its heartbeat while the consumer keeps monitoring enabled; the controller raises a supervision timeout.
     initiating_event: Online diagnostics show a heartbeat fault. Before changing termination, wiring or the node address, compare producer and consumer configuration, observed frames and NMT state.
     learner_role: Automation technician responsible for distinguishing CANopen supervision loss from complete communication loss before restoring the node.
@@ -60,7 +60,7 @@ translations:
       media_ids: ["ART-005"]
     EVID-06-RECOVERY:
       source: CANopen monitor and process data
-      content: After heartbeat production is restored, periodic node pulses appear, the timeout clears, the NMT state remains operational under the configuration and data update in repeated reads.
+      content: After heartbeat production is restored, periodic node heartbeat frames appear, the timeout clears, the NMT state remains operational under the configuration and data update in repeated reads.
       media_ids: ["ART-006"]
   decisions:
     DEC-01-READ-DIAGNOSTIC:
@@ -120,23 +120,23 @@ translations:
     educational_purpose: Progressively reveal the consumer timeout, producer and consumer configuration, CAN frames, NMT state and heartbeat recovery.
   assets:
     ART-001:
-      alt: CODESYS-style CANopen view with a heartbeat timeout for the supervised node and activity from other participants.
+      alt: Simulated CODESYS-style CANopen view with a heartbeat timeout for the supervised node and activity from other participants.
       caption: 'Incident: the consumer reports a timeout while the bus remains visibly active.'
     ART-002:
       alt: CANopen configuration showing heartbeat production disabled for the node.
       caption: 'Producer: heartbeat production is shown disabled in the node configuration.'
     ART-003:
       alt: CANopen consumer configuration with heartbeat monitoring enabled for the node.
-      caption: 'Consumer: monitoring remains active and preserves the expectation to be compared.'
+      caption: 'The consumer monitors node 5; the local producer in the lower panel is not node 5’s producer.'
     ART-004:
       alt: CAN trace with traffic from other nodes and no supervised-node heartbeat in the observation.
       caption: 'Frames: absence of one heartbeat does not prove that the entire bus is disconnected.'
     ART-005:
       alt: CANopen panel with an SDO query and NMT state for the supervised node.
-      caption: 'NMT and SDO: the interface is illustrative and separates queryable state from periodic supervision.'
+      caption: 'The SDO query and NMT state are separate: reading object 0x1000 does not establish NMT state or periodic heartbeat.'
     ART-006:
       alt: CANopen monitor with heartbeat recovered, operational NMT state and data activity.
-      caption: 'Recovery: heartbeat returns, and acceptance also requires checking state and data.'
+      caption: 'The simulated trace shows node 5 heartbeat 0x705. The other frames do not prove that its application data updated.'
   completion:
     title: Technical debrief
     summary: The controller monitored the node heartbeat, but the producer was disabled. Other participants kept the bus active, so there was not enough evidence to declare total CAN communication loss. Producer operation was restored and heartbeat, NMT state and valid data were verified.

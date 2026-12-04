@@ -3,7 +3,7 @@ translations:
   title: "Confirmación de extensión del cilindro neumático"
   summary: "Diagnostica por evidencias una confirmación de extensión ausente y recupera el sensor magnético sin forzar señales ni modificar la lógica."
   scenario:
-    initial_context: "El cilindro neumático alcanza físicamente su posición extendida, pero la secuencia automática permanece esperando la confirmación de extensión."
+    initial_context: "En esta simulación, el cilindro neumático alcanza su posición extendida, pero la secuencia automática sigue esperando la confirmación. No es un procedimiento de campo."
     operational_state: "PLC_1 está en RUN, la orden de extensión y la salida de válvula permanecen TRUE, y no se observan fallos generales de seguridad o comunicación."
     initiating_event: "El operador informa de que el cilindro llega al extremo, pero la estación no avanza."
     learner_role: "Técnico de automatización encargado de separar movimiento físico, sensor, entrada PLC, feedback derivado y transición de secuencia."
@@ -64,7 +64,7 @@ translations:
       content: "El sensor queda reposicionado y asegurado en la zona correspondiente a la posición extendida del pistón."
     EVID-07-RECOVERY:
       source: "Verificación de estación"
-      content: "La indicación local y las confirmaciones del PLC se recuperan; la secuencia alcanza el estado extendido sin forzado."
+      content: "Registro simulado de verificación: el indicador local está encendido y DI_Extended, ExtendedFb y Step_Extended (%M20.2) son TRUE cuando el cilindro está extendido. La secuencia alcanza este estado sin forzado en ciclos repetidos. La imagen original ART-007 no representa estos resultados."
   decisions:
     DEC-01-OBSERVE:
       action: "Separar la extensión física de la confirmación y conservar el estado antes de intervenir."
@@ -118,14 +118,14 @@ translations:
       alt: "Primer plano del sensor magnético instalado en la ranura del cilindro con la indicación local apagada."
       caption: "Inspección de la posición y la indicación local."
     ART-005:
-      alt: "Sensor magnético con indicación local encendida durante una prueba de detección controlada."
-      caption: "Zona de conmutación encontrada durante la prueba."
+      alt: "Detalle recortado del indicador local del sensor magnético encendido en el escenario simulado."
+      caption: "Ilustración: el LED encendido muestra solo la indicación local. El recorte no delimita la zona de conmutación ni confirma una entrada del PLC."
     ART-006:
       alt: "Sensor magnético reposicionado y asegurado en el cilindro con la indicación local encendida."
       caption: "Corrección de la posición del sensor."
     ART-007:
-      alt: "Watch Table suministrada para documentar la verificación posterior a la corrección del sensor."
-      caption: "Evidencia suministrada para la verificación final; pendiente de QA de direcciones y estados."
+      alt: "Imagen original de una Watch Table: Step_Extended aparece en %MW10 y las confirmaciones siguen en FALSE."
+      caption: "Ilustración original, no evidencia de recuperación. En este ejercicio Step_Extended es %M20.2, no %MW10, y las confirmaciones esperadas se muestran en el registro escrito del caso."
   completion:
     title: "Debrief técnico"
     summary: "El cilindro sí alcanzaba la posición extendida; la confirmación faltaba porque el sensor magnético no estaba situado en la zona de detección correspondiente al imán del pistón."

@@ -3,7 +3,7 @@ translations:
   title: Temperatura invertida en el termopar
   summary: Localiza por qué la temperatura de la HMI cae mientras el proceso se calienta, siguiendo el termopar, la entrada, la polaridad y la verificación de tendencia.
   scenario:
-    initial_context: El recipiente de proceso está calentando de forma estable, pero la HMI muestra una temperatura que cae mientras el proceso continúa caliente.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. El recipiente de proceso está calentando de forma estable, pero la HMI muestra una temperatura que cae mientras el proceso continúa caliente.
     operational_state: La primera frontera anómala todavía puede estar en el proceso, la sonda, la extensión, el módulo de temperatura o la representación PLC/HMI.
     initiating_event: La regulación térmica se detiene porque la lectura no sigue el comportamiento observado del proceso.
     learner_role: Técnico de automatización responsable de separar magnitud física, termopar, cable de compensación, entrada de temperatura, PLC y HMI.
@@ -131,7 +131,7 @@ translations:
   assets:
     ART-001:
       alt: Recipiente industrial calentado con termopar tipo K y transmisor de temperatura.
-      caption: 'Portada: la cadena térmica comienza en el proceso y termina en la representación de control.'
+      caption: "Ilustración del caso simulado. No use los colores ni las conexiones de la imagen para identificar polaridad en una instalación real."
     ART-002:
       alt: Recipiente térmico y armario de control durante un incidente de regulación.
       caption: 'Incidente inicial: la escena física y la HMI deben compararse antes de intervenir.'

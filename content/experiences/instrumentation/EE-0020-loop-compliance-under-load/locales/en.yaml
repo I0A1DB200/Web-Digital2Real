@@ -3,7 +3,7 @@ translations:
   title: "4–20 mA loop collapse under load"
   summary: "Locate why a 4–20 mA loop loses margin under its connected load by tracing the source, wiring, transmitter, analog input, PLC and HMI."
   scenario:
-    initial_context: "The process reference and local indication are stable, but current and HMI value fall when the normal load is connected."
+    initial_context: "Educational simulation; not a field procedure. The process reference and local indication are stable, but current and HMI value fall when the normal load is connected."
     operational_state: "The first mismatch may be in the 24 VDC source, wiring, terminals, load, transmitter, analog input or representation."
     initiating_event: "When an additional load or input is connected, loop current falls and the control value separates from the reference."
     learner_role: "An instrumentation technician must locate the electrical limit without changing scaling or replacing equipment without evidence."
@@ -137,10 +137,10 @@ translations:
       caption: "Incident: the load changes the electrical condition while the process remains stable."
     ART-003:
       alt: "Two multimeters connected to approved test points on a two-wire transmitter, with no people."
-      caption: "Measurement separates loop current from voltage available at the device."
+      caption: "Conceptual illustration of the simulated loop, not an installation drawing."
     ART-004:
       alt: "Diagram of 24 VDC source, wiring, two-wire transmitter and analog input with measurement points."
-      caption: "The voltage-drop boundary is more useful than another HMI reading."
+      caption: "Teaching illustration; it does not prescribe a test point, wiring or intervention."
     ART-005:
       alt: "Illustrative external commissioning software showing device status, current and voltage margin."
       caption: "Software adds diagnostic context; electrical measurement governs the decision."

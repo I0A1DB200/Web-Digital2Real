@@ -33,7 +33,7 @@ public:
   summary: Diagnostica un cliente OPC UA conectado cuyo valor monitorizado no cambia porque el monitored item está en MonitoringMode=Sampling cuando debe estar en Reporting, separando sesión, suscripción, calidad y timestamps antes de corregirlo.
   estimated_duration: 30
   scenario:
-    initial_context: Un cliente OPC UA mantiene la conexión con el servidor, pero una variable de proceso monitorizada no se actualiza como espera el operador.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. Un cliente OPC UA mantiene la conexión con el servidor, pero una variable de proceso monitorizada no se actualiza como espera el operador.
     operational_state: La sesión OPC UA aparece conectada, la suscripción tiene PublishingEnabled=true y el cliente conserva el nodo y el atributo Value correctos, pero el monitored item está en MonitoringMode=Sampling. El servidor puede muestrear y poner valores en cola sin enviar las notificaciones normales de cambio mientras el item no pase a Reporting.
     initiating_event: La pantalla del cliente conserva un valor antiguo mientras la operación espera datos actuales. Antes de reiniciar la sesión, cambiar el endpoint o forzar la variable hay que comprobar sesión, suscripción, NodeId, atributo Value, MonitoringMode, parámetros efectivos de muestreo/publicación, calidad y timestamps.
     learner_role: Técnico de automatización responsable de separar conectividad OPC UA, comportamiento de suscripción y calidad de datos antes de intervenir en el servidor o en la variable.
@@ -140,7 +140,7 @@ public:
     - id: EVID-04-SAMPLING-PUBLISHING
       type: inspection
       source: Parámetros de suscripción y monitored item
-      content: Para la simulación se solicitan sampling interval de 250 ms, publishing interval de 1000 ms y queue size 10; hay que comprobar los valores revisados por el servidor. Estos intervalos no sustituyen MonitoringMode=Reporting, y una suscripción que publica no reporta este item mientras permanezca en Sampling.
+      content: Para la simulación se solicitan sampling interval de 250 ms, publishing interval de 1000 ms y queue size 10; hay que comprobar los valores revisados por el servidor. Estos intervalos no sustituyen MonitoringMode=Reporting, y sin disparo configurado en este caso, la suscripción no reporta las notificaciones normales de cambio de este item en Sampling.
       reliability: confirmed
       revealed_by:
         - DEC-03-COMPARE-MONITORING
@@ -236,7 +236,7 @@ public:
         type: image
         src: assets/EXP-OPCUA-DATA-030/01-session-status.png
         alt: Vista didáctica tipo UaExpert con sesión OPC UA conectada, endpoint accesible y un valor monitorizado conservado.
-        caption: 'Sesión: el cliente está conectado y conserva un valor visible mientras se investiga la falta de actualización.'
+        caption: 'Sesión simulada: la pantalla conserva un valor. Security None y el tipo Float son detalles ilustrativos, no una recomendación ni evidencia del tipo real.'
         purpose: catalog_cover
       - id: ART-002
         type: image
@@ -266,13 +266,13 @@ public:
         type: image
         src: assets/EXP-OPCUA-DATA-030/06-source-timestamps.png
         alt: DataValue didáctico con valor 750.0, StatusCode Good y SourceTimestamp y ServerTimestamp diferentes.
-        caption: 'Timestamps: valor, calidad y tiempos de origen y servidor se leen juntos sin exigir que sean iguales.'
+        caption: 'Se contrastan valor, calidad y timestamps. Float y Double en las vistas ilustrativas no acreditan el tipo del nodo.'
         purpose: evidence
       - id: ART-007
         type: image
         src: assets/EXP-OPCUA-DATA-030/07-server-source-value.png
         alt: Vista didáctica de recuperación con MonitoringMode=Reporting, valor 780.0 y registro de DataChangeNotification recibida.
-        caption: 'Recuperación: SetMonitoringMode=Reporting es aceptado y Publish entrega una DataChangeNotification.'
+        caption: 'Recuperación simulada: se comprueba que SetMonitoringMode acepta Reporting y que Publish entrega una DataChangeNotification.'
         purpose: evidence
   completion:
     title: Debrief técnico

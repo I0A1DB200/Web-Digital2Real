@@ -3,7 +3,7 @@ translations:
   title: BACnet Device Not Discovered
   summary: Diagnose a BACnet/IP discovery alarm across subnets by separating controller availability, addressing and broadcast distribution before restoring a supported mechanism.
   scenario:
-    initial_context: The BMS cannot discover a BACnet/IP controller located on another IP subnet.
+    initial_context: Educational simulation; not a field procedure. The BMS cannot discover a BACnet/IP controller located on another IP subnet.
     operational_state: The controller has power and local IP link, and the BMS and controller are on distinct routed subnets; however, BACnet broadcast discovery is not distributed between them, so the remote controller is absent from the local list.
     initiating_event: A BMS Who-Is scan receives no I-Am from the remote controller. Before changing the IP address, device instance, cable or controller, compare IP, mask, routing, Who-Is/I-Am traffic and BBMD or Foreign Device configuration where applicable.
     learner_role: Automation technician responsible for distinguishing controller availability, addressing and cross-subnet BACnet discovery.
@@ -56,7 +56,7 @@ translations:
       media_ids: []
     EVID-05-BBMD-CONFIG:
       source: BACnet/IP discovery configuration
-      content: No supported BBMD distribution or Foreign Device registration is configured for cross-subnet discovery; the exact mechanism depends on the approved architecture.
+      content: In this simulated case, the local BBMD is enabled but its BDT omits the remote BBMD, and no Foreign Device registration is configured. The appropriate mechanism depends on the architecture.
       media_ids: []
     EVID-06-RECOVERY:
       source: BMS discovery and known-property read
@@ -127,19 +127,19 @@ translations:
       caption: 'Addressing: the view separates the controller subnet from the BMS subnet.'
     ART-003:
       alt: Didactic diagram with two IP subnets, an L3 router, two BBMDs and a BACnet/IP controller.
-      caption: 'Topology: an IP route exists between subnets, but BACnet discovery needs supported distribution.'
+      caption: 'The example uses two IP subnets in one logical BACnet/IP network. Labels in the illustrations do not establish two separate BACnet networks.'
     ART-004:
-      alt: BACnet/IP capture with BMS Who-Is requests and local I-Am responses but no response from the remote controller.
+      alt: Simulated BACnet/IP trace with BMS Who-Is requests and local I-Am responses but no response from the remote controller.
       caption: 'Traffic: Who-Is is present, and the missing remote I-Am bounds the observed scope.'
     ART-005:
       alt: BBMD configuration with the service enabled and the distribution table missing the remote entry.
-      caption: 'BBMD: distribution is enabled, but the table does not contain the other subnet BBMD.'
+      caption: 'The BBMD service is enabled, but its BDT omits the remote BBMD in this simulation.'
     ART-006:
-      alt: Recovery capture with an I-Am from device 3001 and a ReadProperty read of Object_Name.
-      caption: 'Recovery: the remote I-Am appears and a ReadProperty/ComplexACK confirms the known property.'
+      alt: Simulated recovery trace with an I-Am from device 3001 and a ReadProperty read of Object_Name.
+      caption: 'Simulated recovery shows I-Am and ReadProperty/ComplexACK; the image does not trace BBMD forwarding.'
   completion:
     title: Technical debrief
-    summary: The BACnet/IP controller was available on its subnet, but broadcast discovery did not cross the IP boundary because no supported BBMD or Foreign Device mechanism was configured. After it was restored, the BMS discovered the controller and read a known property.
+    summary: The BACnet/IP controller was available on its subnet. In the simulation, discovery did not cross the IP boundary because the local BBMD BDT omitted the remote BBMD and no Foreign Device registration was used. After it was restored, the BMS discovered the controller and read a known property.
     process:
       - Preserve discovery diagnostics and check local activity before declaring the controller out of service.
       - Read and compare the BMS and controller IP address, mask and subnet.

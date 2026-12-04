@@ -22,3 +22,7 @@ Alcance aprobado por el titular: cuatro entornos juntos como simulaciones didác
 La revisión humana debe comparar las pistas, figuras y criterios de recuperación con la versión exacta de este contenido en ES/EN. Aceptar únicamente la validez como ejercicios de diagnóstico en un modelo; indicar reservas por ID, especialmente si una imagen contradice lo que se enseña. No se pide repetir la aprobación editorial de los originales. Las pruebas de navegador y del reproductor verifican funcionamiento, no equivalen a revisión humana.
 
 Solo después registrar la revisión y promover los contenidos aptos con su evidencia, ejecutar el artefacto `publish` y confirmar los 40 casos gratuitos, cuatro mapas de diez puntos, recursos archivados excluidos, privacidad aprobada y retirada de reclamos de instalación. Sin promoción no hay despliegue de ENV.
+
+## Privacidad y prueba de empaquetado
+
+El titular aprobó el 4 de diciembre de 2026 los párrafos ES/EN de progreso local condicionados a que el catálogo incluya entornos. Una prueba desechable de empaquetado demostró que pueden generarse cuatro entornos, 40 prácticas gratuitas y diez puntos por mapa sin cambiar las reglas de publicación, con los textos de progreso en ambos idiomas. Los estados de esa prueba no son aprobaciones y no se incorporan a esta rama.

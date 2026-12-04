@@ -3,7 +3,7 @@ translations:
   title: Esclavo EtherCAT no operativo
   summary: Diagnostica un esclavo EtherCAT detectado pero fuera de OP separando enlace, estado AL, diagnóstico del maestro y compatibilidad del PDO mapping antes de restaurar el intercambio cíclico.
   scenario:
-    initial_context: Un esclavo EtherCAT aparece en la red, pero no alcanza el estado OP y el controlador no recibe datos cíclicos válidos.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. Un esclavo EtherCAT aparece en la red, pero no alcanza el estado OP y el controlador no recibe datos cíclicos válidos.
     operational_state: El maestro detecta el dispositivo y el enlace físico está disponible. La transición PREOP → SAFEOP es rechazada por una incompatibilidad de configuración de proceso y el esclavo queda en PREOP + Error.
     initiating_event: El diagnóstico online muestra un esclavo visible pero no operativo. Antes de cambiar cableado, ciclo o hardware hay que comparar el estado AL y el PDO mapping esperado y configurado.
     learner_role: Técnico de automatización responsable de localizar la frontera entre comunicación, estado EtherCAT y configuración de datos de proceso antes de corregir el esclavo.
@@ -120,23 +120,23 @@ translations:
     educational_purpose: Revelar progresivamente el estado AL del esclavo, el diagnóstico del maestro, el PDO mapping esperado y configurado y la recuperación hasta OP.
   assets:
     ART-001:
-      alt: Vista estilo TwinCAT de un esclavo EtherCAT detectado pero fuera del intercambio de datos operativo.
+      alt: Vista simulada estilo TwinCAT de un esclavo EtherCAT detectado pero fuera del intercambio de datos operativo.
       caption: 'Contexto del incidente: el esclavo es visible, pero todavía no entrega datos cíclicos válidos.'
     ART-002:
-      alt: Vista estilo TwinCAT del estado AL y del diagnóstico del esclavo EtherCAT.
-      caption: 'Diagnóstico del estado: la imagen ayuda a localizar la transición que debe correlacionarse con la evidencia del maestro.'
+      alt: Vista simulada estilo TwinCAT del estado AL y del diagnóstico del esclavo EtherCAT.
+      caption: 'Diagnóstico simulado: ilustra el rechazo de PREOP a SAFEOP, no el código AL real del equipo.'
     ART-003:
-      alt: Vista estilo TwinCAT del RxPDO y TxPDO esperados en el proyecto del maestro.
-      caption: 'Asignación esperada: compara índices, orden y longitud con la descripción del dispositivo antes de intervenir.'
+      alt: Vista simulada estilo TwinCAT del RxPDO y TxPDO esperados en el proyecto del maestro.
+      caption: 'Asignación esperada del ejemplo; los índices y longitudes de la imagen no certifican el ESI de un EL7041.'
     ART-004:
-      alt: Vista estilo TwinCAT de la asignación PDO activa en el esclavo EtherCAT.
-      caption: 'Asignación configurada: la comparación con el proyecto permite localizar la incompatibilidad de proceso.'
+      alt: Vista simulada estilo TwinCAT de la asignación PDO activa en el esclavo EtherCAT.
+      caption: 'Asignación configurada en la simulación: ilustra la diferencia respecto al proyecto, no la asignación real de un EL7041.'
     ART-005:
-      alt: Vista estilo TwinCAT del diagnóstico del maestro EtherCAT durante la transición del esclavo.
-      caption: 'Diagnóstico del maestro: conserva el contexto del evento mientras el enlace físico permanece disponible.'
+      alt: Vista simulada estilo TwinCAT del diagnóstico del maestro EtherCAT durante la transición del esclavo.
+      caption: 'Historial simulado del maestro: apoya el relato del desajuste; sus mensajes y códigos no son un registro TwinCAT real.'
     ART-006:
-      alt: Vista estilo TwinCAT de un esclavo EtherCAT recuperado en OP con intercambio cíclico.
-      caption: 'Recuperación: la aceptación exige OP y datos cíclicos válidos repetidos.'
+      alt: Vista simulada estilo TwinCAT de un esclavo EtherCAT recuperado en OP con intercambio cíclico.
+      caption: 'Recuperación simulada: el estado OP debe acompañarse de datos cíclicos válidos en observaciones repetidas.'
   completion:
     title: Debrief técnico
     summary: El esclavo EtherCAT estaba detectado y el enlace físico era válido, pero no alcanzaba OP porque su PDO mapping no coincidía con la configuración esperada. Se restauró la asignación RxPDO/TxPDO compatible y se verificó el intercambio cíclico.

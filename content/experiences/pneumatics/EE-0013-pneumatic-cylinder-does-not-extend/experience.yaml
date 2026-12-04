@@ -33,7 +33,7 @@ public:
   summary: "Localiza por qué un cilindro permanece retraído aunque exista una orden de extensión, siguiendo la cadena desde PLC hasta la conexión neumática local."
   estimated_duration: 14
   scenario:
-    initial_context: "La estación ordena extender el cilindro, pero el vástago permanece completamente retraído y el ciclo no continúa."
+    initial_context: "Simulación didáctica; no es un procedimiento de campo. La estación ordena extender el cilindro, pero el vástago permanece completamente retraído y el ciclo no continúa."
     operational_state: "ExtendCmd está activo y ExtendedLS permanece en FALSE. La primera frontera que no cumple todavía no está localizada."
     initiating_event: "Producción informa de que el cilindro no inicia la extensión."
     learner_role: "Técnico de automatización responsable de localizar la pérdida de continuidad entre mando, actuación, energía neumática y movimiento físico."
@@ -238,7 +238,7 @@ public:
         type: "image"
         src: "assets/EXP-PNEUMATIC-LINE-013/06-reconnection.png"
         alt: "Técnico reconectando el tubo neumático al racor local."
-        caption: "La conexión se restaura; la recuperación sigue pendiente."
+        caption: "Imagen original de contexto. La conexión mostrada no acredita aislamiento, descarga de energía ni el procedimiento autorizado."
         purpose: "evidence"
       - id: "ART-007"
         type: "image"

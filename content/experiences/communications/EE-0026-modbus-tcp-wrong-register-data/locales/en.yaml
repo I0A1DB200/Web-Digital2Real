@@ -3,7 +3,7 @@ translations:
   title: Modbus TCP Wrong Register Data
   summary: Diagnose an incorrect Modbus TCP value by separating transport, register map, word order and REAL32 conversion before verifying a known reference.
   scenario:
-    initial_context: A PLC receives normal Modbus TCP responses, but the HMI shows an impossible process magnitude.
+    initial_context: Educational simulation; not a field procedure. A PLC receives normal Modbus TCP responses, but the HMI shows an impossible process magnitude.
     operational_state: The PLC remains in RUN and the TCP connection is established. The FC03 request returns two consecutive registers, but the displayed REAL32 does not match the process reference.
     initiating_event: The HMI shows 2.36e-41 bar while the operator has a reference of approximately 25.0 bar. Do not change scaling or the device until communication, map and reconstruction are separated.
     learner_role: Automation technician responsible for proving whether the data is received, addressed or interpreted incorrectly before changing the PLC block.
@@ -43,10 +43,10 @@ translations:
       content: The PLC remains in RUN and Modbus TCP is connected, but the HMI shows 2.36e-41 bar while the local process reference is approximately 25.0 bar.
     EVID-02-VALID-RESPONSE:
       source: Modbus TCP client and PLC diagnostics
-      content: The FC03 request receives a normal response with byte count 04 and no Modbus exception. Transport is active; the problem is after the registers are received.
+      content: The FC03 request receives a normal response with byte count 04 and no Modbus exception. This FC03 exchange succeeded; the case fault is downstream of register reception.
     EVID-03-REGISTER-MAP:
       source: Device register map
-      content: Holding registers 40001 and 40002 form a REAL32 in high-word-first order. 40001 is the high word, 40002 the low word and the scale is 1.0 bar per unit.
+      content: In this simulated device map, holding registers 40001 and 40002 form a REAL32 in high-low order; this is not universal. 40001 is the high word, 40002 the low word and the scale is 1.0 bar per unit.
     EVID-04-RAW-WORDS:
       source: Modbus TCP response and PLC observation table
       content: The response returns 0x41C8 in 40001 and 0x0000 in 40002. The PLC places them as 0x0000 0x41C8 and generates 0x000041C8 instead of 0x41C80000 = 25.0.
@@ -55,7 +55,7 @@ translations:
       content: The block keeps the documented byte order but has WORD_SWAP enabled; scale and offset are unchanged.
     EVID-06-RECOVERY:
       source: Repeated reads and calibrated reference
-      content: Five consecutive FC03 reads reconstruct 0x41C80000 and show 25.0 bar within the agreed tolerance, with a normal response and no exception.
+      content: In the simulated verification, five consecutive FC03 reads reconstruct 0x41C80000 and show 25.0 bar within the agreed tolerance, with a normal response and no exception.
   decisions:
     DEC-01-COMPARE-STATUS:
       action: Compare status, function, byte count and value first.
@@ -98,7 +98,7 @@ translations:
   retry_feedback:
     DEC-01-CHANGE-SCALE: Do not adjust scaling to hide an interpretation problem. Confirm that the response and byte count are valid first.
     DEC-01-CHANGE-REGISTER: An impossible value does not prove a wrong offset. Preserve the request and confirm response status.
-    DEC-01-REPLACE-SENSOR: Communication is active and the value does not yet prove a sensor fault. Separate transport from interpretation.
+    DEC-01-REPLACE-SENSOR: This exchange succeeds and the value does not establish a sensor fault. Separate transport from interpretation.
     DEC-02-CHANGE-ENDIAN: Endianness must come from the manufacturer map, not from a random trial.
     DEC-02-ADJUST-OFFSET: Changing the offset introduces another variable. Confirm the two registers defined for the REAL32 first.
     DEC-02-REPLACE-PLC: A normal response does not justify replacing the CPU. Inspect the map and conversion.
@@ -121,7 +121,7 @@ translations:
       - Separate high word, low word, byte order and scale.
       - Correct WORD_SWAP according to the documentation.
       - Repeat reads and compare them with the known reference.
-    lesson: A Modbus TCP response without an exception proves transport and function, not that the PLC interpreted the registers correctly. A 32-bit value requires preserving the device-defined word order.
+    lesson: A Modbus TCP response without an exception confirms that exchange, not that the PLC interpreted the registers correctly. A 32-bit value requires preserving the device-defined word order.
     avoided_errors:
       - Changing scaling to make the number look correct.
       - Shifting the offset without checking the map.
@@ -134,16 +134,16 @@ translations:
   assets:
     ART-001:
       alt: Photograph of an industrial installation with a Siemens S7-1500 PLC and connected communication wiring.
-      caption: The installation provides the physical context before the Modbus TCP response is analysed.
+      caption: Context photograph; it does not verify the installation or identify the simulated device.
     ART-002:
-      alt: TIA Portal capture with MB_CLIENT connected, registers 0x41C8 and 0x0000, and Pressure equal to 2.36E-41.
-      caption: Transport is active, but the displayed REAL32 magnitude does not match the 25.0 bar reference.
+      alt: Simulated TIA Portal-style view with MB_CLIENT connected, registers 0x41C8 and 0x0000, and Pressure equal to 2.36E-41.
+      caption: The example exchange succeeds, but the displayed REAL32 does not match the 25.0 bar reference.
     ART-003:
-      alt: Wireshark capture showing a Modbus TCP FC03 response with byte count 4 and data 41 C8 00 00.
+      alt: Simulated Wireshark-style trace showing a Modbus TCP FC03 response with byte count 4 and data 41 C8 00 00.
       caption: The FC03 response contains four bytes and shows no Modbus exception.
     ART-004:
-      alt: ModScan64 capture with register 40001 equal to 0x41C8 and register 40002 equal to 0x0000.
-      caption: The two consecutive registers preserve the high word in 40001 and the low word in 40002.
+      alt: Simulated ModScan64-style view with register 40001 equal to 0x41C8 and register 40002 equal to 0x0000.
+      caption: In the simulated map, 40001 is the high word and 40002 the low word; these are register references, not PDU addresses.
     ART-005:
-      alt: TIA Portal capture with registers 0x41C8 and 0x0000 and Pressure equal to 25.0.
+      alt: Simulated TIA Portal-style view with registers 0x41C8 and 0x0000 and Pressure equal to 25.0.
       caption: After correcting WORD_SWAP, the reconstructed value matches the known reference.

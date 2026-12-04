@@ -33,7 +33,7 @@ public:
   summary: "Localiza por qué la temperatura de la HMI cae mientras el proceso se calienta, siguiendo el termopar, la entrada, la polaridad y la verificación de tendencia."
   estimated_duration: 18
   scenario:
-    initial_context: "El recipiente de proceso está calentando de forma estable, pero la HMI muestra una temperatura que cae mientras el proceso continúa caliente."
+    initial_context: "Simulación didáctica; no es un procedimiento de campo. El recipiente de proceso está calentando de forma estable, pero la HMI muestra una temperatura que cae mientras el proceso continúa caliente."
     operational_state: "La primera frontera anómala todavía puede estar en el proceso, la sonda, la extensión, el módulo de temperatura o la representación PLC/HMI."
     initiating_event: "La regulación térmica se detiene porque la lectura no sigue el comportamiento observado del proceso."
     learner_role: "Técnico de automatización responsable de separar magnitud física, termopar, cable de compensación, entrada de temperatura, PLC y HMI."
@@ -232,7 +232,7 @@ public:
         type: "image"
         src: "assets/EXP-THERMOCOUPLE-POLARITY-016/ART-001-thermal-vessel.png"
         alt: "Recipiente industrial calentado con termopar tipo K y transmisor de temperatura."
-        caption: "Portada: la cadena térmica comienza en el proceso y termina en la representación de control."
+        caption: "Ilustración del caso simulado. No use los colores ni las conexiones de la imagen para identificar polaridad en una instalación real."
         purpose: "catalog_cover"
       - id: "ART-002"
         type: "image"

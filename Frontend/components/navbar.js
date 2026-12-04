@@ -40,13 +40,13 @@ export function createNavbar(site, currentView, onNavigate, {
   picture.className = "brand__picture";
   const compactLogo = documentRef.createElement("source");
   compactLogo.media = "(max-width: 1080px)";
-  compactLogo.srcset = new URL("../assets/brand/d2r-isotipo-approved-dark.png", import.meta.url).href;
+  compactLogo.srcset = new URL("../assets/brand/d2r-v3-mark.png", import.meta.url).href;
   const logo = documentRef.createElement("img");
   logo.className = "brand__image";
-  logo.src = new URL("../assets/brand/d2r-logo-approved-dark.png", import.meta.url).href;
+  logo.src = new URL("../assets/brand/d2r-v3-header.webp", import.meta.url).href;
   logo.alt = "Digital2Real";
-  logo.width = 1185;
-  logo.height = 843;
+  logo.width = 995;
+  logo.height = 610;
   picture.append(compactLogo, logo);
   brand.appendChild(picture);
 

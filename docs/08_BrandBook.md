@@ -1,6 +1,6 @@
 # Digital2Real — Brand Book
 
-**Version:** 2.0
+**Version:** 3.0
 **Status:** Active
 **Focus:** Industrial editorial platform
 
@@ -16,9 +16,9 @@ The wordmark is:
 
 Digital2Real
 
-The number **2** is the identity accent. Its color must come exclusively from `Frontend/styles/brand.css`.
+The number **2** is the identity accent. In the approved V3 raster artwork its orange is embedded in the supplied pixels. Interface accent colors continue to come from `Frontend/styles/brand.css`; the artwork does not change that token.
 
-The active navbar wordmark remains HTML and CSS. Brand SVG files are resources and do not replace it.
+The active header uses the exact supplied V3 raster logo above 1080 px and the supplied V3 isotipo at 1080 px or below. The brand button still leads to Engineering Notes. The independent simulator header uses the same full logo.
 
 ## 3. Identity Color
 
@@ -72,13 +72,11 @@ Do not:
 
 ## 7. Brand Assets
 
-Brand resources currently live in `Frontend/assets/brand/`:
+The active V3 browser resources live in `Frontend/assets/brand/`: `d2r-v3-header.webp`, `d2r-v3-logo.png`, `d2r-v3-mark.png`, `favicon.ico`, PNG icons at 16/32/180/192/512 px. The 192/512 px files are available for a future manifest; the site currently has no web app manifest.
 
-- `favicon.svg`
-- `logo-mark.svg`
-- `logo.svg`
+The original generated logo, launch poster, reference and package README are preserved unchanged in `assets/brand/identity-v3/`. Earlier logos and `favicon.svg` remain in repository history and the brand directory but are not linked by the active pages.
 
-Asset presence does not imply that every resource is used by the active interface.
+V3 is raster artwork supplied by the Product Owner. It has a white background, including the favicon, and no verified vector master. Keep its proportions and pixels; do not describe the old SVG favicon or a traced image as a V3 vector source. Check 16/32 px legibility in browser tabs on light and dark browser themes before release.
 
 ## 8. CSS Ownership
 

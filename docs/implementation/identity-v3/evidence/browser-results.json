@@ -1,0 +1,76 @@
+[
+  {
+    "width": 320,
+    "language": "es",
+    "logo": "d2r-v3-mark.png",
+    "navCenter": 160,
+    "navigation": "pass",
+    "errors": []
+  },
+  {
+    "width": 320,
+    "language": "en",
+    "logo": "d2r-v3-mark.png",
+    "navCenter": 160,
+    "navigation": "pass",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "language": "es",
+    "logo": "d2r-v3-mark.png",
+    "navCenter": 195,
+    "navigation": "pass",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "language": "en",
+    "logo": "d2r-v3-mark.png",
+    "navCenter": 195,
+    "navigation": "pass",
+    "errors": []
+  },
+  {
+    "width": 768,
+    "language": "es",
+    "logo": "d2r-v3-mark.png",
+    "navCenter": 124,
+    "navigation": "pass",
+    "errors": []
+  },
+  {
+    "width": 768,
+    "language": "en",
+    "logo": "d2r-v3-mark.png",
+    "navCenter": 124,
+    "navigation": "pass",
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "language": "es",
+    "logo": "d2r-v3-header.webp",
+    "navCenter": 138,
+    "navigation": "pass",
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "language": "en",
+    "logo": "d2r-v3-header.webp",
+    "navCenter": 138,
+    "navigation": "pass",
+    "errors": []
+  },
+  {
+    "simulator": "cobot",
+    "logo": "d2r-v3-header.webp",
+    "favicon": "favicon.ico?v=d2r-4"
+  },
+  {
+    "simulator": "d2r-inspection-cell",
+    "logo": "d2r-v3-header.webp",
+    "favicon": "favicon.ico?v=d2r-4"
+  }
+]

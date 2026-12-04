@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04 — Identity V3 (PR candidate)
+
+- Integrated the supplied V3 raster logo, isotipo and favicon files without redrawing them. The full header and simulator logo use the new artwork; the responsive header uses the new isotipo.
+- Updated the active favicon links and cache versions in the main page and both simulator pages. The former SVG favicon remains archived but is no longer linked.
+- Preserved the existing color token, navigation, catalog, Notebook and Experience Engine. Source artwork and QA evidence are recorded under `assets/brand/identity-v3/` and `docs/implementation/identity-v3/`.
+
 ## 2026-12-03 · Corporate Production Launch V1 (candidata)
 
 - GitHub Pages ensambla desde la proyección `publish` de práctica gratuita, sin copiar el catálogo o los casos de revisión.

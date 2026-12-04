@@ -156,7 +156,7 @@ public:
       action: "Cambiar el proceso de forma deliberada para intentar ocultar el retraso."
     - id: "DEC-02-CHECK-DYNAMIC"
       stage_id: "STAGE-02-SEPARATE-PROCESS"
-      action: "Comparar la referencia aguas arriba, la variable del transmisor y la tendencia de control durante una maniobra simulada."
+      action: "Comparar referencia aguas arriba, variable del transmisor y tendencia de control."
     - id: "DEC-02-CHANGE-SCALE"
       stage_id: "STAGE-02-SEPARATE-PROCESS"
       action: "Cambiar el rango de ingeniería para que el retraso parezca menor."

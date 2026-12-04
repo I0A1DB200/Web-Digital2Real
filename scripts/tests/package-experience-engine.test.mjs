@@ -266,8 +266,8 @@ test("preview packages every eligible canonical Experience", async t => {
     }
   });
   assert.equal(catalog.environments[0].contractVersion, "2.0.0");
-  assert.match(catalog.environments[0].presentation.description.es, /Transporte industrial/);
-  assert.match(catalog.environments[0].presentation.description.en, /Industrial transport/);
+  assert.match(catalog.environments[0].presentation.description.es, /simula.*transporte industrial/i);
+  assert.match(catalog.environments[0].presentation.description.en, /simulate.*industrial transport/i);
   assert.equal(catalog.environments[0].presentation.skills.es.length, 8);
   assert.equal(catalog.environments[0].presentation.skills.en.length, 8);
   assert.equal(catalog.environments[1].contractVersion, "2.0.0");
@@ -305,7 +305,7 @@ test("preview packages every eligible canonical Experience", async t => {
   assert.equal(env003.contractVersion, "2.0.0");
   assert.equal(env003.title, "Industrial Communications & Networks");
   assert.equal(env003.presentation.title.es, "Comunicaciones y Redes Industriales");
-  assert.match(env003.presentation.description.en, /physical connectivity.*control networks.*data exchange/iu);
+  assert.match(env003.presentation.description.en, /connectivity.*data exchange.*simulated industrial networks/iu);
   assert.deepEqual(env003.hotspots, [
     { experienceEditorialId: "EE-0021", x: 56, y: 33 },
     { experienceEditorialId: "EE-0022", x: 42, y: 22 },

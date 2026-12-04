@@ -68,7 +68,7 @@ translations:
     DEC-01-CHANGE-PROCESS:
       action: "Deliberately change the process to try to hide the lag."
     DEC-02-CHECK-DYNAMIC:
-      action: "Compare the upstream reference, transmitter variable and control trend during the simulated maneuver."
+      action: "Compare upstream reference, transmitter variable and control trend."
     DEC-02-CHANGE-SCALE:
       action: "Change the engineering range so the lag appears smaller."
     DEC-02-RESTART-PLC:

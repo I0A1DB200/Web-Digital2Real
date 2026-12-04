@@ -1,0 +1,9 @@
+{
+  "name": "d2r-account-preview",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "build": "node build.mjs", "test": "node --test account.spec.mjs" },
+  "dependencies": { "@supabase/supabase-js": "2.120.0" },
+  "devDependencies": { "@electric-sql/pglite": "0.6.1", "esbuild": "0.28.2" }
+}

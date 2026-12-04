@@ -1,0 +1,2 @@
+.topbar__nav[data-account-nav] { --nav-item-count: 4; }
+.topbar__nav[data-account-nav] .topbar__account { text-decoration: none; }

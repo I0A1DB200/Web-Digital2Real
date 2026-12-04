@@ -35,7 +35,7 @@ public:
   scenario:
     initial_context: Un PLC recibe respuestas Modbus TCP normales, pero la HMI muestra una magnitud imposible para el proceso.
     operational_state: El PLC permanece en RUN y la conexión TCP está establecida. La petición FC03 devuelve dos registros consecutivos, pero el valor REAL32 mostrado no coincide con la referencia del proceso.
-    initiating_event: La HMI muestra 2.35e-41 bar mientras el operador dispone de una referencia de aproximadamente 25.0 bar. No se debe cambiar la escala ni el dispositivo hasta separar comunicación, mapa y reconstrucción.
+    initiating_event: La HMI muestra 2.36e-41 bar mientras el operador dispone de una referencia de aproximadamente 25.0 bar. No se debe cambiar la escala ni el dispositivo hasta separar comunicación, mapa y reconstrucción.
     learner_role: Técnico de automatización responsable de demostrar si el dato está mal recibido, mal direccionado o mal interpretado antes de modificar el bloque PLC.
     safety_context:
       safe_state: Realiza cambios en el bloque de conversión desde una condición segura y siguiendo el procedimiento de mantenimiento o puesta en marcha autorizado.
@@ -115,7 +115,7 @@ public:
     - id: EVID-01-INCIDENT
       type: initial_observation
       source: HMI y operador
-      content: El PLC permanece en RUN y el estado Modbus TCP es conectado, pero la HMI muestra 2.35e-41 bar cuando la referencia local del proceso es aproximadamente 25.0 bar.
+      content: El PLC permanece en RUN y el estado Modbus TCP es conectado, pero la HMI muestra 2.36e-41 bar cuando la referencia local del proceso es aproximadamente 25.0 bar.
       reliability: high
       revealed_by: []
       media_ids:

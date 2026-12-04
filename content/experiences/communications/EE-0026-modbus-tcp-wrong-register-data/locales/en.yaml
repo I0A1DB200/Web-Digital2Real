@@ -5,7 +5,7 @@ translations:
   scenario:
     initial_context: A PLC receives normal Modbus TCP responses, but the HMI shows an impossible process magnitude.
     operational_state: The PLC remains in RUN and the TCP connection is established. The FC03 request returns two consecutive registers, but the displayed REAL32 does not match the process reference.
-    initiating_event: The HMI shows 2.35e-41 bar while the operator has a reference of approximately 25.0 bar. Do not change scaling or the device until communication, map and reconstruction are separated.
+    initiating_event: The HMI shows 2.36e-41 bar while the operator has a reference of approximately 25.0 bar. Do not change scaling or the device until communication, map and reconstruction are separated.
     learner_role: Automation technician responsible for proving whether the data is received, addressed or interpreted incorrectly before changing the PLC block.
     safety_context:
       safe_state: Make conversion-block changes from a safe condition and under the authorized maintenance or commissioning procedure.
@@ -40,7 +40,7 @@ translations:
   evidence:
     EVID-01-INCIDENT:
       source: HMI and operator
-      content: The PLC remains in RUN and Modbus TCP is connected, but the HMI shows 2.35e-41 bar while the local process reference is approximately 25.0 bar.
+      content: The PLC remains in RUN and Modbus TCP is connected, but the HMI shows 2.36e-41 bar while the local process reference is approximately 25.0 bar.
     EVID-02-VALID-RESPONSE:
       source: Modbus TCP client and PLC diagnostics
       content: The FC03 request receives a normal response with byte count 04 and no Modbus exception. Transport is active; the problem is after the registers are received.

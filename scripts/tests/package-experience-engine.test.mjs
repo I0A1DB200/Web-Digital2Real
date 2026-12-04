@@ -615,6 +615,8 @@ test("catalog modes enforce the complete approved publication-state boundary", a
       scenario.publish,
       `publish/${scenario.status}/${scenario.validation}`
     );
+    // Avoid retaining several complete preview and publish trees at once.
+    await rm(root, { recursive: true, force: true });
   }
 });
 

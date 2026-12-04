@@ -1,3 +1,5 @@
 # Preserve archived user sources and QA logs byte for byte.
 **/media-source/production/uploaded-originals/*.md -whitespace
 docs/implementation/ENV-004/final-acceptance/logs/*.log -whitespace
+
+Frontend/simulators/**/eng-r02/**/*.pdf binary

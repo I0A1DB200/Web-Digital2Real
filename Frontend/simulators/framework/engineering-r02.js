@@ -2,7 +2,7 @@ import { ioAddress } from "./hardware-design.js";
 
 export const dossierRevision = "ENG-R02";
 
-export function chapterSource(dossier, index, language) {
+export function chapterSource(dossier, index, language, { maturity = "M1" } = {}) {
   const { hardware, software, requirements, tests, drawings, chapters, spec } = dossier;
   const en = language === "en";
   const l = (es, english) => en ? english : es;
@@ -12,12 +12,17 @@ export function chapterSource(dossier, index, language) {
     `  ${test.procedure[language]} ${test.expected[language]}`,
     test.observation?.[language] ? `  ${test.observation[language]}` : "",
   ].filter(Boolean).join("\n")).join("\n");
-  const parts = hardware.parts.map(part => `- ${part.title[language]} · ${[part.manufacturer, part.model, part.order].filter(Boolean).join(" · ") || l("Referencia abierta", "Selection open")} · ${part.role[language]}`).join("\n");
-  const io = hardware.io.map(row => {
-    const bank = hardware.banks.find(candidate => candidate.id === row.bank);
-    const device = hardware.parts.find(part => part.id === bank.hw);
-    return `- ${row.tag} · ${ioAddress(bank, row.channel)} · ${row.type} · ${device?.title[language] ?? "—"} · ${row.title[language]}`;
-  }).join("\n");
+  const table = (headings, rows) => [headings, headings.map(() => "---"), ...rows]
+    .map(row => "| " + row.map(value => String(value).replaceAll("|", "¦")).join(" | ") + " |").join("\n");
+  const parts = table([l("Elemento", "Item"), l("Fabricante y referencia", "Manufacturer and reference"), l("Función", "Role")],
+    hardware.parts.map(part => [part.title[language],
+      [part.manufacturer, part.model, part.order].filter(Boolean).join(" · ") || l("Referencia abierta", "Selection open"),
+      part.role[language]]));
+  const io = table([l("Tag", "Tag"), l("Dirección propuesta", "Proposed address"), l("Tipo", "Type"), l("Función", "Function")],
+    hardware.io.map(row => {
+      const bank = hardware.banks.find(candidate => candidate.id === row.bank);
+      return [row.tag, ioAddress(bank, row.channel), row.type, row.title[language]];
+    }));
   const additional = [
     [l("Alcance del encargo", "Brief scope"), hardware.limitations[language],
       l("Entregables: diseño de referencia, fuentes PLC, planos y evidencia web. Consultar el capítulo 09 para el estado de entrega.", "Deliverables include reference design, PLC sources, drawings and web evidence. See chapter 09 for handover status.")],
@@ -38,16 +43,19 @@ export function chapterSource(dossier, index, language) {
     [l("Plan de pruebas y estado", "Test plan and status"), checks(tests)],
     [l("Procedimiento de diagnóstico", "Troubleshooting procedure"),
       l("Registrar el estado y la procedencia en Watch. Comparar la variable con el mapa de E/S. Si el dato es desconocido, comprobar el límite de observación antes de inferir una avería.", "Record state and provenance in Watch. Compare the variable with the I/O map. For an unknown value, check the observation boundary before inferring a fault."),
-      io, checks(tests.filter(test => test.type === "runtime-web"))],
+      l("Consultar la tabla de canales en el capítulo 03.", "See the channel table in chapter 03."), checks(tests.filter(test => test.type === "runtime-web"))],
     [l("Inventario de entrega", "Handover inventory"),
       dossier.register.map(item => `- ${item.id} · ${item.text[language]}`).join("\n"),
       l("Conservar fuentes, planos y registros del ZIP. Revisar brechas de compilación, comunicaciones, FAT, SAT y Safety antes de cualquier liberación física.", "Retain ZIP sources, drawings and records. Review compilation, communications, FAT, SAT and safety gaps before any physical release.")],
   ][index];
   return [
     `# ${String(index).padStart(2, "0")} · ${doc.title[language]}`,
-    `${spec.id} · ${dossierRevision} · M1`,
+    `${spec.id} · ${dossierRevision} · ${maturity}`,
     doc.objective[language], doc.body[language],
     `## ${additional[0]}`, ...additional.slice(1).filter(Boolean),
+    ...(index === 2 && spec.designFigure ? [`![${spec.designFigure.title[language]}](../../${spec.designFigure.archive}) <!-- source: ../../${spec.designFigure.file} -->`] : []),
+    ...(spec.development ? [`## ${l("Revisión técnica y aplicación", "Technical review and application")}`,
+      spec.development[index][language]] : []),
     `## ${l("Fuentes y limitaciones", "Sources and limitations")}`,
     doc.scope[language],
     l("Fuentes: ENG-R01, HW-R01 y SW-R01. Los identificadores de referencia remiten al registro de trazabilidad y a los archivos del ZIP.",

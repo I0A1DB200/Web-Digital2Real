@@ -82,3 +82,31 @@ New tools require a teaching objective, an owner space, a source, a check for eq
 ### Final Workspace acceptance
 
 Use the common shell for the viewport-aligned toolbar, header, camera controls and read-only PLC Watch. Supply adapter operations for a supported explicit resume from Watch. Keep learning cases in Experience Lab. Resolve visible Hardware names from canonical records and retain traceability keys internally. Provide the ten ENG-R02 chapters in Markdown and PDF for ES and EN, with technical sufficiency reviewed against their evidence. Generate the integrity index with the PDF renderer and preserve original files in Project. An incomplete archive must report the missing artifact.
+
+### Accumulated baseline
+
+Generate the project outside `Frontend` with a lowercase, hyphenated directory
+name. The initializer assigns that name as the machine ID, starts the
+capabilities at M0 and copies `acceptance.json` with the accumulated baseline.
+An HTTP server rooted at a directory containing both the checkout and the
+generated project can open its `workspace.html` and resolve the shared shell.
+Keep the acceptance criteria. Record applicability, states, evidence and
+blockers as engineering inputs become available.
+
+Register original drawings in HW design. For original drawings outside that
+registry, pass an explicit `originalDrawings` list to the shared Project library.
+Check their exact bytes in the ZIP alongside the generated drawings and
+applicable historical artifacts. The synthetic fixtures are structural examples
+with no physical evidence. Pending criteria apply until supported by evidence.
+
+### Documentary consolidation
+
+Generated projects inherit `documentation/plan.json` and
+`documentation/chapter-source.mjs`. Build the dossier from the scaffold's
+hardware and software records, write the ten Markdown chapters to
+`es/00.md`–`09.md` and `en/00.md`–`09.md` using `draftChapter`, and render
+with `python scripts/render-eng-r02.py --folder <dossier> --maturity M0`.
+Use ReportLab, Inkscape and DejaVu Sans. Set the project scope and technical
+review sections from evidence before proposing promotion. The example
+records remain synthetic and the generated project remains excluded from
+publication.

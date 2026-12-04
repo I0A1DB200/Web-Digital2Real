@@ -2,6 +2,7 @@
 import json
 import re
 from pathlib import Path
+from posixpath import normpath
 import sys
 import zipfile
 from playwright.sync_api import expect, sync_playwright
@@ -61,6 +62,10 @@ with sync_playwright() as pw:
         canvas.evaluate("(el) => el.dispatchEvent(new Event('webglcontextrestored'))")
         assert not page.get_by_role("status").filter(has_text="WebGL interrupted").is_visible()
         page.locator('[data-engineering-space="project"]').click()
+        with page.expect_download() as individual:
+            page.locator(".d2r-library li").first.get_by_role("button", name="Download", exact=True).click()
+        pdf = page.request.get(f"{url}/Frontend/simulators/{slug}/eng-r02/en/00.pdf")
+        assert pdf.ok and Path(individual.value.path()).read_bytes() == pdf.body()
         with page.expect_download() as package:
             page.get_by_role("button", name="Download ENG-R02 ZIP").click()
         with zipfile.ZipFile(package.value.path()) as archive:
@@ -69,22 +74,37 @@ with sync_playwright() as pw:
             assert len([name for name in archive.namelist() if name.startswith("drawings/en/")]) == 7
             assert sum(name.startswith("eng-r02/") and name.endswith(".pdf") for name in archive.namelist()) == 20
             assert archive.read("eng-r02/en/00.pdf").startswith(b"%PDF-")
+            for lang in ("es", "en"):
+                chapter = f"eng-r02/{lang}/02.md"
+                figure = re.search(r"!\[[^\]]+\]\(([^)]+)\)", archive.read(chapter).decode())
+                assert figure
+                assert archive.read(normpath(f"eng-r02/{lang}/{figure[1]}")).find(b"<svg") >= 0
+
+            original_drawings = ["hw-r01-electrical.svg", "hw-r01-field.svg"]
+            if slug == "cobot":
+                original_drawings.append("conceptual-layout.svg")
+            for drawing in original_drawings:
+                original = page.request.get(f"{url}/Frontend/simulators/{slug}/{drawing}")
+                assert original.ok
+                assert archive.read("original-drawings/" + drawing) == original.body()
             historical = [name for name in archive.namelist() if name.startswith("historical/")]
             if slug == "d2r-inspection-cell":
-                assert len(historical) == 21
+                assert len(historical) == 22
+                assert archive.read("historical/README.md") == page.request.get(
+                    f"{url}/Frontend/simulators/{slug}/docs/engineering/README.md").body()
                 assert len(archive.read("historical/00-BRIEF-CLIENTE.en.md")) > len(archive.read("dossier/en/00.md"))
             else:
                 assert not historical
-        if slug == "d2r-inspection-cell":
-            missing = "**/docs/engineering/00-BRIEF-CLIENTE.en.md"
-            page.route(missing, lambda route: route.fulfill(status=404, body="Unavailable"))
-            blocked = []
-            page.on("download", lambda download: blocked.append(download.suggested_filename))
-            page.get_by_role("button", name="Download ENG-R02 ZIP").click()
-            page.get_by_text("Download unavailable. Required file could not be verified:", exact=False).wait_for()
-            assert "00-BRIEF-CLIENTE.en.md" in page.locator(".d2r-project-hero [role=status]").inner_text()
-            assert not blocked
-            page.unroute(missing)
+        required = "docs/engineering/00-BRIEF-CLIENTE.en.md" if slug == "d2r-inspection-cell" else "conceptual-layout.svg"
+        missing = f"**/{required}"
+        page.route(missing, lambda route: route.fulfill(status=404, body="Unavailable"))
+        blocked = []
+        page.on("download", lambda download: blocked.append(download.suggested_filename))
+        page.get_by_role("button", name="Download ENG-R02 ZIP").click()
+        page.get_by_text("Download unavailable. Required file could not be verified:", exact=False).wait_for()
+        assert required in page.locator(".d2r-project-hero [role=status]").inner_text()
+        assert not blocked
+        page.unroute(missing)
         page.locator('[data-engineering-space="software"]').click()
         code = page.locator(".d2r-code").first
         code.wait_for()
@@ -103,5 +123,7 @@ with sync_playwright() as pw:
             with zipfile.ZipFile(historical.value.path()) as archive:
                 assert len(archive.namelist()) == 24 and archive.testzip() is None
         results[slug] = {"context": case, "drawing": target, "keyboard": True, "webgl_events": True, "zip": True,
-                         "source_search_copy_download": True}
+                         "source_search_copy_download": True, "original_drawing_bytes": True,
+                         "missing_required_file_blocks_zip": True, "individual_pdf_bytes": True,
+                         "archive_figure_paths": True}
 (out / "context.json").write_text(json.dumps(results, indent=2) + "\n")

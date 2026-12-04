@@ -3,6 +3,8 @@ import { bilingual as b, projectEntry as entry } from "../framework/engineering.
 import dossier from "./dossier.js";
 
 const part = (id, es, en, category, detail, links) => entry("hw:" + id, "hardware", "hardware", es, en, detail, { category, status: "partial", links });
+export const layoutDrawing = "conceptual-layout.svg";
+
 export const project = {
   nodes: [
     entry("note:architecture", "notebook", "software", "Nota de ingeniería relacionada", "Related engineering note",
@@ -19,7 +21,7 @@ export const project = {
       [{ title: b("SIMATIC S7-1500 · Siemens", "SIMATIC S7-1500 · Siemens"), href: "https://support.industry.siemens.com/cs/attachments/59191792/s71500_et200mp_system_manual_en-US_en-US.pdf" }]),
     entry("drawing:layout", "drawing", "project", "Disposición conceptual de paletizado", "Conceptual palletizing layout",
       b("Relación funcional entre recogida, robot y depósito. Sin escala ni datos de montaje.", "Functional relation between pick, robot and deposit. No scale or installation data."),
-      { links: [{ title: b("Abrir lámina", "Open drawing"), href: "conceptual-layout.svg" }] }),
+      { links: [{ title: b("Abrir lámina", "Open drawing"), href: layoutDrawing }] }),
     ...dossier.map(doc => ({ ...doc, kind: "document", space: "project" })),
     entry("req:replay", "requirement", "project", "D2R-CB-01 · Reproducción nominal", "D2R-CB-01 · Nominal replay",
       b("Decisión didáctica. Reproducir la traza congelada hasta seis cajas.", "Educational design decision. Replay the frozen trace through six boxes.")),

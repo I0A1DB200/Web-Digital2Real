@@ -1,0 +1,25 @@
+{
+  "m0_fixture": true,
+  "preview_cases": 6,
+  "return_from_iframe": true,
+  "d2r-inspection-cell": {
+    "context": "IC-DIAG-01",
+    "drawing": "drawing:IC-E02",
+    "keyboard": true,
+    "webgl_events": true,
+    "zip": true,
+    "source_search_copy_download": true,
+    "original_drawing_bytes": true,
+    "missing_required_file_blocks_zip": true
+  },
+  "cobot": {
+    "context": "CB-DIAG-01",
+    "drawing": "drawing:CB-P01",
+    "keyboard": true,
+    "webgl_events": true,
+    "zip": true,
+    "source_search_copy_download": true,
+    "original_drawing_bytes": true,
+    "missing_required_file_blocks_zip": true
+  }
+}

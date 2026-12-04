@@ -1,5 +1,9 @@
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { test } from "node:test";
 import { createMachineAdapter, createReferences, createTrace, validateManifest } from "../../Frontend/simulators/framework/contract.js";
 import { sourceArchive } from "../../Frontend/simulators/framework/code-viewer.js";
@@ -266,4 +270,42 @@ test("template dossier uses the same drawing, trace and download services", asyn
   const baseline = { nodes: [], edges: [] };
   const complete = withEngineeringDossier(withSoftwareProject(withHardwareDesign(baseline, hardwareDesign), software), dossier);
   assert.deepEqual(validateEngineeringDossier(dossier, complete, [], []), []);
+});
+
+test("the initializer inherits the acceptance inventory and generates a private runnable M0", async () => {
+  const temp = await mkdtemp(join(tmpdir(), "d2r-scaffold-"));
+  try {
+    const destination = join(temp, "parity-m0");
+    const initializer = new URL("../init-d2r-3d.mjs", import.meta.url);
+    execFileSync(process.execPath, [fileURLToPath(initializer), destination]);
+    const acceptance = await readFile(join(destination, "acceptance.json"), "utf8");
+    assert.equal(acceptance, await readFile(new URL("../../docs/templates/d2r-3d/acceptance.json", import.meta.url), "utf8"));
+    assert.equal(JSON.parse(acceptance).catalog, "excluded");
+    assert.equal(JSON.parse(acceptance).criteria["original-drawing-archive"], "pending");
+    const { adapter } = await import(pathToFileURL(join(destination, "simulation/adapter.mjs")));
+    assert.equal(adapter.manifest.id, "parity-m0");
+    assert.equal(adapter.manifest.maturity, "M0");
+    assert.deepEqual(validateManifest(adapter.manifest), []);
+    const launcher = await readFile(join(destination, "workspace.html"), "utf8");
+    assert.match(launcher, /import .* from "\.\/simulation\/adapter\.mjs"/);
+    const { mountWorkspace } = await import(pathToFileURL(join(destination, "workspace.mjs")));
+    assert.equal(typeof mountWorkspace, "function");
+    const { draftChapter } = await import(pathToFileURL(join(destination, "documentation/chapter-source.mjs")));
+    const { hardwareDesign } = await import(pathToFileURL(join(destination, "hardware/design.mjs")));
+    const { buildSoftwareProject } = await import(pathToFileURL(join(destination, "software/project.mjs")));
+    const { buildEngineeringDossier } = await import(pathToFileURL(join(destination, "documentation/engineering-project.mjs")));
+    const dossier = buildEngineeringDossier(hardwareDesign, buildSoftwareProject(hardwareDesign));
+    const plan = JSON.parse(await readFile(join(destination, "documentation/plan.json"), "utf8"));
+    assert.deepEqual(plan.languages, adapter.manifest.languages);
+    assert.equal(plan.chapters.length, dossier.chapters.length);
+    for (const language of plan.languages) {
+      assert.match(draftChapter(dossier, 3, language), /ENG-R02 · M0/);
+      assert.match(draftChapter(dossier, 3, language), /\| --- \|/);
+    }
+    const publication = new URL("../../Frontend/parity-m0", import.meta.url);
+    assert.throws(() => execFileSync(process.execPath, [fileURLToPath(initializer), fileURLToPath(publication)], { stdio: "pipe" }),
+      error => error.stderr.toString().includes("outside the Pages publication root"));
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
 });

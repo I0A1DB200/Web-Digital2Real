@@ -1069,8 +1069,8 @@ test("ENV-002 localizes catalog, accessible labels, environment and Theory title
   const environment = catalog.environments.find(item => item.id === "ENV-002");
   const original = JSON.stringify(environment);
   const descriptions = {
-    es: "Diagnóstico de sensores e instrumentación industrial a partir de señales reales de campo, estados de proceso y comunicación con el sistema de control.",
-    en: "Diagnosis of industrial sensors and instrumentation using real field signals, process states and communication with the control system."
+    es: "Diagnostica sensores e instrumentación con señales de campo y estados de proceso simulados.",
+    en: "Diagnose sensors and instrumentation with simulated field signals and process states."
   };
   for (const [locale, expectedTitle] of [["es-ES", "Instrumentación de Campo"], ["en", "Field Instrumentation"], ["fr", "Field Instrumentation"]]) {
     const documentRef = new FakeDocument();

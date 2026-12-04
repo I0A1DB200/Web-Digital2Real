@@ -3,7 +3,7 @@ translations:
   title: "Rechazos por ventana de distancia incorrecta"
   summary: "Localiza por qué cajas válidas son rechazadas siguiendo la cadena desde la distancia medida hasta Q1, PLC, expulsor y HMI."
   scenario:
-    initial_context: "Una cinta de embalaje rechaza cajas válidas después de una interrupción nocturna. La HMI muestra Nº Reject = 20."
+    initial_context: "Simulación didáctica; no es un procedimiento de campo. Una cinta de embalaje rechaza cajas válidas después de una interrupción nocturna. La HMI muestra Nº Reject = 20."
     operational_state: "El sensor de distancia mide 214 mm y la estación mantiene la expulsión; la primera condición anómala todavía no está localizada."
     initiating_event: "Producción informa de rechazos de cajas que cumplen los criterios de aceptación. La interrupción nocturna es contexto temporal, no una causa demostrada."
     learner_role: "Técnico de automatización responsable de separar medición, clasificación, entrada PLC, actuación neumática y recuperación verificable."
@@ -54,7 +54,7 @@ translations:
       content: "Se restaura la ventana aprobada 180–250 mm; 214 mm queda dentro y Q1 pasa a ON. Los parámetros se guardan y se leen de vuelta con el procedimiento SICK compatible."
     EVID-06-RECOVERY:
       source: "Prueba representativa de estación"
-      content: "La recuperación se acredita con lectura estable, correlación Q1–entrada PLC, cajas aceptadas y rechazadas representativas, acción correcta del expulsor y parámetros guardados que persisten en un reinicio aprobado. Después se reinicia manualmente el contador y una nueva corrida verificada muestra Nº Reject = 0."
+      content: "En el registro simulado, la recuperación se establece con lectura estable, correlación Q1–entrada PLC, cajas aceptadas y rechazadas representativas, acción correcta del expulsor y un registro simulado de parámetros guardados y leídos tras el reinicio del caso, sin afirmar persistencia para una variante comercial. Después se reinicia manualmente el contador y una nueva corrida verificada muestra Nº Reject = 0."
   decisions:
     DEC-01-REPLACE-DIVERTER:
       action: "Sustituir el cilindro expulsor porque hay cajas rechazadas; la evidencia disponible aún no justifica esa intervención."
@@ -134,13 +134,13 @@ translations:
       caption: "El desviador ejecuta la acción física; aún hay que investigar la orden."
     ART-004:
       alt: "SOPAS ET con 214 mm, ventana 280–320 mm y Q1 OFF."
-      caption: "La primera condición anómala demostrada está en la ventana aplicada."
+      caption: "Pantalla simulada: 214 mm quedan fuera de 280–320 mm y Q1 está OFF en el modelo; no identifica firmware ni variante."
     ART-005:
       alt: "TIA Portal con Sensor_Q1 FALSE, CPU S7-1200 en RUN y lógica de rechazo activa."
       caption: "La entrada PLC refleja Q1 OFF; no prueba un fallo de CPU."
     ART-006:
       alt: "SOPAS ET con 214 mm dentro de 180–250 mm y Q1 ON."
-      caption: "La ventana aprobada queda restaurada y la salida cambia de estado."
+      caption: "Pantalla simulada: 214 mm quedan dentro de 180–250 mm y Q1 está ON. La imagen no demuestra guardado, persistencia ni lectura tras reinicio."
     ART-007:
       alt: "Estación recuperada con HMI Nº Reject = 0 tras una corrida verificada."
       caption: "Resultado de una corrida representativa después de resetear el contador."

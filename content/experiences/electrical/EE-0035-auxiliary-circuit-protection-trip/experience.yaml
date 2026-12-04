@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -31,7 +31,7 @@ capability_references:
 public:
   slug: "auxiliary-circuit-protection-trip"
   title: "Dispara la protección del circuito auxiliar"
-  summary: "El fusible electrónico -F24.2 de un ramal 24 VDC desconecta al ordenar -Y2. Otros ramales siguen activos. Se debe identificar la protección y rama exactas antes de modificar límites o sustituir fuente. Preview con ilustraciones; publicación bloqueada por revisión técnica pendiente."
+  summary: "Simulación didáctica. El fusible electrónico -F24.2 de un ramal 24 VDC desconecta al ordenar -Y2. Otros ramales siguen activos. Se debe identificar la protección y rama exactas antes de modificar límites o sustituir fuente."
   estimated_duration: 20
   scenario:
     initial_context: "El fusible electrónico -F24.2 de un ramal 24 VDC desconecta al ordenar -Y2. Otros ramales siguen activos. Se debe identificar la protección y rama exactas antes de modificar límites o sustituir fuente."
@@ -39,13 +39,13 @@ public:
     initiating_event: "Dispara la protección del circuito auxiliar"
     learner_role: "Técnico que interpreta un caso simulado y justifica diagnóstico, intervención y verificación."
     safety_context:
-      safe_state: "Caso didáctico simulado. Las lecturas energizadas son registros ya obtenidos por personal autorizado. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
+      safe_state: "Simulación didáctica. Las lecturas y los esquemas son material del ejercicio, no registros de una instalación real. Que los otros ramales sigan activos es una observación del escenario; no certifica selectividad. No se reproduce un cortocircuito como prueba. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
       intervention_constraints:
         - "El alumno interpreta registros; no realiza trabajos en tensión ni maniobras sobre una instalación real."
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
         - "No medir resistencia en circuitos energizados ni aplicar megóhmetro a electrónica conectada."
         - "Intervención solo por personal competente y autorizado conforme al procedimiento aplicable; no se inventan secuencias LOTO, EPI ni umbrales normativos."
-        - "Preview textual: imágenes de evidencia y revisión técnica/editorial pendientes; no es material aprobado para operación real."
+        - "El material de simulación no está aprobado para operar instalaciones reales."
   learning_objectives:
     -
       id: "OBJ-TRACE-CIRCUIT"
@@ -239,7 +239,7 @@ public:
       stage_id: "STAGE-05-VERIFY-RECOVERY"
       action: "Dejar Y2 desconectada sin documentar."
   visual:
-    educational_purpose: "Ilustraciones del caso simulado; recursos contradictorios ocultos y revisión técnica humana pendiente."
+    educational_purpose: "Los gráficos acompañan la investigación simulada; no son evidencias de campo. La portada solo aporta contexto."
     representation: "available"
     cover_asset_id: "ART-001"
     assets:
@@ -543,8 +543,9 @@ private:
     recovery:
       - "Tras sustituir el tramo y corregir la protección mecánica del cable en el escenario simulado, se verifican ramal, función y actuación selectiva según procedimiento. Se conserva la coordinación prevista y se documenta la reparación; desconectar Y2 sin registrar no cierra el caso."
   technical_validation:
-    status: "pending"
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - "Fuente: ENV-004_Master_Content_ES.md, propuesta editorial v1.0; datos didácticos simulados."
       - "Imágenes de evidencia pendientes: previsión editorial 6–7 por Experience; no se registran rutas ficticias."
       - "Traducción EN nueva, pendiente de revisión técnica humana."

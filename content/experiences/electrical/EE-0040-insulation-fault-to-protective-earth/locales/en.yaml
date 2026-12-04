@@ -1,20 +1,20 @@
 locale: "en"
 translations:
   title: "Insulation fault to exposed conductive parts"
-  summary: "Activating heater -EH1 trips -RCD1. There is no overcurrent evidence at the associated circuit breaker. A simulated case is interpreted; energized intervention is not authorized and RCD or PE must not be bypassed. Test limits and voltage depend on equipment and standard; no universal threshold is published. Preview with teaching records; human technical review pending."
+  summary: "Educational simulation. Activating heater -EH1 trips -RCD1. There is no overcurrent evidence at the associated circuit breaker. A simulated case is interpreted; energized intervention is not authorized and RCD or PE must not be bypassed. Test limits and voltage depend on equipment and standard; no universal threshold is published."
   scenario:
     initial_context: "Activating heater -EH1 trips -RCD1. There is no overcurrent evidence at the associated circuit breaker. A simulated case is interpreted; energized intervention is not authorized and RCD or PE must not be bypassed. Test limits and voltage depend on equipment and standard; no universal threshold is published."
     operational_state: "Only incident facts are known; records are disclosed by stage. Notebook — reading path in Engineering Notes: article-017 (NB-EL-09): RCDs, insulation and PE; article-030 (NB-EL-22): Isolation, lockout and proving absence of voltage; article-032 (NB-EL-24): Insulation and leakage; article-033 (NB-EL-25): Verification, recurrence and documentation"
     initiating_event: "Insulation fault to exposed conductive parts"
     learner_role: "Technician interpreting a simulated case and justifying diagnosis, intervention and verification."
     safety_context:
-      safe_state: "Simulated teaching case. Energized readings are records already obtained by authorized personnel. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
+      safe_state: "Educational simulation. Readings and drawings are exercise material, not records of a real installation. The evidence narrows the fault to the EH1 circuit; it does not by itself identify the cable, box or heater. The model recommends no test voltage or acceptance threshold. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
       intervention_constraints:
         - "The learner interprets records; no live work or operations on a real installation are performed."
         - "Do not bypass STOP, E-STOP, overload relays, RCDs or other protection; do not use PE as a return."
         - "Do not measure resistance on energized circuits or connect an insulation tester to connected electronics."
         - "Intervention only by competent, authorized personnel under the applicable procedure; no LOTO sequences, PPE or regulatory thresholds are invented."
-        - "Preview with teaching records; technical/editorial review pending, not approved for real operation."
+        - "Simulated materials are not approved for real operation."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — reading path in Engineering Notes: article-017 (NB-EL-09): RCDs, insulation and PE; article-030 (NB-EL-22): Isolation, lockout and proving absence of voltage; article-032 (NB-EL-24): Insulation and leakage; article-033 (NB-EL-25): Verification, recurrence and documentation"
@@ -100,7 +100,7 @@ translations:
     DEC-05-B: "The proposal “Reset the RCD indefinitely.” is not supported by this record.  Review: Moisture-assisted insulation degradation in EH1 with leakage to PE-connected parts is confirmed. The affected component or connection is located and corrected, with appropriate drying or replacement and moisture-ingress control. Repair requires verification under an authorized protocol. Choose again without carrying out the proposed option."
     DEC-05-C: "The proposal “Leave PE disconnected.” is not supported by this record.  Review: Moisture-assisted insulation degradation in EH1 with leakage to PE-connected parts is confirmed. The affected component or connection is located and corrected, with appropriate drying or replacement and moisture-ingress control. Repair requires verification under an authorized protocol. Choose again without carrying out the proposed option."
   visual:
-    educational_purpose: "Progressive teaching records; supplied originals with discrepancies remain hidden; human review pending."
+    educational_purpose: "The visuals support the simulated investigation; they are not field evidence. The cover provides context only."
   assets:
     ART-001:
       alt: "Synthetic context of heater EH1 with its connection box closed."

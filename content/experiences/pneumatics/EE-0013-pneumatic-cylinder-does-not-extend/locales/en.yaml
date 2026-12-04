@@ -3,7 +3,7 @@ translations:
   title: "Pneumatic Cylinder Does Not Extend"
   summary: "Locate why a cylinder remains retracted despite an extension command by tracing the chain from the PLC to the local pneumatic connection."
   scenario:
-    initial_context: "The station commands cylinder extension, but the rod remains fully retracted and the cycle cannot continue."
+    initial_context: "Educational simulation; not a field procedure. The station commands cylinder extension, but the rod remains fully retracted and the cycle cannot continue."
     operational_state: "ExtendCmd is active and ExtendedLS remains FALSE. The first failed boundary has not yet been located."
     initiating_event: "Production reports that the cylinder does not begin extending."
     learner_role: "Automation technician responsible for locating the loss of continuity between command, actuation, pneumatic energy and physical movement."
@@ -128,7 +128,7 @@ translations:
       caption: "The pneumatic discontinuity is located."
     ART-006:
       alt: "Technician reconnecting the pneumatic tube to the local fitting."
-      caption: "The connection is restored; recovery remains pending."
+      caption: "Original context image. The visible connection does not establish isolation, release of stored energy or the approved procedure."
     ART-007:
       alt: "Cylinder with an extended rod and displaced pusher plate."
       caption: "Final condition illustrated after the functional test."

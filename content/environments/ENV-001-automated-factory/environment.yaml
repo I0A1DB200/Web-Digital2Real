@@ -4,7 +4,7 @@ environment:
   id: "ENV-001"
   slug: "automated-factory"
   title: "Automated Factory"
-  lifecycle: "preview"
+  lifecycle: "published"
   version: "1.0"
   capacity: 10
   presentation:
@@ -12,8 +12,8 @@ environment:
       es: "Fábrica Automatizada"
       en: "Automated Factory"
     description:
-      es: "Transporte industrial, sensores, accionamientos y control secuencial en una línea automatizada."
-      en: "Industrial transport, sensors, drives and sequence control in an automated line."
+      es: "Simula diagnósticos de transporte industrial, sensores, accionamientos y control secuencial en una línea automatizada."
+      en: "Simulate troubleshooting of industrial transport, sensors, drives and sequence control in an automated line."
     skills:
       es: ["Sensores industriales", "Diagnóstico eléctrico", "Variadores y motores", "Neumática", "Seguridad de máquinas", "PROFINET e IO-Link", "Control secuencial", "Integración PLC-HMI"]
       en: ["Industrial sensors", "Electrical diagnostics", "Drives and motors", "Pneumatics", "Machine safety", "PROFINET and IO-Link", "Sequence control", "PLC-HMI integration"]

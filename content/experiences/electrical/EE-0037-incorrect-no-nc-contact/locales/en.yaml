@@ -1,20 +1,20 @@
 locale: "en"
 translations:
   title: "Installed contact does not match the schematic"
-  summary: "After maintenance, -KM3's command is enabled only when STOP -S3 is physically pressed. The approved drawing requires NC in series with control. This is a process STOP, not an emergency-stop function; no safety circuit is modified. Preview with simulated teaching media; human technical review pending."
+  summary: "Educational simulation. After maintenance, -KM3's command is enabled only when STOP -S3 is physically pressed. The approved drawing requires NC in series with control. This is a process STOP, not an emergency-stop function; no safety circuit is modified."
   scenario:
     initial_context: "After maintenance, -KM3's command is enabled only when STOP -S3 is physically pressed. The approved drawing requires NC in series with control. This is a process STOP, not an emergency-stop function; no safety circuit is modified."
     operational_state: "Only incident facts are known; records are disclosed by stage. Notebook — reading path in Engineering Notes: article-020 (NB-EL-12): Contactors, coils and auxiliaries; article-021 (NB-EL-13): Pushbuttons, seal-in and interlocks; article-024 (NB-EL-16): Symbols and conventions; article-025 (NB-EL-17): Designations and cross-references; article-026 (NB-EL-18): Terminals, potentials and numbering; article-027 (NB-EL-19): Reading control schematics; article-028 (NB-EL-20): Traceability and revision control"
     initiating_event: "Installed contact does not match the schematic"
     learner_role: "Technician interpreting a simulated case and justifying diagnosis, intervention and verification."
     safety_context:
-      safe_state: "Simulated teaching case. Energized readings are records already obtained by authorized personnel. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
+      safe_state: "Educational simulation. Readings and drawings are exercise material, not records of a real installation. S3 is a process STOP in the model, not an emergency stop. Terminal designations refer to the training diagram and are not generalized. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
       intervention_constraints:
         - "The learner interprets records; no live work or operations on a real installation are performed."
         - "Do not bypass STOP, E-STOP, overload relays, RCDs or other protection; do not use PE as a return."
         - "Do not measure resistance on energized circuits or connect an insulation tester to connected electronics."
         - "Intervention only by competent, authorized personnel under the applicable procedure; no LOTO sequences, PPE or regulatory thresholds are invented."
-        - "Preview with synthetic images and teaching graphics; technical/editorial review pending, not approved for real operation."
+        - "Simulated materials are not approved for real operation."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — reading path in Engineering Notes: article-020 (NB-EL-12): Contactors, coils and auxiliaries; article-021 (NB-EL-13): Pushbuttons, seal-in and interlocks; article-024 (NB-EL-16): Symbols and conventions; article-025 (NB-EL-17): Designations and cross-references; article-026 (NB-EL-18): Terminals, potentials and numbering; article-027 (NB-EL-19): Reading control schematics; article-028 (NB-EL-20): Traceability and revision control"
@@ -100,7 +100,7 @@ translations:
     DEC-05-B: "The proposal “Start only once.” is not supported by this record.  Review: An NO connection in a function requiring NC is confirmed. Wiring is restored to the drawing under an authorized procedure and the maintenance deviation recorded. Correction does not consist of inverting bits, changing HMI text or bypassing S3. Choose again without carrying out the proposed option."
     DEC-05-C: "The proposal “Remove the stop contact.” is not supported by this record.  Review: An NO connection in a function requiring NC is confirmed. Wiring is restored to the drawing under an authorized procedure and the maintenance deviation recorded. Correction does not consist of inverting bits, changing HMI text or bypassing S3. Choose again without carrying out the proposed option."
   visual:
-    educational_purpose: "Synthetic images and simulated-record graphics; human review pending. The cover is context, not electrical proof."
+    educational_purpose: "The visuals support the simulated investigation; they are not field evidence. The cover provides context only."
   assets:
     ART-001:
       alt: "Simulated cabinet with flat red S3 STOP, green START and KM3 contactor; S3 connections concealed."

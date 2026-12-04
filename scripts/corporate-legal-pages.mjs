@@ -56,7 +56,7 @@ function notice(locale, identity) {
       "The simulators and documentation are educational and do not replace validation of a real installation.");
 }
 
-function privacy(locale, prefix) {
+function privacy(locale, prefix, environmentProgress) {
   const es = locale === "es";
   const ui = locales[locale];
   const github = a("GitHub Pages", "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement");
@@ -87,14 +87,16 @@ function privacy(locale, prefix) {
         githubTransfers + " processing in the United States and other countries, and describes its use of standard contractual clauses and its certification under the EU–U.S. Data Privacy Framework for covered processing. You can consult the linked policies or email us for information about the safeguards that apply to your inquiry.") + "</p>") +
     section(es ? "Almacenamiento del navegador" : "Browser storage", p(es
       ? "El sitio guarda en el navegador el idioma que eliges, para recordarlo al volver y compartirlo con los dos simuladores. Se guarda como dato local del sitio, no en una cookie, y no se envía al servidor. Puedes borrarlo desde la configuración de datos del sitio de tu navegador."
-      : "The site stores the language you choose in your browser, to remember it on return and share it with both simulators. It is stored as local site data, not a cookie, and is not sent to the server. You can delete it in your browser’s site data settings.")) +
+      : "The site stores the language you choose in your browser, to remember it on return and share it with both simulators. It is stored as local site data, not a cookie, and is not sent to the server. You can delete it in your browser’s site data settings.") + (environmentProgress ? p(es
+        ? "Si usas los entornos del Experience Lab, el navegador también guarda las secciones de teoría que has completado y qué prácticas has completado o dominado. Se guarda solo en ese navegador para que puedas retomar el progreso, no se envía al servidor ni se sincroniza entre dispositivos. Puedes borrarlo desde la configuración de datos del sitio de tu navegador."
+        : "If you use the Experience Lab environments, your browser also stores which theory sections and practices you have completed and which practices you have mastered. This stays in that browser so you can pick up where you left off. It is not sent to a server or synced across devices. You can delete it in your browser’s site data settings.") : "")) +
     section(es ? "Tus derechos" : "Your rights", "<p>" + esc(es
       ? "Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando proceda escribiendo a "
       : "You can request access, rectification, erasure, restriction, objection or portability where applicable by writing to ") + contact + ".</p>" +
       "<p>" + esc(es ? "También puedes presentar una reclamación ante la " : "You can also lodge a complaint with the ") + aepd + ".</p>");
 }
 
-export function corporateLegalPages({ production = false, environment = {} } = {}) {
+export function corporateLegalPages({ production = false, environment = {}, environmentProgress = false } = {}) {
   const identity = corporateLegalIdentity({ production, environment });
   return Object.fromEntries(["es", "en"].flatMap(locale => ["notice", "privacy"].map(type => {
     const ui = locales[locale];
@@ -103,7 +105,7 @@ export function corporateLegalPages({ production = false, environment = {} } = {
     const alt = locales[other].paths[type];
     const prefix = locale === "es" ? "../" : "../../";
     const sibling = type === "notice" ? "privacy" : "notice";
-    const body = type === "notice" ? notice(locale, identity) : privacy(locale, prefix);
+    const body = type === "notice" ? notice(locale, identity) : privacy(locale, prefix, environmentProgress);
     const html = `<!DOCTYPE html>
 <html lang="${locale}">
 <head>

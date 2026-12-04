@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -31,7 +31,7 @@ capability_references:
 public:
   slug: "excessive-voltage-drop-at-terminal"
   title: "Caída de tensión por conexión defectuosa"
-  summary: "El actuador 24 VDC -Y4 funciona en vacío pero falla al accionar. Se comparan fuente PS2, distribución X4 y carga Y4 en el mismo estado; las lecturas aportadas no autorizan medidas en vivo. Preview con registros didácticos; revisión técnica humana pendiente."
+  summary: "Simulación didáctica. El actuador 24 VDC -Y4 funciona en vacío pero falla al accionar. Se comparan fuente PS2, distribución X4 y carga Y4 en el mismo estado; las lecturas aportadas no autorizan medidas en vivo."
   estimated_duration: 20
   scenario:
     initial_context: "El actuador 24 VDC -Y4 funciona en vacío pero falla al accionar. Se comparan fuente PS2, distribución X4 y carga Y4 en el mismo estado; las lecturas aportadas no autorizan medidas en vivo."
@@ -39,7 +39,7 @@ public:
     initiating_event: "Caída de tensión por conexión defectuosa"
     learner_role: "Técnico que interpreta un caso simulado y justifica diagnóstico, intervención y verificación."
     safety_context:
-      safe_state: "Caso didáctico simulado. Las lecturas energizadas son registros ya obtenidos por personal autorizado. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
+      safe_state: "Simulación didáctica. Las lecturas y los esquemas son material del ejercicio, no registros de una instalación real. Las comparaciones son del mismo circuito y del estado de carga descrito. El caso no fija un par de apriete, un procedimiento de reparación ni una tolerancia universal. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
       intervention_constraints:
         - "El alumno interpreta registros; no realiza trabajos en tensión ni maniobras sobre una instalación real."
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
@@ -239,7 +239,7 @@ public:
       stage_id: "STAGE-05-VERIFY-RECOVERY"
       action: "Sustituir Y4 sin prueba."
   visual:
-    educational_purpose: "Registros didácticos progresivos; originales aportados con discrepancias permanecen ocultos; revisión humana pendiente."
+    educational_purpose: "Los gráficos acompañan la investigación simulada; no son evidencias de campo. La portada solo aporta contexto."
     representation: "available"
     cover_asset_id: "ART-001"
     assets:
@@ -573,8 +573,9 @@ private:
     recovery:
       - "Tras reparar la conexión y revisar su causa en el caso simulado, se verifica caída de tensión bajo carga, registro de tensión estable, calentamiento y estado del borne según especificación. No se inventa una tolerancia numérica ni se cierra con solo 24 V en vacío."
   technical_validation:
-    status: "pending"
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - "Fuente: ENV-004_Master_Content_ES.md, propuesta editorial v1.0; datos didácticos simulados."
       - "Doce recursos registrados, 6 visibles y originales defectuosos ocultos; QA y procedencia en media-source/production. Revisión humana pendiente."
       - "Traducción EN nueva, pendiente de revisión técnica humana."

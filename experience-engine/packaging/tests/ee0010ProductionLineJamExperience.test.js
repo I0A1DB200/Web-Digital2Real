@@ -40,7 +40,7 @@ test("EE-0010 validates its system-level causal diagnosis and mixed positions", 
   assert.equal(validation.profile, "authoring_v2");
   assert.equal(authoring.metadata.id, "EXP-MULTISYSTEM-JAM-010");
   assert.equal(authoring.metadata.editorial_id, "EE-0010");
-  assert.equal(authoring.metadata.status, "technical_review");
+  assert.equal(authoring.metadata.status, "published");
   assert.equal(authoring.public.stages.length, 8);
   const truth = new Map(authoring.private.decision_logic.map(item => [item.decision_id, item.is_correct]));
   assert.deepEqual(authoring.public.stages.map(stage => "ABCD"[stage.decision_ids.findIndex(id => truth.get(id))]), ["B", "C", "A", "C", "B", "A", "A", "A"]);
@@ -78,7 +78,7 @@ test("ENV-001 registers EE-0010 tenth and Theory adds one reusable causal sectio
   const environment = parseExperienceYaml(await readFile(new URL("environment.yaml", environmentDirectory), "utf8"));
   const theoryEs = parseExperienceYaml(await readFile(new URL("theory.yaml", environmentDirectory), "utf8"));
   const theoryEn = parseExperienceYaml(await readFile(new URL("locales/theory.en.yaml", environmentDirectory), "utf8"));
-  assert.equal(environment.environment.lifecycle, "preview");
+  assert.equal(environment.environment.lifecycle, "published");
   assert.equal(environment.hotspots.length, 10);
   assert.deepEqual(environment.hotspots.at(-1), { experience_editorial_id: "EE-0010", x: 50, y: 53 });
   assert.equal(theoryEs.sections.at(-1).id, "TH-28-SYSTEM-LEVEL-CAUSAL-TROUBLESHOOTING");

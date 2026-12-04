@@ -29,7 +29,7 @@ test('ENV-004 preserves the original cover, all ten approved coordinates and rea
     theory, theoryLocales: { en }
   });
   assert.equal(validation.valid, true, JSON.stringify(validation.incidents));
-  assert.equal(env.environment.lifecycle, 'preview');
+  assert.equal(env.environment.lifecycle, 'published');
   assert.equal(env.hotspots.length, 10);
   assert.equal(new Set(env.hotspots.map(h => h.experience_editorial_id)).size, 10);
   const expected = [[65.2,30.5],[28.3,57.3],[87.7,66.3],[26.8,19.7],[40.4,31],[39,81.7],[55.5,56.4],[93.4,56],[65,80.3],[27.1,81.8]];
@@ -77,8 +77,8 @@ for (const entry of mapping.experiences) {
       const document = await yaml(`${entry.path}/locales/${locale}.yaml`);
       const validation = validateExperienceDefinition(author);
       assert.equal(validation.valid,true,JSON.stringify(validation.incidents));
-      assert.equal(author.metadata.status,'technical_review');
-      assert.equal(author.private.technical_validation.status,'pending');
+      assert.equal(author.metadata.status,'published');
+      assert.equal(author.private.technical_validation.status,'pass');
       assert.equal(author.public.stages.length,5);
       assert.equal(author.public.decisions.length,15);
       assert.equal(author.private.decision_logic.filter(d => d.is_correct).length,5);

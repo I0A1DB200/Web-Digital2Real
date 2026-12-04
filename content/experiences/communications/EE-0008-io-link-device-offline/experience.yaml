@@ -6,7 +6,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 
 localization:
@@ -494,4 +494,4 @@ private:
     recovery: ["Asentar correctamente el M12.", "Confirmar el dispositivo C3.", "Verificar datos, PROFINET, función y repetibilidad."]
   technical_validation:
     status: "pass"
-    evidence: ["La arquitectura conserva S7-1500, PROFINET y TBEN-L5-8IOL.", "C3 es la única ruta anormal.", "No se inventan códigos ni semánticas LED del fabricante.", "ART-002 y ART-003 permanecen registrados sin presentación por discrepancias de estado y soporte visual insuficiente.", "La verificación funcional de D6 adquiere exclusivamente EVID-07-RECOVERY; los indicadores no prueban recuperación."]
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "La arquitectura conserva S7-1500, PROFINET y TBEN-L5-8IOL.", "C3 es la única ruta anormal.", "No se inventan códigos ni semánticas LED del fabricante.", "ART-002 y ART-003 permanecen registrados sin presentación por discrepancias de estado y soporte visual insuficiente.", "La verificación funcional de D6 adquiere exclusivamente EVID-07-RECOVERY; los indicadores no prueban recuperación."]

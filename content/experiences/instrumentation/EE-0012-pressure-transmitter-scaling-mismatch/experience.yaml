@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -28,7 +28,7 @@ public:
   summary: "Localiza una discrepancia 4–20 mA comparando proceso, transmisor, lazo, entrada analógica, PLC y HMI."
   estimated_duration: 16
   scenario:
-    initial_context: "La referencia de proceso y PT-201 indican 6.0 bar, pero la HMI muestra 3.0 bar."
+    initial_context: "Simulación didáctica; no es un procedimiento de campo. La referencia de proceso y PT-201 indican 6.0 bar, pero la HMI muestra 3.0 bar."
     operational_state: "El proceso esta estable. La frontera de la discrepancia aun no esta identificada."
     initiating_event: "La presión HMI no coincide con la indicación local."
     learner_role: "Técnico de instrumentación que debe localizar la primera discrepancia sin sustituciones ni reconfiguraciónes sin evidencia."
@@ -194,7 +194,7 @@ public:
         type: "image"
         src: "assets/EXP-PRESSURE-SCALING-012/03-loop-measurement.png"
         alt: "Medición de 13.6 mA y rango authored 0–10 bar."
-        caption: "Resultado de la medición del lazo."
+        caption: "Ilustración de la lectura de 13,6 mA en el caso simulado; no es un esquema de conexiones."
         purpose: "evidence"
       - id: "ART-004"
         type: "image"
@@ -205,8 +205,8 @@ public:
       - id: "ART-005"
         type: "image"
         src: "assets/EXP-PRESSURE-SCALING-012/05-verification.png"
-        alt: "Tres puntos coherentes entre presión, corriente, PLC y HMI."
-        caption: "Recuperacin verificada."
+        alt: "Punto medio del caso simulado: 6,0 bar y 13,6 mA."
+        caption: "La imagen ilustra solo el punto medio, 6,0 bar y 13,6 mA. El registro simulado de la práctica enumera los tres puntos de verificación."
         purpose: "evidence"
       - id: "ART-006"
         type: "image"
@@ -409,6 +409,6 @@ private:
     correct_reasoning: ["Comparar proceso e indicación local.","Medir e interpretar la corriente.","Inspeccionar la conversión a unidades.","Corregir la escala localizada.","Verificar varios puntos hasta HMI."]
     recovery: ["Corregir la escala.","Verificar varios puntos."]
   technical_validation:
-    status: "pass_with_warnings"
-    evidence: ["Valores authored comprobados por cálculo lineal.","No se asume rango bruto, terminal, cable, tolerancia ni código de fabricante.","Contexto: SRC-000043, SRC-000045 y SRC-000046; permanecen discovered."]
+    status: "pass"
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Valores authored comprobados por cálculo lineal.","No se asume rango bruto, terminal, cable, tolerancia ni código de fabricante.","Contexto: SRC-000043, SRC-000045 y SRC-000046; permanecen discovered."]
 

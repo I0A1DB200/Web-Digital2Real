@@ -3,7 +3,7 @@ translations:
   title: "Escala incorrecta del transmisor de presión"
   summary: "Localiza una discrepancia 4–20 mA comparando proceso, transmisor, lazo, entrada analógica, PLC y HMI."
   scenario:
-    initial_context: "La referencia de proceso y PT-201 indican 6.0 bar, pero la HMI muestra 3.0 bar."
+    initial_context: "Simulación didáctica; no es un procedimiento de campo. La referencia de proceso y PT-201 indican 6.0 bar, pero la HMI muestra 3.0 bar."
     operational_state: "El proceso esta estable. La frontera de la discrepancia aun no esta identificada."
     initiating_event: "La presión HMI no coincide con la indicación local."
     learner_role: "Técnico de instrumentación que debe localizar la primera discrepancia sin sustituciones ni reconfiguraciónes sin evidencia."
@@ -105,13 +105,13 @@ translations:
       caption: "Discrepancia inicial sin causa revelada."
     ART-003:
       alt: "Medición de 13.6 mA y rango authored 0–10 bar."
-      caption: "Resultado de la medición del lazo."
+      caption: "Ilustración de la lectura de 13,6 mA en el caso simulado; no es un esquema de conexiones."
     ART-004:
       alt: "Entrada al 60%, escala PLC 0–5 bar y valor 3.0 bar."
       caption: "La escala incompatible queda localizada."
     ART-005:
-      alt: "Tres puntos coherentes entre presión, corriente, PLC y HMI."
-      caption: "Recuperacin verificada."
+      alt: "Punto medio del caso simulado: 6,0 bar y 13,6 mA."
+      caption: "La imagen ilustra solo el punto medio, 6,0 bar y 13,6 mA. El registro simulado de la práctica enumera los tres puntos de verificación."
     ART-006:
       alt: "Corrección de la escala PLC desde 0–5 bar hasta 0–10 bar, con verificación pendiente."
       caption: "La configuración se corrige; la recuperación todavía debe verificarse."

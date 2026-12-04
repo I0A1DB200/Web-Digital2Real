@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -536,8 +536,9 @@ private:
       - Confirmar I/O cíclica.
       - Verificar la función de máquina.
   technical_validation:
-    status: pass
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - La estación remota conserva alimentación mientras el enlace permanece inactivo.
       - El puerto afectado se separa de los puertos vecinos operativos.
       - La causa solo se revela después de la inspección física autorizada.

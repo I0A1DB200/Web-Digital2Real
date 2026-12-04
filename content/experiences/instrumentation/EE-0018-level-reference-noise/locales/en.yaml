@@ -3,7 +3,7 @@ translations:
   title: Unstable level from a common reference in 0–10 V
   summary: Locate why stable level oscillates in PLC and HMI by tracing process, transmitter, 0–10 V signal, common reference, analog input and verification.
   scenario:
-    initial_context: A tank level remains stable according to an independent reference, but the HMI oscillates and raises false alarms.
+    initial_context: Educational simulation; not a field procedure. A tank level remains stable according to an independent reference, but the HMI oscillates and raises false alarms.
     operational_state: The first discrepancy may be in the process, transmitter, 0–10 V signal, common reference, analog input or PLC/HMI representation.
     initiating_event: Level supervision raises an intermittent alarm when a nearby load switches.
     learner_role: An instrumentation technician must separate physical level, transmitter, voltage, reference, input and HMI without changing scaling without evidence.
@@ -143,7 +143,7 @@ translations:
       caption: Measure voltage and its reference at both sides before changing parameters.
     ART-005:
       alt: Diagram of common reference, screen and nearby load introducing noise.
-      caption: Inspection locates the path coupling disturbance into the input.
+      caption: "Conceptual diagram of the disturbance in this case. It does not prescribe shield termination or grounding."
     ART-006:
       alt: Technician correcting a reference termination in a junction box.
       caption: Repair follows the installation method without imposing a universal screen rule.

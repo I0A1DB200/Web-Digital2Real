@@ -45,3 +45,15 @@ test("production legal pages escape injected fields and do not duplicate them in
   assert.match(pages["privacidad/index.html"], /un mes después de resolver/u);
   assert.match(pages["en/privacy/index.html"], /one month after resolving/u);
 });
+
+
+test("privacy discloses local learner progress only when environments are available", () => {
+  const current = corporateLegalPages();
+  const release = corporateLegalPages({ environmentProgress: true });
+  assert.doesNotMatch(current["privacidad/index.html"], /secciones de teoría/u);
+  assert.doesNotMatch(current["en/privacy/index.html"], /theory sections/u);
+  assert.match(release["privacidad/index.html"], /no se envía al servidor ni se sincroniza entre dispositivos/u);
+  assert.match(release["en/privacy/index.html"], /It is not sent to a server or synced across devices/u);
+  assert.equal(current["aviso-legal/index.html"], release["aviso-legal/index.html"]);
+  assert.equal(current["en/legal-notice/index.html"], release["en/legal-notice/index.html"]);
+});

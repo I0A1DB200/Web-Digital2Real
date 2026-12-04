@@ -31,7 +31,7 @@ The seven PNGs are byte-identical copies of the uploaded handoff assets. Their S
 | `ART-006-sensor-correct-position.png` | `ae14839e36631fc8da9cf0f418935ffd679a490b282b39a2282ef4bf2e66dfc9` |
 | `ART-007-watch-table-recovered.png` | `d762588409c20b357015c3d9152a7be2adf044df4055f004bdab73bb6e89c17a` |
 
-ART-005 is a cropped image and requires explicit visual approval before publication. ART-007 also remains a QA blocker: the supplied image displays `Step_Extended` at `%MW10` and does not visually match the approved `%M20.2` bit-address correction and recovered-state contract. The image was preserved unchanged; no text or pixels were added.
+ART-005 is a cropped original retained only to illustrate the local LED, not the sensing-zone limits or any PLC input. ART-007 remains visible as a labeled illustration, but is not recovery evidence: the image shows `Step_Extended` at `%MW10` and the confirmations FALSE. ART-003 and the written simulated recovery record define the approved `%M20.2` bit and the expected TRUE confirmations. The original PNGs are byte-identical; these restrictions apply in Spanish and English.
 
 ## Workflow
 

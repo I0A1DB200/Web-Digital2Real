@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -28,7 +28,7 @@ public:
   summary: Localiza por qué un nivel estable oscila en PLC y HMI siguiendo proceso, transmisor, señal 0–10 V, referencia común, entrada analógica y verificación.
   estimated_duration: 18
   scenario:
-    initial_context: El nivel de un depósito permanece estable según una referencia independiente, pero la HMI oscila y genera falsas alarmas.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. El nivel de un depósito permanece estable según una referencia independiente, pero la HMI oscila y genera falsas alarmas.
     operational_state: La primera discrepancia puede estar en el proceso, el transmisor, la señal 0–10 V, su referencia común, la entrada analógica o la representación PLC/HMI.
     initiating_event: La supervisión de nivel genera una alarma intermitente cuando conmuta una carga cercana.
     learner_role: Técnico de instrumentación responsable de separar magnitud física, transmisor, tensión, referencia, entrada y HMI sin cambiar el escalado sin evidencia.
@@ -247,7 +247,7 @@ public:
         type: image
         src: assets/EXP-LEVEL-REFERENCE-018/ART-005-reference-noise.png
         alt: Diagrama de referencia común, pantalla y carga próxima que introduce ruido.
-        caption: La inspección localiza el camino que acopla perturbación a la entrada.
+        caption: "Diagrama conceptual de la perturbación del caso. No prescribe la terminación de pantallas ni la puesta a tierra."
         purpose: evidence
       - id: ART-006
         type: image
@@ -551,5 +551,5 @@ private:
     correct_reasoning: ["Conservar el síntoma y comparar con referencia independiente.", "Separar proceso, indicador local y HMI.", "Medir tensión y referencias en ambas fronteras.", "Inspeccionar 0 V, pantalla y cargas según la arquitectura.", "Restaurar la referencia sin compensarla en software.", "Verificar varios niveles durante conmutaciones representativas."]
     recovery: ["Referencia común y pantalla corregidas según el método instalado.", "Escalado y transmisor permanecen sin cambios porque no eran la causa.", "Puntos bajo, medio y alto coherentes sin nueva oscilación."]
   technical_validation:
-    status: pass_with_warnings
-    evidence: ["Caso genérico de señal 0–10 V; no se atribuye la terminación de pantalla a una regla universal o fabricante.", "La cadena nivel → transmisor → tensión → referencia → entrada → PLC → HMI se separa por fronteras.", "La intervención requiere el esquema de referencia y el procedimiento de la instalación real.", "Las fotografías son ilustrativas; los diagramas y la evidencia authored gobiernan el diagnóstico."]
+    status: "pass"
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Caso genérico de señal 0–10 V; no se atribuye la terminación de pantalla a una regla universal o fabricante.", "La cadena nivel → transmisor → tensión → referencia → entrada → PLC → HMI se separa por fronteras.", "La intervención requiere el esquema de referencia y el procedimiento de la instalación real.", "Las fotografías son ilustrativas; los diagramas y la evidencia authored gobiernan el diagnóstico."]

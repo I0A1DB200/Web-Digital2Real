@@ -4,7 +4,7 @@ environment:
   id: "ENV-002"
   slug: "field-instrumentation"
   title: "Field Instrumentation"
-  lifecycle: "preview"
+  lifecycle: "published"
   version: "1.0"
   capacity: 10
   presentation:
@@ -12,8 +12,8 @@ environment:
       es: "Instrumentación de Campo"
       en: "Field Instrumentation"
     description:
-      es: "Diagnóstico de sensores e instrumentación industrial a partir de señales reales de campo, estados de proceso y comunicación con el sistema de control."
-      en: "Diagnosis of industrial sensors and instrumentation using real field signals, process states and communication with the control system."
+      es: "Diagnostica sensores e instrumentación con señales de campo y estados de proceso simulados."
+      en: "Diagnose sensors and instrumentation with simulated field signals and process states."
     skills:
       es: ["Proceso físico", "Sensor / instrumento", "Señal", "E/S / comunicación", "PLC", "Lógica de control", "Localización de fallos a lo largo de la cadena de señal"]
       en: ["Physical process", "Sensor / instrument", "Signal", "I/O / communication", "PLC", "Control logic", "Fault localization along the signal chain"]

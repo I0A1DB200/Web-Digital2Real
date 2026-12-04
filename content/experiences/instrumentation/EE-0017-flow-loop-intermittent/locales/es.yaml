@@ -3,7 +3,7 @@ translations:
   title: Señal de caudal intermitente en el lazo 4–20 mA
   summary: Localiza por qué un caudal estable aparece intermitente en PLC y HMI siguiendo proceso, transmisor, corriente de lazo, cableado, entrada analógica y verificación.
   scenario:
-    initial_context: La línea mantiene un caudal estable según la referencia local, pero el PLC y la HMI presentan caídas intermitentes.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. La línea mantiene un caudal estable según la referencia local, pero el PLC y la HMI presentan caídas intermitentes.
     operational_state: La primera discrepancia puede estar en el proceso, el transmisor, la alimentación del lazo, un terminal, la entrada analógica o la representación de control.
     initiating_event: La supervisión del caudal genera una alarma intermitente y detiene una decisión de control.
     learner_role: Técnico de instrumentación responsable de localizar la primera frontera eléctrica sin cambiar el escalado ni sustituir equipos sin evidencia.
@@ -29,7 +29,7 @@ translations:
       situation: El transmisor muestra un valor estable, pero la entrada analógica registra caídas durante el mismo evento. ¿Qué medición separa la salida del transmisor de la entrada de control?
     STAGE-04-TRACE-INTERMITTENCE:
       title: Localizar el tramo intermitente
-      situation: La corriente es coherente en el lado del transmisor y se pierde antes de la entrada analógica. ¿Qué inspección aporta la causa física sin cambiar el escalado?
+      situation: La indicación del transmisor permanece estable, pero la corriente del lazo cae durante el evento. ¿Qué inspección aporta la causa física sin cambiar el escalado?
     STAGE-05-RESTORE-LOOP:
       title: Restaurar la conexión
       situation: La inspección identifica un contacto de campo intermitente. ¿Qué intervención corrige el lazo sin compensar el defecto en PLC o HMI?
@@ -45,13 +45,13 @@ translations:
       content: La referencia independiente y el indicador del transmisor permanecen estables durante la caída HMI. La magnitud física y la representación local no siguen el mismo fallo que el PLC.
     EVID-03-LOOP-MEASUREMENT:
       source: Puntos de prueba del lazo y entrada analógica
-      content: En el punto de prueba del transmisor la corriente se mantiene coherente durante el evento, mientras que en la frontera de entrada analógica aparece la caída. El escalado de ingeniería permanece sin cambios.
+      content: El registro simulado muestra que la corriente del lazo cae durante el evento y la entrada lo reproduce, aunque la indicación local del transmisor permanece estable. En un único lazo serie la corriente instantánea es la misma en todo el recorrido. Comparar lecturas de instantes distintos no demuestra una diferencia entre dos puntos. El escalado no cambia.
     EVID-04-TERMINAL-FAULT:
       source: Terminal de campo y continuidad autorizada
       content: Con el circuito aislado según el procedimiento, la inspección identifica un contacto de terminal que no mantiene una conexión estable y produce resistencia intermitente entre ambos puntos del lazo.
     EVID-05-DIAGNOSIS:
       source: Síntesis de la cadena analógica
-      content: El proceso y el transmisor permanecen estables, la salida y la entrada divergen durante el evento y el terminal de campo explica la discontinuidad. No hay evidencia para cambiar transmisor, módulo ni escalado.
+      content: El caudal y la indicación local permanecen estables. El contacto intermitente explica la caída de corriente del lazo que registra la entrada. No hay evidencia para cambiar transmisor, módulo ni escalado.
     EVID-06-INTERVENTION:
       source: Terminal de campo corregido
       content: El terminal ha sido reterminado y asegurado según el procedimiento autorizado. La corriente se mantiene estable en los puntos de prueba y la recuperación funcional todavía debe verificarse con varios puntos de proceso.
@@ -92,7 +92,7 @@ translations:
     DEC-04-FORCE-PV:
       action: Forzar el valor de proceso para mantener la supervisión mientras la conexión de campo sigue sin verificarse.
     DEC-05-REPLACE-TRANSMITTER:
-      action: Cambiar el transmisor aunque su indicación local y su salida medida permanezcan estables.
+      action: Cambiar el transmisor por la caída registrada sin evaluar el contacto intermitente.
     DEC-05-RETERMINATE-LOOP:
       action: Reterminar el terminal y asegurar el contacto bajo el procedimiento autorizado.
     DEC-05-RESCALE-PLC:
@@ -117,10 +117,10 @@ translations:
     DEC-03-REPLACE-AI: Una entrada que registra el síntoma todavía no está demostrada como averiada.
     DEC-03-CHECK-VOLTAGE: La alimentación puede ser correcta mientras una conexión de señal interrumpe la corriente.
     DEC-03-READ-HMI: Otra lectura HMI repite el efecto y no compara las fronteras eléctricas.
-    DEC-04-CHECK-PARAMETER: Los parámetros no explican una pérdida física entre dos puntos que dejan de coincidir.
+    DEC-04-CHECK-PARAMETER: El escalado no explica la caída de corriente que coincide con el fallo de contacto.
     DEC-04-CYCLE-SUPPLY: Ciclar la alimentación puede repetir el fallo sin conservar ni localizar la condición de campo.
     DEC-04-FORCE-PV: Forzar el valor sustituye la señal real por una suposición y rompe la trazabilidad.
-    DEC-05-REPLACE-TRANSMITTER: La salida estable y la divergencia posterior no justifican sustituir el transmisor.
+    DEC-05-REPLACE-TRANSMITTER: La indicación local estable y el fallo de contacto no justifican sustituir el transmisor.
     DEC-05-RESCALE-PLC: Modificar el escalado ocultaría una interrupción y dejaría la causa física sin resolver.
     DEC-05-BYPASS-INPUT: Puentear la entrada elimina una barrera de diagnóstico y puede presentar un valor no medido.
     DEC-06-CLOSE-ONE-POINT: Un único valor estable no demuestra que el lazo permanezca coherente en operación.
@@ -137,13 +137,13 @@ translations:
       caption: 'Incidente inicial: el proceso parece estable mientras la representación fluctúa.'
     ART-003:
       alt: Diagrama que compara proceso, transmisor, lazo 4–20 mA y entrada PLC/HMI.
-      caption: La comparación de fronteras separa proceso estable de señal intermitente.
+      caption: La estabilidad del transmisor se refiere a su indicación local, no a una corriente de salida distinta de la corriente de entrada en el mismo lazo serie.
     ART-004:
       alt: Técnico midiendo un lazo 4–20 mA en puntos de prueba autorizados.
       caption: La corriente se mide en ambos lados antes de cambiar parámetros.
     ART-005:
       alt: Diagrama de un terminal de campo que introduce una resistencia intermitente.
-      caption: La inspección localiza el tramo que separa salida estable e input inestable.
+      caption: El rótulo «output stable» alude a la indicación local del caso. El terminal afecta a la corriente de todo el lazo serie.
     ART-006:
       alt: Técnico realizando una reterminación autorizada en una caja de conexiones.
       caption: La reparación restaura continuidad sin compensar el fallo en software.
@@ -152,7 +152,7 @@ translations:
       caption: La recuperación se acredita con varios puntos y sin nuevas caídas.
   completion:
     title: Debrief técnico
-    summary: El proceso y el transmisor permanecían estables, pero un contacto de campo intermitente separaba la salida del transmisor de la entrada analógica. La reterminación restauró la continuidad y la verificación multipunto hizo coherentes corriente, entrada, PLC y HMI.
+    summary: El caudal y la indicación local permanecían estables, pero un contacto de campo intermitente provocaba caídas de corriente en el lazo serie. La reterminación restauró la continuidad y la verificación multipunto hizo coherentes corriente, entrada, PLC y HMI.
     process: ["Conservar el síntoma y comparar con una referencia independiente.", "Separar proceso, indicador local y HMI.", "Medir la corriente en las dos fronteras del lazo.", "Inspeccionar terminales y continuidad bajo el procedimiento autorizado.", "Restaurar la conexión sin modificar el escalado validado.", "Verificar puntos bajo, medio y alto en toda la cadena."]
     lesson: Una lectura local estable no demuestra que la corriente llegue de forma continua a la entrada; la primera discrepancia debe localizarse entre fronteras antes de cambiar parámetros.
     avoided_errors: ["Cambiar el transmisor por un síntoma de HMI.", "Modificar el escalado para ocultar una caída de señal.", "Abrir o puentear el lazo fuera del procedimiento.", "Cerrar después de un único valor estable.", "Confundir filtrado con recuperación de una conexión intermitente."]

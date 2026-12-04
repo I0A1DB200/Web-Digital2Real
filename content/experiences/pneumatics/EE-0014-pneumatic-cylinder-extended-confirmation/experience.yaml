@@ -6,7 +6,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 
 localization:
@@ -36,7 +36,7 @@ public:
   summary: "Diagnostica por evidencias una confirmación de extensión ausente y recupera el sensor magnético sin forzar señales ni modificar la lógica."
   estimated_duration: 12
   scenario:
-    initial_context: "El cilindro neumático alcanza físicamente su posición extendida, pero la secuencia automática permanece esperando la confirmación de extensión."
+    initial_context: "En esta simulación, el cilindro neumático alcanza su posición extendida, pero la secuencia automática sigue esperando la confirmación. No es un procedimiento de campo."
     operational_state: "PLC_1 está en RUN, la orden de extensión y la salida de válvula permanecen TRUE, y no se observan fallos generales de seguridad o comunicación."
     initiating_event: "El operador informa de que el cilindro llega al extremo, pero la estación no avanza."
     learner_role: "Técnico de automatización encargado de separar movimiento físico, sensor, entrada PLC, feedback derivado y transición de secuencia."
@@ -143,7 +143,7 @@ public:
     - id: "EVID-07-RECOVERY"
       type: "functional_test"
       source: "Verificación de estación"
-      content: "La indicación local y las confirmaciones del PLC se recuperan; la secuencia alcanza el estado extendido sin forzado."
+      content: "Registro simulado de verificación: el indicador local está encendido y DI_Extended, ExtendedFb y Step_Extended (%M20.2) son TRUE cuando el cilindro está extendido. La secuencia alcanza este estado sin forzado en ciclos repetidos. La imagen original ART-007 no representa estos resultados."
       reliability: "confirmed"
       revealed_by: ["DEC-06-VERIFY"]
   decisions:
@@ -233,8 +233,8 @@ public:
       - id: "ART-005"
         type: "image"
         src: "assets/EXP-PNEUMATIC-CYLINDER-014/ART-005-magnetic-sensor-detection.png"
-        alt: "Sensor magnético con indicación local encendida durante una prueba de detección controlada."
-        caption: "Zona de conmutación encontrada durante la prueba."
+        alt: "Detalle recortado del indicador local del sensor magnético encendido en el escenario simulado."
+        caption: "Ilustración: el LED encendido muestra solo la indicación local. El recorte no delimita la zona de conmutación ni confirma una entrada del PLC."
         purpose: "evidence"
       - id: "ART-006"
         type: "image"
@@ -245,8 +245,8 @@ public:
       - id: "ART-007"
         type: "image"
         src: "assets/EXP-PNEUMATIC-CYLINDER-014/ART-007-watch-table-recovered.png"
-        alt: "Watch Table suministrada para documentar la verificación posterior a la corrección del sensor."
-        caption: "Evidencia suministrada para la verificación final; pendiente de QA de direcciones y estados."
+        alt: "Imagen original de una Watch Table: Step_Extended aparece en %MW10 y las confirmaciones siguen en FALSE."
+        caption: "Ilustración original, no evidencia de recuperación. En este ejercicio Step_Extended es %M20.2, no %MW10, y las confirmaciones esperadas se muestran en el registro escrito del caso."
         purpose: "completion"
   completion:
     title: "Debrief técnico"
@@ -464,10 +464,11 @@ private:
       - "Confirmar la indicación local y DI_Extended."
       - "Confirmar ExtendedFb, Step_Extended y varios ciclos."
   technical_validation:
-    status: "pass_with_warnings"
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - "La authoring definition, las relaciones de decisión y los siete medios siguen el contrato vigente."
       - "Los siete PNG son independientes y byte-identical entre media y assets."
-      - "ART-005 requiere revisión visual por recorte antes de publicación."
-      - "ART-007 no coincide con la corrección aprobada: muestra Step_Extended en %MW10 y requiere comparación de estados y direcciones."
+      - "ART-005: el recorte original permite reconocer el LED encendido; solo ilustra la indicación local, no delimita zona de conmutación ni confirma la entrada PLC."
+      - "ART-007 se conserva como ilustración no probatoria: el original muestra %MW10 y estados FALSE; la dirección didáctica aprobada es %M20.2 según ART-003 y la verificación se establece en el registro simulado EVID-07-RECOVERY."
       - "ICF-07 está planificado pero no declara competencias canónicas; se reutilizan de forma explícita las competencias ICF-02 pertinentes al razonamiento de señales."

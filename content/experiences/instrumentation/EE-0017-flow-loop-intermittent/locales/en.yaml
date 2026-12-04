@@ -3,7 +3,7 @@ translations:
   title: Intermittent flow signal in the 4–20 mA loop
   summary: Locate why stable flow appears intermittently in PLC and HMI by tracing process, transmitter, loop current, wiring, analog input and verification.
   scenario:
-    initial_context: The line maintains stable flow according to the local reference, but PLC and HMI show intermittent drops.
+    initial_context: Educational simulation; not a field procedure. The line maintains stable flow according to the local reference, but PLC and HMI show intermittent drops.
     operational_state: The first discrepancy may be in the process, transmitter, loop supply, terminal, analog input or control representation.
     initiating_event: Flow supervision raises an intermittent alarm and stops a control decision.
     learner_role: An instrumentation technician must locate the first electrical boundary without changing scaling or replacing equipment without evidence.
@@ -29,7 +29,7 @@ translations:
       situation: The transmitter shows a stable value, but the analog input drops during the same event. Which measurement separates transmitter output from the control input?
     STAGE-04-TRACE-INTERMITTENCE:
       title: Locate the intermittent section
-      situation: Current is coherent at the transmitter side and lost before the analog input. Which inspection provides the physical cause without changing scaling?
+      situation: The transmitter indication remains stable, but the loop current drops during the event. Which inspection provides the physical cause without changing scaling?
     STAGE-05-RESTORE-LOOP:
       title: Restore the connection
       situation: The inspection identifies an intermittent field contact. Which intervention repairs the loop without compensating in PLC or HMI?
@@ -45,13 +45,13 @@ translations:
       content: The independent reference and transmitter indicator remain stable during the HMI drop. The physical variable and local representation do not share the PLC symptom.
     EVID-03-LOOP-MEASUREMENT:
       source: Loop test points and analog input
-      content: At the transmitter test point current remains coherent during the event, while the analog-input boundary shows the drop. Engineering scaling is unchanged.
+      content: The simulated record shows that loop current drops during the event and the analog input follows it, although the transmitter's local indication remains stable. In a single series loop, instantaneous current is the same throughout. Readings taken at different times do not establish a difference between two points. Scaling is unchanged.
     EVID-04-TERMINAL-FAULT:
       source: Field terminal and authorized continuity check
       content: With the circuit isolated under the procedure, inspection identifies a terminal contact that does not maintain a stable connection and produces intermittent resistance between loop boundaries.
     EVID-05-DIAGNOSIS:
       source: Analog-chain synthesis
-      content: Process and transmitter remain stable, output and input diverge during the event and the field terminal explains the discontinuity. There is no evidence to change transmitter, module or scaling.
+      content: Flow and the local indication remain stable. The intermittent contact explains the loop-current drop registered by the input. There is no evidence to change transmitter, module or scaling.
     EVID-06-INTERVENTION:
       source: Corrected field terminal
       content: The terminal has been reterminated and secured under the authorized procedure. Current remains stable at the test points, but functional recovery still needs representative process points.
@@ -92,7 +92,7 @@ translations:
     DEC-04-FORCE-PV:
       action: Force the process value to keep supervision running while the field connection remains unverified.
     DEC-05-REPLACE-TRANSMITTER:
-      action: Replace the transmitter even though its local indication and measured output remain stable.
+      action: Replace the transmitter because of the recorded drop without evaluating the intermittent contact.
     DEC-05-RETERMINATE-LOOP:
       action: Reterminate the terminal and secure the contact under the authorized procedure.
     DEC-05-RESCALE-PLC:
@@ -117,10 +117,10 @@ translations:
     DEC-03-REPLACE-AI: Una entrada que registra el síntoma todavía no está demostrada como averiada.
     DEC-03-CHECK-VOLTAGE: La alimentación puede ser correcta mientras una conexión de señal interrumpe la corriente.
     DEC-03-READ-HMI: Otra lectura HMI repite el efecto y no compara las fronteras eléctricas.
-    DEC-04-CHECK-PARAMETER: Los parámetros no explican una pérdida física entre dos puntos que dejan de coincidir.
+    DEC-04-CHECK-PARAMETER: Scaling does not explain the current drop that coincides with the contact fault.
     DEC-04-CYCLE-SUPPLY: Ciclar la alimentación puede repetir el fallo sin conservar ni localizar la condición de campo.
     DEC-04-FORCE-PV: Forzar el valor sustituye la señal real por una suposición y rompe la trazabilidad.
-    DEC-05-REPLACE-TRANSMITTER: La salida estable y la divergencia posterior no justifican sustituir el transmisor.
+    DEC-05-REPLACE-TRANSMITTER: The stable local indication and intermittent contact do not justify replacing the transmitter.
     DEC-05-RESCALE-PLC: Modificar el escalado ocultaría una interrupción y dejaría la causa física sin resolver.
     DEC-05-BYPASS-INPUT: Puentear la entrada elimina una barrera de diagnóstico y puede presentar un valor no medido.
     DEC-06-CLOSE-ONE-POINT: Un único valor estable no demuestra que el lazo permanezca coherente en operación.
@@ -137,13 +137,13 @@ translations:
       caption: 'Initial incident: the process appears stable while representation fluctuates.'
     ART-003:
       alt: Diagram comparing process, transmitter, 4–20 mA loop and PLC/HMI input.
-      caption: Boundary comparison separates stable process from intermittent signal.
+      caption: Transmitter stability refers to its local indication, not to an output current different from the input current in the same series loop.
     ART-004:
       alt: Technician measuring a 4–20 mA loop at approved test points.
       caption: Measure current at both sides before changing parameters.
     ART-005:
       alt: Diagram of a field terminal introducing intermittent resistance.
-      caption: Inspection locates the section separating stable output from unstable input.
+      caption: The label “output stable” refers to the case’s local indication. The terminal affects current throughout the series loop.
     ART-006:
       alt: Technician performing an authorized retermination in a junction box.
       caption: Repair restores continuity without compensating the fault in software.
@@ -152,7 +152,7 @@ translations:
       caption: Recovery is established with multiple points and no new drops.
   completion:
     title: Technical debrief
-    summary: The process and transmitter remained stable, but an intermittent field contact separated transmitter output from the analog input. Retermination restored continuity and multipoint verification aligned current, input, PLC and HMI.
+    summary: Flow and the local indication remained stable, but an intermittent field contact caused current drops in the series loop. Retermination restored continuity and multipoint verification aligned current, input, PLC and HMI.
     process: ["Preserve the symptom and compare it with an independent reference.", "Separate process, local indicator and HMI.", "Measure current at both loop boundaries.", "Inspect terminals and continuity under the authorized procedure.", "Restore the connection without changing validated scaling.", "Verify low, mid and high points across the complete chain."]
     lesson: A stable local reading does not prove that current reaches the input continuously; locate the first mismatch between boundaries before changing parameters.
     avoided_errors: ["Changing the transmitter because of an HMI symptom.", "Changing scaling to hide a signal drop.", "Opening or bypassing the loop outside the procedure.", "Closing after one stable value.", "Confusing filtering with recovery of an intermittent connection."]

@@ -3,7 +3,7 @@ translations:
   title: Reversed thermocouple temperature
   summary: Locate why the HMI temperature falls while the process heats by tracing the thermocouple, input, polarity and verification trend.
   scenario:
-    initial_context: The process vessel is heating steadily, but the HMI shows a falling temperature while the process remains hot.
+    initial_context: Educational simulation; not a field procedure. The process vessel is heating steadily, but the HMI shows a falling temperature while the process remains hot.
     operational_state: The first anomalous boundary may still be the process, probe, extension, temperature module or PLC/HMI representation.
     initiating_event: Temperature regulation stops because the reading does not follow the observed process behavior.
     learner_role: An automation technician must separate the physical temperature, thermocouple, extension cable, temperature input, PLC and HMI.
@@ -131,7 +131,7 @@ translations:
   assets:
     ART-001:
       alt: Heated industrial vessel with a Type K thermocouple and temperature transmitter.
-      caption: 'Cover: the thermal chain starts at the process and ends in the control representation.'
+      caption: "Illustration of the simulated case. Do not use the image’s colors or connections to identify polarity in a real installation."
     ART-002:
       alt: Thermal vessel and control cabinet during a regulation incident.
       caption: 'Initial incident: compare the physical scene and HMI before intervening.'

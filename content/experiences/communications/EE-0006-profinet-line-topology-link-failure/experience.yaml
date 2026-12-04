@@ -6,7 +6,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 
 localization:
@@ -508,4 +508,4 @@ private:
     recovery: ["Restaurar el enlace industrial.", "Confirmar A3/A4 alcanzables.", "Confirmar comunicación cíclica e I/O.", "Verificar la función de máquina."]
   technical_validation:
     status: "pass"
-    evidence: ["A2 se mantiene como Turck y A3 como Murr.", "String B permanece operativo y el switch físico no se modela obligatoriamente como IO Device.", "La causa solo se revela tras delimitar alcance, estado del controlador y frontera física."]
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "A2 se mantiene como Turck y A3 como Murr.", "String B permanece operativo y el switch físico no se modela obligatoriamente como IO Device.", "La causa solo se revela tras delimitar alcance, estado del controlador y frontera física."]

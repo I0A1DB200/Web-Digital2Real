@@ -1,14 +1,14 @@
 locale: "es"
 translations:
   title: "El contacto instalado no corresponde al esquema"
-  summary: "Tras mantenimiento, la orden de -KM3 solo se habilita al pulsar físicamente PARO -S3. El plano aprobado requiere NC en serie con mando. Es un STOP de proceso, no una función de parada de emergencia; no se modifica un circuito de seguridad. Preview con recursos didácticos simulados; revisión técnica humana pendiente."
+  summary: "Simulación didáctica. Tras mantenimiento, la orden de -KM3 solo se habilita al pulsar físicamente PARO -S3. El plano aprobado requiere NC en serie con mando. Es un STOP de proceso, no una función de parada de emergencia; no se modifica un circuito de seguridad."
   scenario:
     initial_context: "Tras mantenimiento, la orden de -KM3 solo se habilita al pulsar físicamente PARO -S3. El plano aprobado requiere NC en serie con mando. Es un STOP de proceso, no una función de parada de emergencia; no se modifica un circuito de seguridad."
     operational_state: "Solo se conocen los datos del incidente; los registros se revelan por etapas. Notebook — itinerario en Engineering Notes: article-020 (NB-EL-12): Contactores, bobinas y auxiliares; article-021 (NB-EL-13): Pulsadores, auto-mantenimiento y enclavamientos; article-024 (NB-EL-16): Símbolos y convenciones; article-025 (NB-EL-17): Designación y referencias cruzadas; article-026 (NB-EL-18): Borneros, potenciales y numeración; article-027 (NB-EL-19): Lectura de esquemas de mando; article-028 (NB-EL-20): Trazabilidad y control de revisiones"
     initiating_event: "El contacto instalado no corresponde al esquema"
     learner_role: "Técnico que interpreta un caso simulado y justifica diagnóstico, intervención y verificación."
     safety_context:
-      safe_state: "Caso didáctico simulado. Las lecturas energizadas son registros ya obtenidos por personal autorizado. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
+      safe_state: "Simulación didáctica. Las lecturas y los esquemas son material del ejercicio, no registros de una instalación real. S3 es un STOP de proceso del modelo, no una parada de emergencia. Las designaciones de bornes se refieren al dibujo del ejercicio y no se generalizan. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
       intervention_constraints:
         - "El alumno interpreta registros; no realiza trabajos en tensión ni maniobras sobre una instalación real."
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
@@ -100,7 +100,7 @@ translations:
     DEC-05-B: "La propuesta «Solo arrancar una vez.» no está sustentada por este registro.  Revisa: Se confirma conexión a NO en una función que requiere NC. Se restituye el cableado según plano bajo procedimiento autorizado y se registra la desviación de mantenimiento. La corrección no consiste en invertir bits, cambiar texto HMI o puentear S3. Vuelve a elegir sin ejecutar la opción propuesta."
     DEC-05-C: "La propuesta «Eliminar el contacto de paro.» no está sustentada por este registro.  Revisa: Se confirma conexión a NO en una función que requiere NC. Se restituye el cableado según plano bajo procedimiento autorizado y se registra la desviación de mantenimiento. La corrección no consiste en invertir bits, cambiar texto HMI o puentear S3. Vuelve a elegir sin ejecutar la opción propuesta."
   visual:
-    educational_purpose: "Imágenes sintéticas y gráficos de registros simulados; revisión humana pendiente. La portada es contexto, no prueba eléctrica."
+    educational_purpose: "Los gráficos acompañan la investigación simulada; no son evidencias de campo. La portada solo aporta contexto."
   assets:
     ART-001:
       alt: "Cuadro simulado con PARO S3 rojo plano, START verde y contactor KM3; conexiones de S3 ocultas."

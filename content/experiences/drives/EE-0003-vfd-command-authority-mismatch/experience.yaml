@@ -6,7 +6,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 
 localization:
@@ -479,4 +479,4 @@ private:
     recovery: ["Restaurar AUTO/PLC-PROFINET según procedimiento aprobado.", "Solicitar marcha.", "Confirmar Ready, Running, AtSpeed y movimiento.", "Confirmar ausencia de fallo relevante."]
   technical_validation:
     status: "pass"
-    evidence: ["El flujo de contenido utiliza contratos V2 existentes: seis decisiones y cinco Results; D4 conserva evidencia documental textual y transición directa.", "ART-005 permanece registrado pero no presentado: mezcla arquitectura prevista con apariencia de autoridad AUTO ya activa; su aclaración técnica visual sigue pendiente.", "ART-006 ilustra el mando PLC y feedback antes de intervenir; ART-007 ilustra feedback posterior, mientras la prueba funcional textual confirma movimiento. CPU RUN y SafetyOK no certifican la integridad global del control ni sustituyen el procedimiento autorizado.", "La validación del remap se limita a pruebas automáticas específicas; no constituye una regresión completa ni QA de navegador."]
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "El flujo de contenido utiliza contratos V2 existentes: seis decisiones y cinco Results; D4 conserva evidencia documental textual y transición directa.", "ART-005 permanece registrado pero no presentado: mezcla arquitectura prevista con apariencia de autoridad AUTO ya activa; su aclaración técnica visual sigue pendiente.", "ART-006 ilustra el mando PLC y feedback antes de intervenir; ART-007 ilustra feedback posterior, mientras la prueba funcional textual confirma movimiento. CPU RUN y SafetyOK no certifican la integridad global del control ni sustituyen el procedimiento autorizado.", "La validación del remap se limita a pruebas automáticas específicas; no constituye una regresión completa ni QA de navegador."]

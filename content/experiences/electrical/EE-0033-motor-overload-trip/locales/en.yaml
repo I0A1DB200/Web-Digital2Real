@@ -1,21 +1,21 @@
 locale: "en"
 translations:
   title: "Motor stops due to overload"
-  summary: "The conveyor starts; as mechanical load increases, F2 trips and KM1 drops out. Fictional M1 motor rated 1.5 kW / 400 VAC / 50 Hz / 3.8 A; F2 set and documented at 3.8 A. Compare electrical records and load before changing settings or components. All data are teaching simulations. Preview with illustrations; publication blocked pending human technical QA."
+  summary: "Educational simulation. The conveyor starts; as mechanical load increases, F2 trips and KM1 drops out. Fictional M1 motor rated 1.5 kW / 400 VAC / 50 Hz / 3.8 A; F2 set and documented at 3.8 A. Compare electrical records and load before changing settings or components. All data are teaching simulations."
   scenario:
     initial_context: "The conveyor starts; as mechanical load increases, F2 trips and KM1 drops out. Fictional M1 motor rated 1.5 kW / 400 VAC / 50 Hz / 3.8 A; F2 set and documented at 3.8 A. Compare electrical records and load before changing settings or components. All data are teaching simulations."
     operational_state: "Only incident facts are known; records are disclosed by stage. Notebook — reading path in Engineering Notes: article-011 (NB-EL-03): Power, energy and industrial loads; article-016 (NB-EL-08): Fuses, circuit breakers and overcurrent protection; article-022 (NB-EL-14): Three-phase motors, nameplates and overload relays; article-029 (NB-EL-21): Diagnostic method; article-033 (NB-EL-25): Verification, recurrence and documentation"
     initiating_event: "Motor stops due to overload"
     learner_role: "Technician interpreting a simulated case and justifying diagnosis, intervention and verification."
     safety_context:
-      safe_state: "Simulated teaching case. Energized readings are records already obtained by authorized personnel. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
+      safe_state: "Educational simulation. Readings and drawings are exercise material, not records of a real installation. The currents and setting describe a fictional motor. The exercise does not extrapolate trip times, curves or settings to other assemblies. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
       intervention_constraints:
         - "The learner interprets records; no live work or operations on a real installation are performed."
         - "Do not bypass STOP, E-STOP, overload relays, RCDs or other protection; do not use PE as a return."
         - "Do not measure resistance on energized circuits or connect an insulation tester to connected electronics."
         - "Interpret an existing continuity test record obtained by authorized personnel: isolated circuit, verified absence of voltage and sufficient isolation to eliminate parallel paths. No energized continuity testing or real operations are performed."
         - "Intervention only by competent, authorized personnel under the applicable procedure; no LOTO sequences, PPE or regulatory thresholds are invented."
-        - "Teaching preview: publication blocked pending human QA; not approved material for real operation."
+        - "Simulated materials are not approved for real operation."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — reading path in Engineering Notes: article-011 (NB-EL-03): Power, energy and industrial loads; article-016 (NB-EL-08): Fuses, circuit breakers and overcurrent protection; article-022 (NB-EL-14): Three-phase motors, nameplates and overload relays; article-029 (NB-EL-21): Diagnostic method; article-033 (NB-EL-25): Verification, recurrence and documentation"
@@ -101,7 +101,7 @@ translations:
     DEC-05-A: "The proposal “Only clear the alarm.” is not supported by this record.  Review: The deteriorated roller causes mechanical overload. Thermal protection operates correctly; its setting is not increased or bypassed to compensate for load. Mechanical repair must be followed by current and protection verification. Choose again without carrying out the proposed option."
     DEC-05-C: "may hide the problem. Review: The deteriorated roller causes mechanical overload. Thermal protection operates correctly; its setting is not increased or bypassed to compensate for load. Mechanical repair must be followed by current and protection verification. Choose again without carrying out the proposed option."
   visual:
-    educational_purpose: "Six simulated-case illustrations; electrical and mechanical records disclosed by decision. Human technical review pending."
+    educational_purpose: "The visuals support the simulated investigation; they are not field evidence. The cover provides context only."
   assets:
     ART-001:
       alt: "Illustrated cabinet with Q1, PS1, F1, KM1, F2, S1, S0 and a teaching M1 plate rated 1.5 kW, 400 V and 3.8 A."

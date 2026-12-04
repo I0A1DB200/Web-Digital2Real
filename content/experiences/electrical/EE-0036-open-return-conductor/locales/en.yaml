@@ -1,20 +1,20 @@
 locale: "en"
 translations:
   title: "An open conductor prevents valve activation"
-  summary: "Q0.3 appears active, but -Y3 does not switch. Wiring: Q0.3 → X2:7 → Y3:A1; Y3:A2 → X2:8 → 0V. The learner interprets supplied records, not live measurements. Logical state must be distinguished from effective load voltage. Preview with illustrations; publication blocked pending technical review."
+  summary: "Educational simulation. Q0.3 appears active, but -Y3 does not switch. Wiring: Q0.3 → X2:7 → Y3:A1; Y3:A2 → X2:8 → 0V. The learner interprets supplied records, not live measurements. Logical state must be distinguished from effective load voltage."
   scenario:
     initial_context: "Q0.3 appears active, but -Y3 does not switch. Wiring: Q0.3 → X2:7 → Y3:A1; Y3:A2 → X2:8 → 0V. The learner interprets supplied records, not live measurements. Logical state must be distinguished from effective load voltage."
     operational_state: "Only incident facts are known; records are disclosed by stage. Notebook — reading path in Engineering Notes: article-009 (NB-EL-01): Voltage, current, resistance and a closed circuit; article-012 (NB-EL-04): Multimeters, clamps and interpreting measurements; article-026 (NB-EL-18): Terminals, potentials and numbering; article-028 (NB-EL-20): Traceability and revision control; article-029 (NB-EL-21): Diagnostic method"
     initiating_event: "An open conductor prevents valve activation"
     learner_role: "Technician interpreting a simulated case and justifying diagnosis, intervention and verification."
     safety_context:
-      safe_state: "Simulated teaching case. Energized readings are records already obtained by authorized personnel. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
+      safe_state: "Educational simulation. Readings and drawings are exercise material, not records of a real installation. Interpret readings within the idealized loop and with a high-impedance instrument. A reading relative to 0 V does not by itself establish the actual voltage across the coil. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
       intervention_constraints:
         - "The learner interprets records; no live work or operations on a real installation are performed."
         - "Do not bypass STOP, E-STOP, overload relays, RCDs or other protection; do not use PE as a return."
         - "Do not measure resistance on energized circuits or connect an insulation tester to connected electronics."
         - "Intervention only by competent, authorized personnel under the applicable procedure; no LOTO sequences, PPE or regulatory thresholds are invented."
-        - "Text preview: evidence images and technical/editorial review pending; this is not approved material for real operation."
+        - "Simulated materials are not approved for real operation."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — reading path in Engineering Notes: article-009 (NB-EL-01): Voltage, current, resistance and a closed circuit; article-012 (NB-EL-04): Multimeters, clamps and interpreting measurements; article-026 (NB-EL-18): Terminals, potentials and numbering; article-028 (NB-EL-20): Traceability and revision control; article-029 (NB-EL-21): Diagnostic method"
@@ -100,7 +100,7 @@ translations:
     DEC-05-B: "The proposal “Use PE as the permanent return.” is not supported by this record.  Review: The cause is in the 0 V return between X2:8 and the 0 V bar: there is no closed circuit. The conductor is repaired and documented under an authorized procedure; PE cannot be used as a functional return. Choose again without carrying out the proposed option."
     DEC-05-C: "The proposal “Close the incident because Q0.3=TRUE.” is not supported by this record.  Review: The cause is in the 0 V return between X2:8 and the 0 V bar: there is no closed circuit. The conductor is repaired and documented under an authorized procedure; PE cannot be used as a functional return. Choose again without carrying out the proposed option."
   visual:
-    educational_purpose: "Simulated-case illustrations; conflicting assets hidden and human technical review pending."
+    educational_purpose: "The visuals support the simulated investigation; they are not field evidence. The cover provides context only."
   assets:
     ART-001:
       alt: "Illustrated PS1, PLC, F24, X2 and Y3 cabinet."

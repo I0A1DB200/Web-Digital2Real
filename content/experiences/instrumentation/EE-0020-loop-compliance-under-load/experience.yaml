@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -28,7 +28,7 @@ public:
   summary: "Localiza por qué un lazo 4–20 mA pierde margen cuando trabaja con su carga siguiendo fuente, cableado, transmisor, entrada analógica, PLC y HMI."
   estimated_duration: 20
   scenario:
-    initial_context: "La referencia de proceso y la indicación local son estables, pero al conectar la carga normal la corriente y la HMI caen."
+    initial_context: "Simulación didáctica; no es un procedimiento de campo. La referencia de proceso y la indicación local son estables, pero al conectar la carga normal la corriente y la HMI caen."
     operational_state: "La primera discrepancia puede estar en la fuente de 24 VDC, el cableado, los bornes, la carga, el transmisor, la entrada analógica o la representación."
     initiating_event: "Al conectar una carga o una entrada adicional, el lazo pierde corriente y el valor de control se separa de la referencia."
     learner_role: "Técnico de instrumentación responsable de localizar el límite eléctrico sin cambiar el escalado ni sustituir equipos sin evidencia."
@@ -235,13 +235,13 @@ public:
         type: "image"
         src: "assets/EXP-LOOP-COMPLIANCE-020/ART-003-multimeter-boundaries.png"
         alt: "Dos polímetros conectados a puntos de prueba de un transmisor de dos hilos sin personas."
-        caption: "La medición separa corriente del lazo y tensión disponible en el dispositivo."
+        caption: "Ilustración conceptual del lazo simulado; no es un esquema de montaje."
         purpose: "evidence"
       - id: "ART-004"
         type: "image"
         src: "assets/EXP-LOOP-COMPLIANCE-020/ART-004-boundary-measurement.png"
         alt: "Diagrama de fuente de 24 VDC, cableado, transmisor de dos hilos y entrada analógica con puntos de medición."
-        caption: "La frontera donde cae la tensión es más útil que otra lectura de HMI."
+        caption: "Ilustración didáctica; no prescribe un punto de prueba, conexionado o intervención."
         purpose: "evidence"
       - id: "ART-005"
         type: "image"
@@ -551,5 +551,5 @@ private:
     correct_reasoning: ["Conservar el síntoma y comparar la referencia.","Medir corriente y tensión en las fronteras bajo carga.","Comparar fuente, recorrido, carga y transmisor.","Localizar la resistencia o carga añadida sin editar parámetros.","Restaurar el recorrido conforme al procedimiento.","Verificar varios puntos desde corriente hasta HMI."]
     recovery: ["Fuente, cableado y carga corregidos según la instalación.","Escalado y transmisor permanecen sin cambios porque la evidencia no justificó sustituirlos.","Puntos bajo, medio y alto coherentes con margen eléctrico conservado."]
   technical_validation:
-    status: "pass_with_warnings"
-    evidence: ["Caso genérico de lazo 4–20 mA de dos hilos; no atribuye fuente, carga, módulo o procedimiento a una marca concreta.","La cadena fuente → cableado → transmisor → entrada → PLC → HMI queda separada por fronteras eléctricas.","La intervención requiere el método de desenergización, prueba y modificación definido por la instalación real.","Las fotografías son ilustrativas; las gráficas, las mediciones y la evidencia authored gobiernan el diagnóstico."]
+    status: "pass"
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Caso genérico de lazo 4–20 mA de dos hilos; no atribuye fuente, carga, módulo o procedimiento a una marca concreta.","La cadena fuente → cableado → transmisor → entrada → PLC → HMI queda separada por fronteras eléctricas.","La intervención requiere el método de desenergización, prueba y modificación definido por la instalación real.","Las fotografías son ilustrativas; las gráficas, las mediciones y la evidencia authored gobiernan el diagnóstico."]

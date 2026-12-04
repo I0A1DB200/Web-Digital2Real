@@ -6,7 +6,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 
 localization:
@@ -514,4 +514,4 @@ private:
     recovery: ["Restaurar la alineación prevista.", "Confirmar CH1 TRUE y CH2 TRUE.", "Completar el rearme Safety previsto.", "Verificar protección, recuperación y ausencia de rearranque inesperado."]
   technical_validation:
     status: "pass"
-    evidence: ["La causa raíz canónica es exclusivamente la desalineación mecánica.", "El F-DI solo aporta indicación diagnóstica y no se presenta como hardware averiado.", "Los assets de discrepancia, causa, corrección y recuperación respetan sus fronteras de desbloqueo."]
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "La causa raíz canónica es exclusivamente la desalineación mecánica.", "El F-DI solo aporta indicación diagnóstica y no se presenta como hardware averiado.", "Los assets de discrepancia, causa, corrección y recuperación respetan sus fronteras de desbloqueo."]

@@ -3,7 +3,7 @@ translations:
   title: EtherCAT Slave Not Operational
   summary: Diagnose a detected EtherCAT slave that remains outside OP by separating link health, AL state, master diagnostics and PDO mapping compatibility before restoring cyclic exchange.
   scenario:
-    initial_context: An EtherCAT slave appears on the network but does not reach OP, and the controller receives no valid cyclic process data.
+    initial_context: Educational simulation; not a field procedure. An EtherCAT slave appears on the network but does not reach OP, and the controller receives no valid cyclic process data.
     operational_state: The master detects the device and the physical link is available. The PREOP → SAFEOP transition is rejected because the process-data configuration is incompatible, leaving the slave in PREOP + Error.
     initiating_event: Online diagnostics show a visible but non-operational slave. Before changing wiring, cycle time or hardware, compare the AL state and the expected and configured PDO mapping.
     learner_role: Automation technician responsible for locating the boundary between communication, EtherCAT state and process-data configuration before correcting the slave.
@@ -120,23 +120,23 @@ translations:
     educational_purpose: Progressively reveal the slave AL state, master diagnostics, expected and configured PDO mappings and recovery to OP.
   assets:
     ART-001:
-      alt: TwinCAT-style view of an EtherCAT slave detected but outside operational data exchange.
+      alt: Simulated TwinCAT-style view of an EtherCAT slave detected but outside operational data exchange.
       caption: 'Incident context: the slave is visible but does not yet provide valid cyclic data.'
     ART-002:
-      alt: TwinCAT-style view of the EtherCAT slave AL state and diagnostic panel.
-      caption: 'State diagnosis: use the visual to locate the transition and correlate it with the master evidence.'
+      alt: Simulated TwinCAT-style view of the EtherCAT slave AL state and diagnostic panel.
+      caption: 'Simulated diagnosis: illustrates the rejected PREOP-to-SAFEOP transition, not an actual device AL code.'
     ART-003:
-      alt: TwinCAT-style view of the expected RxPDO and TxPDO assignment in the master project.
-      caption: 'Expected assignment: compare indexes, order and length with the device description before intervening.'
+      alt: Simulated TwinCAT-style view of the expected RxPDO and TxPDO assignment in the master project.
+      caption: 'Expected assignment in this example; the illustrated indexes and lengths do not certify an EL7041 ESI.'
     ART-004:
-      alt: TwinCAT-style view of the active PDO assignment in the EtherCAT slave.
-      caption: 'Configured assignment: compare it with the project to locate the process-data incompatibility.'
+      alt: Simulated TwinCAT-style view of the active PDO assignment in the EtherCAT slave.
+      caption: 'Configured assignment in the simulation: illustrates the project mismatch, not an actual EL7041 assignment.'
     ART-005:
-      alt: TwinCAT-style view of EtherCAT master diagnostics during the slave transition.
-      caption: 'Master diagnostic context: preserve the event while the physical link remains available.'
+      alt: Simulated TwinCAT-style view of EtherCAT master diagnostics during the slave transition.
+      caption: 'Simulated master history: illustrates the mismatch; the messages and codes are not an actual TwinCAT log.'
     ART-006:
-      alt: TwinCAT-style view of an EtherCAT slave recovered in OP with cyclic exchange.
-      caption: 'Recovery: acceptance requires OP and repeated valid cyclic data.'
+      alt: Simulated TwinCAT-style view of an EtherCAT slave recovered in OP with cyclic exchange.
+      caption: 'Simulated recovery: confirm OP and valid cyclic data over repeated observations.'
   completion:
     title: Technical debrief
     summary: The EtherCAT slave was detected and its physical link was valid, but it did not reach OP because its PDO mapping did not match the expected configuration. The compatible RxPDO/TxPDO assignment was restored and cyclic exchange was verified.

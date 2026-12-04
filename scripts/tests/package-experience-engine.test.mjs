@@ -45,6 +45,18 @@ async function createRepository() {
   return root;
 }
 
+const publishedEnvironments = ["ENV-001", "ENV-002", "ENV-003", "ENV-004"];
+const publishedPracticeIds = Array.from({ length: 40 }, (_, i) =>
+  `EE-${String(i + 1).padStart(4, "0")}`);
+
+async function setFixtureEnv001Preview(root) {
+  const file = path.join(root, "content/environments/ENV-001-automated-factory/environment.yaml");
+  const source = await readFile(file, "utf8");
+  const lifecycle = /^(  lifecycle: )(")?(published|preview)(")?$/m;
+  assert.match(source, lifecycle);
+  await writeFile(file, source.replace(lifecycle, "$1$2preview$4"), "utf8");
+}
+
 async function readJson(location) {
   return JSON.parse(await readFile(location, "utf8"));
 }
@@ -266,8 +278,8 @@ test("preview packages every eligible canonical Experience", async t => {
     }
   });
   assert.equal(catalog.environments[0].contractVersion, "2.0.0");
-  assert.match(catalog.environments[0].presentation.description.es, /Transporte industrial/);
-  assert.match(catalog.environments[0].presentation.description.en, /Industrial transport/);
+  assert.match(catalog.environments[0].presentation.description.es, /simula.*transporte industrial/i);
+  assert.match(catalog.environments[0].presentation.description.en, /simulate.*industrial transport/i);
   assert.equal(catalog.environments[0].presentation.skills.es.length, 8);
   assert.equal(catalog.environments[0].presentation.skills.en.length, 8);
   assert.equal(catalog.environments[1].contractVersion, "2.0.0");
@@ -305,7 +317,7 @@ test("preview packages every eligible canonical Experience", async t => {
   assert.equal(env003.contractVersion, "2.0.0");
   assert.equal(env003.title, "Industrial Communications & Networks");
   assert.equal(env003.presentation.title.es, "Comunicaciones y Redes Industriales");
-  assert.match(env003.presentation.description.en, /physical connectivity.*control networks.*data exchange/iu);
+  assert.match(env003.presentation.description.en, /connectivity.*data exchange.*simulated industrial networks/iu);
   assert.deepEqual(env003.hotspots, [
     { experienceEditorialId: "EE-0021", x: 56, y: 33 },
     { experienceEditorialId: "EE-0022", x: 42, y: 22 },
@@ -393,6 +405,31 @@ test("preview packages every eligible canonical Experience", async t => {
   await access(path.join(generatedRoot, "evaluation", "experienceEvaluator.js"));
 });
 
+test("ENV-004 preview keeps the approved original images and does not serve the ten archived originals", async t => {
+  const root = await createRepository();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await packageExperienceEngine({ repositoryRoot: root, mode: "preview" });
+  const generated = path.join(root, "Frontend", "generated", "experience-engine");
+  const catalog = await readJson(path.join(generated, "catalog.json"));
+  for (const [editorialId, archivedIds] of [
+    ["EE-0039", ["002", "003", "004", "005", "006", "007"]],
+    ["EE-0040", ["003", "004", "006", "007"]]
+  ]) {
+    const entry = catalog.experiences.find(candidate => candidate.editorialId === editorialId);
+    for (const locale of ["es", "en"]) {
+      const artifact = await readJson(path.join(generated, entry.locales[locale]));
+      for (const suffix of archivedIds) {
+        assert.ok(!artifact.public.visual.assets.some(asset => asset.id === `ART-${suffix}`));
+        await assert.rejects(access(path.join(generated, "assets", entry.id,
+          `${editorialId}_ART-${suffix}.png`)), { code: "ENOENT" });
+      }
+      const cover = artifact.public.visual.assets.find(asset => asset.id === artifact.public.visual.cover_asset_id);
+      assert.equal(path.basename(cover.src), `${editorialId}_ART-001.png`);
+      await access(path.join(generated, cover.src));
+    }
+  }
+});
+
 test("published browser files contain no reserved runtime data or authoring document", async t => {
   const root = await createRepository();
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -469,14 +506,23 @@ test("publish excludes technical-review experiences while preview includes them"
     .replace('    status: "pass"', '    status: "pass_with_warnings"');
   await writeFile(source, authoring, "utf8");
 
+  await assert.rejects(
+    packageExperienceEngine({ repositoryRoot: root, mode: "publish" }),
+    /ENV-001.*EE-0001/s
+  );
+  // This fixture is testing the independent experience gate, so ENV-001
+  // is returned to preview after the atomic published-ENV failure is proved.
+  await setFixtureEnv001Preview(root);
   const publish = await packageExperienceEngine({ repositoryRoot: root, mode: "publish" });
   const preview = await packageExperienceEngine({ repositoryRoot: root, mode: "preview" });
+  const catalog = await readJson(path.join(root, publish.output, "catalog.json"));
 
-  assert.deepEqual(publish.packaged, ["EXP-SENSOR-INTERMITTENT-002"]);
+  assert.deepEqual(catalog.experiences.map(item => item.editorialId).sort(),
+    publishedPracticeIds.filter(id => id !== "EE-0001"));
   assert.equal(publish.skipped.some(item => item.reason === "publication_state"), true);
   assert.deepEqual(preview.packaged, [...["EXP-BACNET-DEVICE-029", "EXP-CANOPEN-NODE-028", "EXP-ETHERCAT-SLAVE-027", "EXP-FLOW-LOOP-017", "EXP-GRAPH-SEQUENCE-007", "EXP-HMI-STATE-009", "EXP-IMPULSE-LAG-019", "EXP-INDUCTIVE-GAP-011", "EXP-IOLINK-DEVICE-008", "EXP-LEVEL-REFERENCE-018", "EXP-LOOP-COMPLIANCE-020", "EXP-MODBUS-RTU-025", "EXP-MODBUS-TCP-026", "EXP-MULTISYSTEM-JAM-010", "EXP-OPCUA-DATA-030", "EXP-PNEUMATIC-CYLINDER-004", "EXP-PNEUMATIC-CYLINDER-014", "EXP-PNEUMATIC-LINE-013", "EXP-PRESSURE-SCALING-012", "EXP-PROFIBUS-STATION-023", "EXP-PROFIBUS-TERMINATION-024", "EXP-PROFINET-DEVICE-021", "EXP-PROFINET-DEVICE-022", "EXP-PROFINET-LINK-006", "EXP-SAFETY-GATE-005", "EXP-SENSOR-INTERMITTENT-002", "EXP-SENSOR-SIGNAL-001", "EXP-SICK-DISTANCE-015", "EXP-THERMOCOUPLE-POLARITY-016", "EXP-VFD-AUTHORITY-003"], ...["EXP-CB-DIAG-044", "EXP-CB-DIAG-045", "EXP-CB-DIAG-046", "EXP-IC-DIAG-041", "EXP-IC-DIAG-042", "EXP-IC-DIAG-043"], ...["EXP-ELECTRICAL-SUPPLY-031", "EXP-ELECTRICAL-CONTACTOR-032", "EXP-ELECTRICAL-OVERLOAD-033", "EXP-ELECTRICAL-PHASE-034", "EXP-ELECTRICAL-PROTECTION-035", "EXP-ELECTRICAL-RETURN-036", "EXP-ELECTRICAL-CONTACT-037", "EXP-ELECTRICAL-ROTATION-038", "EXP-ELECTRICAL-DROP-039", "EXP-ELECTRICAL-INSULATION-040"]].sort());
   assert.deepEqual(preview.environments, ["ENV-001", "ENV-002", "ENV-003", "ENV-004"]);
-  assert.deepEqual(publish.environments, []);
+  assert.deepEqual(publish.environments, publishedEnvironments.slice(1));
 });
 
 test("concurrent preview and publish builds keep separate complete catalogs", async t => {
@@ -492,10 +538,26 @@ test("concurrent preview and publish builds keep separate complete catalogs", as
   const publishCatalog = await readJson(path.join(root, publish.output, "catalog.json"));
   assert.equal(previewCatalog.mode, "preview");
   assert.equal(publishCatalog.mode, "publish");
-  assert.ok(previewCatalog.environments.some(item => item.id === "ENV-004"));
-  assert.equal(publishCatalog.environments.length, 0);
-  assert.ok(previewCatalog.experiences.some(item => item.id === "EXP-ELECTRICAL-ROTATION-038"));
-  assert.ok(publishCatalog.experiences.every(item => !item.id.startsWith("EXP-ELECTRICAL-")));
+  assert.deepEqual(previewCatalog.environments.map(item => item.id), publishedEnvironments);
+  assert.deepEqual(publishCatalog.environments.map(item => item.id), publishedEnvironments);
+  assert.equal(previewCatalog.experiences.length, 46);
+  assert.deepEqual(publishCatalog.experiences.map(item => item.editorialId).sort(), publishedPracticeIds);
+  assert.ok(publishCatalog.experiences.every(item => item.access === "free" && item.class === "practice"));
+  for (const [i, env] of publishCatalog.environments.entries()) {
+    assert.equal(env.lifecycle, "published");
+    assert.equal(env.capacity, 10);
+    assert.deepEqual(env.hotspots.map(item => item.experienceEditorialId).sort(),
+      publishedPracticeIds.slice(i * 10, i * 10 + 10));
+    for (const locale of ["es", "en"]) {
+      await access(path.join(root, publish.output, env.theory.locales[locale]));
+    }
+  }
+  for (const item of publishCatalog.experiences) {
+    assert.deepEqual(Object.keys(item.locales).sort(), ["en", "es"]);
+    for (const file of Object.values(item.locales)) {
+      await access(path.join(root, publish.output, file));
+    }
+  }
   for (const item of previewCatalog.experiences) {
     for (const file of Object.values(item.locales ?? {})) {
       await access(path.join(root, preview.output, file));
@@ -540,6 +602,7 @@ test("catalog modes enforce the complete approved publication-state boundary", a
       .replace('    status: "pass"', `    status: "${scenario.validation}"`);
     await writeFile(source, authoring, "utf8");
 
+    await setFixtureEnv001Preview(root);
     const preview = await packageExperienceEngine({ repositoryRoot: root, mode: "preview" });
     const publish = await packageExperienceEngine({ repositoryRoot: root, mode: "publish" });
     assert.equal(
@@ -552,6 +615,8 @@ test("catalog modes enforce the complete approved publication-state boundary", a
       scenario.publish,
       `publish/${scenario.status}/${scenario.validation}`
     );
+    // Avoid retaining several complete preview and publish trees at once.
+    await rm(root, { recursive: true, force: true });
   }
 });
 

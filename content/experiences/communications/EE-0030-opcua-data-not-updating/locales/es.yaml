@@ -3,7 +3,7 @@ translations:
   title: Datos OPC UA sin actualizar
   summary: Diagnostica un cliente OPC UA conectado cuyo valor monitorizado no cambia porque el monitored item está en MonitoringMode=Sampling cuando debe estar en Reporting, separando sesión, suscripción, calidad y timestamps antes de corregirlo.
   scenario:
-    initial_context: Un cliente OPC UA mantiene la conexión con el servidor, pero una variable de proceso monitorizada no se actualiza como espera el operador.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. Un cliente OPC UA mantiene la conexión con el servidor, pero una variable de proceso monitorizada no se actualiza como espera el operador.
     operational_state: La sesión OPC UA aparece conectada, la suscripción tiene PublishingEnabled=true y el cliente conserva el nodo y el atributo Value correctos, pero el monitored item está en MonitoringMode=Sampling. El servidor puede muestrear y poner valores en cola sin enviar las notificaciones normales de cambio mientras el item no pase a Reporting.
     initiating_event: La pantalla del cliente conserva un valor antiguo mientras la operación espera datos actuales. Antes de reiniciar la sesión, cambiar el endpoint o forzar la variable hay que comprobar sesión, suscripción, NodeId, atributo Value, MonitoringMode, parámetros efectivos de muestreo/publicación, calidad y timestamps.
     learner_role: Técnico de automatización responsable de separar conectividad OPC UA, comportamiento de suscripción y calidad de datos antes de intervenir en el servidor o en la variable.
@@ -52,7 +52,7 @@ translations:
       media_ids: ["ART-003"]
     EVID-04-SAMPLING-PUBLISHING:
       source: Parámetros de suscripción y monitored item
-      content: Para la simulación se solicitan sampling interval de 250 ms, publishing interval de 1000 ms y queue size 10; hay que comprobar los valores revisados por el servidor. Estos intervalos no sustituyen MonitoringMode=Reporting, y una suscripción que publica no reporta este item mientras permanezca en Sampling.
+      content: Para la simulación se solicitan sampling interval de 250 ms, publishing interval de 1000 ms y queue size 10; hay que comprobar los valores revisados por el servidor. Estos intervalos no sustituyen MonitoringMode=Reporting, y sin disparo configurado en este caso, la suscripción no reporta las notificaciones normales de cambio de este item en Sampling.
       media_ids: ["ART-004"]
     EVID-05-DATA-QUALITY:
       source: DataValue del cliente OPC UA
@@ -125,7 +125,7 @@ translations:
   assets:
     ART-001:
       alt: Vista didáctica tipo UaExpert con sesión OPC UA conectada, endpoint accesible y un valor monitorizado conservado.
-      caption: 'Sesión: el cliente está conectado y conserva un valor visible mientras se investiga la falta de actualización.'
+      caption: 'Sesión simulada: la pantalla conserva un valor. Security None y el tipo Float son detalles ilustrativos, no una recomendación ni evidencia del tipo real.'
     ART-002:
       alt: Panel didáctico de suscripción OPC UA con PublishingEnabled=True y el monitored item asociado.
       caption: 'Suscripción: PublishingEnabled está activo y debe separarse del estado general de la sesión.'
@@ -140,10 +140,10 @@ translations:
       caption: 'Calidad: StatusCode Good es visible, pero la imagen por sí sola no demuestra el valor actual.'
     ART-006:
       alt: DataValue didáctico con valor 750.0, StatusCode Good y SourceTimestamp y ServerTimestamp diferentes.
-      caption: 'Timestamps: valor, calidad y tiempos de origen y servidor se leen juntos sin exigir que sean iguales.'
+      caption: 'Se contrastan valor, calidad y timestamps. Float y Double en las vistas ilustrativas no acreditan el tipo del nodo.'
     ART-007:
       alt: Vista didáctica de recuperación con MonitoringMode=Reporting, valor 780.0 y registro de DataChangeNotification recibida.
-      caption: 'Recuperación: SetMonitoringMode=Reporting es aceptado y Publish entrega una DataChangeNotification.'
+      caption: 'Recuperación simulada: se comprueba que SetMonitoringMode acepta Reporting y que Publish entrega una DataChangeNotification.'
   completion:
     title: Debrief técnico
     summary: La sesión OPC UA y la suscripción estaban activas, pero el monitored item permanecía en MonitoringMode=Sampling en lugar de Reporting. Tras aplicar SetMonitoringMode=Reporting y comprobar el resultado satisfactorio del servicio, el cliente recibió DataChangeNotification con calidad adecuada y timestamps coherentes.

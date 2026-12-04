@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -563,8 +563,9 @@ private:
       - Intercambio cíclico confirmado.
       - I/O y función verificadas.
   technical_validation:
-    status: pass
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - El buffer identifica DP_Station_03 sin afirmar por sí solo la causa.
       - La comparación con estaciones vecinas separa fallo selectivo y caída común del segmento.
       - La dirección esperada y la real se comparan antes de intervenir.

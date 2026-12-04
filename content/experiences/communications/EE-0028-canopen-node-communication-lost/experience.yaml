@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -33,7 +33,7 @@ public:
   summary: Diagnostica una alarma de supervisión heartbeat en un nodo CANopen separando la ausencia de heartbeat de una pérdida total del bus CAN antes de restaurar la configuración del productor.
   estimated_duration: 25
   scenario:
-    initial_context: El controlador informa de una alarma de supervisión CANopen y los valores del nodo dejan de actualizarse de forma fiable.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. El controlador informa de una alarma de supervisión CANopen y los valores del nodo dejan de actualizarse de forma fiable.
     operational_state: El bus CAN sigue presente y se observan tramas de otros participantes, pero el nodo supervisado no produce su heartbeat mientras el consumidor mantiene activa la vigilancia; el controlador genera un timeout de supervisión.
     initiating_event: El diagnóstico online muestra un fallo de heartbeat. Antes de cambiar terminación, cableado o dirección hay que comparar la configuración productor/consumidor, las tramas observadas y el estado NMT.
     learner_role: Técnico de automatización responsable de distinguir una pérdida de supervisión CANopen de una pérdida completa de comunicación antes de restaurar el nodo.
@@ -155,7 +155,7 @@ public:
     - id: EVID-06-RECOVERY
       type: functional_test
       source: Monitor CANopen y datos de proceso
-      content: Tras restaurar la producción de heartbeat, aparecen pulsos periódicos del nodo, desaparece el timeout, el estado NMT permanece operativo según la configuración y los datos se actualizan en lecturas repetidas.
+      content: Tras restaurar la producción de heartbeat, se observan tramas heartbeat periódicas del nodo, desaparece el timeout, el estado NMT permanece operativo según la configuración y los datos se actualizan en lecturas repetidas.
       reliability: confirmed
       revealed_by:
         - DEC-05-VERIFY-HEARTBEAT
@@ -226,7 +226,7 @@ public:
       - id: ART-001
         type: image
         src: assets/EXP-CANOPEN-NODE-028/01-incident.png
-        alt: Vista CODESYS estilo CANopen con timeout de heartbeat del nodo supervisado y actividad de otros participantes.
+        alt: Vista simulada CODESYS estilo CANopen con timeout de heartbeat del nodo supervisado y actividad de otros participantes.
         caption: 'Incidente: el consumidor informa de un timeout mientras el bus conserva actividad visible.'
         purpose: catalog_cover
       - id: ART-002
@@ -239,7 +239,7 @@ public:
         type: image
         src: assets/EXP-CANOPEN-NODE-028/03-consumer-monitoring.png
         alt: Configuración del consumidor CANopen con la supervisión heartbeat habilitada para el nodo.
-        caption: 'Consumidor: la vigilancia permanece activa y conserva la expectativa que debe compararse.'
+        caption: 'El consumidor vigila al nodo 5; el productor local mostrado en el panel inferior no es el productor del nodo 5.'
         purpose: evidence
       - id: ART-004
         type: image
@@ -251,13 +251,13 @@ public:
         type: image
         src: assets/EXP-CANOPEN-NODE-028/05-sdo-nmt.png
         alt: Panel CANopen con consulta SDO y estado NMT del nodo supervisado.
-        caption: 'NMT y SDO: la interfaz es ilustrativa y sirve para separar estado consultable de supervisión periódica.'
+        caption: 'La consulta SDO y el estado NMT son datos separados; leer el objeto 0x1000 no demuestra por sí solo el estado NMT ni el heartbeat periódico.'
         purpose: evidence
       - id: ART-006
         type: image
         src: assets/EXP-CANOPEN-NODE-028/06-recovery.png
         alt: Monitor CANopen con heartbeat recuperado, estado NMT operativo y actividad de datos.
-        caption: 'Recuperación: el heartbeat vuelve y la aceptación exige comprobar también el estado y los datos.'
+        caption: 'La traza simulada muestra el heartbeat 0x705 del nodo 5. Las otras tramas no prueban una actualización de sus datos de aplicación.'
         purpose: evidence
   completion:
     title: Debrief técnico
@@ -548,7 +548,8 @@ private:
       - Estado NMT esperado.
       - Datos de proceso válidos en lecturas repetidas.
   technical_validation:
-    status: pending
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - 'Caso definido por el contrato ENV-003: un nodo CANopen deja de producir heartbeat mientras el consumidor mantiene activa la supervisión.'
       - La unidad textual queda pendiente de revisión técnica y de assets visuales aprobados.

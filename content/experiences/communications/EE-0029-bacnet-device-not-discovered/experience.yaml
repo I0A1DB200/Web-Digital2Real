@@ -5,7 +5,7 @@ metadata:
   content_version: '1.0'
   class: practice
   access: free
-  status: technical_review
+  status: "published"
   language: es
 localization:
   default_locale: es
@@ -33,7 +33,7 @@ public:
   summary: Diagnostica una alarma de descubrimiento BACnet/IP entre subredes separando disponibilidad del controlador, direccionamiento y distribución de broadcast antes de restaurar el mecanismo compatible.
   estimated_duration: 25
   scenario:
-    initial_context: El BMS no descubre un controlador BACnet/IP situado en otra subred IP.
+    initial_context: Simulación didáctica; no es un procedimiento de campo. El BMS no descubre un controlador BACnet/IP situado en otra subred IP.
     operational_state: El controlador tiene alimentación y enlace IP local, y el BMS y el controlador están en subredes enrutadas distintas; sin embargo, el descubrimiento BACnet por broadcast no se distribuye entre ellas y el controlador remoto no aparece en la lista local.
     initiating_event: Un escaneo Who-Is del BMS no recibe un I-Am del controlador remoto. Antes de cambiar la IP, la instancia del dispositivo, el cable o el controlador hay que comparar IP, máscara, enrutamiento, tráfico Who-Is/I-Am y la configuración BBMD o Foreign Device cuando corresponda.
     learner_role: Técnico de automatización responsable de distinguir disponibilidad del controlador, direccionamiento y descubrimiento BACnet entre subredes.
@@ -147,7 +147,7 @@ public:
     - id: EVID-05-BBMD-CONFIG
       type: inspection
       source: Configuración de descubrimiento BACnet/IP
-      content: No hay una distribución BBMD compatible ni un registro Foreign Device configurado para el descubrimiento entre subredes; el mecanismo exacto depende de la arquitectura aprobada.
+      content: En este caso simulado, el BBMD local está habilitado, pero su tabla BDT no incluye al BBMD remoto y no hay registro Foreign Device configurado. El mecanismo apropiado depende de la arquitectura.
       reliability: confirmed
       revealed_by:
         - DEC-03-COMPARE-DISCOVERY
@@ -239,25 +239,25 @@ public:
         type: image
         src: assets/EXP-BACNET-DEVICE-029/03-subnet-routing.png
         alt: Diagrama didáctico con dos subredes IP, router L3, dos BBMD y un controlador BACnet/IP.
-        caption: 'Topología: existe una ruta IP entre subredes, pero el descubrimiento BACnet necesita distribución compatible.'
+        caption: 'El ejemplo usa dos subredes IP del mismo ámbito lógico BACnet/IP. Los números de red de las ilustraciones no prueban que existan dos redes BACnet distintas.'
         purpose: evidence
       - id: ART-004
         type: image
         src: assets/EXP-BACNET-DEVICE-029/04-whois-traffic.png
-        alt: Captura BACnet/IP con solicitudes Who-Is del BMS y respuestas I-Am locales sin respuesta del controlador remoto.
+        alt: Traza simulada BACnet/IP con solicitudes Who-Is del BMS y respuestas I-Am locales sin respuesta del controlador remoto.
         caption: 'Tráfico: el Who-Is está presente y la ausencia del I-Am remoto delimita el ámbito observado.'
         purpose: evidence
       - id: ART-005
         type: image
         src: assets/EXP-BACNET-DEVICE-029/05-bbmd-config.png
         alt: Configuración BBMD con el servicio habilitado y la tabla de distribución sin la entrada remota.
-        caption: 'BBMD: la distribución está habilitada, pero la tabla no contiene el BBMD de la otra subred.'
+        caption: 'El servicio BBMD está habilitado, pero la tabla BDT no incluye al BBMD remoto de la simulación.'
         purpose: evidence
       - id: ART-006
         type: image
         src: assets/EXP-BACNET-DEVICE-029/06-recovery.png
-        alt: Captura de recuperación con I-Am del dispositivo 3001 y lectura ReadProperty de Object_Name.
-        caption: 'Recuperación: aparece el I-Am remoto y una lectura ReadProperty/ComplexACK confirma la propiedad conocida.'
+        alt: Traza simulada de recuperación con I-Am del dispositivo 3001 y lectura ReadProperty de Object_Name.
+        caption: 'La recuperación simulada muestra I-Am y ReadProperty/ComplexACK; la imagen no es una traza del reenvío entre BBMD.'
         purpose: evidence
   completion:
     title: Debrief técnico
@@ -548,7 +548,8 @@ private:
       - Propiedad conocida leída con calidad válida.
       - Lectura repetida conforme al procedimiento.
   technical_validation:
-    status: pending
+    status: "pass"
     evidence:
+      - "Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real."
       - 'Caso definido por el contrato ENV-003: un controlador BACnet/IP disponible en otra subred no aparece porque el mecanismo de distribución de broadcast de descubrimiento no está configurado.'
       - La unidad textual queda pendiente de revisión técnica y de assets visuales aprobados.

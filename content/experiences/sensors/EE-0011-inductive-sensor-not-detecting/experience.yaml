@@ -5,7 +5,7 @@ metadata:
   content_version: "1.0"
   class: "practice"
   access: "free"
-  status: "technical_review"
+  status: "published"
   language: "es"
 localization:
   default_locale: "es"
@@ -572,4 +572,4 @@ private:
     recovery: ["Corregir la geometría con seguridad.","Verificar la condición asegurada y toda la cadena."]
   technical_validation:
     status: "pass"
-    evidence: ["Especificación y siete assets congelados aportados por el usuario.","Sn no se utiliza como umbral digital exacto.","Asset 07 conserva su rótulo original; no acredita por sí solo la condición asegurada.","Referencia del fabricante: https://www.turck.us/en/product/1644874"]
+    evidence: ["Revisión técnica humana confirmada por el titular de D2R el 4 de diciembre de 2026 para el PR #35, versión 3d3b64e, como simulación didáctica; no valida una instalación real.", "Especificación y siete assets congelados aportados por el usuario.","Sn no se utiliza como umbral digital exacto.","Asset 07 conserva su rótulo original; no acredita por sí solo la condición asegurada.","Referencia del fabricante: https://www.turck.us/en/product/1644874"]

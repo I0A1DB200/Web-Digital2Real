@@ -247,7 +247,7 @@ public:
         type: "image"
         src: "assets/EXP-ELECTRICAL-SUPPLY-031/01-cabinet-layout.png"
         alt: "Distribución ilustrada de un cuadro con PS1 24 VDC / 5 A, CPU S7-1200 A1, estación ET 200SP A2 y bornero X1."
-        caption: "Solo orientación; no acredita el cableado real ni coordinación de protecciones."
+        caption: "Ilustración de la disposición de equipos. No utilizar como esquema de cableado."
         purpose: "catalog_cover"
       - id: "ART-002"
         type: "image"

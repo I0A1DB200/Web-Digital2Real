@@ -104,7 +104,7 @@ translations:
   assets:
     ART-001:
       alt: "Illustrated cabinet layout with PS1 rated 24 VDC / 5 A, S7-1200 CPU A1, ET 200SP station A2 and terminal block X1."
-      caption: "Orientation only; it does not establish actual wiring or protection coordination."
+      caption: "Illustration of the equipment layout. Do not use as a wiring diagram."
     ART-002:
       alt: "Multifilar-style functional schematic with 230 VAC input, PS1, F1/F2 and YV1/YV2 actuators; connections are not technically validated."
       caption: "Do not use as an installation drawing or treat it as an approved netlist."

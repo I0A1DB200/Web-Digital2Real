@@ -104,7 +104,7 @@ translations:
   assets:
     ART-001:
       alt: "Distribución ilustrada de un cuadro con PS1 24 VDC / 5 A, CPU S7-1200 A1, estación ET 200SP A2 y bornero X1."
-      caption: "Solo orientación; no acredita el cableado real ni coordinación de protecciones."
+      caption: "Ilustración de la disposición de equipos. No utilizar como esquema de cableado."
     ART-002:
       alt: "Esquema funcional de estilo multifilar con entrada 230 VAC, PS1, F1/F2 y actuadores YV1/YV2; conexiones sin validación técnica."
       caption: "No utilizar como documento de instalación ni atribuirle una netlist aprobada."

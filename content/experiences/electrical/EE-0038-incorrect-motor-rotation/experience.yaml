@@ -31,7 +31,7 @@ capability_references:
 public:
   slug: "incorrect-motor-rotation"
   title: "El motor gira en sentido contrario"
-  summary: "Tras sustituir -M4 en un transportador, el motor trifásico gira en sentido contrario al previsto. Se requiere confirmar accionamiento y documentación. Cualquier corrección real exige consignación, personal competente y verificación de riesgos mecánicos; no se propone maniobra en tensión. Preview didáctico con recursos sintéticos; revisión técnica humana pendiente."
+  summary: "Simulación didáctica. Tras sustituir -M4 en un transportador, el motor trifásico gira en sentido contrario al previsto. Se requiere confirmar accionamiento y documentación. Cualquier corrección real exige consignación, personal competente y verificación de riesgos mecánicos; no se propone maniobra en tensión."
   estimated_duration: 20
   scenario:
     initial_context: "Tras sustituir -M4 en un transportador, el motor trifásico gira en sentido contrario al previsto. Se requiere confirmar accionamiento y documentación. Cualquier corrección real exige consignación, personal competente y verificación de riesgos mecánicos; no se propone maniobra en tensión."
@@ -39,7 +39,7 @@ public:
     initiating_event: "El motor gira en sentido contrario"
     learner_role: "Técnico que interpreta un caso simulado y justifica diagnóstico, intervención y verificación."
     safety_context:
-      safe_state: "Caso didáctico simulado. Las lecturas energizadas son registros ya obtenidos por personal autorizado. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
+      safe_state: "Simulación didáctica. Las lecturas y los esquemas son material del ejercicio, no registros de una instalación real. Se compara el orden de fases respecto al montaje de referencia del caso; no se prescribe un sentido absoluto, una conexión de devanados ni una intervención real. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
       intervention_constraints:
         - "El alumno interpreta registros; no realiza trabajos en tensión ni maniobras sobre una instalación real."
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
@@ -239,7 +239,7 @@ public:
       stage_id: "STAGE-05-VERIFY-RECOVERY"
       action: "Mantener giro inverso porque el motor funciona."
   visual:
-    educational_purpose: "Recursos sintéticos progresivos; revisión humana pendiente. La portada es contexto, no prueba eléctrica."
+    educational_purpose: "Los gráficos acompañan la investigación simulada; no son evidencias de campo. La portada solo aporta contexto."
     representation: "available"
     cover_asset_id: "ART-001"
     assets:

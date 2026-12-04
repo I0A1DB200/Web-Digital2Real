@@ -1,20 +1,20 @@
 locale: "en"
 translations:
   title: "Auxiliary circuit protection trips"
-  summary: "Electronic fuse -F24.2 on a 24 VDC branch disconnects when -Y2 is commanded. Other branches remain active. Identify the exact protection and branch before changing limits or replacing the supply. Preview with illustrations; publication blocked pending technical review."
+  summary: "Educational simulation. Electronic fuse -F24.2 on a 24 VDC branch disconnects when -Y2 is commanded. Other branches remain active. Identify the exact protection and branch before changing limits or replacing the supply."
   scenario:
     initial_context: "Electronic fuse -F24.2 on a 24 VDC branch disconnects when -Y2 is commanded. Other branches remain active. Identify the exact protection and branch before changing limits or replacing the supply."
     operational_state: "Only incident facts are known; records are disclosed by stage. Notebook — reading path in Engineering Notes: article-015 (NB-EL-07): Industrial 24 VDC power supplies; article-016 (NB-EL-08): Fuses, circuit breakers and overcurrent protection; article-017 (NB-EL-09): RCDs, insulation and PE; article-018 (NB-EL-10): Selectivity, segregation and distribution; article-026 (NB-EL-18): Terminals, potentials and numbering; article-029 (NB-EL-21): Diagnostic method; article-032 (NB-EL-24): Insulation and leakage"
     initiating_event: "Auxiliary circuit protection trips"
     learner_role: "Technician interpreting a simulated case and justifying diagnosis, intervention and verification."
     safety_context:
-      safe_state: "Simulated teaching case. Energized readings are records already obtained by authorized personnel. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
+      safe_state: "Educational simulation. Readings and drawings are exercise material, not records of a real installation. Other branches staying active is an observation in this scenario, not a selectivity certification. Do not reproduce a short circuit as a test. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
       intervention_constraints:
         - "The learner interprets records; no live work or operations on a real installation are performed."
         - "Do not bypass STOP, E-STOP, overload relays, RCDs or other protection; do not use PE as a return."
         - "Do not measure resistance on energized circuits or connect an insulation tester to connected electronics."
         - "Intervention only by competent, authorized personnel under the applicable procedure; no LOTO sequences, PPE or regulatory thresholds are invented."
-        - "Text preview: evidence images and technical/editorial review pending; this is not approved material for real operation."
+        - "Simulated materials are not approved for real operation."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — reading path in Engineering Notes: article-015 (NB-EL-07): Industrial 24 VDC power supplies; article-016 (NB-EL-08): Fuses, circuit breakers and overcurrent protection; article-017 (NB-EL-09): RCDs, insulation and PE; article-018 (NB-EL-10): Selectivity, segregation and distribution; article-026 (NB-EL-18): Terminals, potentials and numbering; article-029 (NB-EL-21): Diagnostic method; article-032 (NB-EL-24): Insulation and leakage"
@@ -100,7 +100,7 @@ translations:
     DEC-05-A: "The proposal “Only clear the event.” is not supported by this record.  Review: The short circuit is in the cable downstream of F24.2; protection fulfils its function. Repair requires replacing the section and correcting its mechanical protection. Repeated resets or a higher rating do not correct the defect. Choose again without carrying out the proposed option."
     DEC-05-C: "The proposal “Leave Y2 disconnected without documenting it.” is not supported by this record.  Review: The short circuit is in the cable downstream of F24.2; protection fulfils its function. Repair requires replacing the section and correcting its mechanical protection. Repeated resets or a higher rating do not correct the defect. Choose again without carrying out the proposed option."
   visual:
-    educational_purpose: "Simulated-case illustrations; conflicting assets hidden and human technical review pending."
+    educational_purpose: "The visuals support the simulated investigation; they are not field evidence. The cover provides context only."
   assets:
     ART-001:
       alt: "Illustrated PS1, F24 and PLC cabinet; channel 2 indicates disconnection."

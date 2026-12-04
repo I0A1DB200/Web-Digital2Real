@@ -12,8 +12,8 @@ environment:
       es: "Comunicaciones y Redes Industriales"
       en: "Industrial Communications & Networks"
     description:
-      es: "Diagnóstico de conectividad física, redes de control e intercambio de datos entre controladores, dispositivos de campo y sistemas de supervisión."
-      en: "Diagnosis of physical connectivity, control networks and data exchange between controllers, field devices and supervisory systems."
+      es: "Practica el diagnóstico de conectividad e intercambio de datos en redes industriales simuladas."
+      en: "Practice diagnosing connectivity and data exchange in simulated industrial networks."
     skills:
       es: ["Conectividad física", "Redes de control", "Intercambio de datos", "Diagnóstico de comunicaciones", "Seguridad OT"]
       en: ["Physical connectivity", "Control networks", "Data exchange", "Communication diagnostics", "OT security"]

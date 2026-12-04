@@ -31,7 +31,7 @@ capability_references:
 public:
   slug: "24vdc-supply-voltage-collapse"
   title: "La alimentación de 24 V cae al arrancar"
-  summary: "Una cinta se detiene al intentar activar dos electroválvulas. El PLC permanece energizado, pero un módulo de E/S remoto reinicia. Fuente -PS1 nominal 24 VDC / 5 A; ramas separadas para PLC y actuadores. Aún no se ha localizado el origen del reinicio. Ilustraciones simuladas; revisión técnica humana pendiente."
+  summary: "Simulación didáctica. Una cinta se detiene al intentar activar dos electroválvulas. El PLC permanece energizado, pero un módulo de E/S remoto reinicia. Fuente -PS1 nominal 24 VDC / 5 A; ramas separadas para PLC y actuadores. Aún no se ha localizado el origen del reinicio."
   estimated_duration: 20
   scenario:
     initial_context: "Una cinta se detiene al intentar activar dos electroválvulas. El PLC permanece energizado, pero un módulo de E/S remoto reinicia. Fuente -PS1 nominal 24 VDC / 5 A; ramas separadas para PLC y actuadores. Aún no se ha localizado el origen del reinicio."
@@ -39,13 +39,13 @@ public:
     initiating_event: "La alimentación de 24 V cae al arrancar"
     learner_role: "Técnico que interpreta un caso simulado y justifica diagnóstico, intervención y verificación."
     safety_context:
-      safe_state: "Caso didáctico simulado. Las lecturas energizadas son registros ya obtenidos por personal autorizado. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
+      safe_state: "Simulación didáctica. Las lecturas y los esquemas son material del ejercicio, no registros de una instalación real. Los valores y el registro de limitación pertenecen al modelo; superar 5 A nominales no demuestra por sí solo la respuesta de otra fuente ni el umbral de reinicio de ningún equipo. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
       intervention_constraints:
         - "El alumno interpreta registros; no realiza trabajos en tensión ni maniobras sobre una instalación real."
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
         - "No medir resistencia en circuitos energizados ni aplicar megóhmetro a electrónica conectada."
         - "Intervención solo por personal competente y autorizado conforme al procedimiento aplicable; no se inventan secuencias LOTO, EPI ni umbrales normativos."
-        - "Ilustraciones del caso simulado; revisión técnica/editorial humana pendiente. No es material aprobado para operación real."
+        - "El material de simulación no está aprobado para operar instalaciones reales."
   learning_objectives:
     -
       id: "OBJ-TRACE-CIRCUIT"
@@ -253,7 +253,7 @@ public:
         type: "image"
         src: "assets/EXP-ELECTRICAL-SUPPLY-031/02-electrical-schematic.png"
         alt: "Esquema funcional de estilo multifilar con entrada 230 VAC, PS1, F1/F2 y actuadores YV1/YV2; conexiones sin validación técnica."
-        caption: "No utilizar como documento de instalación ni atribuirle una netlist aprobada."
+        caption: "Esquema ilustrativo. X10 repite la etiqueta 4: no usar el dibujo para identificar bornes ni cablear."
         purpose: "evidence"
       - id: "ART-003"
         type: "image"

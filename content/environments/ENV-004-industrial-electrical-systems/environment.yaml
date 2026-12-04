@@ -11,8 +11,8 @@ environment:
       es: "Sistemas eléctricos industriales"
       en: "Industrial Electrical Systems"
     description:
-      es: "Diagnóstico de alimentación, mando, motores, protecciones y cableado mediante casos simulados. Preview textual con imágenes de evidencia y revisión técnica pendientes."
-      en: "Diagnosis of supplies, control, motors, protection and wiring through simulated cases. Text preview with evidence images and technical review pending."
+      es: "Interpreta registros simulados de alimentación, mando, motores, protección y cableado. Los esquemas no son planos de instalación."
+      en: "Interpret simulated records for supplies, control, motors, protection and wiring. Drawings are not installation plans."
     skills:
       es:
         - "Fundamentos eléctricos y medición"

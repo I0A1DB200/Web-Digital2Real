@@ -1,14 +1,14 @@
 locale: "es"
 translations:
   title: "Defecto de aislamiento a masa"
-  summary: "Al activarse el calefactor -EH1 actúa -RCD1. No hay evidencia de sobrecorriente en el magnetotérmico asociado. Se interpreta un caso simulado; no se autoriza intervención energizada ni se anula RCD o PE. Los límites y tensión de ensayo dependen de equipo y norma; no hay umbral universal publicado. Preview con registros didácticos; revisión técnica humana pendiente."
+  summary: "Simulación didáctica. Al activarse el calefactor -EH1 actúa -RCD1. No hay evidencia de sobrecorriente en el magnetotérmico asociado. Se interpreta un caso simulado; no se autoriza intervención energizada ni se anula RCD o PE. Los límites y tensión de ensayo dependen de equipo y norma; no hay umbral universal publicado."
   scenario:
     initial_context: "Al activarse el calefactor -EH1 actúa -RCD1. No hay evidencia de sobrecorriente en el magnetotérmico asociado. Se interpreta un caso simulado; no se autoriza intervención energizada ni se anula RCD o PE. Los límites y tensión de ensayo dependen de equipo y norma; no hay umbral universal publicado."
     operational_state: "Solo se conocen los datos del incidente; los registros se revelan por etapas. Notebook — itinerario en Engineering Notes: article-017 (NB-EL-09): Diferenciales, aislamiento y PE; article-030 (NB-EL-22): Consignación y comprobación de ausencia de tensión; article-032 (NB-EL-24): Aislamiento y fugas; article-033 (NB-EL-25): Verificación, recurrencia y documentación"
     initiating_event: "Defecto de aislamiento a masa"
     learner_role: "Técnico que interpreta un caso simulado y justifica diagnóstico, intervención y verificación."
     safety_context:
-      safe_state: "Caso didáctico simulado. Las lecturas energizadas son registros ya obtenidos por personal autorizado. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
+      safe_state: "Simulación didáctica. Las lecturas y los esquemas son material del ejercicio, no registros de una instalación real. La evidencia limita la anomalía al circuito EH1: no identifica por sí sola si está en el cable, la caja o el calefactor. El modelo no recomienda una tensión de ensayo ni un umbral de aceptación. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
       intervention_constraints:
         - "El alumno interpreta registros; no realiza trabajos en tensión ni maniobras sobre una instalación real."
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
@@ -100,7 +100,7 @@ translations:
     DEC-05-B: "La propuesta «Rearmar diferencial indefinidamente.» no está sustentada por este registro.  Revisa: Se confirma degradación de aislamiento en EH1 favorecida por humedad, con fuga a partes conectadas a PE. Se localiza y corrige el componente o conexión afectado, con secado o recambio apropiado y control de entrada de humedad. La reparación debe verificarse bajo protocolo autorizado. Vuelve a elegir sin ejecutar la opción propuesta."
     DEC-05-C: "La propuesta «Mantener PE desconectado.» no está sustentada por este registro.  Revisa: Se confirma degradación de aislamiento en EH1 favorecida por humedad, con fuga a partes conectadas a PE. Se localiza y corrige el componente o conexión afectado, con secado o recambio apropiado y control de entrada de humedad. La reparación debe verificarse bajo protocolo autorizado. Vuelve a elegir sin ejecutar la opción propuesta."
   visual:
-    educational_purpose: "Registros didácticos progresivos; originales aportados con discrepancias permanecen ocultos; revisión humana pendiente."
+    educational_purpose: "Los gráficos acompañan la investigación simulada; no son evidencias de campo. La portada solo aporta contexto."
   assets:
     ART-001:
       alt: "Contexto sintético del calefactor EH1 con caja de conexiones cerrada."

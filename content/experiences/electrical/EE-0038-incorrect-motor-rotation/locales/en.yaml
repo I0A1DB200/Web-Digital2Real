@@ -1,20 +1,20 @@
 locale: "en"
 translations:
   title: "Motor rotates in the wrong direction"
-  summary: "After -M4 is replaced on a conveyor, the three-phase motor rotates opposite to the intended direction. Drive type and documentation must be confirmed. Any actual correction requires lockout, competent personnel and mechanical-risk verification; no energized operation is proposed. Teaching preview with synthetic media; human technical review pending."
+  summary: "Educational simulation. After -M4 is replaced on a conveyor, the three-phase motor rotates opposite to the intended direction. Drive type and documentation must be confirmed. Any actual correction requires lockout, competent personnel and mechanical-risk verification; no energized operation is proposed."
   scenario:
     initial_context: "After -M4 is replaced on a conveyor, the three-phase motor rotates opposite to the intended direction. Drive type and documentation must be confirmed. Any actual correction requires lockout, competent personnel and mechanical-risk verification; no energized operation is proposed."
     operational_state: "Only incident facts are known; records are disclosed by stage. Notebook — reading path in Engineering Notes: article-014 (NB-EL-06): Single-phase and three-phase supplies; article-022 (NB-EL-14): Three-phase motors, nameplates and overload relays; article-024 (NB-EL-16): Symbols and conventions; article-025 (NB-EL-17): Designations and cross-references; article-026 (NB-EL-18): Terminals, potentials and numbering; article-033 (NB-EL-25): Verification, recurrence and documentation"
     initiating_event: "Motor rotates in the wrong direction"
     learner_role: "Technician interpreting a simulated case and justifying diagnosis, intervention and verification."
     safety_context:
-      safe_state: "Simulated teaching case. Energized readings are records already obtained by authorized personnel. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
+      safe_state: "Educational simulation. Readings and drawings are exercise material, not records of a real installation. Phase order is compared with this case's reference arrangement. No absolute rotation direction, winding connection or real intervention is specified. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
       intervention_constraints:
         - "The learner interprets records; no live work or operations on a real installation are performed."
         - "Do not bypass STOP, E-STOP, overload relays, RCDs or other protection; do not use PE as a return."
         - "Do not measure resistance on energized circuits or connect an insulation tester to connected electronics."
         - "Intervention only by competent, authorized personnel under the applicable procedure; no LOTO sequences, PPE or regulatory thresholds are invented."
-        - "Preview with synthetic media; technical/editorial review pending, not approved for real operation."
+        - "Simulated materials are not approved for real operation."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — reading path in Engineering Notes: article-014 (NB-EL-06): Single-phase and three-phase supplies; article-022 (NB-EL-14): Three-phase motors, nameplates and overload relays; article-024 (NB-EL-16): Symbols and conventions; article-025 (NB-EL-17): Designations and cross-references; article-026 (NB-EL-18): Terminals, potentials and numbering; article-033 (NB-EL-25): Verification, recurrence and documentation"
@@ -100,7 +100,7 @@ translations:
     DEC-05-A: "The proposal “Checking no-load rotation without protection is sufficient.” is not supported by this record.  Review: Terminals have been restored to the drawing in the scenario's authorized intervention. This correction alone does not establish recovery: direction, load, guards, interlocks and documentation still require an authorized test. Choose again without carrying out the proposed option."
     DEC-05-C: "The proposal “Keep reverse rotation because the motor operates.” is not supported by this record.  Review: Terminals have been restored to the drawing in the scenario's authorized intervention. This correction alone does not establish recovery: direction, load, guards, interlocks and documentation still require an authorized test. Choose again without carrying out the proposed option."
   visual:
-    educational_purpose: "Progressive synthetic visuals; human review pending. Cover is context, not electrical proof."
+    educational_purpose: "The visuals support the simulated investigation; they are not field evidence. The cover provides context only."
   assets:
     ART-001:
       alt: "Original synthetic illustration of a closed-box three-phase motor beside a guarded conveyor."

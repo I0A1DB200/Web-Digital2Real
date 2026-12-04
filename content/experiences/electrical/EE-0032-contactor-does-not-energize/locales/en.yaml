@@ -1,21 +1,21 @@
 locale: "en"
 translations:
   title: "Contactor does not energize"
-  summary: "Pressing START does not close -KM1. The 24 VDC control circuit is +24V → -S0 STOP NC → -F2 protective NC contact → -S1 START NO → -KM1:A1 → A2:0V, with an NO KM1 seal-in auxiliary. Supplied records are interpreted; no real circuit is operated. Preview with illustrations; technical review pending."
+  summary: "Educational simulation. Pressing START does not close -KM1. The 24 VDC control circuit is +24V → -S0 STOP NC → -F2 protective NC contact → -S1 START NO → -KM1:A1 → A2:0V, with an NO KM1 seal-in auxiliary. Supplied records are interpreted; no real circuit is operated."
   scenario:
     initial_context: "Pressing START does not close -KM1. The 24 VDC control circuit is +24V → -S0 STOP NC → -F2 protective NC contact → -S1 START NO → -KM1:A1 → A2:0V, with an NO KM1 seal-in auxiliary. Supplied records are interpreted; no real circuit is operated."
     operational_state: "Only incident facts are known; records are disclosed by stage. Notebook — reading path in Engineering Notes: article-012 (NB-EL-04): Multimeters, clamps and interpreting measurements; article-019 (NB-EL-11): Control versus power; article-020 (NB-EL-12): Contactors, coils and auxiliaries; article-021 (NB-EL-13): Pushbuttons, seal-in and interlocks; article-027 (NB-EL-19): Reading control schematics; article-029 (NB-EL-21): Diagnostic method"
     initiating_event: "Contactor does not energize"
     learner_role: "Technician interpreting a simulated case and justifying diagnosis, intervention and verification."
     safety_context:
-      safe_state: "Simulated teaching case. Energized readings are records already obtained by authorized personnel. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
+      safe_state: "Educational simulation. Readings and drawings are exercise material, not records of a real installation. Interpret the contact and return in the exercise circuit. Equal potentials do not establish performance under load; terminal markings on real equipment require separate verification. Before invasive inspection, continuity, resistance or insulation testing: de-energization, lockout, verified absence of voltage and stored-energy control under the installation procedure."
       intervention_constraints:
         - "The learner interprets records; no live work or operations on a real installation are performed."
         - "Do not bypass STOP, E-STOP, overload relays, RCDs or other protection; do not use PE as a return."
         - "Do not measure resistance on energized circuits or connect an insulation tester to connected electronics."
         - "The S1 continuity record requires a de-energized circuit, verified absence of voltage and sufficient isolation to eliminate parallel paths."
         - "Intervention only by competent, authorized personnel under the applicable procedure; no LOTO sequences, PPE or regulatory thresholds are invented."
-        - "Teaching preview: technical review pending; not approved material for real operation."
+        - "Simulated materials are not approved for real operation."
   learning_objectives:
     OBJ-TRACE-CIRCUIT:
       description: "Notebook — reading path in Engineering Notes: article-012 (NB-EL-04): Multimeters, clamps and interpreting measurements; article-019 (NB-EL-11): Control versus power; article-020 (NB-EL-12): Contactors, coils and auxiliaries; article-021 (NB-EL-13): Pushbuttons, seal-in and interlocks; article-027 (NB-EL-19): Reading control schematics; article-029 (NB-EL-21): Diagnostic method"

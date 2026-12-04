@@ -31,7 +31,7 @@ capability_references:
 public:
   slug: "motor-overload-trip"
   title: "El motor se detiene por sobrecarga"
-  summary: "La cinta arranca; al aumentar la carga mecánica, F2 dispara y KM1 cae. Motor M1 ficticio de 1,5 kW / 400 VAC / 50 Hz / 3,8 A; F2 ajustado y documentado a 3,8 A. Se comparan registros eléctricos y carga antes de cambiar ajustes o componentes. Todos los datos son didácticos simulados. Preview con ilustraciones; publicación bloqueada por QA técnico humano."
+  summary: "Simulación didáctica. La cinta arranca; al aumentar la carga mecánica, F2 dispara y KM1 cae. Motor M1 ficticio de 1,5 kW / 400 VAC / 50 Hz / 3,8 A; F2 ajustado y documentado a 3,8 A. Se comparan registros eléctricos y carga antes de cambiar ajustes o componentes. Todos los datos son didácticos simulados."
   estimated_duration: 20
   scenario:
     initial_context: "La cinta arranca; al aumentar la carga mecánica, F2 dispara y KM1 cae. Motor M1 ficticio de 1,5 kW / 400 VAC / 50 Hz / 3,8 A; F2 ajustado y documentado a 3,8 A. Se comparan registros eléctricos y carga antes de cambiar ajustes o componentes. Todos los datos son didácticos simulados."
@@ -39,14 +39,14 @@ public:
     initiating_event: "El motor se detiene por sobrecarga"
     learner_role: "Técnico que interpreta un caso simulado y justifica diagnóstico, intervención y verificación."
     safety_context:
-      safe_state: "Caso didáctico simulado. Las lecturas energizadas son registros ya obtenidos por personal autorizado. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
+      safe_state: "Simulación didáctica. Las lecturas y los esquemas son material del ejercicio, no registros de una instalación real. Las intensidades y el ajuste pertenecen a un motor ficticio. El ejercicio no extrapola tiempos de disparo, curvas ni ajustes de otros montajes. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
       intervention_constraints:
         - "El alumno interpreta registros; no realiza trabajos en tensión ni maniobras sobre una instalación real."
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
         - "No medir resistencia en circuitos energizados ni aplicar megóhmetro a electrónica conectada."
         - "Se interpreta un registro de ensayo de continuidad ya obtenido por personal autorizado: circuito aislado, ausencia de tensión verificada y aislamiento suficiente para eliminar caminos paralelos. No se mide continuidad en tensión ni se realizan maniobras reales."
         - "Intervención solo por personal competente y autorizado conforme al procedimiento aplicable; no se inventan secuencias LOTO, EPI ni umbrales normativos."
-        - "Preview didáctico: publicación bloqueada por QA humano; no es material aprobado para operación real."
+        - "El material de simulación no está aprobado para operar instalaciones reales."
   learning_objectives:
     -
       id: "OBJ-TRACE-CIRCUIT"
@@ -240,7 +240,7 @@ public:
       stage_id: "STAGE-05-VERIFY-RECOVERY"
       action: "Reducir velocidad sin investigar."
   visual:
-    educational_purpose: "Seis ilustraciones del caso simulado; registros eléctricos y mecánicos revelados por decisión. Revisión técnica humana pendiente."
+    educational_purpose: "Los gráficos acompañan la investigación simulada; no son evidencias de campo. La portada solo aporta contexto."
     representation: "available"
     cover_asset_id: "ART-001"
     assets:

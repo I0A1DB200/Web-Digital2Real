@@ -31,7 +31,7 @@ capability_references:
 public:
   slug: "single-phase-loss"
   title: "Falta una fase en el motor"
-  summary: "El motor -M2 no arranca de forma fiable, hay zumbido y actúa la protección. Se comparan registros autorizados antes y después de KM2. Son registros didácticos simulados; en motores conectados, inducción y retroalimentación pueden alterar las lecturas. El patrón de tensión nunca prueba por sí solo un polo abierto. Preview con ilustraciones; publicación bloqueada por revisión técnica pendiente."
+  summary: "Simulación didáctica. El motor -M2 no arranca de forma fiable, hay zumbido y actúa la protección. Se comparan registros autorizados antes y después de KM2. Son registros didácticos simulados; en motores conectados, inducción y retroalimentación pueden alterar las lecturas. El patrón de tensión nunca prueba por sí solo un polo abierto."
   estimated_duration: 20
   scenario:
     initial_context: "El motor -M2 no arranca de forma fiable, hay zumbido y actúa la protección. Se comparan registros autorizados antes y después de KM2. Son registros didácticos simulados; en motores conectados, inducción y retroalimentación pueden alterar las lecturas. El patrón de tensión nunca prueba por sí solo un polo abierto."
@@ -39,13 +39,13 @@ public:
     initiating_event: "Falta una fase en el motor"
     learner_role: "Técnico que interpreta un caso simulado y justifica diagnóstico, intervención y verificación."
     safety_context:
-      safe_state: "Caso didáctico simulado. Las lecturas energizadas son registros ya obtenidos por personal autorizado. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
+      safe_state: "Simulación didáctica. Las lecturas y los esquemas son material del ejercicio, no registros de una instalación real. El ejemplo 400/200/200 V es un cálculo con motor parado, impedancias iguales en estrella, punto común flotante y un instrumento de alta impedancia. No es una firma universal ni un método de ensayo para un contactor real. Antes de inspección invasiva, continuidad, resistencia o aislamiento: desenergización, consignación, ausencia de tensión verificada y control de energía almacenada según procedimiento de la instalación."
       intervention_constraints:
         - "El alumno interpreta registros; no realiza trabajos en tensión ni maniobras sobre una instalación real."
         - "No puentear STOP, E-STOP, relés térmicos, diferenciales ni otras protecciones; no usar PE como retorno."
         - "No medir resistencia en circuitos energizados ni aplicar megóhmetro a electrónica conectada."
         - "Intervención solo por personal competente y autorizado conforme al procedimiento aplicable; no se inventan secuencias LOTO, EPI ni umbrales normativos."
-        - "Preview textual: imágenes de evidencia y revisión técnica/editorial pendientes; no es material aprobado para operación real."
+        - "El material de simulación no está aprobado para operar instalaciones reales."
   learning_objectives:
     -
       id: "OBJ-TRACE-CIRCUIT"
@@ -239,7 +239,7 @@ public:
       stage_id: "STAGE-05-VERIFY-RECOVERY"
       action: "Sustitución autorizada KM2, revisión de causa de daño y comprobación trifásica/arranque/protección."
   visual:
-    educational_purpose: "Ilustraciones del caso simulado; recursos contradictorios ocultos y revisión técnica humana pendiente."
+    educational_purpose: "Los gráficos acompañan la investigación simulada; no son evidencias de campo. La portada solo aporta contexto."
     representation: "available"
     cover_asset_id: "ART-001"
     assets:

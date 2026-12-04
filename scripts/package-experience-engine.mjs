@@ -70,6 +70,7 @@ export async function packageExperienceEngine({
       continue;
     }
 
+    const project = draft => retainReleaseMedia(packageExperience(draft), authoring.metadata.editorial_id);
     const localized = await resolvePackageLocales(authoring, path.dirname(file));
     const defaultAuthoring = localized
       ? resolveExperienceLocalization(
@@ -77,7 +78,7 @@ export async function packageExperienceEngine({
           selectLocaleDocument(localized.defaultLocale, localized.documents, localized.defaultLocale)
         )
       : authoring;
-    const artifact = packageExperience(defaultAuthoring);
+    const artifact = project(defaultAuthoring);
     if (identifiers.has(artifact.identity.id)) {
       throw new Error(`Duplicate experience identifier: ${artifact.identity.id}.`);
     }
@@ -90,7 +91,7 @@ export async function packageExperienceEngine({
     const localizedArtifacts = localized
       ? Object.fromEntries(Object.entries(localized.documents).map(([locale, document]) => [
           locale,
-          packageExperience(resolveExperienceLocalization(authoring, document))
+          project(resolveExperienceLocalization(authoring, document))
         ]))
       : null;
     candidates.push({
@@ -382,6 +383,23 @@ async function validateAssetReferences(authoring, packageDirectory) {
     assertInside(packageDirectory, source);
     await access(source);
   }
+}
+
+// These two source registries retain archived originals for traceability. The
+// preview/publish site may only project the media actively bound to these cases.
+function retainReleaseMedia(artifact, editorialId) {
+  if (editorialId !== "EE-0039" && editorialId !== "EE-0040") return artifact;
+  const content = artifact.public;
+  if (!content.visual) return artifact;
+  const associated = new Set([
+    content.visual.cover_asset_id,
+    ...content.stages.flatMap(stage => stage.media_ids ?? []),
+    ...content.evidence.flatMap(item => item.media_ids ?? []),
+    ...(content.completion?.media_ids ?? [])
+  ]);
+  return { ...artifact, public: { ...content, visual: { ...content.visual,
+    assets: content.visual.assets.filter(asset => associated.has(asset.id))
+  } } };
 }
 
 async function copyMediaAssets({ artifact, sourceDirectory, temporaryRoot }) {

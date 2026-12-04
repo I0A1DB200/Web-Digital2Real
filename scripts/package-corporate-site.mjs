@@ -61,7 +61,6 @@ async function transfer(source, target, files) {
 }
 
 export async function packageCorporateSite(repositoryRoot = scriptRoot, { production = false, environment = {} } = {}) {
-  const legalPages = corporateLegalPages({ production, environment });
   const root = path.resolve(repositoryRoot);
   const target = path.join(root, "_site");
   const frontend = path.join(root, "Frontend");
@@ -69,6 +68,7 @@ export async function packageCorporateSite(repositoryRoot = scriptRoot, { produc
   const publish = path.join(root, ".build/experience-engine-publish");
   const catalog = JSON.parse(await readFile(path.join(publish, "catalog.json"), "utf8"));
   assertCorporateCatalog(catalog);
+  const legalPages = corporateLegalPages({ production, environment, environmentProgress: catalog.environments.length > 0 });
 
   // The working preview is intentionally never copied. Only tracked files from approved
   // frontend surfaces plus freshly generated Notebook and publish outputs are staged.

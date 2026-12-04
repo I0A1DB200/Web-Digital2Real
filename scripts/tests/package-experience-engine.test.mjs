@@ -393,6 +393,31 @@ test("preview packages every eligible canonical Experience", async t => {
   await access(path.join(generatedRoot, "evaluation", "experienceEvaluator.js"));
 });
 
+test("ENV-004 preview keeps the approved original images and does not serve the ten archived originals", async t => {
+  const root = await createRepository();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await packageExperienceEngine({ repositoryRoot: root, mode: "preview" });
+  const generated = path.join(root, "Frontend", "generated", "experience-engine");
+  const catalog = await readJson(path.join(generated, "catalog.json"));
+  for (const [editorialId, archivedIds] of [
+    ["EE-0039", ["002", "003", "004", "005", "006", "007"]],
+    ["EE-0040", ["003", "004", "006", "007"]]
+  ]) {
+    const entry = catalog.experiences.find(candidate => candidate.editorialId === editorialId);
+    for (const locale of ["es", "en"]) {
+      const artifact = await readJson(path.join(generated, entry.locales[locale]));
+      for (const suffix of archivedIds) {
+        assert.ok(!artifact.public.visual.assets.some(asset => asset.id === `ART-${suffix}`));
+        await assert.rejects(access(path.join(generated, "assets", entry.id,
+          `${editorialId}_ART-${suffix}.png`)), { code: "ENOENT" });
+      }
+      const cover = artifact.public.visual.assets.find(asset => asset.id === artifact.public.visual.cover_asset_id);
+      assert.equal(path.basename(cover.src), `${editorialId}_ART-001.png`);
+      await access(path.join(generated, cover.src));
+    }
+  }
+});
+
 test("published browser files contain no reserved runtime data or authoring document", async t => {
   const root = await createRepository();
   t.after(() => rm(root, { recursive: true, force: true }));

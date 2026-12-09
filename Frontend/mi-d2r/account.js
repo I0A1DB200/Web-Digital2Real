@@ -69,7 +69,7 @@ const dictionary = {
 const locale = createLocalePreference();
 const cfg = __D2R_ACCOUNT_CONFIG__;
 const recoveryByCode = cfg.recoveryMode === 'code';
-const storageKey = 'd2r-account-session-' + (cfg.production ? 'production' : 'preview');
+const storageKey = cfg.production ? 'd2r-account-session' : 'd2r-account-preview-session';
 const callback = new URL('./', location.href);
 const callbackParams = new URLSearchParams(location.search);
 const authCode = callbackParams.get('code');
@@ -90,7 +90,7 @@ const auth = createClient(cfg.url, cfg.publicKey, {
   auth: { storage: authStorage, persistSession: true, autoRefreshToken: true,
     detectSessionInUrl: false, flowType: 'pkce', storageKey }
 });
-const recoveryKey = storageKey + '-recovery';
+const recoveryKey = cfg.production ? 'd2r-account-recovery' : 'd2r-account-preview-recovery';
 const root = document.querySelector('#account-content');
 const heading = document.querySelector('#account-title');
 const message = document.querySelector('#account-message');
@@ -322,7 +322,7 @@ function render() {
   } else {
     content.push(el('p','…'));
   }
-  content.push(el('a',msg('viewLab'),{href:'../#experience-lab'}));
+  content.push(el('a',msg('viewLab'),{href:cfg.labUrl ?? '../#experience-lab'}));
   if (cfg.production) {
     const privacy = el('p');
     privacy.append(el('a',msg('privacy'),{href:language === 'es' ? '../privacidad/' : '../en/privacy/'}));

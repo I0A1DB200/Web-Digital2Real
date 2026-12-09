@@ -12,6 +12,11 @@ on:
         required: true
         type: boolean
         default: false
+      publish_mi_d2r:
+        description: Include Mi D2R only after production account, email and privacy approval
+        required: false
+        type: boolean
+        default: false
       confirm_reviewed_legal_copy:
         description: Confirm that the final Legal Notice and Privacy copy has been approved
         required: false
@@ -69,6 +74,11 @@ jobs:
           export PATH="$RUNNER_TEMP/d2r-media-qa/bin:$PATH"
           find scripts experience-engine Frontend -type f \( -name '*.test.js' -o -name '*.test.mjs' \) -print0 | xargs -0 node --test
 
+      - name: Validate account and certificate policies
+        run: |
+          npm ci --prefix scripts/account-preview
+          npm test --prefix scripts/account-preview
+
       - name: Validate release eligibility and generate publication projection
         run: |
           node scripts/validate-d2r-3d.mjs
@@ -122,6 +132,16 @@ jobs:
           D2R_LEGAL_TAX_ID: ${{ secrets.D2R_LEGAL_TAX_ID }}
           D2R_LEGAL_POSTAL_ADDRESS: ${{ secrets.D2R_LEGAL_POSTAL_ADDRESS }}
         run: node scripts/package-corporate-site.mjs --production
+      - name: Enable the approved production account area
+        if: inputs.publish_mi_d2r == true
+        env:
+          D2R_SUPABASE_URL: ${{ vars.D2R_PRODUCTION_SUPABASE_URL }}
+          D2R_SUPABASE_PUBLISHABLE_KEY: ${{ vars.D2R_PRODUCTION_SUPABASE_PUBLISHABLE_KEY }}
+          D2R_STAGING_SUPABASE_URL: ${{ vars.D2R_STAGING_SUPABASE_URL }}
+          D2R_RECOVERY_MODE: code
+        run: |
+          npm ci --prefix scripts/account-preview
+          node scripts/account-preview/build.mjs --production
       - name: Upload the approved Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:

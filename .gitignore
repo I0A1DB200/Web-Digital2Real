@@ -31,3 +31,6 @@ Thumbs.db
 
 # Assembled corporate Pages artifact
 /_site/
+
+# Local account tooling
+/scripts/account-preview/node_modules/

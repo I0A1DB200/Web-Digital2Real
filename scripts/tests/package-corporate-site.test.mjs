@@ -10,7 +10,7 @@ test("corporate publication excludes disconnected, internal and generated previe
   for (const file of ["generated/experience-engine/catalog.json", "components/tests/a.js",
     "components/.private.js", "plc/plc.html", "products/academy/core/signalRegistry.js",
     "assets/navigation/README.md", "assets/videos/demo.mp4", "simulators/cobot/private.pdf",
-    "internal/README.md", "assets/brand/.env"]) {
+    "internal/README.md", "assets/brand/.env", "mi-d2r/index.html", "mi-d2r/account.bundle.js"]) {
     assert.equal(isPublicFrontendFile(file), false, file);
   }
 });

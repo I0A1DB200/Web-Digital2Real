@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { CERTIFICATE_BUCKET, certificateFile, moduleTitle } from './modules.js';
 import { createLocalePreference } from '../data/locale.js';
 
 const dictionary = {
@@ -6,7 +7,10 @@ const dictionary = {
     title: 'Mi D2R', kicker: 'Digital2Real / Cuenta', languages: 'Idioma', login: 'Entrar',
     signup: 'Crear cuenta', recover: 'Recuperar contraseña', reset: 'Guardar nueva contraseña',
     confirm: 'Confirmar correo', email: 'Correo electrónico', password: 'Contraseña', newPassword: 'Nueva contraseña',
-    send: 'Enviar enlace', back: 'Volver a entrar', resend: 'Reenviar enlace',
+    send: 'Enviar enlace', sendCode: 'Enviar código', code: 'Código de 8 dígitos', verifyCode: 'Verificar código', haveCode: 'Ya tengo un código',
+    codeHelp: 'Usa el código del correo más reciente, incluidos los ceros iniciales. No necesitas abrir ningún enlace.',
+    codeWait: 'Espera un minuto antes de pedir otro código. Si ya tienes uno, puedes introducirlo aquí.',
+    badCode: 'El código no es válido o ha caducado. Revísalo o solicita uno nuevo.', back: 'Volver a entrar', resend: 'Reenviar enlace',
     signinHelp: 'Entra para ver tu acceso. El Notebook y el Experience Lab siguen abiertos sin cuenta.',
     signHelp: 'Usa al menos 12 caracteres. Te enviaremos un enlace para confirmar el correo.',
     linkHelp: 'Abre el enlace del correo en el mismo navegador y dispositivo. Si no llega, revisa el correo no deseado.',
@@ -17,16 +21,27 @@ const dictionary = {
     badPassword: 'Usa al menos 12 caracteres y no más de 72 bytes.',
     retry: 'No se pudo completar. Espera un momento y vuelve a intentarlo.',
     unavailable: 'El área de cuenta no está disponible en este momento.',
-    access: 'Mi acceso', none: 'No tienes pases activos.', accessError: 'No se pudo consultar tu acceso. Vuelve a intentarlo.',
+    none: 'No tienes pases activos.', accessError: 'No se pudo consultar tu acceso. Vuelve a intentarlo.',
     until: 'Hasta', noExpiry: 'Sin fecha de fin', refresh: 'Actualizar acceso', logout: 'Cerrar sesión',
     removed: 'Has cerrado sesión.', requestDeletion: 'Solicitar baja de la cuenta', viewLab: 'Volver al Experience Lab',
+    access: 'Mis módulos', certificates: 'Mis certificados', certNone: 'Aún no tienes certificados.',
+    certError: 'No se pudieron consultar tus certificados. Vuelve a intentarlo.', download: 'Descargar PDF',
+    downloadError: 'No se pudo descargar el PDF. Actualiza el panel e inténtalo otra vez.',
+    change: 'Cambiar contraseña', currentPassword: 'Contraseña actual', repeatPassword: 'Repite la contraseña nueva',
+    passwordsDiffer: 'Las contraseñas nuevas no coinciden.', account: 'Mi cuenta',
+    changeHelp: 'Escribe tu contraseña actual y elige una nueva. Después tendrás que volver a iniciar sesión.',
+    changeError: 'No se pudo cambiar la contraseña. Comprueba la actual o usa la recuperación desde la pantalla de inicio.',
+    cancel: 'Volver a mi cuenta', privacy: 'Privacidad',
     preview: 'Entorno de pruebas. Usa exclusivamente la cuenta autorizada del equipo.'
   },
   en: {
     title: 'My D2R', kicker: 'Digital2Real / Account', languages: 'Language', login: 'Sign in',
     signup: 'Create account', recover: 'Reset password', reset: 'Save new password',
     confirm: 'Verify email', email: 'Email address', password: 'Password', newPassword: 'New password',
-    send: 'Send link', back: 'Back to sign in', resend: 'Resend link',
+    send: 'Send link', sendCode: 'Send code', code: '8-digit code', verifyCode: 'Verify code', haveCode: 'I already have a code',
+    codeHelp: 'Use the code from the latest email, including any leading zeroes. There is no link to open.',
+    codeWait: 'Wait a minute before requesting another code. If you already have one, enter it here.',
+    badCode: 'The code is invalid or has expired. Check it or request a new one.', back: 'Back to sign in', resend: 'Resend link',
     signinHelp: 'Sign in to see your access. The Notebook and Experience Lab remain open without an account.',
     signHelp: 'Use at least 12 characters. We’ll email a link to verify your address.',
     linkHelp: 'Open the email link on the same browser and device. Check spam if it does not arrive.',
@@ -37,15 +52,24 @@ const dictionary = {
     badPassword: 'Use at least 12 characters and no more than 72 bytes.',
     retry: 'Could not complete the request. Wait a moment and try again.',
     unavailable: 'The account area is currently unavailable.',
-    access: 'My access', none: 'You have no active passes.', accessError: 'Could not load your access. Please try again.',
+    none: 'You have no active passes.', accessError: 'Could not load your access. Please try again.',
     until: 'Until', noExpiry: 'No expiry', refresh: 'Refresh access', logout: 'Sign out',
     removed: 'Signed out.', requestDeletion: 'Request account deletion', viewLab: 'Back to Experience Lab',
+    access: 'My modules', certificates: 'My certificates', certNone: 'You do not have any certificates yet.',
+    certError: 'Could not load your certificates. Please try again.', download: 'Download PDF',
+    downloadError: 'Could not download the PDF. Refresh the panel and try again.',
+    change: 'Change password', currentPassword: 'Current password', repeatPassword: 'Repeat your new password',
+    passwordsDiffer: 'The new passwords do not match.', account: 'My account',
+    changeHelp: 'Enter your current password and choose a new one. You will need to sign in again.',
+    changeError: 'Could not change your password. Check your current password or use recovery from the sign-in screen.',
+    cancel: 'Back to my account', privacy: 'Privacy',
     preview: 'Test environment. Use the approved team account only.'
   }
 };
 const locale = createLocalePreference();
 const cfg = __D2R_ACCOUNT_CONFIG__;
-const storageKey = 'd2r-account-preview-session';
+const recoveryByCode = cfg.recoveryMode === 'code';
+const storageKey = 'd2r-account-session-' + (cfg.production ? 'production' : 'preview');
 const callback = new URL('./', location.href);
 const callbackParams = new URLSearchParams(location.search);
 const authCode = callbackParams.get('code');
@@ -66,11 +90,11 @@ const auth = createClient(cfg.url, cfg.publicKey, {
   auth: { storage: authStorage, persistSession: true, autoRefreshToken: true,
     detectSessionInUrl: false, flowType: 'pkce', storageKey }
 });
-const recoveryKey = 'd2r-account-preview-recovery';
+const recoveryKey = storageKey + '-recovery';
 const root = document.querySelector('#account-content');
 const heading = document.querySelector('#account-title');
 const message = document.querySelector('#account-message');
-let screen = 'loading', busy = false, mail = '', user = null, grants = null, notice = '';
+let screen = 'loading', busy = false, mail = '', user = null, grants = null, certificates = null, notice = '';
 const msg = key => dictionary[locale.getLocale()][key];
 
 function el(tag, label, attrs = {}) {
@@ -82,7 +106,7 @@ function el(tag, label, attrs = {}) {
 function go(next, status = '') {
   screen = next;
   notice = status;
-  if (next === 'login') { mail = ''; user = null; grants = null; }
+  if (next === 'login') { mail = ''; user = null; grants = null; certificates = null; }
   render();
   heading.focus();
 }
@@ -103,8 +127,9 @@ function button(label, fn) {
 function line(key) { return el('p', msg(key)); }
 function field(name) {
   const props = name === 'email' ? { type:'email', autocomplete:'email', maxlength:'254', value:mail } :
-      { type:'password', autocomplete:screen === 'login' ? 'current-password' : 'new-password',
-        ...(screen === 'login' ? {} : {minlength:'12'}), maxlength:'72' };
+      name === 'code' ? { type:'text', inputmode:'numeric', autocomplete:'one-time-code', pattern:'[0-9]{8}', maxlength:'8' } :
+      { type:'password', autocomplete:screen === 'login' || name === 'currentPassword' ? 'current-password' : 'new-password',
+        ...(screen === 'login' || name === 'currentPassword' ? {} : {minlength:'12'}), maxlength:'72' };
   const entry = el('input', '', { name, required:'', ...props });
   const label = el('label', msg(name));
   label.append(entry);
@@ -118,7 +143,10 @@ function form(names, submit, action) {
     const d = new FormData(node);
     if (names.includes('email')) mail = String(d.get('email')).trim();
     const passwordName = names.find(name => name === 'newPassword' || (name === 'password' && screen !== 'login'));
-    if (passwordName && new TextEncoder().encode(String(d.get(passwordName))).length > 72) return fail('badPassword');
+    if (passwordName) {
+      const p = String(d.get(passwordName));
+      if (p.length < 12 || new TextEncoder().encode(p).length > 72) return fail('badPassword');
+    }
     run(() => action(d));
   });
   return node;
@@ -135,9 +163,42 @@ async function openAccount(status = '') {
   sessionStorage.removeItem(recoveryKey);
   user = r.data.user;
   // No user ID is accepted from a form or URL. PostgreSQL enforces ownership.
-  const list = await auth.from('d2r_access_grants').select('sku,ends_at').order('sku');
+  const [list, earned] = await Promise.all([
+    auth.from('d2r_access_grants').select('sku,ends_at').order('sku'),
+    auth.from('d2r_certificates').select('id,sku,completed_on').order('completed_on',{ascending:false})
+  ]);
   grants = list.error ? null : list.data;
+  certificates = earned.error ? null : earned.data;
   go('account', status);
+}
+async function downloadCertificate(item) {
+  const active = await auth.auth.getUser();
+  if (active.error || active.data.user?.id !== user?.id) return go('login');
+  const file = certificateFile(user.id,item.id);
+  const r = await auth.storage.from(CERTIFICATE_BUCKET).download(file);
+  if (r.error || !r.data || r.data.type !== 'application/pdf') return fail('downloadError');
+  const url = URL.createObjectURL(r.data);
+  const link = el('a','',{href:url,download:'D2R-' + item.id + '.pdf'});
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30_000);
+}
+
+async function changePassword(data) {
+  const password = String(data.get('newPassword'));
+  if (password !== data.get('repeatPassword')) return fail('passwordsDiffer');
+  const current_password = String(data.get('currentPassword'));
+  const r = await auth.auth.updateUser({password,current_password});
+  if (r.error) return fail('changeError');
+  const signout = await auth.auth.signOut({scope:'global'});
+  if (signout.error) {
+    await auth.auth.signOut({scope:'local'});
+    // Do not invite a second change after the password was already updated.
+    go('login','changed');
+    return;
+  }
+  go('login','changed');
 }
 async function signUp(data) {
   const r = await auth.auth.signUp({email:mail,password:String(data.get('password')),options:{emailRedirectTo:callback.href}});
@@ -149,8 +210,18 @@ async function signUp(data) {
 }
 async function requestRecovery() {
   const r = await auth.auth.resetPasswordForEmail(mail,{redirectTo:callback.href});
+  if (recoveryByCode && r.error?.status === 429) return go('recoveryCode','codeWait');
   if (r.error && ![400,404,422].includes(r.error.status)) return fail('retry');
-  go('recoveryLink');
+  go(recoveryByCode ? 'recoveryCode' : 'recoveryLink');
+}
+async function verifyRecoveryCode(data) {
+  const token = String(data.get('code')).trim();
+  if (!/^[0-9]{8}$/.test(token)) return fail('badCode');
+  const r = await auth.auth.verifyOtp({email:mail, token, type:'recovery'});
+  if (r.error?.status === 429) return fail('retry');
+  if (r.error || !r.data.session || !r.data.user) return fail('badCode');
+  sessionStorage.setItem(recoveryKey,r.data.user.id);
+  go('reset');
 }
 async function handleCallback() {
   if (callbackError || (authCode !== null && !/^[a-z0-9_-]{16,256}$/i.test(authCode))) return go('login','badLink');
@@ -173,7 +244,7 @@ function render() {
   heading.textContent = msg('title');
   heading.tabIndex = -1;
   message.textContent = notice ? msg(notice) : '';
-  const content = [el('p',msg('preview'),{class:'kicker'})];
+  const content = cfg.production ? [] : [el('p',msg('preview'),{class:'kicker'})];
   const back = () => {
     if (screen === 'reset') return run(async () => { const r = await auth.auth.signOut({scope:'local'}); if (r.error) return fail('retry'); sessionStorage.removeItem(recoveryKey); go('login'); });
     go('login');
@@ -194,7 +265,12 @@ function render() {
       go('confirm');
     }),tools(button('back',back)));
   } else if (screen === 'recover') {
-    content.push(line('recoveryHelp'),form(['email'],'send',requestRecovery),tools(button('back',back)));
+    content.push(line(recoveryByCode ? 'codeHelp' : 'recoveryHelp'),
+      form(['email'],recoveryByCode ? 'sendCode' : 'send',requestRecovery),
+      tools(...(recoveryByCode ? [button('haveCode',()=>go('recoveryCode'))] : []),button('back',back)));
+  } else if (screen === 'recoveryCode') {
+    content.push(line('codeHelp'),form(['email','code'],'verifyCode',verifyRecoveryCode),
+      tools(button('sendCode',()=>go('recover')),button('back',back)));
   } else if (screen === 'confirm' || screen === 'recoveryLink') {
     const recovery = screen === 'recoveryLink';
     if (recovery) content.push(line('recoveryHelp'));
@@ -209,14 +285,33 @@ function render() {
       sessionStorage.removeItem(recoveryKey);
       go('login','changed');
     }),tools(button('back',back)));
+  } else if (screen === 'change' && user) {
+    content.push(line('changeHelp'), form(['currentPassword','newPassword','repeatPassword'],'change',changePassword),
+      tools(button('cancel',()=>go('account'))));
   } else if (screen === 'account' && user) {
-    content.push(el('p',user.email), el('h2',msg('access')));
+    content.push(el('h2',msg('account')), el('p',user.email),
+      tools(button('change',()=>go('change'))), el('h2',msg('access')));
     if (!grants?.length) content.push(line(grants ? 'none' : 'accessError'));
     else {
       const list = el('ul');
-      for (const item of grants) list.append(el('li',item.sku + ' · ' + (item.ends_at
+      for (const item of grants) list.append(el('li',moduleTitle(item.sku,language) + ' · ' + (item.ends_at
         ? msg('until') + ' ' + new Date(item.ends_at).toLocaleDateString(language) : msg('noExpiry'))));
       content.push(list);
+    }
+    content.push(el('h2',msg('certificates')));
+    if (!certificates?.length) content.push(line(certificates ? 'certNone' : 'certError'));
+    else {
+      const certList = el('ul');
+      for (const item of certificates) {
+        const date = new Intl.DateTimeFormat(language,{dateStyle:'long',timeZone:'UTC'})
+          .format(new Date(item.completed_on + 'T00:00:00Z'));
+        const li = el('li', moduleTitle(item.sku,language) + ' · ' + date);
+        const download = button('download',()=>run(()=>downloadCertificate(item)));
+        download.setAttribute('aria-label',msg('download') + ': ' + moduleTitle(item.sku,language));
+        li.append(tools(download));
+        certList.append(li);
+      }
+      content.push(certList);
     }
     content.push(tools(button('refresh',()=>run(()=>openAccount())),button('logout',()=>run(async()=>{
       const r = await auth.auth.signOut();
@@ -228,6 +323,11 @@ function render() {
     content.push(el('p','…'));
   }
   content.push(el('a',msg('viewLab'),{href:'../#experience-lab'}));
+  if (cfg.production) {
+    const privacy = el('p');
+    privacy.append(el('a',msg('privacy'),{href:language === 'es' ? '../privacidad/' : '../en/privacy/'}));
+    content.push(privacy);
+  }
   root.replaceChildren(...content);
 }
 

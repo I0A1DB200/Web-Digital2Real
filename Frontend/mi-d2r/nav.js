@@ -1,4 +1,4 @@
-// Loaded only by the explicit staging build. The publication build never includes this module.
+// Loaded only by account preview or explicitly approved account publication.
 function install() {
   const nav = document.querySelector('#main-navigation');
   if (!nav) return false;

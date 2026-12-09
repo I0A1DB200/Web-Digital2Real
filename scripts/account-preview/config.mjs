@@ -8,5 +8,7 @@ export function previewConfig(env) {
   const key = env.D2R_SUPABASE_PUBLISHABLE_KEY ?? '';
   // Only the modern browser key is accepted. No admin secrets or legacy JWTs.
   if (!/^sb_publishable_[A-Za-z0-9_-]{16,}$/.test(key)) throw new Error('A publishable Supabase browser key is required.');
-  return { url: value.origin, publicKey: key };
+  const recoveryMode = env.D2R_RECOVERY_MODE ?? 'link';
+  if (!['link', 'code'].includes(recoveryMode)) throw new Error('D2R_RECOVERY_MODE must be link or code.');
+  return { url: value.origin, publicKey: key, recoveryMode };
 }

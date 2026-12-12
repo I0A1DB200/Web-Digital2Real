@@ -7,7 +7,7 @@ import { scenarios } from "../Frontend/simulators/framework/diagnostic-scenarios
 
 import { corporateLegalPages, writeCorporateLegalPages } from "./corporate-legal-pages.mjs";
 
-import { corporateSeoPilotPages, writeCorporateSeoDiscovery, writeCorporateSeoPilot } from "./corporate-seo-pilot.mjs";
+import { addCorporateSeoGuide, corporateSeoPilotPages, corporateSeoProductPages, writeCorporateSeoDiscovery, writeCorporateSeoPilot } from "./corporate-seo-pilot.mjs";
 
 const scriptRoot = fileURLToPath(new URL("../", import.meta.url));
 const diagnosticsPath = "simulators/framework/diagnostic-scenarios.js";
@@ -101,7 +101,14 @@ export async function packageCorporateSite(repositoryRoot = scriptRoot, { produc
   await writeFile(path.join(target, diagnosticsPath), diagnosticSource.replace(scenarioDeclaration,
     () => `export const scenarios = ${JSON.stringify(scenarios.filter(item => publicIDs.has(item.experience)), null, 2)};`));
   await writeCorporateLegalPages(target, legalPages);
-  const seoPages = corporateSeoPilotPages(catalog);
+  const seoPages = [...corporateSeoPilotPages(catalog), ...corporateSeoProductPages(catalog, selected)];
+  if (new Set(seoPages.map(page => page.canonical)).size !== seoPages.length) {
+    throw new Error("Duplicate public SEO URLs.");
+  }
+  if (seoPages.length) {
+    const home = path.join(target, "index.html");
+    await writeFile(home, addCorporateSeoGuide(await readFile(home, "utf8"), seoPages));
+  }
   await writeCorporateSeoPilot(target, seoPages);
   await writeCorporateSeoDiscovery(target, seoPages);
   await writeFile(path.join(target, ".nojekyll"), "");

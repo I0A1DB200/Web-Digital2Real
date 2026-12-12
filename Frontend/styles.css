@@ -9,3 +9,28 @@
 @import url("./styles/responsive.css?v=d2r-identity-4");
 @import url("./products/experience-engine/styles/experience-workspace.css");
 @import url("./styles/footer.css");
+
+/* Static public guide: plain links remain available with JavaScript disabled. */
+#public-guide {
+  width: min(64rem, 100% - 2.5rem);
+  margin: clamp(2rem, 6vw, 4rem) auto;
+  display: grid;
+  gap: .75rem;
+}
+@media (min-width: 760px) {
+  #public-guide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#public-guide a:not([hidden]) {
+  display: grid;
+  gap: .3rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--color-line);
+  border-inline-start: 2px solid #ffc184;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+  min-height: 44px;
+}
+#public-guide a:hover strong { text-decoration: underline; text-underline-offset: .21em; }
+#public-guide a:focus-visible { outline: 2px solid #ffc184; outline-offset: 3px; }
+#public-guide span { color: #ffc184; font-size: .79rem; letter-spacing: .07em; text-transform: uppercase; }

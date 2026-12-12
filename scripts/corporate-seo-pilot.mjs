@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { formatRoute } from "../Frontend/navigation/labRoutes.js";
+import publicProducts from "./corporate-seo-catalog.json" with { type: "json" };
 
 const origin = "https://d2rautomation.com";
 const environmentId = "ENV-003";
@@ -57,13 +58,17 @@ export function corporateSeoPilotPages(catalog) {
       || !environment.hotspots?.some(h => h.experienceEditorialId === editorialId)) return [];
 
   const exerciseHref = "/" + formatRoute({ view: "experience-lab", environmentId, experienceId: exercise.id });
+  return renderBilingualPages("opcua", localePages, exerciseHref);
+}
+
+function renderBilingualPages(id, localePages, destination) {
   return Object.entries(localePages).map(([lang, p]) => {
     const other = lang === "en" ? "es" : "en";
     const canonical = origin + p.path;
     const alternate = Object.entries(localePages).map(([code, page]) =>
       `  <link rel="alternate" hreflang="${code}" href="${origin + page.path}">`).join("\n");
     const steps = p.steps.map(([heading, text]) => `        <li><h3>${e(heading)}</h3><p>${e(text)}</p></li>`).join("\n");
-    return { path: p.path.slice(1) + "index.html", canonical, html: `<!doctype html>
+    return { path: p.path.slice(1) + "index.html", canonical, id, lang, title: p.title, label: p.label, html: `<!doctype html>
 <html lang="${lang}">
 <head>
   <meta charset="utf-8">
@@ -98,7 +103,7 @@ ${alternate}
         <p class="eyebrow">${e(p.label)}</p>
         <h1>${e(p.title)}</h1>
         <p class="lead">${e(p.intro)}</p>
-        <p class="practice"><a class="primary" href="${exerciseHref}">${e(p.cta)}</a><span>${e(p.caption)}</span></p>
+        <p class="practice"><a class="primary" href="${e(destination)}">${e(p.cta)}</a><span>${e(p.caption)}</span></p>
       </header>
       <section aria-labelledby="first-check">
         <h2 id="first-check">${e(p.question)}</h2>
@@ -113,6 +118,39 @@ ${steps}
 </body>
 </html>
 ` };
+  });
+}
+
+// Use only the already filtered corporate catalog and simulator entry points selected by Pages.
+export function corporateSeoProductPages(catalog, publicFiles) {
+  if (catalog?.mode !== "publish") return [];
+  const files = new Set(publicFiles);
+  return publicProducts.flatMap(product => {
+    const isSimulator = Boolean(product.entry);
+    const env = isSimulator ? null : catalog.environments.find(item =>
+      item.id === product.id && item.lifecycle === "published");
+    if (isSimulator ? !files.has(product.entry) : !env) return [];
+    const localePages = Object.fromEntries(["es", "en"].map(lang => {
+      const es = lang === "es";
+      const p = product[lang];
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(p.slug)) throw new Error("Invalid SEO product slug.");
+      const section = isSimulator ? (es ? "simuladores" : "simulators") : (es ? "entornos" : "environments");
+      return [lang, {
+        ...p,
+        path: `/${lang}/${section}/${p.slug}/`,
+        title: p.title ?? env?.presentation?.title?.[lang],
+        navigation: es ? "Navegación de la ficha" : "Page navigation",
+        label: isSimulator ? (es ? "Simulador 3D" : "3D simulator") : (es ? "Entorno de práctica" : "Practice environment"),
+        question: es ? "Qué vas a practicar" : "What you will practise",
+        cta: isSimulator ? (es ? "Abrir el simulador" : "Open the simulator") : (es ? "Entrar al entorno" : "Explore the environment"),
+        caption: isSimulator ? (es ? "Simulación didáctica" : "Educational simulation") : `Experience Lab · ${product.id}`,
+        lab: es ? "Volver al Experience Lab" : "Back to Experience Lab"
+      }];
+    }));
+    if (Object.values(localePages).some(page => !page.title)) throw new Error("Missing public product title.");
+    return renderBilingualPages(product.id.toLowerCase(), localePages, isSimulator
+      ? "/" + product.entry
+      : "/" + formatRoute({ view: "experience-lab", environmentId: product.id }));
   });
 }
 
@@ -135,4 +173,25 @@ ${entries}
 `;
   await writeFile(path.join(target, "sitemap.xml"), sitemap);
   await writeFile(path.join(target, "robots.txt"), `User-agent: *\nDisallow:\nSitemap: ${origin}/sitemap.xml\n`);
+}
+
+export function addCorporateSeoGuide(home, pages) {
+  if (!pages.length) return home;
+  const mount = '<div id="app"></div>';
+  if (home.split(mount).length !== 2) throw new Error("Missing unique homepage guide mount.");
+  const byLanguage = { es: "Guía de diagnóstico", en: "Troubleshooting guide" };
+  const links = pages.map(({ id, lang, title, label, canonical }) => {
+    const url = new URL(canonical);
+    if (url.origin !== origin || !Object.hasOwn(byLanguage, lang) || !/^[a-z0-9-]+$/u.test(id)) {
+      throw new Error("Unexpected SEO guide destination.");
+    }
+    return `<a id="public-guide-${id}-${lang}" href="${e(url.pathname)}" lang="${lang}" hreflang="${lang}">
+      <span>${e(id === "opcua" ? byLanguage[lang] : label)}</span><strong>${e(title)}</strong>
+    </a>`;
+  }).join("\n    ");
+  return home.replace(mount, `<div id="app">
+    <aside id="public-guide">
+    ${links}
+    </aside>
+  </div>`);
 }

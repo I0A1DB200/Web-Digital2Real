@@ -18,6 +18,13 @@ import { parseRoute, formatRoute, parentRoute, preserveLabViewport } from "./nav
 import { scrollToContent } from "./components/scrollToContent.js";
 
 const app = document.querySelector("#app");
+const publicGuide = app?.querySelector("#public-guide");
+
+function showPublicGuideLocale(locale) {
+  publicGuide?.querySelectorAll("a[hreflang]").forEach(link => {
+    link.hidden = link.hreflang !== locale;
+  });
+}
 const localePreference = createLocalePreference();
 const languageControl = createLanguageSelector(localePreference);
 let site = getSite(localePreference.getLocale());
@@ -207,6 +214,10 @@ function renderView(view) {
   currentView = view;
 
   main.appendChild(renderCurrentView());
+  if (view === "engineering-notes" && publicGuide) {
+    showPublicGuideLocale(renderedLocale);
+    main.appendChild(publicGuide);
+  }
   if (activeNavbar) {
     activeNavbar.setActiveView(currentView);
     app.querySelector('.app-main')?.replaceWith(main);
@@ -387,6 +398,7 @@ localePreference.subscribe((locale, pending) => {
   site = getSite(locale);
   notebook = getNotebook(locale);
   document.documentElement.lang = locale;
+  showPublicGuideLocale(locale);
   activeSimulatorCatalog?.update(site.simulators);
   const activeSimulator = site.simulators.find(simulator => simulator.id === activeSimulatorId);
   if (activeSimulator) activeSimulatorViewer?.update(activeSimulator);

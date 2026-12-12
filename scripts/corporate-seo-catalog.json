@@ -1,0 +1,158 @@
+[
+  {
+    "id": "ENV-001",
+    "es": {
+      "slug": "fabrica-automatizada",
+      "description": "Practica diagnóstico de sensores, variadores y secuencias PLC en una línea industrial simulada. Distingue la primera señal anómala de sus efectos.",
+      "intro": "La línea se para y aparecen varios síntomas a la vez. Tu trabajo es reconstruir qué ocurrió primero, no cambiar piezas hasta que vuelva a arrancar.",
+      "steps": [
+        ["Señal y presencia", "Contrasta el estado físico de una pieza con el sensor y con la entrada que lee el PLC."],
+        ["Orden y respuesta", "Distingue una orden de marcha de la respuesta observada en el accionamiento o el actuador."],
+        ["Secuencia y permisos", "Identifica qué condición impide avanzar y qué parada es una consecuencia, no el origen."]
+      ],
+      "evidence": "Empieza por la primera transición que no ocurrió como esperabas."
+    },
+    "en": {
+      "slug": "automated-factory",
+      "description": "Troubleshoot sensors, drives and PLC sequences on a simulated production line. Separate the first abnormal signal from its downstream effects.",
+      "intro": "The line stops and several symptoms appear at once. Your job is to work out what happened first, not to swap parts until it runs again.",
+      "steps": [
+        ["Signal and presence", "Compare the physical position of a part with the sensor and the input read by the PLC."],
+        ["Command and response", "Distinguish a start command from the feedback observed on the drive or actuator."],
+        ["Sequence and permissives", "Identify which condition prevents the next step and which stop is an effect rather than the cause."]
+      ],
+      "evidence": "Start with the first transition that did not happen as expected."
+    }
+  },
+  {
+    "id": "ENV-002",
+    "es": {
+      "slug": "instrumentacion-de-campo",
+      "description": "Sigue la cadena de señal desde un sensor industrial hasta el PLC. Practica diagnóstico de instrumentación, señales analógicas y medidas de proceso.",
+      "intro": "Un valor en pantalla puede ser coherente y, aun así, llegar tarde o no representar el proceso. Recorre la cadena de medida para localizar dónde empieza la diferencia.",
+      "steps": [
+        ["Proceso e instrumento", "Compara la condición simulada de campo con lo que indica el instrumento."],
+        ["Señal y escala", "Sigue la señal desde la entrada analógica hasta el valor expresado en unidades de ingeniería."],
+        ["Respuesta en el tiempo", "Compara valores bajo cambio y en régimen estable. Coincidir al final no demuestra que respondan al mismo tiempo."]
+      ],
+      "evidence": "Antes de culpar al sensor, señala dos lecturas que sitúen la desviación."
+    },
+    "en": {
+      "slug": "field-instrumentation",
+      "description": "Trace the signal chain from an industrial sensor to the PLC. Practise troubleshooting field instruments, analogue signals and process measurements.",
+      "intro": "A displayed value can look plausible and still arrive late or misrepresent the process. Follow the measurement chain to find where the difference begins.",
+      "steps": [
+        ["Process and instrument", "Compare the simulated field condition with what the instrument reports."],
+        ["Signal and scaling", "Trace the signal from the analogue input to the value expressed in engineering units."],
+        ["Response over time", "Compare values while they change and at steady state. Agreement at the end does not prove that they respond at the same time."]
+      ],
+      "evidence": "Before blaming the sensor, cite two readings that locate the mismatch."
+    }
+  },
+  {
+    "id": "ENV-003",
+    "es": {
+      "slug": "comunicaciones-y-redes-industriales",
+      "description": "Practica diagnóstico de redes industriales: separa enlace, intercambio de datos y supervisión en casos simulados de PROFINET, OPC UA y otros protocolos.",
+      "intro": "Un puerto con enlace o un cliente conectado no garantiza que estén llegando los datos correctos. Acota el fallo entre el dispositivo, la comunicación y la supervisión.",
+      "steps": [
+        ["Estado físico", "Distingue un problema de enlace de un dispositivo accesible que no intercambia datos correctamente."],
+        ["Intercambio y diagnóstico", "Usa la evidencia de dispositivos y controladores para separar disponibilidad y calidad del intercambio."],
+        ["Datos de aplicación", "Comprueba si cambia el dato en origen, si llega al cliente y si se refleja en pantalla."]
+      ],
+      "evidence": "Formula una hipótesis que separe conectividad de actualización de datos."
+    },
+    "en": {
+      "slug": "industrial-communications-and-networks",
+      "description": "Practise industrial network troubleshooting: separate link, data exchange and supervision in simulated PROFINET, OPC UA and other protocol cases.",
+      "intro": "A live link or a connected client does not guarantee that the right data is arriving. Narrow down the fault between the device, the communications path and the supervisory display.",
+      "steps": [
+        ["Physical status", "Distinguish a link problem from an accessible device that is not exchanging data correctly."],
+        ["Data exchange and diagnostics", "Use evidence from devices and controllers to separate availability from the quality of the exchange."],
+        ["Application data", "Check whether the source value changes, reaches the client and appears on the display."]
+      ],
+      "evidence": "State a hypothesis that distinguishes connectivity from fresh data."
+    }
+  },
+  {
+    "id": "ENV-004",
+    "es": {
+      "slug": "sistemas-electricos-industriales",
+      "description": "Interpreta esquemas de mando, potencia y protecciones para diagnosticar fallos eléctricos industriales con evidencia simulada.",
+      "intro": "Una máquina sin respuesta no señala por sí sola el componente averiado. Usa el esquema y la evidencia del caso para localizar en qué tramo deja de cumplirse lo previsto.",
+      "steps": [
+        ["Alimentación y protección", "Relaciona el estado de la alimentación con las protecciones representadas en el esquema."],
+        ["Mando y potencia", "Distingue una orden de control de la energía que debería llegar a la carga."],
+        ["Cableado y evidencia", "Sigue las referencias del plano y contrástalas con los estados o mediciones simulados."]
+      ],
+      "evidence": "Los casos son didácticos: no son instrucciones para intervenir un cuadro real."
+    },
+    "en": {
+      "slug": "industrial-electrical-systems",
+      "description": "Read control, power and protection schematics to troubleshoot industrial electrical faults using simulated evidence.",
+      "intro": "A machine that does not respond does not identify the failed component. Use the schematic and the case evidence to find where the expected conditions stop holding.",
+      "steps": [
+        ["Supply and protection", "Relate the state of the supply to the protective devices shown in the schematic."],
+        ["Control and power", "Distinguish a control command from the power that should reach the load."],
+        ["Wiring and evidence", "Follow references on the drawing and compare them with the simulated states or measurements."]
+      ],
+      "evidence": "These are learning cases, not instructions for working on a live electrical panel."
+    }
+  },
+  {
+    "id": "inspection-cell",
+    "entry": "simulators/d2r-inspection-cell/index.html",
+    "es": {
+      "slug": "celula-de-inspeccion",
+      "title": "Célula de Inspección 3D",
+      "description": "Opera una célula industrial en 3D y sigue la secuencia PLC, el resultado de inspección y la clasificación de piezas OK/NOK.",
+      "intro": "Pon en marcha una célula simulada y observa qué ocurre desde la llegada de la pieza hasta su clasificación. La escena muestra el movimiento; el PLC Watch ayuda a explicar por qué ocurre.",
+      "steps": [
+        ["Ejecuta la secuencia", "Compara el ciclo automático con el funcionamiento por pieza y observa cuándo termina cada uno."],
+        ["Sigue la clasificación", "Relaciona el resultado de inspección con el destino de las piezas OK y NOK."],
+        ["Busca evidencia", "Contrasta lo que ves en 3D con las señales del PLC Watch y con la documentación del proyecto."]
+      ],
+      "evidence": "Simulación didáctica. No controla ni valida una instalación real."
+    },
+    "en": {
+      "slug": "inspection-cell",
+      "title": "3D Inspection Cell",
+      "description": "Operate a 3D industrial cell and follow the PLC sequence, the inspection result and the routing of OK and NOK parts.",
+      "intro": "Run a simulated cell and observe what happens from part arrival to sorting. The scene shows what moves; PLC Watch helps explain why it moves.",
+      "steps": [
+        ["Run the sequence", "Compare automatic operation with single-part operation and observe where each cycle ends."],
+        ["Follow the sorting decision", "Relate the inspection result to the destination of OK and NOK parts."],
+        ["Find supporting evidence", "Compare the 3D scene with PLC Watch signals and the project documentation."]
+      ],
+      "evidence": "Educational simulation. It does not control or validate a real installation."
+    }
+  },
+  {
+    "id": "cobot-palletizing",
+    "entry": "simulators/cobot/index.html",
+    "es": {
+      "slug": "cobot-de-paletizado",
+      "title": "Cobot de Paletizado 3D",
+      "description": "Reproduce una secuencia de paletizado con cobot y compara en PLC Watch las órdenes, el movimiento y la confirmación de vacío.",
+      "intro": "Sigue una traza grabada de paletizado y pausa en el momento de la recogida. Ver una orden de agarre no equivale a comprobar que la caja se ha cogido.",
+      "steps": [
+        ["Reproduce o avanza paso a paso", "Sitúa el instante de recogida y deposición en la secuencia grabada."],
+        ["Distingue orden y confirmación", "Compara la orden de movimiento con la respuesta observada y con la señal de vacío."],
+        ["Relaciona escena y proyecto", "Usa PLC Watch y la documentación para explicar qué confirma cada señal."]
+      ],
+      "evidence": "Es una reproducción didáctica. Los controles no envían órdenes a un robot real."
+    },
+    "en": {
+      "slug": "palletizing-cobot",
+      "title": "3D Palletizing Cobot",
+      "description": "Replay a cobot palletizing sequence and use PLC Watch to compare commands, observed movement and vacuum feedback.",
+      "intro": "Follow a recorded palletizing trace and pause at the pick. Seeing a grip command is not the same as confirming that the box has been picked up.",
+      "steps": [
+        ["Replay or step through the trace", "Locate the pick and place moments in the recorded sequence."],
+        ["Separate command from confirmation", "Compare the motion command, the observed response and the vacuum feedback."],
+        ["Connect the scene to the project", "Use PLC Watch and the documentation to explain what each signal confirms."]
+      ],
+      "evidence": "This is an educational replay. The controls do not send commands to a real robot."
+    }
+  }
+]

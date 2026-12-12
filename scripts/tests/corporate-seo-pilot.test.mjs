@@ -3,7 +3,7 @@ import test from "node:test";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { corporateSeoPilotPages, writeCorporateSeoDiscovery } from "../corporate-seo-pilot.mjs";
+import { addCorporateSeoGuide, corporateSeoPilotPages, corporateSeoProductPages, writeCorporateSeoDiscovery } from "../corporate-seo-pilot.mjs";
 import { parseRoute } from "../../Frontend/navigation/labRoutes.js";
 
 const es = "es/diagnostico/opc-ua-scada-no-actualiza/";
@@ -65,4 +65,46 @@ test("discovery files list only public canonical pages and remove the pilot if i
   } finally {
     await rm(target, { recursive: true, force: true });
   }
+});
+
+test("homepage exposes the same eligible bilingual links without JavaScript", () => {
+  const home = '<div id="app"></div>';
+  const augmented = addCorporateSeoGuide(home, corporateSeoPilotPages(catalog));
+  assert.match(augmented, /<aside id="public-guide">/u);
+  assert.ok(augmented.includes(`href="/${es}" lang="es" hreflang="es"`));
+  assert.ok(augmented.includes(`href="/${en}" lang="en" hreflang="en"`));
+  assert.doesNotMatch(augmented, /hidden|<script|mi\.d2rautomation/u);
+  assert.equal(addCorporateSeoGuide(home, []), home);
+  assert.throws(() => addCorporateSeoGuide(home.repeat(2), corporateSeoPilotPages(catalog)), /unique homepage/);
+});
+
+test("four published environments and two allowlisted 3D entries generate 12 bilingual fichas", () => {
+  const environments = ["ENV-001", "ENV-002", "ENV-003", "ENV-004"].map(id => ({
+    id, lifecycle: "published", presentation: { title: { es: id + " ES", en: id + " EN" } }
+  }));
+  const files = ["simulators/d2r-inspection-cell/index.html", "simulators/cobot/index.html"];
+  const pages = corporateSeoProductPages({ mode: "publish", environments }, files);
+  assert.equal(pages.length, 12);
+  assert.equal(new Set(pages.map(page => page.canonical)).size, 12);
+  for (const page of pages) {
+    const others = pages.filter(other => other.id === page.id);
+    assert.deepEqual(others.map(other => other.lang), ["es", "en"]);
+    const html = page.html;
+    assert.ok(html.includes(`<html lang="${page.lang}">`));
+    assert.ok(html.includes(`rel="canonical" href="${page.canonical}"`));
+    for (const other of others) assert.ok(html.includes(`hreflang="${other.lang}" href="${other.canonical}"`));
+    assert.equal((html.match(/<h1>/g) ?? []).length, 1);
+    assert.equal((html.match(/<li>/g) ?? []).length, 3);
+    const href = html.match(/class="primary" href="([^"]+)"/u)[1];
+    if (page.id.startsWith("env-")) {
+      assert.equal(parseRoute(href.slice(1)).environmentId, page.id.toUpperCase());
+    } else assert.ok(files.includes(href.slice(1)));
+    assert.doesNotMatch(html, /<script\b|mi\.d2rautomation/u);
+  }
+  assert.equal(corporateSeoProductPages({ mode: "publish", environments: [
+    { ...environments[0], lifecycle: "preview" }, ...environments.slice(1)
+  ] }, files.slice(1)).length, 8);
+  assert.deepEqual(corporateSeoProductPages({ mode: "preview", environments }, files), []);
+  const home = addCorporateSeoGuide('<div id="app"></div>', pages);
+  assert.equal(new Set([...home.matchAll(/id="(public-guide-[^"]+)"/gu)].map(match => match[1])).size, 12);
 });

@@ -7,6 +7,8 @@ import { scenarios } from "../Frontend/simulators/framework/diagnostic-scenarios
 
 import { corporateLegalPages, writeCorporateLegalPages } from "./corporate-legal-pages.mjs";
 
+import { corporateSeoPilotPages, writeCorporateSeoPilot } from "./corporate-seo-pilot.mjs";
+
 const scriptRoot = fileURLToPath(new URL("../", import.meta.url));
 const diagnosticsPath = "simulators/framework/diagnostic-scenarios.js";
 const extensions = new Set([".html", ".js", ".css", ".json", ".md", ".png", ".jpg",
@@ -99,6 +101,7 @@ export async function packageCorporateSite(repositoryRoot = scriptRoot, { produc
   await writeFile(path.join(target, diagnosticsPath), diagnosticSource.replace(scenarioDeclaration,
     () => `export const scenarios = ${JSON.stringify(scenarios.filter(item => publicIDs.has(item.experience)), null, 2)};`));
   await writeCorporateLegalPages(target, legalPages);
+  await writeCorporateSeoPilot(target, corporateSeoPilotPages(catalog));
   await writeFile(path.join(target, ".nojekyll"), "");
 
   const files = (await listFiles(target)).sort();

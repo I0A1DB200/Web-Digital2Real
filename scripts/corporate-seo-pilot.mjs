@@ -63,7 +63,7 @@ export function corporateSeoPilotPages(catalog) {
     const alternate = Object.entries(localePages).map(([code, page]) =>
       `  <link rel="alternate" hreflang="${code}" href="${origin + page.path}">`).join("\n");
     const steps = p.steps.map(([heading, text]) => `        <li><h3>${e(heading)}</h3><p>${e(text)}</p></li>`).join("\n");
-    return { path: p.path.slice(1) + "index.html", html: `<!doctype html>
+    return { path: p.path.slice(1) + "index.html", canonical, html: `<!doctype html>
 <html lang="${lang}">
 <head>
   <meta charset="utf-8">
@@ -122,4 +122,17 @@ export async function writeCorporateSeoPilot(target, pages) {
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, page.html);
   }
+}
+
+// Start with the homepage and eligible public pilot pages; never list preview or hash routes.
+export async function writeCorporateSeoDiscovery(target, pages) {
+  const urls = [origin + "/", ...pages.map(page => page.canonical)];
+  const entries = urls.map(url => `  <url><loc>${e(url)}</loc></url>`).join("\n");
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</urlset>
+`;
+  await writeFile(path.join(target, "sitemap.xml"), sitemap);
+  await writeFile(path.join(target, "robots.txt"), `User-agent: *\nDisallow:\nSitemap: ${origin}/sitemap.xml\n`);
 }

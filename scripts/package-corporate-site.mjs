@@ -7,7 +7,7 @@ import { scenarios } from "../Frontend/simulators/framework/diagnostic-scenarios
 
 import { corporateLegalPages, writeCorporateLegalPages } from "./corporate-legal-pages.mjs";
 
-import { corporateSeoPilotPages, writeCorporateSeoPilot } from "./corporate-seo-pilot.mjs";
+import { corporateSeoPilotPages, writeCorporateSeoDiscovery, writeCorporateSeoPilot } from "./corporate-seo-pilot.mjs";
 
 const scriptRoot = fileURLToPath(new URL("../", import.meta.url));
 const diagnosticsPath = "simulators/framework/diagnostic-scenarios.js";
@@ -18,7 +18,7 @@ const publicTrees = [
   "products/notebook/", "products/experience-engine/", "simulators/framework/",
   "simulators/cobot/", "simulators/d2r-inspection-cell/"
 ];
-const publicFiles = new Set(["index.html", "app.js", "styles.css", "data/site.js",
+const publicFiles = new Set(["index.html", "app.js", "styles.css", "google79ed7c692a2c392c.html", "data/site.js",
   "data/locale.js", "data/notebookUi.js", "navigation/labRoutes.js"]);
 const pdfPath = /^simulators\/(?:cobot|d2r-inspection-cell)\/eng-r02\/(?:es|en)\/0[0-9]\.pdf$/u;
 const simulatorDocs = /^simulators\/(?:cobot|d2r-inspection-cell)\/(?:eng-r02\/(?:es|en)\/0[0-9]\.md|docs\/engineering\/)/u;
@@ -101,7 +101,9 @@ export async function packageCorporateSite(repositoryRoot = scriptRoot, { produc
   await writeFile(path.join(target, diagnosticsPath), diagnosticSource.replace(scenarioDeclaration,
     () => `export const scenarios = ${JSON.stringify(scenarios.filter(item => publicIDs.has(item.experience)), null, 2)};`));
   await writeCorporateLegalPages(target, legalPages);
-  await writeCorporateSeoPilot(target, corporateSeoPilotPages(catalog));
+  const seoPages = corporateSeoPilotPages(catalog);
+  await writeCorporateSeoPilot(target, seoPages);
+  await writeCorporateSeoDiscovery(target, seoPages);
   await writeFile(path.join(target, ".nojekyll"), "");
 
   const files = (await listFiles(target)).sort();

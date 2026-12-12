@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { corporateSeoPilotPages } from "../corporate-seo-pilot.mjs";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { corporateSeoPilotPages, writeCorporateSeoDiscovery } from "../corporate-seo-pilot.mjs";
 import { parseRoute } from "../../Frontend/navigation/labRoutes.js";
 
 const es = "es/diagnostico/opc-ua-scada-no-actualiza/";
@@ -43,5 +46,23 @@ test("SEO pilot stays absent if the case is private, missing or removed from its
     const c = structuredClone(catalog);
     mutate(c);
     assert.deepEqual(corporateSeoPilotPages(c), []);
+  }
+});
+
+test("discovery files list only public canonical pages and remove the pilot if ineligible", async () => {
+  const target = await mkdtemp(path.join(os.tmpdir(), "d2r-seo-"));
+  try {
+    await writeCorporateSeoDiscovery(target, corporateSeoPilotPages(catalog));
+    const sitemap = await readFile(path.join(target, "sitemap.xml"), "utf8");
+    const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/gu)].map(match => match[1]);
+    assert.deepEqual(locations, [origin, origin + es, origin + en]);
+    assert.match(sitemap, /xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9"/u);
+    assert.equal(await readFile(path.join(target, "robots.txt"), "utf8"),
+      "User-agent: *\nDisallow:\nSitemap: https://d2rautomation.com/sitemap.xml\n");
+    await writeCorporateSeoDiscovery(target, corporateSeoPilotPages({ ...catalog, mode: "preview" }));
+    const reduced = await readFile(path.join(target, "sitemap.xml"), "utf8");
+    assert.deepEqual([...reduced.matchAll(/<loc>(.*?)<\/loc>/gu)].map(match => match[1]), [origin]);
+  } finally {
+    await rm(target, { recursive: true, force: true });
   }
 });

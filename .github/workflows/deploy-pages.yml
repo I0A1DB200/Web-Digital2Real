@@ -69,6 +69,11 @@ jobs:
           export PATH="$RUNNER_TEMP/d2r-media-qa/bin:$PATH"
           find scripts experience-engine Frontend -type f \( -name '*.test.js' -o -name '*.test.mjs' \) -print0 | xargs -0 node --test
 
+      - name: Validate account and certificate policies
+        run: |
+          npm ci --prefix scripts/account-preview
+          npm test --prefix scripts/account-preview
+
       - name: Validate release eligibility and generate publication projection
         run: |
           node scripts/validate-d2r-3d.mjs

@@ -3,12 +3,15 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { inviteConfig, inviteRehearsalConfig, productionBackend, rehearsalBackend } from '../../Frontend/mi-d2r/invite-policy.mjs';
+import { loadPortalNotice } from './invite-privacy.mjs';
 const qa=process.argv.includes('--qa-loopback');
-const cfg=qa ? inviteRehearsalConfig(process.env) : inviteConfig(process.env);
 const repo=fileURLToPath(new URL('../../',import.meta.url));
 const root=path.join(repo,'.build',qa ? 'mi-d2r-invite-qa-local' : 'mi-d2r-invite-candidate');
 const src=path.join(repo,'Frontend','mi-d2r');
 await rm(root,{recursive:true,force:true});
+const cfg=qa ? inviteRehearsalConfig(process.env) : inviteConfig(process.env);
+const notice=await loadPortalNotice(process.env,{qa});
+if (notice) cfg.privacyScope='portal';
 await mkdir(path.join(root,'assets','brand'),{recursive:true});
 await mkdir(path.join(root,'styles'),{recursive:true});
 await cp(path.join(src,'account.css'),path.join(root,'account.css'));
@@ -20,6 +23,11 @@ const html=(await readFile(path.join(src,'index.html'),'utf8')).replace('href=".
   .replaceAll('../assets/','/assets/').replaceAll('../styles/','/styles/')
   .replace('  <!-- ACCOUNT_CSP -->\n','');
 await writeFile(path.join(root,'index.html'),qa ? html.replace('<body>','<body><p role="note">ENSAYO LOCAL / LOCAL TEST · Solo cuentas ficticias / Synthetic accounts only</p>') : html);
+for (const {route,bytes} of notice ?? []) {
+  const dest=path.join(root,route);
+  await mkdir(path.dirname(dest),{recursive:true});
+  await writeFile(dest,bytes);
+}
 const csp="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src "+cfg.url+"; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
 await writeFile(path.join(root,'_headers'),['/*','  Content-Security-Policy: '+csp,'  Cache-Control: private, no-store','  Referrer-Policy: no-referrer','  X-Content-Type-Options: nosniff','  X-Robots-Tag: noindex, nofollow',''].join('\n'));
 await build({entryPoints:[path.join(src,'access-invite.js')],outfile:path.join(root,'account.bundle.js'),

@@ -69,18 +69,24 @@ with sync_playwright() as p:
    with page.expect_response(lambda r:'/auth/v1/token' in r.url and r.request.method=='POST') as rejected:
     page.get_by_role('button',name=labels['sign_in'],exact=True).click()
    assert rejected.value.status==400
-   expect(page.get_by_role('status')).to_contain_text(labels['rejected'])
+   expect(page.get_by_role('status')).to_have_text(
+    'No se pudo entrar. Revisa tus datos o activa tu acceso con el código que recibas por correo.' if lang=='es' else
+    'Could not sign in. Check your details or activate your access with the code sent by email.'
+   )
    assert not page.get_by_role('heading',name=labels['modules'],exact=True).count()
   page.get_by_label(labels['email']).fill(USER['email'])
   page.get_by_label(labels['password'],exact=True).fill(NEW_PASSWORD)
   page.get_by_role('button',name=labels['sign_in'],exact=True).click()
   page.get_by_role('heading',name=labels['modules'],exact=True).wait_for()
-  assert page.get_by_text(labels['module'],exact=False).count()
+  expect(page.locator('#account-content').get_by_role('listitem')).to_have_count(1)
+  expect(page.locator('#account-content').get_by_role('listitem')).to_contain_text(labels['module'])
   assert not page.get_by_text(labels['certs'],exact=True).count()
   assert not page.get_by_text(labels['pdf'],exact=False).count()
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   page.reload()
   page.get_by_role('heading',name=labels['modules'],exact=True).wait_for()
+  expect(page.locator('#account-content').get_by_role('listitem')).to_have_count(1)
+  expect(page.locator('#account-content').get_by_role('listitem')).to_contain_text(labels['module'])
   page.get_by_role('button',name=labels['logout'],exact=True).click()
   page.get_by_role('button',name=labels['sign_in'],exact=True).wait_for()
   assert not errors, errors

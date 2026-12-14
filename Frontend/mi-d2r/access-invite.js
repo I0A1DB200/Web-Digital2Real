@@ -45,7 +45,7 @@ const dictionary = {
     linkHelp: 'Open the email link on the same browser and device. Check spam if it does not arrive.',
     recoveryHelp: 'If that email has an account, you’ll receive a link to change your password.',
     confirmed: 'Email verified.', changed: 'Password updated. Sign in with your new password.',
-    badLogin: 'Could not sign in. Check your details and verify your email if you just signed up.',
+    badLogin: 'Could not sign in. Check your details or activate your access with the code sent by email.',
     badLink: 'Could not verify the link. Request a new one and open it on the same browser and device.',
     badPassword: 'Use at least 12 characters and no more than 72 bytes.',
     retry: 'Could not complete the request. Wait a moment and try again.',

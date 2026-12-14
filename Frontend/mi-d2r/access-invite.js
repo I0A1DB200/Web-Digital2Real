@@ -249,7 +249,8 @@ function render() {
   content.push(el('a',msg('viewLab'),{href:cfg.labUrl}));
   {
     const privacy = el('p');
-    privacy.append(el('a',msg('privacy'),{href:language === 'es' ? 'https://d2rautomation.com/privacidad/' : 'https://d2rautomation.com/en/privacy/'}));
+    const pathname = language === 'es' ? '/privacidad/' : '/en/privacy/';
+    privacy.append(el('a',msg('privacy'),{href:cfg.privacyScope === 'portal' ? pathname : 'https://d2rautomation.com' + pathname}));
     content.push(privacy);
   }
   root.replaceChildren(...content);

@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { moduleTitle } from './modules.js';
-import { requireInviteHost } from './invite-policy.mjs';
+import { requireInviteHost, requireInviteRehearsalHost } from './invite-policy.mjs';
 import { createLocalePreference } from '../data/locale.js';
 
 const dictionary = {
@@ -63,7 +63,8 @@ const dictionary = {
 };
 const locale = createLocalePreference();
 const cfg = __D2R_ACCOUNT_CONFIG__;
-requireInviteHost(location.origin, cfg);
+if (__D2R_INVITE_QA__) requireInviteRehearsalHost(location.origin, cfg);
+else requireInviteHost(location.origin, cfg);
 const storageKey = 'd2r-account-invite-session';
 const callback = new URL('./', location.href);
 if (location.search || location.hash) history.replaceState(null, '', callback.pathname);
@@ -172,7 +173,8 @@ async function changePassword(data) {
   go('login','changed');
 }
 async function requestRecovery() {
-  const r = await auth.auth.resetPasswordForEmail(mail,{redirectTo:callback.href});
+  // Loopback QA uses the staging site's default redirect; the code itself is typed in the form.
+  const r = await auth.auth.resetPasswordForEmail(mail, __D2R_INVITE_QA__ ? {} : {redirectTo:callback.href});
   if (r.error?.status === 429) return go('recoveryCode','codeWait');
   if (r.error && ![400,404,422].includes(r.error.status)) return fail('retry');
   go('recoveryCode');

@@ -6,12 +6,13 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { loadPortalNotice } from './invite-privacy.mjs';
 
+const summary = '<meta name="d2r-privacy-summary" content="Fictional test summary · hello@d2rautomation.com">';
 const hash = text => createHash('sha256').update(text).digest('hex');
 async function fixture(t, changes = {}) {
   const dir = await mkdtemp(join(tmpdir(),'d2r-invite-privacy-'));
   t.after(() => rm(dir,{recursive:true,force:true}));
-  const es = changes.es ?? '<!doctype html><html lang="es"><title>Documento ficticio</title></html>';
-  const en = changes.en ?? '<!doctype html><html lang="en"><title>Fictional fixture</title></html>';
+  const es = changes.es ?? `<!doctype html><html lang="es"><head>${summary}<title>Documento ficticio</title></head></html>`;
+  const en = changes.en ?? `<!doctype html><html lang="en"><head>${summary}<title>Fictional fixture</title></head></html>`;
   for (const [file,text] of [['privacidad/index.html',es],['en/privacy/index.html',en]]) {
     const dest = join(dir,file);
     await mkdir(dirname(dest),{recursive:true});
@@ -35,4 +36,13 @@ test('rejects wrong-language markup and drafts even if their bytes match',async 
   await assert.rejects(loadPortalNotice(await fixture(t,{en:'<html lang="es"></html>'})),/reviewed static HTML: en/);
   await assert.rejects(loadPortalNotice(await fixture(t,{es:'<!-- D2R-DRAFT --><html lang="es"></html>'})),/reviewed static HTML: es/);
   await assert.rejects(loadPortalNotice(await fixture(t,{es:'<html lang="es"><script></script></html>'})),/reviewed static HTML: es/);
+});
+
+test('requires a single plain-text summary covered by each approved notice hash',async t => {
+  const notices=await loadPortalNotice(await fixture(t));
+  assert.equal(notices[0].summary,'Fictional test summary · hello@d2rautomation.com');
+  for (const meta of ['', '<!-- '+summary+' -->',summary+summary,summary.replace('Fictional','&lt;p&gt;')]) {
+    const en='<html lang="en"><head>'+meta+'</head></html>';
+    await assert.rejects(loadPortalNotice(await fixture(t,{en})),/d2r-privacy-summary/);
+  }
 });

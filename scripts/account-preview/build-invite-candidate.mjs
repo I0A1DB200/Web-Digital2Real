@@ -11,7 +11,10 @@ const src=path.join(repo,'Frontend','mi-d2r');
 await rm(root,{recursive:true,force:true});
 const cfg=qa ? inviteRehearsalConfig(process.env) : inviteConfig(process.env);
 const notice=await loadPortalNotice(process.env,{qa});
-if (notice) cfg.privacyScope='portal';
+if (notice) {
+  cfg.privacyScope='portal';
+  cfg.privacySummary=Object.fromEntries(notice.map(({locale,summary})=>[locale,summary]));
+}
 await mkdir(path.join(root,'assets','brand'),{recursive:true});
 await mkdir(path.join(root,'styles'),{recursive:true});
 await cp(path.join(src,'account.css'),path.join(root,'account.css'));

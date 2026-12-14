@@ -31,6 +31,7 @@ const dictionary = {
     changeHelp: 'Escribe tu contraseña actual y elige una nueva. Después tendrás que volver a iniciar sesión.',
     changeError: 'No se pudo cambiar la contraseña. Comprueba la actual o usa la recuperación desde la pantalla de inicio.',
     cancel: 'Volver a mi cuenta', privacy: 'Privacidad',
+    portalPrivacy: 'Privacidad de Mi D2R',
   },
   en: {
     title: 'My D2R', kicker: 'Digital2Real / Account', languages: 'Language', login: 'Sign in',
@@ -59,6 +60,7 @@ const dictionary = {
     changeHelp: 'Enter your current password and choose a new one. You will need to sign in again.',
     changeError: 'Could not change your password. Check your current password or use recovery from the sign-in screen.',
     cancel: 'Back to my account', privacy: 'Privacy',
+    portalPrivacy: 'My D2R privacy notice',
   }
 };
 const locale = createLocalePreference();
@@ -125,9 +127,21 @@ function field(name) {
   label.append(entry);
   return label;
 }
+function privacyLink() {
+  const local = cfg.privacyScope === 'portal';
+  const path = locale.getLocale() === 'es' ? '/privacidad/' : '/en/privacy/';
+  return el('a',msg(local ? 'portalPrivacy' : 'privacy'),{href:local ? path : 'https://d2rautomation.com' + path});
+}
 function form(names, submit, action) {
   const node = el('form');
-  node.append(...names.map(field), el('button', msg(submit), {class:'primary',type:'submit'}));
+  node.append(...names.map(field));
+  if (names.includes('email') && cfg.privacyScope === 'portal') {
+    const summary = el('p', cfg.privacySummary[locale.getLocale()] + ' ', {id:'account-privacy-summary'});
+    summary.append(privacyLink());
+    node.querySelector('[name="email"]').setAttribute('aria-describedby', summary.id);
+    node.append(summary);
+  }
+  node.append(el('button', msg(submit), {class:'primary',type:'submit'}));
   node.addEventListener('submit', event => {
     event.preventDefault();
     const d = new FormData(node);
@@ -249,8 +263,7 @@ function render() {
   content.push(el('a',msg('viewLab'),{href:cfg.labUrl}));
   {
     const privacy = el('p');
-    const pathname = language === 'es' ? '/privacidad/' : '/en/privacy/';
-    privacy.append(el('a',msg('privacy'),{href:cfg.privacyScope === 'portal' ? pathname : 'https://d2rautomation.com' + pathname}));
+    privacy.append(privacyLink());
     content.push(privacy);
   }
   root.replaceChildren(...content);

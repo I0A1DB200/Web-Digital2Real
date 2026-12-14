@@ -20,6 +20,14 @@ export async function loadPortalNotice(env, {qa = false} = {}) {
     if (actual !== expected || !language.test(html) || /<script\b|<form\b|<!--\s*D2R[-_ ]DRAFT\b/i.test(html)) {
       throw new Error('Privacy notice does not match the reviewed static HTML: '+locale);
     }
-    return {route, bytes};
+    // The short text and full notice share the same approved file hash.
+    // Accept a single plain-text summary from the head, not arbitrary markup.
+    const head = html.replace(/<!--[\s\S]*?-->/g,'').match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1] ?? '';
+    const summaries = [...head.matchAll(/<meta\s+name="d2r-privacy-summary"\s+content="([^"<>&]+)"\s*\/?>/gi)];
+    const summary = summaries[0]?.[1].trim();
+    if (summaries.length !== 1 || !summary || summary.length > 700) {
+      throw new Error('Privacy notice requires one plain-text d2r-privacy-summary in its head: '+locale);
+    }
+    return {locale, route, bytes, summary};
   }));
 }

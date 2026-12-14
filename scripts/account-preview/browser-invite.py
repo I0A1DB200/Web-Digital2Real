@@ -23,7 +23,8 @@ with sync_playwright() as p:
   def handle(route):
    req=route.request; url=req.url
    if url.startswith(ORIGIN+'/'):
-    target=(ROOT/(url[len(ORIGIN)+1:].split('?')[0] or 'index.html')).resolve()
+    request_path=url[len(ORIGIN)+1:].split('?')[0]
+    target=(ROOT/(request_path + 'index.html' if not request_path or request_path.endswith('/') else request_path)).resolve()
     if target.is_relative_to(ROOT) and target.is_file():
      return route.fulfill(path=target,content_type=mimetypes.guess_type(target)[0] or 'application/octet-stream')
    if url.startswith(DB+'/'):
@@ -53,10 +54,31 @@ with sync_playwright() as p:
   if lang=='es':page.get_by_role('button',name='ES',exact=True).click()
   else:page.get_by_role('button',name='EN',exact=True).click()
   assert page.get_by_role('button',name=labels['sign_in'],exact=True).is_visible()
+  has_portal_notice=(ROOT/'privacidad/index.html').is_file()
+  notice_path='/privacidad/' if lang=='es' else '/en/privacy/'
+  notice_title='Privacidad de Mi D2R' if lang=='es' else 'My D2R privacy notice'
+  def check_privacy_summary():
+   email_input=page.get_by_role('textbox',name=labels['email'],exact=True)
+   summary=page.locator('form #account-privacy-summary')
+   if not has_portal_notice:
+    expect(summary).to_have_count(0)
+    return
+   expect(email_input).to_have_attribute('aria-describedby','account-privacy-summary')
+   expect(summary).to_contain_text('hello@d2rautomation.com')
+   expect(summary.get_by_role('link',name=notice_title)).to_have_attribute('href',notice_path)
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  check_privacy_summary()
+  if has_portal_notice:
+   privacy_page=context.new_page()
+   assert privacy_page.goto(ORIGIN+notice_path).status==200
+   expect(privacy_page.locator('html')).to_have_attribute('lang',lang)
+   privacy_page.close()
   page.get_by_role('button',name=labels['recover'],exact=True).click()
+  check_privacy_summary()
   page.get_by_label(labels['email']).fill(USER['email'])
   page.get_by_role('button',name=labels['send'],exact=True).click()
   page.get_by_label(labels['code']).wait_for()
+  check_privacy_summary()
   page.get_by_label(labels['code']).fill('01234567')
   page.get_by_role('button',name=labels['verify'],exact=True).click()
   page.get_by_label(labels['new'],exact=True).fill(NEW_PASSWORD)

@@ -14,7 +14,8 @@ await mkdir(path.join(root,'styles'),{recursive:true});
 await cp(path.join(src,'account.css'),path.join(root,'account.css'));
 for (const name of ['favicon.ico','d2r-logo-approved-dark.png','d2r-isotipo-approved-dark.png'])
   await cp(path.join(repo,'Frontend','assets','brand',name),path.join(root,'assets','brand',name));
-await cp(path.join(repo,'Frontend','styles','variables.css'),path.join(root,'styles','variables.css'));
+for (const name of ['variables.css','brand.css'])
+  await cp(path.join(repo,'Frontend','styles',name),path.join(root,'styles',name));
 const html=(await readFile(path.join(src,'index.html'),'utf8')).replace('href="../"','href="https://d2rautomation.com/"')
   .replaceAll('../assets/','/assets/').replaceAll('../styles/','/styles/')
   .replace('  <!-- ACCOUNT_CSP -->\n','');

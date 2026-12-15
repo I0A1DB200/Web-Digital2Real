@@ -4,7 +4,7 @@ import { createLanguageSelector } from "./components/languageSelector.js";
 import { getNotebook } from "./generated/notebooks/notebook.js";
 
 import { createFooter } from "./components/footer.js";
-import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-identity-5";
+import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-account-link-1";
 import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js";
 import { createNotebookMotorHero } from "./products/notebook/components/notebookMotorHero.js";
 import { createArticleViewer } from "./components/articleViewer.js";
@@ -431,6 +431,8 @@ function updateNavigationLanguage() {
     if (link) updateNavigationLabel(link, item.label);
   }
   const es = localePreference.getLocale() === "es";
+  const accountLink = activeNavbar?.querySelector(".topbar__account");
+  if (accountLink) updateNavigationLabel(accountLink, es ? "Mi D2R" : "My D2R");
   activeNavbar?.querySelector(".brand")?.setAttribute("aria-label", es ? "Ir a notas de ingenier\u00eda" : "Go to Engineering Notes");
   activeNavbar?.querySelector(".topbar__nav")?.setAttribute("aria-label", es ? "Navegaci\u00f3n principal" : "Main navigation");
 }

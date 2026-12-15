@@ -77,7 +77,12 @@ class ElementStub {
 }
 
 class DocumentStub {
-  constructor() { this.listeners = new Map(); this.activeElement = null; }
+  constructor(lang) {
+    this.listeners = new Map();
+    this.activeElement = null;
+    this.documentElement = new ElementStub("html", this);
+    this.documentElement.lang = lang;
+  }
   createElement(tagName) { return new ElementStub(tagName, this); }
   addEventListener(type, listener) { this.listeners.set(type, listener); }
   removeEventListener(type, listener) {
@@ -104,8 +109,8 @@ function byView(root, view) {
   return all(root).find(item => item.dataset.view === view && item.classList.contains("topbar__link"));
 }
 
-function setup() {
-  const documentRef = new DocumentStub();
+function setup(lang = "en") {
+  const documentRef = new DocumentStub(lang);
   const navigations = [];
   const header = createNavbar(site, "engineering-notes", view => navigations.push(view), {
     documentRef
@@ -116,14 +121,14 @@ function setup() {
 test("renders approved icon links in a shared capsule with accessible names", () => {
   const { header, navigation } = setup();
   assert.equal(navigation.id, "main-navigation");
-  assert.equal(navigation.style.getPropertyValue("--nav-item-count"), "3");
+  assert.equal(navigation.style.getPropertyValue("--nav-item-count"), "4");
   assert.equal(navigation.style.getPropertyValue("--nav-active-shift"), "0%");
   assert.deepEqual(site.navigation.map(item => byView(header, item.view).getAttribute("aria-label")), site.navigation.map(item => item.label));
   assert.equal(byView(header, "engineering-notes").getAttribute("aria-current"), "page");
   assert.ok(byView(header, "engineering-notes").children[0].src.endsWith("engineering-notebook.svg"));
   assert.ok(byView(header, "experience-lab").children[0].src.endsWith("experience-lab.svg"));
   assert.ok(byView(header, "about").children[0].src.endsWith("about-d2r.svg"));
-  assert.equal(all(header).filter(item => item.classList.contains("topbar__link")).length, 3);
+  assert.equal(all(header).filter(item => item.classList.contains("topbar__link")).length, 4);
 });
 
 test("moves the active capsule on the same DOM node and preserves routing", () => {
@@ -162,5 +167,19 @@ test("locale updates preserve all approved icon artwork", () => {
   assert.equal(notes.getAttribute("aria-label"), "Notas de ingeniería");
   assert.ok(notes.children[0].src.endsWith("engineering-notebook.svg"));
   assert.equal(notes.children.length, 1);
-  assert.equal(all(header).filter(item => item.classList.contains("topbar__link")).length, 3);
+  assert.equal(all(header).filter(item => item.classList.contains("topbar__link")).length, 4);
 });
+
+for (const [lang, label] of [["es", "Mi D2R"], ["en", "My D2R"]]) {
+  test(`links to Mi D2R in ${lang} without intercepting navigation`, () => {
+    const { header, navigations } = setup(lang);
+    const account = byClass(header, "topbar__account");
+    assert.equal(account.tagName, "A");
+    assert.equal(account.href, "https://mi.d2rautomation.com/");
+    assert.equal(account.getAttribute("aria-label"), label);
+    assert.equal(account.getAttribute("aria-current"), null);
+    assert.ok(account.children[0].src.endsWith("engineering-account.svg"));
+    account.click();
+    assert.deepEqual(navigations, []);
+  });
+}

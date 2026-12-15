@@ -79,6 +79,19 @@ export function createNavbar(site, currentView, onNavigate, {
     navigation.appendChild(button);
   });
 
+  const accountLink = documentRef.createElement("a");
+  accountLink.className = "topbar__link topbar__link--icon topbar__account";
+  accountLink.href = "https://mi.d2rautomation.com/";
+  accountLink.dataset.icon = "true";
+  const accountIcon = documentRef.createElement("img");
+  accountIcon.className = "topbar__icon";
+  accountIcon.src = new URL("../assets/navigation/engineering-account.svg", import.meta.url).href;
+  accountIcon.alt = "";
+  accountIcon.setAttribute("aria-hidden", "true");
+  accountLink.appendChild(accountIcon);
+  updateNavigationLabel(accountLink, documentRef.documentElement.lang === "es" ? "Mi D2R" : "My D2R");
+  navigation.appendChild(accountLink);
+
   navigation.style.setProperty("--nav-item-count", String(navigation.children.length));
   inner.appendChild(navigation);
   if (languageControl) inner.appendChild(languageControl);

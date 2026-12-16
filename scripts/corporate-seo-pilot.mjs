@@ -175,23 +175,20 @@ ${entries}
   await writeFile(path.join(target, "robots.txt"), `User-agent: *\nDisallow:\nSitemap: ${origin}/sitemap.xml\n`);
 }
 
-export function addCorporateSeoGuide(home, pages) {
+// A data block, not home-page content. The SPA renders real links only in the Lab.
+export function addCorporateSeoGuideData(home, pages) {
   if (!pages.length) return home;
-  const mount = '<div id="app"></div>';
-  if (home.split(mount).length !== 2) throw new Error("Missing unique homepage guide mount.");
-  const byLanguage = { es: "Guía de diagnóstico", en: "Troubleshooting guide" };
-  const links = pages.map(({ id, lang, title, label, canonical }) => {
+  const marker = "</head>";
+  if (home.split(marker).length !== 2) throw new Error("Expected a unique homepage head.");
+  const byLanguage = { es: [], en: [] };
+  for (const { id, lang, canonical, title } of pages) {
     const url = new URL(canonical);
     if (url.origin !== origin || !Object.hasOwn(byLanguage, lang) || !/^[a-z0-9-]+$/u.test(id)) {
       throw new Error("Unexpected SEO guide destination.");
     }
-    return `<a id="public-guide-${id}-${lang}" href="${e(url.pathname)}" lang="${lang}" hreflang="${lang}">
-      <span>${e(id === "opcua" ? byLanguage[lang] : label)}</span><strong>${e(title)}</strong>
-    </a>`;
-  }).join("\n    ");
-  return home.replace(mount, `<div id="app">
-    <aside id="public-guide">
-    ${links}
-    </aside>
-  </div>`);
+    byLanguage[lang].push({ href: url.pathname, title });
+  }
+  const data = JSON.stringify(byLanguage).replaceAll("<", "\\u003c");
+  return home.replace(marker, () => `  <script type="application/json" id="lab-guide-data">${data}</script>
+${marker}`);
 }

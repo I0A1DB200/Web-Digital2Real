@@ -7,7 +7,7 @@ import { scenarios } from "../Frontend/simulators/framework/diagnostic-scenarios
 
 import { corporateLegalPages, writeCorporateLegalPages } from "./corporate-legal-pages.mjs";
 
-import { addCorporateSeoGuide, corporateSeoPilotPages, corporateSeoProductPages, writeCorporateSeoDiscovery, writeCorporateSeoPilot } from "./corporate-seo-pilot.mjs";
+import { addCorporateSeoGuideData, corporateSeoPilotPages, corporateSeoProductPages, writeCorporateSeoDiscovery, writeCorporateSeoPilot } from "./corporate-seo-pilot.mjs";
 
 const scriptRoot = fileURLToPath(new URL("../", import.meta.url));
 const diagnosticsPath = "simulators/framework/diagnostic-scenarios.js";
@@ -107,7 +107,7 @@ export async function packageCorporateSite(repositoryRoot = scriptRoot, { produc
   }
   if (seoPages.length) {
     const home = path.join(target, "index.html");
-    await writeFile(home, addCorporateSeoGuide(await readFile(home, "utf8"), seoPages));
+    await writeFile(home, addCorporateSeoGuideData(await readFile(home, "utf8"), seoPages));
   }
   await writeCorporateSeoPilot(target, seoPages);
   await writeCorporateSeoDiscovery(target, seoPages);

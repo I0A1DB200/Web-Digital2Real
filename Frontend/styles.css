@@ -10,27 +10,13 @@
 @import url("./products/experience-engine/styles/experience-workspace.css");
 @import url("./styles/footer.css");
 
-/* Static public guide: plain links remain available with JavaScript disabled. */
-#public-guide {
+/* Keep public references secondary to the interactive Lab. */
+.lab-resource-links {
   width: min(64rem, 100% - 2.5rem);
-  margin: clamp(2rem, 6vw, 4rem) auto;
-  display: grid;
-  gap: .75rem;
-}
-@media (min-width: 760px) {
-  #public-guide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-#public-guide a:not([hidden]) {
-  display: grid;
-  gap: .3rem;
-  padding: .8rem 1rem;
-  border: 1px solid var(--color-line);
-  border-inline-start: 2px solid #ffc184;
-  background: var(--color-surface);
+  margin: 1.5rem auto 2.5rem;
   color: var(--color-ink);
-  text-decoration: none;
-  min-height: 44px;
 }
-#public-guide a:hover strong { text-decoration: underline; text-underline-offset: .21em; }
-#public-guide a:focus-visible { outline: 2px solid #ffc184; outline-offset: 3px; }
-#public-guide span { color: #ffc184; font-size: .79rem; letter-spacing: .07em; text-transform: uppercase; }
+.lab-resource-links summary { min-height: 44px; padding-block: .6rem; cursor: pointer; }
+.lab-resource-links ul { padding-inline-start: 1.4rem; margin-block: .25rem 0; }
+.lab-resource-links a { display: inline-block; padding-block: .65rem; color: var(--color-ink); }
+.lab-resource-links :focus-visible { outline: 2px solid #ffc184; outline-offset: 3px; }

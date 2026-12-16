@@ -64,3 +64,25 @@ test("open Note changes complete body in place, keeps selector focus and restore
     assert.equal(document.activeElement, opener);
   } finally { globalThis.document = previousDocument; globalThis.HTMLElement = previousHTMLElement; }
 });
+
+test("Notebook reference appears only in the article and follows language without leaving a stale link", () => {
+  const priorDocument = globalThis.document;
+  const priorHTMLElement = globalThis.HTMLElement;
+  const document = { createElement(tag) { return new Element(tag, this); }, addEventListener() {}, removeEventListener() {} };
+  document.body = document.createElement("body");
+  globalThis.document = document;
+  globalThis.HTMLElement = Element;
+  try {
+    const es = getNotebook("es").find(note => note.referenceId === "opcua");
+    const en = getNotebook("en").find(note => note.id === es.id);
+    const viewer = createArticleViewer({ ...es, referenceHref: "/es/diagnostico/opc-ua-scada-no-actualiza/" }, () => {});
+    const link = () => walk(viewer.element).find(node => node.tagName === "a");
+    assert.equal(link().href, "/es/diagnostico/opc-ua-scada-no-actualiza/");
+    assert.equal(link().textContent, "Ver la práctica y sus detalles");
+    viewer.updateArticle({ ...en, referenceHref: "/en/diagnostics/opc-ua-scada-not-updating/" });
+    assert.equal(link().href, "/en/diagnostics/opc-ua-scada-not-updating/");
+    viewer.updateArticle({ ...en, referenceHref: "//example.com/not-a-canonical/" });
+    assert.equal(link(), undefined);
+    viewer.destroy();
+  } finally { globalThis.document = priorDocument; globalThis.HTMLElement = priorHTMLElement; }
+});

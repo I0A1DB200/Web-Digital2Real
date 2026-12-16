@@ -70,6 +70,7 @@ export function mountDiagnostics(host, { adapter, language, appendReferences, di
   inspector.className = "d2r-inspector";
   inspector.hidden = true;
   const displayedQuality = el("p");
+  const displayedOrigin = el("p");
   const displayedValue = el("p");
   function inspect(signal) {
     selection.inspected = signal.id;
@@ -78,7 +79,7 @@ export function mountDiagnostics(host, { adapter, language, appendReferences, di
     for (const [id, entry] of readings) entry.row.setAttribute("aria-current", String(id === signal.id));
     inspector.replaceChildren(el("h3", signal.id), el("p", text(diagnostic.descriptions?.[signal.id], language) ?? (language === "es" ? text(signal.name, language) : undefined)), displayedValue, displayedQuality,
       el("p", t("address") + " · " + (diagnostic.addresses?.get(signal.id) ?? "—")),
-      el("p", t("origin") + " · " + t(signal.origin === "unknown" ? "unknownOrigin" : signal.origin)));
+      displayedOrigin);
     appendReferences(inspector, signal.id);
     const dismiss = el("button", bText("Cerrar detalle", "Close details"));
     dismiss.type = "button";
@@ -153,6 +154,7 @@ export function mountDiagnostics(host, { adapter, language, appendReferences, di
       if (selection.inspected === signal.id) {
         displayedValue.textContent = t("value") + " · " + value(signal) + (signal.unit && signal.value != null ? " " + (language === "en" && signal.unit === "cajas" ? "boxes" : signal.unit) : "");
         displayedQuality.textContent = t("quality") + " · " + readout.quality.textContent;
+        displayedOrigin.textContent = t("origin") + " · " + t(signal.origin === "unknown" ? "unknownOrigin" : signal.origin);
       }
     }
   }

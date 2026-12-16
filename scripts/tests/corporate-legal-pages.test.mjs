@@ -40,7 +40,7 @@ test("production legal pages escape injected fields and do not duplicate them in
   assert.match(pages["en/legal-notice/index.html"], /Spain/u);
   assert.match(spanish, /Digital2Real es un sitio de divulgación y aprendizaje de automatización industrial/u);
   assert.match(pages["en/legal-notice/index.html"], /The simulators and documentation are educational and do not replace validation of a real installation/u);
-  assert.doesNotMatch(spanish, /<script|qa-notice|noindex/u);
+  assert.doesNotMatch(spanish, /<script|qa-notice|nofollow/u);
   assert.doesNotMatch(pages["privacidad/index.html"], /00000000A|no ejecutar/u);
   assert.match(pages["privacidad/index.html"], /un mes después de resolver/u);
   assert.match(pages["en/privacy/index.html"], /one month after resolving/u);

@@ -94,14 +94,14 @@ const simulatorDefinitions = [
     en: {
       eyebrow: "3D SIMULATOR · COBOT V3.6",
       title: "Cobot Programming / Palletizing",
-      description: "Explore the nominal palletizing cycle, sequence and PLC Watch. DI_BoxSensor has no confirmed value in the V1.9 trace; its neutral representation does not mean OFF.",
+      description: "Operate the simulated palletizing cycle, follow it in PLC Watch or review the separate historical trace. DI_BoxSensor has no confirmed value in the V1.9 trace; its neutral representation does not mean OFF.",
       projectNote: "Didactic prototype; it is not a physical robot or a compiled TIA project. Motion is illustrative.",
       imageAlt: "Conceptual rendering of a cobot palletizing cell with conveyor and pallet; it does not prove a physical installation."
     },
     es: {
       eyebrow: "SIMULADOR 3D · COBOT V3.6",
       title: "Programación de cobot / Paletizado",
-      description: "Explora el ciclo nominal de paletizado, la secuencia y la PLC Watch. DI_BoxSensor no tiene un valor confirmado en la traza V1.9; su representación neutra no significa OFF.",
+      description: "Opera el ciclo simulado de paletizado, sigue sus señales en PLC Watch o revisa la traza histórica por separado. DI_BoxSensor no tiene un valor confirmado en la traza V1.9; su representación neutra no significa OFF.",
       projectNote: "Prototipo didáctico; no representa un robot físico ni un proyecto TIA compilado. El movimiento es ilustrativo.",
       imageAlt: "Render conceptual de una célula de paletizado con cobot, cinta y palé; no demuestra una instalación física."
     }

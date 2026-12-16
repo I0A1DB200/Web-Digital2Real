@@ -1395,7 +1395,7 @@ export const notebook = [
     ]
   },
   {
-    "id": "article-009",
+    "id": "article-034",
     "slug": "opc-ua-connected-scada-not-updating",
     "referenceId": "opcua",
     "kicker": "Engineering in practice",
@@ -1427,7 +1427,7 @@ export const notebook = [
     ]
   },
   {
-    "id": "article-010",
+    "id": "article-035",
     "slug": "conveyor-stop-first-evidence",
     "referenceId": "env-001",
     "kicker": "Engineering in practice",
@@ -1459,7 +1459,7 @@ export const notebook = [
     ]
   },
   {
-    "id": "article-011",
+    "id": "article-036",
     "slug": "pressure-signal-where-the-delay-starts",
     "referenceId": "env-002",
     "kicker": "Engineering in practice",
@@ -1491,7 +1491,7 @@ export const notebook = [
     ]
   },
   {
-    "id": "article-012",
+    "id": "article-037",
     "slug": "industrial-network-online-not-updating",
     "referenceId": "env-003",
     "kicker": "Engineering in practice",
@@ -1523,7 +1523,7 @@ export const notebook = [
     ]
   },
   {
-    "id": "article-013",
+    "id": "article-038",
     "slug": "electrical-drawing-command-and-confirmation",
     "referenceId": "env-004",
     "kicker": "Engineering in practice",
@@ -1555,7 +1555,7 @@ export const notebook = [
     ]
   },
   {
-    "id": "article-014",
+    "id": "article-039",
     "slug": "inspection-cell-result-and-sequence",
     "referenceId": "inspection-cell",
     "kicker": "Engineering in practice",
@@ -1587,7 +1587,7 @@ export const notebook = [
     ]
   },
   {
-    "id": "article-015",
+    "id": "article-040",
     "slug": "cobot-vacuum-command-and-feedback",
     "referenceId": "cobot-palletizing",
     "kicker": "Engineering in practice",

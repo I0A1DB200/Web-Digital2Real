@@ -13,7 +13,8 @@ test("all fifteen ES/EN Notes preserve identity, structure and executable code",
   const es = getNotebook("es");
   const en = getNotebook("en");
   assert.equal(es.length, 15);
-  assert.deepEqual(es.map(n => n.id), Array.from({length:15}, (_,i) => `article-${String(i+1).padStart(3,"0")}`));
+  assert.deepEqual(es.map(n => n.id), [...Array.from({ length: 8 }, (_, i) => i + 1), ...Array.from({ length: 7 }, (_, i) => i + 34)]
+    .map(id => `article-${String(id).padStart(3, "0")}`));
   es.forEach((entry, index) => {
     const original = en[index];
     assert.notEqual(entry.title, original.title);

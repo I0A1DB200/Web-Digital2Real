@@ -244,7 +244,7 @@ export const translations = {
       s30: { title: "La responsabilidad sobre los datos forma parte de la arquitectura PLC.", content: "Almacena los datos según la responsabilidad a la que pertenecen, no en el DB al que resulte más fácil acceder." }
     }
   },
-  "article-009": {
+  "article-034": {
     "kicker": "Ingeniería en la práctica",
     "title": "Cuando OPC UA conecta pero el SCADA no actualiza",
     "excerpt": "Una conexión en verde no demuestra que el dato de pantalla esté al día.",
@@ -258,7 +258,7 @@ export const translations = {
       "s03": "Separa el recorrido en tres observaciones: valor en el PLC, lectura directa del nodo OPC UA y avisos de cambio que llegan al cliente. Si la lectura es reciente pero no llegan avisos, mira la suscripción. Si los avisos llegan y la pantalla no cambia, revisa el vínculo del tag y su actualización en el SCADA."
     }
   },
-  "article-010": {
+  "article-035": {
     "kicker": "Ingeniería en la práctica",
     "title": "Se para la cinta: busca el primer cambio",
     "excerpt": "Lee la secuencia antes de culpar a la última alarma de la pantalla.",
@@ -272,7 +272,7 @@ export const translations = {
       "s03": "En la simulación, compara el último paso válido con la primera confirmación esperada que no llegó. Lee juntos el estado del sensor y el paso de secuencia: la última alarma puede describir la consecuencia, no la causa."
     }
   },
-  "article-011": {
+  "article-036": {
     "kicker": "Ingeniería en la práctica",
     "title": "La presión va con retraso: ¿dónde empieza?",
     "excerpt": "Compara la lectura sin filtrar con la que realmente usa el control.",
@@ -286,7 +286,7 @@ export const translations = {
       "s03": "Lee en la misma línea temporal la referencia, la entrada escalada del PLC y el valor procesado. Si las dos primeras siguen el cambio a la vez y solo se retrasa el valor procesado, mira ese tratamiento antes de atribuir el retardo al transmisor."
     }
   },
-  "article-012": {
+  "article-037": {
     "kicker": "Ingeniería en la práctica",
     "title": "La red industrial está en línea. ¿El dato es reciente?",
     "excerpt": "Distingue conectividad, recepción del dato y actualización en pantalla.",
@@ -300,7 +300,7 @@ export const translations = {
       "s03": "Dibuja el recorrido desde quien produce el dato hasta quien lo muestra. En cada caso simulado elige una observación por tramo: valor de origen, dato en el cliente y pantalla. Busca dónde dejan de coincidir, en lugar de empezar por el nombre del protocolo."
     }
   },
-  "article-013": {
+  "article-038": {
     "kicker": "Ingeniería en la práctica",
     "title": "Del esquema eléctrico a la confirmación que falta",
     "excerpt": "Una orden en el PLC no demuestra que el circuito eléctrico haya respondido.",
@@ -314,7 +314,7 @@ export const translations = {
       "s03": "Usa el esquema simulado para seguir la orden, la protección o el enclavamiento pertinente y la señal de retorno. Compara lo esperado en cada punto con las evidencias del ejercicio. El objetivo es acotar el tramo, no intervenir en un equipo real."
     }
   },
-  "article-014": {
+  "article-039": {
     "kicker": "Ingeniería en la práctica",
     "title": "Célula de inspección: separa el resultado de la secuencia",
     "excerpt": "Sigue cuándo se detecta, se inspecciona y se da por terminada la pieza.",
@@ -328,7 +328,7 @@ export const translations = {
       "s03": "En el simulador 3D, compara en PLC Watch la detección de pieza, el resultado de visión y la confirmación de fin de ciclo. Si llega el resultado pero el ciclo se para, la siguiente pregunta es qué paso o confirmación falta."
     }
   },
-  "article-015": {
+  "article-040": {
     "kicker": "Ingeniería en la práctica",
     "title": "Cobot de paletizado: ordenar vacío no es confirmarlo",
     "excerpt": "Avanza por la secuencia grabada y contrasta la orden con la confirmación.",

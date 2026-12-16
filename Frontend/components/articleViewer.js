@@ -211,6 +211,16 @@ function createBody(article) {
     }
   }
 
+  const href = article.referenceHref;
+  if (typeof href === "string" && /^\/(?:es|en)\/[a-z-]+\/[a-z0-9-]+\/$/u.test(href)) {
+    const footer = document.createElement("footer");
+    footer.className = "article-viewer__related";
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = article.locale === "es" ? "Ver la práctica y sus detalles" : "See the exercise and its details";
+    footer.appendChild(link);
+    body.appendChild(footer);
+  }
   return body;
 }
 

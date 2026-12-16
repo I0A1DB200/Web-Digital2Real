@@ -34,6 +34,7 @@ import { localizeNotebook } from "./localization.js";
  * @property {string[]} [technologies]
  * @property {boolean} [featured]
  * @property {{labs: string[], notebook: string[]}} [related]
+ * @property {string} [referenceId] Identifier of a related published exercise or simulator.
  * @property {ArticleSection[]} sections
  * @property {string} [date]
  * @property {string} [summary]
@@ -1393,7 +1394,230 @@ export const notebook = [
       }
     ]
   },
-
+  {
+    "id": "article-034",
+    "slug": "opc-ua-connected-scada-not-updating",
+    "referenceId": "opcua",
+    "kicker": "Engineering in practice",
+    "title": "When OPC UA is connected but SCADA data stops updating",
+    "excerpt": "A green connection light does not tell you whether the data on screen is fresh.",
+    "coverImage": "./generated/experience-engine/environments/ENV-003-industrial-communications-networks.png",
+    "coverAlt": "Industrial network shown in the practice environment",
+    "author": "Digital2Real",
+    "readingTime": 1,
+    "categories": [
+      "Industrial Networks"
+    ],
+    "sections": [
+      {
+        "id": "s01",
+        "type": "introduction",
+        "content": "In this simulated case the PLC value keeps changing while the SCADA freezes. The first decision is where to look, not what to restart."
+      },
+      {
+        "id": "s02",
+        "type": "heading",
+        "title": "What to compare"
+      },
+      {
+        "id": "s03",
+        "type": "paragraph",
+        "content": "Separate the route into three observations: the PLC value, a direct read of the OPC UA node, and the change notifications that reach the client. A fresh read with no notifications points to the subscription path. If notifications arrive and the screen stays frozen, the SCADA tag binding and display are the next place to look."
+      }
+    ]
+  },
+  {
+    "id": "article-035",
+    "slug": "conveyor-stop-first-evidence",
+    "referenceId": "env-001",
+    "kicker": "Engineering in practice",
+    "title": "A conveyor stops: find the first change",
+    "excerpt": "Read the sequence before blaming the last alarm on the screen.",
+    "coverImage": "./generated/experience-engine/environments/ENV-001-automated-factory.png",
+    "coverAlt": "Conveyor line in the automated factory environment",
+    "author": "Digital2Real",
+    "readingTime": 1,
+    "categories": [
+      "Industrial Automation"
+    ],
+    "sections": [
+      {
+        "id": "s01",
+        "type": "introduction",
+        "content": "A jam can leave several alarms active after the conveyor stops. They are useful evidence, but they do not all tell you what happened first."
+      },
+      {
+        "id": "s02",
+        "type": "heading",
+        "title": "What to compare"
+      },
+      {
+        "id": "s03",
+        "type": "paragraph",
+        "content": "In the simulation, compare the last valid step with the first expected confirmation that failed to arrive. Read the sensor response and the sequence state together: the alarm that appears last can describe the consequence, not the cause."
+      }
+    ]
+  },
+  {
+    "id": "article-036",
+    "slug": "pressure-signal-where-the-delay-starts",
+    "referenceId": "env-002",
+    "kicker": "Engineering in practice",
+    "title": "A pressure signal lags: where does it start?",
+    "excerpt": "Compare the raw value with the one the control actually uses.",
+    "coverImage": "./generated/experience-engine/environments/ENV-002-field-instrumentation.png",
+    "coverAlt": "Measurement equipment in the field instrumentation environment",
+    "author": "Digital2Real",
+    "readingTime": 1,
+    "categories": [
+      "Instrumentation"
+    ],
+    "sections": [
+      {
+        "id": "s01",
+        "type": "introduction",
+        "content": "Two readings can agree once pressure settles and still disagree throughout a change. That difference is the main clue in this exercise."
+      },
+      {
+        "id": "s02",
+        "type": "heading",
+        "title": "What to compare"
+      },
+      {
+        "id": "s03",
+        "type": "paragraph",
+        "content": "Read the reference, scaled PLC input and processed value on the same timeline. If the first two follow the change together and only the processed value lags, look at that processing step before attributing the delay to the transmitter."
+      }
+    ]
+  },
+  {
+    "id": "article-037",
+    "slug": "industrial-network-online-not-updating",
+    "referenceId": "env-003",
+    "kicker": "Engineering in practice",
+    "title": "The industrial network is online. Is the value fresh?",
+    "excerpt": "Separate connectivity from the delivery and display of live values.",
+    "coverImage": "./generated/experience-engine/environments/ENV-003-industrial-communications-networks.png",
+    "coverAlt": "Simulated industrial communications and networks environment",
+    "author": "Digital2Real",
+    "readingTime": 1,
+    "categories": [
+      "Industrial Networks"
+    ],
+    "sections": [
+      {
+        "id": "s01",
+        "type": "introduction",
+        "content": "A reachable device and a changing application value are different things. That distinction is a useful starting point across the network exercises."
+      },
+      {
+        "id": "s02",
+        "type": "heading",
+        "title": "What to compare"
+      },
+      {
+        "id": "s03",
+        "type": "paragraph",
+        "content": "Draw a short path from producer to consumer. In each simulated case, choose one observation for each handoff: source value, client data and display. Look for the first handoff where the evidence no longer agrees, rather than starting with the protocol name."
+      }
+    ]
+  },
+  {
+    "id": "article-038",
+    "slug": "electrical-drawing-command-and-confirmation",
+    "referenceId": "env-004",
+    "kicker": "Engineering in practice",
+    "title": "From the drawing to the missing confirmation",
+    "excerpt": "A command in the PLC is not proof that the electrical circuit responded.",
+    "coverImage": "./generated/experience-engine/environments/ENV-004-industrial-electrical-systems.png",
+    "coverAlt": "Industrial electrical systems practice environment",
+    "author": "Digital2Real",
+    "readingTime": 1,
+    "categories": [
+      "Electrical Systems"
+    ],
+    "sections": [
+      {
+        "id": "s01",
+        "type": "introduction",
+        "content": "An electrical fault can look like a software problem when the sequence simply waits for a condition that never arrives."
+      },
+      {
+        "id": "s02",
+        "type": "heading",
+        "title": "What to compare"
+      },
+      {
+        "id": "s03",
+        "type": "paragraph",
+        "content": "Use the simulated drawing to trace the command, relevant protection or interlock, and return signal. Compare what each point should show with the evidence in the exercise. The goal is to narrow down the circuit segment, not to apply a procedure to live equipment."
+      }
+    ]
+  },
+  {
+    "id": "article-039",
+    "slug": "inspection-cell-result-and-sequence",
+    "referenceId": "inspection-cell",
+    "kicker": "Engineering in practice",
+    "title": "Inspection cell: distinguish the result from the sequence",
+    "excerpt": "Trace when the piece is detected, inspected, and finally counted.",
+    "coverImage": "./assets/images/labs/d2r-inspection-cell-cover.jpg",
+    "coverAlt": "3D view of the inspection cell with a camera and conveyor",
+    "author": "Digital2Real",
+    "readingTime": 1,
+    "categories": [
+      "3D Simulation"
+    ],
+    "sections": [
+      {
+        "id": "s01",
+        "type": "introduction",
+        "content": "An OK or NOK result says something about the inspection. It does not by itself prove the machine has completed the whole piece cycle."
+      },
+      {
+        "id": "s02",
+        "type": "heading",
+        "title": "What to compare"
+      },
+      {
+        "id": "s03",
+        "type": "paragraph",
+        "content": "In the 3D simulator, compare piece detection, the vision result and the final cycle confirmation in PLC Watch. If the result arrives but the cycle stalls, the next question is which step or confirmation is still pending."
+      }
+    ]
+  },
+  {
+    "id": "article-040",
+    "slug": "cobot-vacuum-command-and-feedback",
+    "referenceId": "cobot-palletizing",
+    "kicker": "Engineering in practice",
+    "title": "Palletizing cobot: a vacuum command is not feedback",
+    "excerpt": "Step through the recorded sequence and compare the command with the confirmation.",
+    "coverImage": "./assets/images/d2r-cobot-palletizing-card.webp",
+    "coverAlt": "3D view of a palletizing cell with a cobot and conveyor",
+    "author": "Digital2Real",
+    "readingTime": 1,
+    "categories": [
+      "3D Simulation"
+    ],
+    "sections": [
+      {
+        "id": "s01",
+        "type": "introduction",
+        "content": "A gripper command and a confirmed grip are separate events. The recorded sequence is useful because you can pause before and after the transition."
+      },
+      {
+        "id": "s02",
+        "type": "heading",
+        "title": "What to compare"
+      },
+      {
+        "id": "s03",
+        "type": "paragraph",
+        "content": "Pause the replay and compare the program step, observed movement and vacuum feedback. If the trace does not confirm a signal, mark it as unknown rather than reading a neutral indication as OFF. This simulator is a replay, not live robot control."
+      }
+    ]
+  }
 ];
 
 export function getNotebook(locale) { return localizeNotebook(notebook, locale); }

@@ -175,20 +175,21 @@ ${entries}
   await writeFile(path.join(target, "robots.txt"), `User-agent: *\nDisallow:\nSitemap: ${origin}/sitemap.xml\n`);
 }
 
-// A data block, not home-page content. The SPA renders real links only in the Lab.
-export function addCorporateSeoGuideData(home, pages) {
+// Eligible canonical paths for the related links rendered inside Notebook articles.
+export function addCorporateNotebookReferences(home, pages) {
   if (!pages.length) return home;
   const marker = "</head>";
   if (home.split(marker).length !== 2) throw new Error("Expected a unique homepage head.");
-  const byLanguage = { es: [], en: [] };
-  for (const { id, lang, canonical, title } of pages) {
+  const byLanguage = { es: Object.create(null), en: Object.create(null) };
+  for (const { id, lang, canonical } of pages) {
     const url = new URL(canonical);
     if (url.origin !== origin || !Object.hasOwn(byLanguage, lang) || !/^[a-z0-9-]+$/u.test(id)) {
-      throw new Error("Unexpected SEO guide destination.");
+      throw new Error("Unexpected Notebook reference destination.");
     }
-    byLanguage[lang].push({ href: url.pathname, title });
+    if (Object.hasOwn(byLanguage[lang], id)) throw new Error("Duplicate Notebook reference.");
+    byLanguage[lang][id] = url.pathname;
   }
   const data = JSON.stringify(byLanguage).replaceAll("<", "\\u003c");
-  return home.replace(marker, () => `  <script type="application/json" id="lab-guide-data">${data}</script>
+  return home.replace(marker, () => `  <script type="application/json" id="notebook-reference-data">${data}</script>
 ${marker}`);
 }

@@ -54,7 +54,7 @@ test('ENV004 historical Notebook associations remain documented after authorized
   assert.deepEqual(mapping.notebooks.map(n => n.canonical_id).sort(), withdrawn);
   for (const locale of ['es','en']) {
     assert.ok(getNotebook(locale).every(n => !withdrawn.includes(n.id)));
-    assert.equal(getNotebook(locale).length,8);
+    assert.equal(getNotebook(locale).filter(note => !note.referenceId).length,8);
   }
   // The source and ENV/Experience associations are historical technical content, not broken navigation URLs.
   for (const n of mapping.notebooks) assert.ok(source.includes(n.editorial_id));

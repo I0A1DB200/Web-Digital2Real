@@ -117,6 +117,29 @@ export function mountEngineeringShell(adapter, { content, viewportControls = [],
     if (capability.pressed) control.setAttribute("aria-pressed", String(capability.pressed()));
     camera.append(control);
   }
+  for (const control of controlsForCommands()) {
+    const icon = workspaceIcon(control.dataset.command);
+    icon.classList.add("d2r-command-icon");
+    // Display only: the machines still update their own text and state.
+    control.prepend(icon);
+    if (control.dataset.command === "pause") {
+      const resume = workspaceIcon("start");
+      resume.classList.add("d2r-command-icon", "d2r-resume-icon");
+      control.prepend(resume);
+    }
+  }
+  function controlsForCommands() {
+    return [presentation.machineControls, presentation.simulationControls]
+      .flatMap(row => [...(row?.querySelectorAll("[data-command]") ?? [])]);
+  }
+  const presets = [presentation.cameraHome, ...(presentation.cameraControls?.querySelectorAll("[data-camera]") ?? [])].filter(Boolean);
+  for (const control of presets) control.addEventListener("click", () => {
+    for (const preset of presets) {
+      preset.classList.toggle("active", preset === control);
+      preset.setAttribute("aria-pressed", String(preset === control));
+    }
+  });
+  presentation.cameraHome?.setAttribute("aria-pressed", "true");
   const groups = [
     [presentation.machineControls, "Máquina", "Machine"],
     [presentation.simulationControls, "Simulación", "Simulation"],
@@ -192,10 +215,11 @@ export function mountEngineeringShell(adapter, { content, viewportControls = [],
       element("p", language === "en" ? "Drag to orbit. Scroll or pinch to zoom. Use arrow keys, +, − and Home when the scene has focus."
         : "Arrastra para orbitar. Usa la rueda o dos dedos para acercar. Con la escena enfocada usa flechas, +, − e Inicio."));
     presentation.setLanguage?.(language);
-    for (const [control, icon] of [[presentation.cameraHome, "home"], [presentation.cameraTechnical, "technical"]]) {
+    for (const [control, icon] of [[presentation.cameraHome, "home"], ...presets.filter(control => control.dataset.camera).map(control => [control, control.dataset.camera]), [presentation.cameraTechnical, "technical"]]) {
       if (!control) continue;
       const label = icon === "home" ? (language === "en" ? "Home view" : "Vista general")
-        : (language === "en" ? "Technical view" : "Vista técnica");
+        : icon === "technical" ? (language === "en" ? "Technical view" : "Vista técnica")
+        : (language === "en" ? control.dataset.titleEn : control.dataset.titleEs);
       control.classList.add("d2r-camera-button");
       control.replaceChildren(workspaceIcon(icon));
       control.setAttribute("aria-label", label);

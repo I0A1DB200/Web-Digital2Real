@@ -111,7 +111,8 @@ export function corporateLegalPages({ production = false, environment = {}, envi
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  ${production ? "" : '<meta name="robots" content="noindex,nofollow">'}
+  ${!production ? '<meta name="robots" content="noindex,nofollow">' :
+    type === "notice" ? '<meta name="robots" content="noindex">' : ""}
   <title>${esc(ui[type])} | Digital2Real</title>
   <link rel="canonical" href="${origin}/${route}/">
   <link rel="alternate" hreflang="${other}" href="${origin}/${alt}/">

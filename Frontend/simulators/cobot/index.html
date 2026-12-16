@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>D2R — Simulador de paletizado con cobot V3.6</title>
-<link rel="icon" href="../../assets/brand/favicon.ico?v=d2r-4"><link rel="stylesheet" href="../../styles/brand.css"><link rel="stylesheet" href="../framework/engineering.css"></head><body><template id="machine-presentation"><div id="stage" class="d2r-stage" tabindex="0"><span id="renderer-state" hidden></span><div id="load-info" role="status" class="overlay top-left">Preparing 3D scene…</div><div id="render-error" class="overlay error"></div></div><div class="hmi-buttons">
-<button type="button" class="primary" id="cobot-start">START</button>
-<button type="button" id="cobot-stop">STOP</button>
-<button type="button" id="cobot-reset">RESET</button>
-<button type="button" id="cobot-auto" aria-pressed="true">AUTO</button>
-<button type="button" id="cobot-pause">PAUSA</button>
+<link rel="icon" href="../../assets/brand/favicon.ico?v=d2r-4"><link rel="stylesheet" href="../../styles/brand.css"><link rel="stylesheet" href="../framework/engineering.css?v=d2r-panel-v2"></head><body><template id="machine-presentation"><div id="stage" class="d2r-stage" tabindex="0"><span id="renderer-state" hidden></span><div id="load-info" role="status" class="overlay top-left">Preparing 3D scene…</div><div id="render-error" class="overlay error"></div></div><div class="hmi-buttons">
+<button type="button" id="cobot-start" data-command="start"><span>START</span></button>
+<button type="button" id="cobot-stop" data-command="stop"><span>FIN DE CAJA</span></button>
+<button type="button" id="cobot-reset" data-command="reset"><span>RESET HMI</span></button>
+<button type="button" id="cobot-auto" data-command="auto" aria-pressed="true"><span>AUTO</span></button>
 </div><div class="controls"><div class="row" id="exercise-tools">
+<button type="button" id="cobot-pause" data-command="pause"><span>PAUSA</span></button>
 <button type="button" id="cobot-feed" aria-pressed="true" data-es="Entrada de cajas" data-en="Box feed">Entrada de cajas</button>
 <button type="button" id="cobot-replay" aria-pressed="false" data-es="Traza histórica" data-en="Historical trace">Traza histórica</button>
-</div><div id="historical-tools" hidden><div class="row"><button class="primary" id="play">▶ Reproducir</button><button id="reset" data-es="↺ Reiniciar" data-en="↺ Reset">↺ Reiniciar</button><button id="step">Scan +1</button><button id="goto-pick">PICK</button><button id="goto-place">PLACE_01</button><label style="margin-left:auto"><span data-es="Velocidad" data-en="Speed">Velocidad</span> <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div><input id="seek" type="range" min="0" max="203" value="0" aria-label="Scan de la traza"></div></div><aside class="panel metrics"><div class="metric"><span data-es="Estado" data-en="State">Estado</span><b id="s-state">—</b></div><div class="metric"><span data-es="Robot" data-en="Robot">Robot</span><b id="s-robot">—</b></div><div class="metric"><span data-es="Posición" data-en="Position">Posición</span><b id="s-target">—</b></div><div class="metric"><span>CommandId</span><b id="s-command">—</b></div><div class="metric"><span>VacuumOk</span><b id="s-vac">—</b></div><div class="metric"><span data-es="Cajas apiladas" data-en="Boxes stacked">Cajas apiladas</span><b id="s-boxes">0 / 6</b></div><div class="progress"><div id="progress"></div></div><h2 id="event-title">Operación simulada</h2><p id="event" class="muted" style="min-height:55px;overflow-wrap:anywhere">—</p><div class="kv"><div class="stat"><div class="n" id="scans-count">204</div><div class="lab">Scans</div></div><div class="stat"><div class="n" id="commands-count">42</div><div class="lab" data-es="Comandos" data-en="Commands">Comandos</div></div><div class="stat"><div class="n">6</div><div class="lab" data-es="Cajas" data-en="Boxes">Cajas</div></div></div></aside><div id="camera-controls"><button id="home-camera" data-es="↺ Vista" data-en="↺ Home view">↺ Vista</button><button id="technical-toggle" data-es="Vista técnica" data-en="Technical view" aria-pressed="false">Vista técnica</button></div></template>
+</div><div id="historical-tools" hidden><div class="row"><button class="primary" id="play">▶ Reproducir</button><button id="reset" data-es="↺ Reiniciar" data-en="↺ Reset">↺ Reiniciar</button><button id="step">Scan +1</button><button id="goto-pick">PICK</button><button id="goto-place">PLACE_01</button><label style="margin-left:auto"><span data-es="Velocidad" data-en="Speed">Velocidad</span> <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div><input id="seek" type="range" min="0" max="203" value="0" aria-label="Scan de la traza"></div></div><aside class="panel metrics"><strong id="s-state" class="d2r-state-pill">—</strong><div class="metric"><span data-es="Robot" data-en="Robot">Robot</span><b id="s-robot">—</b></div><div class="metric"><span data-es="Posición" data-en="Position">Posición</span><b id="s-target">—</b></div><div class="metric"><span>CommandId</span><b id="s-command">—</b></div><div class="metric"><span>VacuumOk</span><b id="s-vac">—</b></div><div class="hmi-counts"><div><b id="s-boxes">0/6</b><small data-es="CAJAS APILADAS" data-en="BOXES STACKED">CAJAS APILADAS</small></div></div><div class="progress"><div id="progress"></div></div><h2 id="event-title">Operación simulada</h2><p id="event" class="muted" style="min-height:55px;overflow-wrap:anywhere">—</p><div class="kv"><div class="stat"><div class="n" id="scans-count">204</div><div class="lab">Scans</div></div><div class="stat"><div class="n" id="commands-count">42</div><div class="lab" data-es="Comandos" data-en="Commands">Comandos</div></div><div class="stat"><div class="n">6</div><div class="lab" data-es="Cajas" data-en="Boxes">Cajas</div></div></div></aside><div id="camera-controls"><button type="button" class="active" id="home-camera" data-es="↺ Vista" data-en="↺ Home view">↺ Vista</button><button type="button" id="camera-feed" data-camera="feed" data-title-es="Alimentación" data-title-en="Infeed" aria-label="Alimentación" aria-pressed="false"></button><button type="button" id="camera-process" data-camera="process" data-title-es="Recogida" data-title-en="Pick station" aria-label="Recogida" aria-pressed="false"></button><button type="button" id="camera-outfeed" data-camera="outfeed" data-title-es="Paletizado" data-title-en="Pallet station" aria-label="Paletizado" aria-pressed="false"></button><button type="button" id="camera-equipment" data-camera="equipment" data-title-es="Base del cobot" data-title-en="Cobot base" aria-label="Base del cobot" aria-pressed="false"></button><span class="view-style-separator" aria-hidden="true"></span><button id="technical-toggle" data-es="Vista técnica" data-en="Technical view" aria-pressed="false">Vista técnica</button></div></template>
 <script type="module">
 import { createMachineAdapter, createTrace } from '../framework/contract.js';
 import { createCameraController } from '../framework/camera.js';
 import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer.js';
 import { diagnosticAssignments, diagnosticDescriptions, withDiagnosticCases } from '../framework/diagnostics.js';
 import { diagnosticContext } from './diag-project.js';
-import { mountEngineeringShell } from '../framework/shell.js?v=d2r-identity-v3-dark-1';
+import { mountEngineeringShell } from '../framework/shell.js?v=d2r-panel-v2';
 import { loadThree, showViewerError } from '../framework/three.js';
 import manifest from './manifest.js';
 import { layoutDrawing, project as baseProject } from './project.js';
@@ -296,7 +296,19 @@ function init3D(){
    minElevation: .16, maxElevation: 1.3, direction: 1,
    zoom: (radius, direction) => radius + direction * .5,
  });
+ const viewPresets = {
+   feed: [[-4.1,2.7,3.8],[-1.85,.65,0]],
+   process: [[.9,3.3,4],[-1.12,1,0]],
+   outfeed: [[5.1,3.7,3.35],[2.65,.55,-.1]],
+   equipment: [[2.9,2.9,4.7],[.38,1.15,1.15]],
+ };
  $('home-camera').onclick = () => { clearVisualMarker(); cameraController.home(); };
+ for (const control of $('camera-controls').querySelectorAll('[data-camera]')) {
+   control.onclick = () => {
+     clearVisualMarker();
+     cameraController.setPose(...viewPresets[control.dataset.camera]);
+   };
+ }
  const stopPicking = selectComponent({
    three: T, canvas: renderer.domElement, camera,
    components: Object.fromEntries(Object.entries(visualTargets).map(([id, entry]) => [id, entry.object])),
@@ -404,7 +416,7 @@ function updateReadouts() {
   $('s-target').textContent=values.TargetPosition ?? '—';
   $('s-command').textContent=values.DB_CommandId ?? '—';
   $('s-vac').textContent=values.DI_VacuumOk ? 'TRUE' : 'FALSE';
-  $('s-boxes').textContent=values.DB_BoxesPlaced+' / 6';
+  $('s-boxes').textContent=values.DB_BoxesPlaced+'/6';
   $('event-title').textContent=historical ? (en ? 'Historical trace' : 'Traza histórica') : (en ? 'Simulated operation' : 'Operación simulada');
   $('event').textContent=historical ? (row.robot_events || '—') : state.state==='waiting'
     ? (en ? 'Enable box feed to continue.' : 'Activa la entrada de cajas para continuar.')
@@ -424,7 +436,14 @@ function updateReadouts() {
   $('cobot-reset').disabled=historical||state.active;
   $('cobot-auto').disabled=historical||state.active;
   $('cobot-pause').disabled=historical||!state.active;
-  $('cobot-pause').textContent=state.paused ? (en?'RESUME':'REANUDAR') : (en?'PAUSE':'PAUSA');
+  $('cobot-pause').setAttribute('aria-pressed',String(state.paused));
+  $('cobot-pause').querySelector('span').textContent=state.paused ? (en?'RESUME':'REANUDAR') : (en?'PAUSE':'PAUSA');
+  $('cobot-stop').querySelector('span').textContent=en?'FINISH BOX':'FIN DE CAJA';
+  $('cobot-stop').title=en?'Finish the current box before stopping':'Terminar la caja actual antes de parar';
+  $('cobot-auto').querySelector('span').textContent=state.automatic?'AUTO':(en?'BOX':'CAJA');
+  $('cobot-auto').title=en?'Switch AUTO / single box':'Cambiar AUTO / CAJA';
+  $('cobot-start').title=state.automatic?(en?'START · run batch':'START · ejecutar lote'):(en?'START · run one box':'START · ejecutar una caja');
+  $('cobot-reset').title=en?'RESET HMI · reset batch, not safety':'RESET HMI · reiniciar lote, no Safety';
   $('play').textContent=playing ? (en?'❚❚ Pause':'❚❚ Pausar') : (en?'▶ Play':'▶ Reproducir');
 }
 function applyOperation(state) { scanFloat=state.cursor; updateReadouts(); }
@@ -580,7 +599,7 @@ const replayPositions = {
 const workspace = mountEngineeringShell(adapter, {
   project, diagnostic: { ...diagnosticContext, samples: diagnosticSamples, addresses: diagnosticAssignments(hardwareDesign), descriptions: diagnosticDescriptions(hardwareDesign) },
   presentation: {
-    statusSummary: [$('s-state').closest('.metric'), $('s-boxes').closest('.metric')],
+    statusSummary: [$('s-state'), $('s-boxes').closest('.hmi-counts')],
     hardwareDesign,
     hardwareTabs: [drawingTool(engDossier), ...hardwareTools(hardwareDesign)],
     setLanguage: language => { workspaceLanguage = language; updateReadouts(); $('load-info').textContent = language === "en" ? "Preparing 3D scene…" : "Preparando escenario 3D…"; },

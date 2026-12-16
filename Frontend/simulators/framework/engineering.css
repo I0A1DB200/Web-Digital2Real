@@ -43,7 +43,7 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
 [data-d2r-shell] > header a { text-decoration: none; font-size: .8rem; }
 [data-d2r-shell] > main { padding: .8rem clamp(.65rem,2vw,2rem) max(1rem,env(safe-area-inset-bottom)); }
 [data-d2r-shell] button[aria-pressed="true"], [data-d2r-shell] button[aria-current="true"], [data-d2r-shell] button.active { color: var(--ws-accent); }
-[data-d2r-shell] :is(#hmiStart,#play,.d2r-primary):not(:disabled) { background: var(--ws-accent); border-color: var(--ws-accent); color: #17110b; font-weight: 650; }
+[data-d2r-shell] :is([data-command="start"],#play,.d2r-primary):not(:disabled) { background: var(--ws-accent); border-color: var(--ws-accent); color: #17110b; font-weight: 650; }
 .d2r-scene-layout { display: grid; grid-template-columns: minmax(0,5fr) minmax(11rem,1fr); gap: .75rem; }
 .d2r-stage, .d2r-status, .d2r-space > nav, .d2r-inspector, .d2r-instruments, .d2r-software .d2r-center {
   min-width: 0; border: 1px solid var(--ws-line); border-radius: 8px; background: var(--ws-panel);
@@ -56,6 +56,13 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
 .d2r-status { padding: .45rem .65rem; }
 .d2r-status-region { min-width: 0; align-self: start; }
 .d2r-status-summary { padding: .5rem .65rem; background: var(--ws-panel); border-bottom: 1px solid var(--ws-line); }
+.d2r-state-pill { display: block; font-weight: 700; }
+.d2r-state-pill::before { content: "● "; }
+[data-d2r-shell] button[data-command] { display: inline-flex; align-items: center; gap: .3rem; }
+[data-d2r-shell] button[data-command] > b { display: none; }
+[data-d2r-shell] .d2r-command-icon { width: 1rem; height: 1rem; flex: none; }
+[data-d2r-shell] button[data-command="pause"]:not([aria-pressed="true"]) > .d2r-resume-icon,
+[data-d2r-shell] button[data-command="pause"][aria-pressed="true"] > .d2r-command-icon:not(.d2r-resume-icon) { display: none; }
 .d2r-status-summary :is(.metric,.hmi-counts) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem; }
 .d2r-status summary { font-weight: 700; margin-bottom: .45rem; }
 .d2r-status :is(.metric,.hmi-counts,.hmi-leds,.kv) { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: space-between; }
@@ -155,4 +162,13 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
 [data-d2r-shell] .d2r-camera-button { width: 2.4rem; display: inline-grid; place-items: center; }
 @media (max-width: 760px) {
   .d2r-status-region { grid-column: 1; grid-row: auto; }
+}
+
+@media (max-width: 760px) {
+  .d2r-controls .hmi-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-d2r-shell] .hmi-buttons button[data-command] { justify-content: center; }
+  [data-d2r-shell] .d2r-controls .d2r-camera-button { width: 44px; }
 }

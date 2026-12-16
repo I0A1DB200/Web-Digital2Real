@@ -18,13 +18,149 @@ media:
 
 sections:
   - id: TH-01-ELECTRICAL-FOUNDATIONS
-    title: Electrical foundations for automation
+    title: "Electricity 1 · Direct and alternating current"
     body: |-
-      Voltage is the potential difference between two points, so every reading needs a defined reference. Current is the flow of charge around a closed path and resistance opposes that flow. Available potential alone does not prove that current is flowing. Automation control supplies commonly use 24 VDC with a 0 V reference, while motors and other loads may use AC. DC maintains polarity; AC changes polarity periodically.
+      What changes over time on an AC supply, and what stays the same on a DC supply?
 
-      A digital signal represents discrete states such as HIGH/LOW or ON/OFF. It may be maintained, appear as a pulse, or change through a rising or falling edge. Duration and frequency matter: a pulse shorter than the response of the sensor, input module or observation cycle may not be registered. An analog signal represents a continuous value; 0–10 V and 4–20 mA are common interfaces, but they require different treatment from a digital input.
+      Voltage is the potential difference between two points, measured in volts (V). Current is the flow of charge, measured in amperes (A). Voltage can exist between two points even when no current flows through the load. Load current needs a closed path.
+
+      In direct current (DC), polarity does not reverse, although the magnitude may vary. In alternating current (AC), polarity reverses periodically. At 50 Hz there are 50 complete cycles per second, each lasting 20 ms. A mains rating of 230 V AC is a root-mean-square (RMS) value. Across the same ideal resistor, it produces the same average heating as 230 V DC. It does not mean the instantaneous voltage is always 230 V.
+
+      Both coexist in a conveyor cabinet: AC enters the cabinet and a power supply delivers DC to the controls. Before interpreting a reading, identify the expected type of voltage and the two points it is defined between.
     media_ids:
       - TH-MEDIA-AUTOMATED-FACTORY
+
+  - id: TH-29-ELEC-SUPPLY-VOLTAGES
+    title: "Electricity 2 · Cabinet voltages: 230, 400 and 24 V"
+    body: |-
+      Why can the same machine carry labels for 400 V AC, 230 V AC and 24 V DC?
+
+      In a four-wire three-phase supply of the kind commonly used in Spain and much of Europe, nominal voltage is 230 V AC between line and neutral and 400 V AC between lines, at 50 Hz. A single-phase line-to-neutral supply commonly uses 230 V AC. These are nominal references; check the drawing and nameplate for a particular machine. In Spain these values are specified in article 4 of the low-voltage regulation (REBT).
+
+      In an example cabinet, a drive may receive three-phase 400 V AC, an AC auxiliary load may use 230 V AC between line and neutral, and a power supply may deliver 24 V DC to the PLC, sensors and solenoid valves. The 24 V does not come straight from the mains. The supply input and its output reference depend on the design.
+
+      Neutral (N) is a conductor in the AC system. Protective earth (PE) has a protective function. DC 0 V is the control circuit reference. A design may deliberately bond 0 V to earth, but the three labels are not interchangeable.
+
+      What reference makes a sensor reading of “24 V” meaningful? Use that circuit's 0 V, not just any terminal that looks like a reference. Apply that distinction when reading the drawing in EE-0001.
+    media_ids: []
+
+  - id: TH-30-ELEC-OHM-AND-MEASUREMENT
+    title: "Electricity 3 · Ohm’s law, power and measurement"
+    body: |-
+      At the same voltage, what happens to current if you double the resistance?
+
+      For an ohmic resistor, V = I × R: voltage in volts, current in amperes and resistance in ohms (Ω). In a worked example, 24 V across 1.2 kΩ gives 20 mA. Change the load to 2.4 kΩ and current drops to 10 mA. Using P = V × I, power falls from 0.48 W to 0.24 W. These are example resistive loads, not measured sensor values or a model of its electronics.
+
+      An open circuit breaks the path and current stops in that branch. A short circuit makes an unintended low-impedance path. A degraded connection can add resistance: it may pass a continuity check without load, yet develop a noticeable voltage drop while carrying current. A voltage reading, a continuity test and a PLC status therefore answer different questions.
+
+      In simulation EE-0001, compare the sensor output with the PLC input before deciding where the problem lies. One FALSE value does not diagnose a defective input channel. On real equipment, continuity is checked only after authorized isolation and verification of absence of voltage. This lesson does not replace that procedure.
+    media_ids: []
+
+  - id: TH-31-DRAWING-TYPES
+    title: "Drawings 1 · Which document to open"
+    body: |-
+      Where would you look for a motor supply, and where would you find the terminal a sensor wire lands on?
+
+      A single-line diagram summarises power distribution, usually using one line to represent a multi-phase circuit. The power circuit diagram shows the energy path to the load along with protective and switching devices. The control circuit diagram shows how a command is generated and what permits it. A terminal plan or connection list shows where conductors terminate; a cabinet layout shows where components are installed.
+
+      On the conveyor, start with the power drawing to see what supplies the motor. To find out why there is no command, start with the control drawing or the PLC logic, depending on the design. To locate X1:17 in the cabinet, use the terminal documentation and layout. A physical view does not replace a functional drawing. In EE-0001, choose the document that answers the question you need to ask.
+    media_ids: []
+
+  - id: TH-32-DRAWING-SHEET
+    title: "Drawings 2 · Read an electrical sheet"
+    body: |-
+      Before tracing a wire, how do you know you have the right drawing?
+
+      In the title block, check the equipment or project, document number, sheet and revision. Use the grid to orient yourself and the legend to interpret symbols and references. Locate the supply potential and its return, the device tag, terminal identifiers, wire identifiers and connection points. Where lines cross, use the project's notation to decide whether there is a junction; do not infer one from appearance alone.
+
+      For example, X1:17 in EE-0001 means terminal 17 on terminal strip X1. I0.3 is an input address, not another terminal number. The circuit drawing and cabinet view serve different purposes. A matching device label on a drawing from the wrong revision does not confirm the route.
+
+      References: UNE-EN 61082-1 for electrotechnical documentation preparation and presentation; UNE-EN IEC 81346-1 for structuring and reference designations; the IEC 60617 database for graphical symbols in diagrams. Check the edition and the project's conventions. This example teaches drawing literacy, not certification of a specific drawing.
+    media_ids: []
+
+  - id: TH-33-DRAWING-CROSS-REFERENCES
+    title: "Drawings 3 · Follow a cross-reference"
+    body: |-
+      When a contactor coil and its contacts appear on different sheets, how can you tell they are part of the same device?
+
+      A designation identifies an object. A cross-reference takes you to another representation of the object or to the point where a connection continues. For example, a coil and a contact on the same contactor share a designation. A sheet and zone reference lets you jump between them. A wire continuation marker indicates a different kind of jump: where that conductor or potential continues. Sheet and coordinate syntax depends on the project's conventions.
+
+      Use the same method for both: start at a verified identifier, read the reference, locate the target sheet or zone and confirm the designation, terminal or signal before moving on. In EE-0001, use the exercise references to follow B1, its BK conductor, X1:17 and input I0.3. Keep the PLC address distinct from the physical equipment identifier.
+    media_ids: []
+
+  - id: TH-16-PNEUMATIC-ENERGY
+    title: "Pneumatics 1 · Air preparation, pressure and force"
+    body: |-
+      What does the supply gauge tell you, and what does it leave unanswered?
+
+      Compressed air stores energy. Pressure, often displayed in bar on a pneumatic unit, is force per unit area. In the ideal model of a piston with gauge pressure p on one side and atmosphere on the other, theoretical force in that direction is p × A, where A is the effective piston area. A real cylinder also sees back pressure, load and friction. The effective area is smaller on the rod side.
+
+      An air preparation assembly may provide isolation, filtration and regulation. The filter removes particles and, depending on the device, condensate. The regulator sets the downstream supply pressure. Lubrication is only included when the design requires it. The regulator gauge does not measure both cylinder chambers or demonstrate that flow is adequate during motion.
+
+      In EE-0004, a normal supply reading lets you continue the investigation. It does not rule out a local restriction or prove that the pusher arrives in time. On real equipment, isolation also requires managing residual pneumatic energy under the authorised procedure.
+    media_ids: []
+
+  - id: TH-17-VALVES-ACTUATORS
+    title: "Pneumatics 2 · Directional valves and cylinders"
+    body: |-
+      Which chamber fills, and which one has to exhaust for the rod to extend?
+
+      A directional valve connects supply, working ports and exhausts. In “3/2”, the first number means three ports and the second means two positions. It can supply and exhaust one chamber of a single-acting cylinder, with return by a spring or another means. A 5/2 valve, with five ports and two positions, can supply one chamber and exhaust the other in a double-acting cylinder.
+
+      In a training arrangement, extension supplies the cap-end chamber and exhausts the rod-end chamber. Retraction reverses the paths. A 5/3 valve adds a centre position; its function depends on the port connections. Use the symbol and device documentation to identify ports, rest position and actuation. Do not assume all valves respond the same way.
+
+      On a pusher, a PLC command, an energised coil, a shifted spool and a rod at end of travel are different observations. In EE-0004, trace that chain before attributing the fault to the valve or the sensor.
+    media_ids: []
+
+  - id: TH-18-PNEUMATIC-FLOW-CONTROL
+    title: "Pneumatics 3 · Flow, speed and end of travel"
+    body: |-
+      How can two cylinders show the same supply pressure but take different times to travel the same stroke?
+
+      Flow describes how much air passes per unit time and affects speed. Tubing, fittings, valves and loads influence motion. A one-way flow controller restricts flow in one direction and allows free flow in the other. Restricting the inlet is called meter-in; restricting the exhaust is called meter-out. With a restricted exhaust, the opposite chamber cannot empty freely and develops back pressure. Orientation and the choice of control depend on the design.
+
+      When a PLC is waiting for an end position, a timeout only means confirmation was not received in time. A cylinder that starts but takes too long is different from one that never moves, or one that reaches position but is not detected. Compare the command, start of motion, physical arrival and final signal.
+
+      In EE-0004, general supply pressure is available: the pusher is delayed by an exhaust restriction. The lesson does not recommend increasing the pressure or extending the timeout to hide the symptom. It teaches the difference between having pressure available and moving air during the stroke.
+    media_ids: []
+
+  - id: TH-34-PLC-HARDWARE-DIAGNOSTICS
+    title: "PLC diagnostics 1 · Online view and diagnostic buffer"
+    body: |-
+      Before opening the program, does the issue affect one input, one module, one station or several stations?
+
+      In TIA Portal, the online view and hardware diagnostics help confirm you are looking at the intended CPU, its mode and which devices appear available or report diagnostics. The CPU diagnostic buffer records events. Read the time, the source and what happened before and afterwards. Distinguish a fault arrival from a cleared event. A historical buffer entry alone does not establish that the issue is still active.
+
+      Compare the scope with the topology and current status. If several consecutive devices disappear, locate where the healthy part ends and the affected part begins. The pattern identifies a boundary to check; it does not yet prove a cable is damaged. Conversely, available devices do not guarantee that the value used by the logic is the right one.
+
+      In EE-0006, apply the method to a lost PROFINET segment. The same questions apply to another PLC: what was lost, when, and what still works? The exercise is for observation only, without configuration changes.
+    media_ids: []
+
+  - id: TH-35-PLC-WATCH-TABLE
+    title: "PLC diagnostics 2 · Watch Table: observe the signal"
+    body: |-
+      Where is the first difference between what is happening on the machine and what the program sees?
+
+      A TIA Portal watch table lets you read a set of inputs, tags and status values online. Choose a few signals to answer one question: an observed physical event, the input expected to register it and the tag or condition used by the program. Check the address, data type and meaning. Compare values from the same test cycle or operating state. A watch table refresh does not necessarily represent every PLC scan; a short pulse may fall between readings.
+
+      Compare one stage at a time. If the sensor output does not change as the part passes, the discrepancy is already in the field. If the sensor detects but the input does not reflect the event, investigate the path to the PLC before naming a failed component. If the input responds, follow the value the block actually uses. A local sensor indicator is not a substitute for evidence of its output.
+
+      In EE-0001, B1 detects but I0.3 and Tag_BoxPresent_B1 are observed as FALSE. That narrows the investigation, but does not establish the cause on its own. Use the watch table here only to read values: no modifying or forcing. You can practise the reasoning in D2R without installing TIA Portal.
+    media_ids: []
+
+  - id: TH-25-SEQUENCE-STATE-CONTROL
+    title: "PLC diagnostics 3 · Online logic, steps and transitions"
+    body: |-
+      If the part has arrived, why is the sequence still waiting?
+
+      A step represents a process state. An action is what the sequence does in that step. A transition defines what must be true before it can advance. It may combine a physical input, a permissive, another device status or a timer. If the transition stays false, the step may be waiting correctly; the symptom does not yet identify the missing condition.
+
+      In an online status view, identify the active step first. Open the following transition and compare the operand it actually reads with the signal that should represent the process. In Siemens GRAPH, this distinguishes “the input responds” from “the transition reads a different tag”. The same question applies in other PLC languages: which state is active, and what condition governs leaving it?
+
+      In EE-0007, T40 reads PartAtStop_2 even though the input associated with PartAtStop_Sensor indicates a part is present. In EE-0010, the field signal works and the logic holds the sequence because of a real process condition. Do not advance steps or force a transition to explain the difference. Compare evidence from the field, input and program.
+
+      After correcting the confirmed cause, verify that the transition becomes true, the previous step ends, the next step becomes active and the change holds across representative cycles.
+    media_ids: []
 
   - id: TH-02-PLC-INPUTS-OUTPUTS
     title: PLC inputs and outputs
@@ -32,6 +168,8 @@ sections:
       A digital input (DI) converts an electrical field signal into a state the PLC can process. A digital output (DO) converts a logic command into electrical switching for the field. In the input chain, a physical event acts on the sensor; its output passes through cable, terminal and input channel, enters the process image and reaches the PLC program. In the output chain, logic produces a command, the output channel switches, field wiring supplies or controls the actuator and a physical action occurs.
 
       The sensor LED, module LED and software-observed variable are separate boundaries. The first reports the sensor's local evaluation, the second the state recognized by the channel and the variable the data used by the program. Comparing them in order reveals where the event, electrical signal and logic state stop agreeing.
+
+      A digital signal represents discrete states such as HIGH/LOW or ON/OFF. It may be maintained, appear as a pulse, or change through a rising or falling edge. Duration and frequency matter: a pulse shorter than the response of the sensor, input module or observation cycle may not be registered. An analog signal represents a continuous value; 0–10 V and 4–20 mA are common interfaces, but they require different treatment from a digital input.
     media_ids:
       - TH-MEDIA-DIGITAL-SIGNAL-PATH
 
@@ -152,30 +290,6 @@ sections:
       In a machine, follow the operator request through PLC logic, permissives and interlocks, command, communication, authority, device, actuator and mechanical process; then trace sensor or feedback, PLC and HMI. The first verifiable discrepancy focuses diagnostics and prevents unsupported replacement, forcing or program changes.
     media_ids: []
 
-  - id: TH-16-PNEUMATIC-ENERGY
-    title: Pneumatic energy and air preparation
-    body: |-
-      Compressed air carries energy to pneumatic actuators. Pressure expresses potential to produce force, while flow describes how much air passes through the circuit over time and influences speed. Available pressure is not sufficient flow: a correct static reading does not prove that valves, tubes, fittings and exhausts allow the required dynamic flow.
-
-      Air preparation establishes a usable condition through isolation, filtration and regulation. An FRL may combine filter, regulator and lubrication where required, but its composition depends on design. Diagnostics distinguish general availability from local restriction, and intervention must follow authorized energy isolation.
-    media_ids: []
-
-  - id: TH-17-VALVES-ACTUATORS
-    title: Directional valves and pneumatic actuators
-    body: |-
-      A directional valve connects supply, working lines and exhausts. A 3/2 conceptually has three ports and two positions and is common with single-acting actuators. A 5/2 has five ports and two positions and alternates supply and exhaust between double-acting cylinder chambers. A 5/3 adds a centre position whose behaviour depends on configuration. Port names and numbers must be checked on the actual diagram.
-
-      A single-acting cylinder uses air in one direction and another means, such as a spring, to return. A double-acting cylinder applies pressure alternately to both chambers. Stroke, load, transmission and friction determine movement. Solenoid command, valve shift, cylinder movement and end-position detection are separate boundaries.
-    media_ids: []
-
-  - id: TH-18-PNEUMATIC-FLOW-CONTROL
-    title: Flow and speed control
-    body: |-
-      A one-way flow control combines free flow in one direction with adjustable restriction in the other. Meter-in controls inlet flow; meter-out controls exhaust from the opposite chamber. Exhaust control often provides stable movement, but no arrangement is universal: orientation, load and design determine the suitable solution.
-
-      Excessive restriction can allow pressure and initial movement while preventing the exhaust needed to reach expected speed and stroke in time. Correction means restoring the intended regulated condition, not fully opening or removing control, nor compensating without evidence through more pressure or time.
-    media_ids: []
-
   - id: TH-19-ELECTRO-PNEUMATIC-DIAGNOSIS
     title: Electro-pneumatic diagnostic chain
     body: |-
@@ -222,16 +336,6 @@ sections:
       In a line topology, one interrupted segment can make several downstream devices unavailable. This does not prove independent failures in every device. Topology determines how the symptom propagates, so the pattern of available and unavailable nodes is diagnostic evidence.
 
       Locate the last reachable node, the first unavailable node and the segment between them. Then distinguish power, physical link, network reachability, the PROFINET controller-device relationship, cyclic I/O exchange and machine function. Restoring one layer does not automatically validate the next: repair ends after communications, process data and representative operation are verified.
-    media_ids: []
-
-  - id: TH-25-SEQUENCE-STATE-CONTROL
-    title: Step-and-transition sequence control
-    body: |-
-      A sequence organizes behavior through steps, actions and transitions. An active step executes or enables the actions defined for that state; the sequence advances only when the following transition evaluates its condition as true. A step that remains active does not by itself prove a sequence-engine fault: the pending transition and the exact expression it evaluates must be identified.
-
-      To diagnose a blockage, observe online state without altering it, identify the last active step and first unsatisfied transition, and trace every term in its condition to the logical variable, PLC tag and corresponding physical process. Compare expected and observed at every boundary. This traceability distinguishes an absent physical condition from a valid signal that the logic does not reference correctly.
-
-      Recovery must correct the confirmed cause and then verify the transition, exit from the previous step, activation of the next step and several representative cycles. Forcing steps or transitions, writing variables to bypass conditions, or replacing them with TRUE constants hides the defect and may cause unjustified progression; it is not a repair.
     media_ids: []
 
   - id: TH-26-IO-LINK-DEVICE-ARCHITECTURE

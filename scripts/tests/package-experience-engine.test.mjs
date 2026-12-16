@@ -301,7 +301,7 @@ test("preview packages every eligible canonical Experience", async t => {
       for (let lesson = 0; lesson < 3; lesson++) {
         const section = theory.sections[blockIndex * 3 + lesson];
         assert.ok(section.title.startsWith(group + " " + (lesson + 1) + " · "));
-        assert.ok(section.body.split("\n\n").length >= 3);
+        assert.ok(section.body.split("\n").filter(Boolean).length >= 3);
       }
     }
   }

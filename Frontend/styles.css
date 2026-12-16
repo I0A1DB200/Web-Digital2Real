@@ -11,12 +11,16 @@
 @import url("./styles/footer.css");
 
 /* Keep public references secondary to the interactive Lab. */
-.lab-resource-links {
-  width: min(64rem, 100% - 2.5rem);
-  margin: 1.5rem auto 2.5rem;
-  color: var(--color-ink);
+.article-viewer__related {
+  margin-block-start: 1.5rem;
+  padding-block-start: .5rem;
+  border-top: 1px solid currentColor;
 }
-.lab-resource-links summary { min-height: 44px; padding-block: .6rem; cursor: pointer; }
-.lab-resource-links ul { padding-inline-start: 1.4rem; margin-block: .25rem 0; }
-.lab-resource-links a { display: inline-block; padding-block: .65rem; color: var(--color-ink); }
-.lab-resource-links :focus-visible { outline: 2px solid #ffc184; outline-offset: 3px; }
+.article-viewer__related a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: inherit;
+  text-underline-offset: .22em;
+}
+.article-viewer__related a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

@@ -18,43 +18,28 @@ import { parseRoute, formatRoute, parentRoute, preserveLabViewport } from "./nav
 import { scrollToContent } from "./components/scrollToContent.js";
 
 const app = document.querySelector("#app");
-function readLabGuideData() {
+function readNotebookReferences() {
   try {
-    return JSON.parse(document.querySelector("#lab-guide-data")?.textContent || "{}") ?? {};
+    return JSON.parse(document.querySelector("#notebook-reference-data")?.textContent || "{}") ?? {};
   } catch {
     return {};
   }
 }
-const guideData = readLabGuideData();
-let labGuide = null;
+const notebookReferences = readNotebookReferences();
 
-// The home and Notebook never mount this optional, compact Lab resource list.
-function createLabGuide(locale) {
-  if (!guideData[locale]?.length) return null;
-  const element = document.createElement("details");
-  element.className = "lab-resource-links";
-  const label = document.createElement("summary");
-  const list = document.createElement("ul");
-  element.append(label, list);
-  function update(language) {
-    label.textContent = language === "es" ? "Guía y fichas del Lab" : "Lab guide and reference pages";
-    list.replaceChildren(...(guideData[language] ?? []).map(({ href, title }) => {
-      const row = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = href;
-      link.hreflang = language;
-      link.textContent = title;
-      row.append(link);
-      return row;
-    }));
-  }
-  update(locale);
-  return { element, update };
+function visibleNotebook(locale) {
+  const references = notebookReferences[locale] ?? {};
+  return getNotebook(locale).flatMap(article => {
+    if (!article.referenceId) return [article];
+    const href = Object.hasOwn(references, article.referenceId) ? references[article.referenceId] : null;
+    return typeof href === "string" && /^\/(?:es|en)\/[a-z-]+\/[a-z0-9-]+\/$/u.test(href)
+      && href.startsWith("/" + locale + "/") ? [{ ...article, referenceHref: href }] : [];
+  });
 }
 const localePreference = createLocalePreference();
 const languageControl = createLanguageSelector(localePreference);
 let site = getSite(localePreference.getLocale());
-let notebook = getNotebook(localePreference.getLocale());
+let notebook = visibleNotebook(localePreference.getLocale());
 let activeNotebookCarousel = null;
 let renderedLocale = localePreference.getLocale();
 document.documentElement.lang = renderedLocale;
@@ -156,14 +141,12 @@ async function renderRoute() {
   }
   renderView(route.view);
   if (route.view === 'experience-lab') {
-    if (labGuide) labGuide.element.hidden = Boolean(route.environmentId || route.scenarioId);
     await experienceLabReady;
     if (revision !== routeRevision) return;
     activeSimulatorCatalog.element.hidden = Boolean(route.environmentId || route.scenarioId);
     try {
       route = await activeExperienceWorkspace.restoreRoute(route);
       activeSimulatorCatalog.element.hidden = Boolean(route.environmentId || route.scenarioId);
-      if (labGuide) labGuide.element.hidden = activeSimulatorCatalog.element.hidden;
     } catch {
       if (revision !== routeRevision) return;
       activeRoute = route;
@@ -325,8 +308,6 @@ function renderExperienceLabView() {
   });
   activeExperienceWorkspace = workspace;
   page.append(simulatorCatalog, workspace.element);
-  labGuide = createLabGuide(renderedLocale);
-  if (labGuide) page.append(labGuide.element);
   experienceLabPage = page;
   experienceLabReady = workspace.initialise();
   return page;
@@ -350,7 +331,6 @@ function closeSimulatorViewer() {
 }
 
 function updateFooterVisibility() {
-  if (labGuide) labGuide.element.hidden = Boolean(activeSimulatorId || activeRoute.environmentId || activeRoute.scenarioId);
   if (activeFooter) activeFooter.element.hidden = Boolean(activeSimulatorId || (currentView === "experience-lab" && activeExperienceId));
 }
 
@@ -424,9 +404,8 @@ localePreference.subscribe((locale, pending) => {
   if (pending || locale === renderedLocale) return;
   renderedLocale = locale;
   site = getSite(locale);
-  notebook = getNotebook(locale);
+  notebook = visibleNotebook(locale);
   document.documentElement.lang = locale;
-  labGuide?.update(locale);
   activeSimulatorCatalog?.update(site.simulators);
   const activeSimulator = site.simulators.find(simulator => simulator.id === activeSimulatorId);
   if (activeSimulator) activeSimulatorViewer?.update(activeSimulator);

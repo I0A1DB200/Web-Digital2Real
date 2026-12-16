@@ -243,5 +243,103 @@ export const translations = {
       s29: "El objetivo no es eliminar los DB globales, sino asignar un responsable claro a cada dato.",
       s30: { title: "La responsabilidad sobre los datos forma parte de la arquitectura PLC.", content: "Almacena los datos según la responsabilidad a la que pertenecen, no en el DB al que resulte más fácil acceder." }
     }
+  },
+  "article-009": {
+    "kicker": "Ingeniería en la práctica",
+    "title": "Cuando OPC UA conecta pero el SCADA no actualiza",
+    "excerpt": "Una conexión en verde no demuestra que el dato de pantalla esté al día.",
+    "coverAlt": "Red industrial representada en el entorno de prácticas",
+    "categories": [
+      "Redes industriales"
+    ],
+    "sections": {
+      "s01": "En este caso simulado, el valor en el PLC sigue cambiando mientras el SCADA se queda congelado. La primera decisión es dónde mirar, no qué reiniciar.",
+      "s02": "Qué comparar",
+      "s03": "Separa el recorrido en tres observaciones: valor en el PLC, lectura directa del nodo OPC UA y avisos de cambio que llegan al cliente. Si la lectura es reciente pero no llegan avisos, mira la suscripción. Si los avisos llegan y la pantalla no cambia, revisa el vínculo del tag y su actualización en el SCADA."
+    }
+  },
+  "article-010": {
+    "kicker": "Ingeniería en la práctica",
+    "title": "Se para la cinta: busca el primer cambio",
+    "excerpt": "Lee la secuencia antes de culpar a la última alarma de la pantalla.",
+    "coverAlt": "Línea transportadora del entorno de fábrica automatizada",
+    "categories": [
+      "Automatización industrial"
+    ],
+    "sections": {
+      "s01": "Un atasco puede dejar varias alarmas activas después de parar la cinta. Son pistas útiles, pero no todas explican qué ocurrió primero.",
+      "s02": "Qué comparar",
+      "s03": "En la simulación, compara el último paso válido con la primera confirmación esperada que no llegó. Lee juntos el estado del sensor y el paso de secuencia: la última alarma puede describir la consecuencia, no la causa."
+    }
+  },
+  "article-011": {
+    "kicker": "Ingeniería en la práctica",
+    "title": "La presión va con retraso: ¿dónde empieza?",
+    "excerpt": "Compara la lectura sin filtrar con la que realmente usa el control.",
+    "coverAlt": "Equipos de medida del entorno de instrumentación de campo",
+    "categories": [
+      "Instrumentación"
+    ],
+    "sections": {
+      "s01": "Dos lecturas pueden coincidir cuando la presión se estabiliza y no coincidir durante el cambio. Esa diferencia es la pista principal del ejercicio.",
+      "s02": "Qué comparar",
+      "s03": "Lee en la misma línea temporal la referencia, la entrada escalada del PLC y el valor procesado. Si las dos primeras siguen el cambio a la vez y solo se retrasa el valor procesado, mira ese tratamiento antes de atribuir el retardo al transmisor."
+    }
+  },
+  "article-012": {
+    "kicker": "Ingeniería en la práctica",
+    "title": "La red industrial está en línea. ¿El dato es reciente?",
+    "excerpt": "Distingue conectividad, recepción del dato y actualización en pantalla.",
+    "coverAlt": "Entorno simulado de comunicaciones y redes industriales",
+    "categories": [
+      "Redes industriales"
+    ],
+    "sections": {
+      "s01": "Un equipo accesible y un valor que se actualiza en la aplicación son cosas distintas. Esa distinción sirve de punto de partida para las prácticas de redes.",
+      "s02": "Qué comparar",
+      "s03": "Dibuja el recorrido desde quien produce el dato hasta quien lo muestra. En cada caso simulado elige una observación por tramo: valor de origen, dato en el cliente y pantalla. Busca dónde dejan de coincidir, en lugar de empezar por el nombre del protocolo."
+    }
+  },
+  "article-013": {
+    "kicker": "Ingeniería en la práctica",
+    "title": "Del esquema eléctrico a la confirmación que falta",
+    "excerpt": "Una orden en el PLC no demuestra que el circuito eléctrico haya respondido.",
+    "coverAlt": "Entorno de práctica de sistemas eléctricos industriales",
+    "categories": [
+      "Sistemas eléctricos"
+    ],
+    "sections": {
+      "s01": "Un fallo eléctrico puede parecer de software cuando la secuencia se limita a esperar una condición que nunca llega.",
+      "s02": "Qué comparar",
+      "s03": "Usa el esquema simulado para seguir la orden, la protección o el enclavamiento pertinente y la señal de retorno. Compara lo esperado en cada punto con las evidencias del ejercicio. El objetivo es acotar el tramo, no intervenir en un equipo real."
+    }
+  },
+  "article-014": {
+    "kicker": "Ingeniería en la práctica",
+    "title": "Célula de inspección: separa el resultado de la secuencia",
+    "excerpt": "Sigue cuándo se detecta, se inspecciona y se da por terminada la pieza.",
+    "coverAlt": "Vista 3D de la célula de inspección con cámara y cinta",
+    "categories": [
+      "Simulación 3D"
+    ],
+    "sections": {
+      "s01": "Un resultado OK o NOK informa de la inspección. Por sí solo no demuestra que la máquina haya terminado el ciclo de la pieza.",
+      "s02": "Qué comparar",
+      "s03": "En el simulador 3D, compara en PLC Watch la detección de pieza, el resultado de visión y la confirmación de fin de ciclo. Si llega el resultado pero el ciclo se para, la siguiente pregunta es qué paso o confirmación falta."
+    }
+  },
+  "article-015": {
+    "kicker": "Ingeniería en la práctica",
+    "title": "Cobot de paletizado: ordenar vacío no es confirmarlo",
+    "excerpt": "Avanza por la secuencia grabada y contrasta la orden con la confirmación.",
+    "coverAlt": "Vista 3D de una célula de paletizado con cobot y cinta",
+    "categories": [
+      "Simulación 3D"
+    ],
+    "sections": {
+      "s01": "Una orden a la pinza y un agarre confirmado son eventos distintos. La secuencia grabada permite detenerte antes y después de esa transición.",
+      "s02": "Qué comparar",
+      "s03": "Pausa la reproducción y compara el paso de programa, el movimiento observado y el retorno de vacío. Si la traza no confirma una señal, anótala como desconocida en vez de interpretar una indicación neutra como OFF. Esto es una reproducción, no un control del robot real."
+    }
   }
 };

@@ -3,7 +3,8 @@ import test from "node:test";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { addCorporateSeoGuideData, corporateSeoPilotPages, corporateSeoProductPages, writeCorporateSeoDiscovery } from "../corporate-seo-pilot.mjs";
+import { addCorporateNotebookReferences, corporateSeoPilotPages, corporateSeoProductPages, writeCorporateSeoDiscovery } from "../corporate-seo-pilot.mjs";
+import { getNotebook } from "../../content/notebooks/notebook.js";
 import { parseRoute } from "../../Frontend/navigation/labRoutes.js";
 
 const es = "es/diagnostico/opc-ua-scada-no-actualiza/";
@@ -67,23 +68,24 @@ test("discovery files list only public canonical pages and remove the pilot if i
   }
 });
 
-function readGuideData(html) {
-  return JSON.parse(html.split('<script type="application/json" id="lab-guide-data">')[1].split("</script>")[0]);
+function readNotebookReferences(html) {
+  return JSON.parse(html.split('<script type="application/json" id="notebook-reference-data">')[1].split("</script>")[0]);
 }
 
-test("homepage stays empty while the Lab receives the same eligible bilingual destinations", () => {
+test("homepage stays unchanged while Notebook receives only eligible bilingual destinations", () => {
   const home = '<head><title>Approved title</title></head><body><div id="app"></div></body>';
-  const augmented = addCorporateSeoGuideData(home, corporateSeoPilotPages(catalog));
+  const augmented = addCorporateNotebookReferences(home, corporateSeoPilotPages(catalog));
   assert.equal(augmented.split("<body>")[1], home.split("<body>")[1]);
   assert.match(augmented, /<title>Approved title<\/title>/u);
-  const links = readGuideData(augmented);
-  assert.deepEqual(links.es.map(x => x.href), ["/" + es]);
-  assert.deepEqual(links.en.map(x => x.href), ["/" + en]);
-  assert.equal(addCorporateSeoGuideData(home, []), home);
-  assert.throws(() => addCorporateSeoGuideData(home.repeat(2), corporateSeoPilotPages(catalog)), /unique homepage/);
-  const tricky = addCorporateSeoGuideData(home, [{ ...corporateSeoPilotPages(catalog)[0], title: "</script><aside>Test" }]);
+  const links = readNotebookReferences(augmented);
+  assert.deepEqual(links.es, { opcua: "/" + es });
+  assert.deepEqual(links.en, { opcua: "/" + en });
+  assert.equal(addCorporateNotebookReferences(home, []), home);
+  assert.throws(() => addCorporateNotebookReferences(home.repeat(2), corporateSeoPilotPages(catalog)), /unique homepage/);
+  const tricky = addCorporateNotebookReferences(home, [{ ...corporateSeoPilotPages(catalog)[0], title: "</script><aside>Test" }]);
   assert.doesNotMatch(tricky, /<aside>/u);
-  assert.equal(readGuideData(tricky).es[0].title, "</script><aside>Test");
+  assert.deepEqual(readNotebookReferences(tricky).es, { opcua: "/" + es });
+  assert.throws(() => addCorporateNotebookReferences(home, [...corporateSeoPilotPages(catalog), corporateSeoPilotPages(catalog)[0]]), /Duplicate Notebook reference/);
 });
 
 test("four published environments and two allowlisted 3D entries generate 12 bilingual fichas", () => {
@@ -113,9 +115,31 @@ test("four published environments and two allowlisted 3D entries generate 12 bil
     { ...environments[0], lifecycle: "preview" }, ...environments.slice(1)
   ] }, files.slice(1)).length, 8);
   assert.deepEqual(corporateSeoProductPages({ mode: "preview", environments }, files), []);
-  const home = addCorporateSeoGuideData('<head></head><div id="app"></div>', pages);
-  const links = readGuideData(home);
-  assert.equal(links.es.length, 6);
-  assert.equal(links.en.length, 6);
-  assert.equal(new Set([...links.es, ...links.en].map(link => link.href)).size, 12);
+  const home = addCorporateNotebookReferences('<head></head><div id="app"></div>', pages);
+  const links = readNotebookReferences(home);
+  assert.equal(Object.keys(links.es).length, 6);
+  assert.equal(Object.keys(links.en).length, 6);
+  assert.equal(new Set([...Object.values(links.es), ...Object.values(links.en)]).size, 12);
+});
+
+test("all seven public references map to one native bilingual Notebook note each", () => {
+  const environments = ["ENV-001", "ENV-002", "ENV-003", "ENV-004"].map(id => ({
+    ...catalog.environments.find(env => env.id === id), id, lifecycle: "published",
+    presentation: { title: { es: id + " ES", en: id + " EN" } }
+  }));
+  const full = { ...catalog, environments };
+  const fullPages = [...corporateSeoPilotPages(full), ...corporateSeoProductPages(full,
+    ["simulators/d2r-inspection-cell/index.html", "simulators/cobot/index.html"])];
+  for (const locale of ["es", "en"]) {
+    const notes = getNotebook(locale).filter(note => note.referenceId);
+    const pages = fullPages.filter(page => page.lang === locale);
+    assert.equal(notes.length, 7);
+    assert.equal(new Set(notes.map(note => note.slug)).size, 7);
+    assert.deepEqual(notes.map(note => note.referenceId).sort(), pages.map(page => page.id).sort());
+    assert.ok(notes.every(note => note.locale === locale && note.coverImage && note.coverAlt));
+  }
+  assert.deepEqual(
+    getNotebook("es").map(note => [note.id, note.slug]),
+    getNotebook("en").map(note => [note.id, note.slug])
+  );
 });

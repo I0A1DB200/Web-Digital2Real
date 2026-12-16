@@ -17,6 +17,11 @@ on:
         required: false
         type: boolean
         default: false
+      confirm_editorial_only:
+        description: Confirm this is an editorial site without economic activity; omit tax ID and postal address
+        required: false
+        type: boolean
+        default: false
       acknowledge_public_legal_artifact:
         description: Accept that signed-in readers can download the Pages artifact containing the legal identification
         required: false
@@ -91,6 +96,7 @@ jobs:
       - name: Confirm reviewed notices and approved artifact audience
         env:
           D2R_LEGAL_COPY_APPROVED: ${{ inputs.confirm_reviewed_legal_copy }}
+          D2R_EDITORIAL_ONLY: ${{ inputs.confirm_editorial_only }}
           D2R_SOURCE_IS_PRIVATE: ${{ github.event.repository.private }}
           D2R_PUBLIC_LEGAL_ARTIFACT_APPROVED: ${{ inputs.acknowledge_public_legal_artifact }}
         shell: bash
@@ -99,7 +105,7 @@ jobs:
             echo "::error::Release stopped: final Legal Notice and Privacy copy must be approved first."
             exit 1
           fi
-          if [[ "$D2R_SOURCE_IS_PRIVATE" != true && "$D2R_PUBLIC_LEGAL_ARTIFACT_APPROVED" != true ]]; then
+          if [[ "$D2R_EDITORIAL_ONLY" != true && "$D2R_SOURCE_IS_PRIVATE" != true && "$D2R_PUBLIC_LEGAL_ARTIFACT_APPROVED" != true ]]; then
             echo "::error::Release stopped: public repository readers could download the Pages artifact containing legal identification."
             exit 1
           fi
@@ -117,7 +123,13 @@ jobs:
         run: |
           node scripts/package-notebook.mjs
           node scripts/package-experience-engine.mjs --mode=publish
+      - name: Assemble editorial release without identification secrets
+        if: inputs.confirm_editorial_only == true
+        env:
+          D2R_LEGAL_EDITION: editorial
+        run: node scripts/package-corporate-site.mjs --production
       - name: Assemble release with approved legal identification
+        if: inputs.confirm_editorial_only != true
         env:
           D2R_LEGAL_TAX_ID: ${{ secrets.D2R_LEGAL_TAX_ID }}
           D2R_LEGAL_POSTAL_ADDRESS: ${{ secrets.D2R_LEGAL_POSTAL_ADDRESS }}

@@ -260,15 +260,22 @@ test("preview packages every eligible canonical Experience", async t => {
   assert.deepEqual(catalog.environments[0].theory, {
     defaultLocale: "es",
     sectionIds: [
-      "TH-01-ELECTRICAL-FOUNDATIONS", "TH-02-PLC-INPUTS-OUTPUTS", "TH-03-INDUSTRIAL-SENSOR-WIRING",
-      "TH-04-ELECTRICAL-MEASUREMENT", "TH-05-SENSOR-LANDSCAPE", "TH-06-PHOTOELECTRIC-SENSORS",
-      "TH-07-SENSOR-ECOSYSTEM", "TH-08-INTERMITTENT-FAULTS", "TH-09-MOTORS",
-      "TH-10-VARIABLE-FREQUENCY-DRIVES", "TH-11-INDUSTRIAL-COMMUNICATIONS", "TH-12-PROFINET-FUNDAMENTALS",
-      "TH-13-COMMAND-STATE-FEEDBACK", "TH-14-CONTROL-AUTHORITY", "TH-15-SYSTEMATIC-TROUBLESHOOTING",
-      "TH-16-PNEUMATIC-ENERGY", "TH-17-VALVES-ACTUATORS", "TH-18-PNEUMATIC-FLOW-CONTROL",
+      "TH-01-ELECTRICAL-FOUNDATIONS", "TH-29-ELEC-SUPPLY-VOLTAGES",
+      "TH-30-ELEC-OHM-AND-MEASUREMENT", "TH-31-DRAWING-TYPES",
+      "TH-32-DRAWING-SHEET", "TH-33-DRAWING-CROSS-REFERENCES",
+      "TH-16-PNEUMATIC-ENERGY", "TH-17-VALVES-ACTUATORS",
+      "TH-18-PNEUMATIC-FLOW-CONTROL", "TH-34-PLC-HARDWARE-DIAGNOSTICS",
+      "TH-35-PLC-WATCH-TABLE", "TH-25-SEQUENCE-STATE-CONTROL",
+      "TH-02-PLC-INPUTS-OUTPUTS", "TH-03-INDUSTRIAL-SENSOR-WIRING",
+      "TH-04-ELECTRICAL-MEASUREMENT", "TH-05-SENSOR-LANDSCAPE",
+      "TH-06-PHOTOELECTRIC-SENSORS", "TH-07-SENSOR-ECOSYSTEM",
+      "TH-08-INTERMITTENT-FAULTS", "TH-09-MOTORS",
+      "TH-10-VARIABLE-FREQUENCY-DRIVES", "TH-11-INDUSTRIAL-COMMUNICATIONS",
+      "TH-12-PROFINET-FUNDAMENTALS", "TH-13-COMMAND-STATE-FEEDBACK",
+      "TH-14-CONTROL-AUTHORITY", "TH-15-SYSTEMATIC-TROUBLESHOOTING",
       "TH-19-ELECTRO-PNEUMATIC-DIAGNOSIS", "TH-20-MACHINE-SAFETY-FUNDAMENTALS",
       "TH-21-SAFETY-DEVICES-DUAL-CHANNELS", "TH-22-SAFETY-PLC-SAFE-FUNCTIONS",
-      "TH-23-SAFETY-DIAGNOSIS-RESET", "TH-24-NETWORK-FAULT-BOUNDARY", "TH-25-SEQUENCE-STATE-CONTROL",
+      "TH-23-SAFETY-DIAGNOSIS-RESET", "TH-24-NETWORK-FAULT-BOUNDARY",
       "TH-26-IO-LINK-DEVICE-ARCHITECTURE", "TH-27-HMI-INFORMATION-ARCHITECTURE",
       "TH-28-SYSTEM-LEVEL-CAUSAL-TROUBLESHOOTING"
     ],
@@ -286,9 +293,36 @@ test("preview packages every eligible canonical Experience", async t => {
   const theoryEs = await readJson(path.join(generatedRoot, catalog.environments[0].theory.locales.es));
   const theoryEn = await readJson(path.join(generatedRoot, catalog.environments[0].theory.locales.en));
   assert.deepEqual(theoryEs.sections.map(item => item.id), theoryEn.sections.map(item => item.id));
-  assert.match(theoryEs.sections[0].title, /eléctricos/i);
-  assert.match(theoryEn.sections[0].title, /electrical/i);
-  assert.equal(theoryEs.media.length, 7);
+  for (const [theory, groups] of [
+    [theoryEs, ["Electricidad", "Planos", "Neumática", "Diagnóstico PLC"]],
+    [theoryEn, ["Electricity", "Drawings", "Pneumatics", "PLC diagnostics"]]
+  ]) {
+    for (const [blockIndex, group] of groups.entries()) {
+      for (let lesson = 0; lesson < 3; lesson++) {
+        const section = theory.sections[blockIndex * 3 + lesson];
+        assert.ok(section.title.startsWith(group + " " + (lesson + 1) + " · "));
+        assert.ok(section.body.split("\n").filter(Boolean).length >= 3);
+      }
+    }
+  }
+  assert.equal(theoryEs.media.length, 18);
+  assert.equal(theoryEn.media.length, theoryEs.media.length);
+  const fundamentals = Array.from({ length: 12 }, (_, i) =>
+    "TH-MEDIA-FUNDAMENTALS-" + String(i + 1).padStart(2, "0"));
+  for (const theory of [theoryEs, theoryEn]) {
+    assert.deepEqual(theory.sections.slice(0, 12).map(section => section.media_ids),
+      fundamentals.map(id => [id]));
+  }
+  for (const [index, id] of fundamentals.entries()) {
+    const es = theoryEs.media.find(media => media.id === id);
+    const en = theoryEn.media.find(media => media.id === id);
+    assert.ok(es?.alt && en?.alt && es.alt !== en.alt);
+    assert.equal(es.src, en.src, "both locales share one image per lesson");
+    const number = String(index + 1).padStart(2, "0");
+    assert.equal(es.src, "environments/ENV-001/media/fundamentals-" + number + ".png");
+    const bytes = await readFile(path.join(generatedRoot, es.src));
+    assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  }
   await Promise.all(theoryEs.media.map(item => access(path.join(generatedRoot, item.src))));
   assert.equal(Object.hasOwn(catalog.environments[1], "theory"), true);
   assert.deepEqual(catalog.environments[1].theory.sectionIds, [

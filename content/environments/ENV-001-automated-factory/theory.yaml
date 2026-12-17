@@ -33,6 +33,54 @@ media:
     type: image
     src: media/theory-06-control-feedback-chain.png
     alt: Cadena de mando desde operador y PLC hasta variador, motor y carga, con retorno separado de estado y feedback hacia PLC y HMI
+  - id: TH-MEDIA-FUNDAMENTALS-01
+    type: image
+    src: media/fundamentals-01.png
+    alt: "Osciloscopio didáctico: la señal alterna naranja cruza el cero; la continua azul se mantiene por encima."
+  - id: TH-MEDIA-FUNDAMENTALS-02
+    type: image
+    src: media/fundamentals-02.png
+    alt: "Cuadro rotulado: variador, protecciones tripolar y bipolar, fuente AC/DC, CPU, módulos de E/S, bornero, canaleta y carril DIN."
+  - id: TH-MEDIA-FUNDAMENTALS-03
+    type: image
+    src: media/fundamentals-03.png
+    alt: "Banco didáctico de 24 V CC con un amperímetro en serie en cada rama: 1,2 kΩ y 20 mA; 2,4 kΩ y 10 mA. Lecturas ilustrativas."
+  - id: TH-MEDIA-FUNDAMENTALS-04
+    type: image
+    src: media/fundamentals-04.png
+    alt: "Dossier junto al armario con cinco separadores: unifilar, potencia, mando, bornes y disposición. El plano de bornes se compara con el bornero."
+  - id: TH-MEDIA-FUNDAMENTALS-05
+    type: image
+    src: media/fundamentals-05.png
+    alt: "Folio eléctrico didáctico 05, revisión B, con cajetín y cuadrícula. H1 identifica la lámpara; B3 señala su posición en la hoja."
+  - id: TH-MEDIA-FUNDAMENTALS-06
+    type: image
+    src: media/fundamentals-06.png
+    alt: "Plano CAE didáctico de dos folios: el espejo de contactos de la bobina KM1 enlaza con potencia, 13–14 NA y 21–22 NC, y estos remiten a la bobina."
+  - id: TH-MEDIA-FUNDAMENTALS-07
+    type: image
+    src: media/fundamentals-07.png
+    alt: "Filtro-regulador aguas arriba de la válvula y del cilindro. El manómetro marca 6,0 bar de suministro en la ilustración, no presión de cámara."
+  - id: TH-MEDIA-FUNDAMENTALS-08
+    type: image
+    src: media/fundamentals-08.png
+    alt: "Corte didáctico de un cilindro de doble efecto junto a una válvula 5/2. Durante el avance se alimenta la cámara sin vástago y descarga la del vástago."
+  - id: TH-MEDIA-FUNDAMENTALS-09
+    type: image
+    src: media/fundamentals-09.png
+    alt: "Empujador con el racor regulador de escape junto al vástago y sensor de posición en la ranura. El manómetro muestra 6 bar de suministro."
+  - id: TH-MEDIA-FUNDAMENTALS-10
+    type: image
+    src: media/fundamentals-10.png
+    alt: "Recreación de TIA Portal: la CPU sigue en RUN y la zona 1 comunica. La zona 2 no responde; el búfer registra el evento, no identifica la causa."
+  - id: TH-MEDIA-FUNDAMENTALS-11
+    type: image
+    src: media/fundamentals-11.png
+    alt: "Recreación de la tabla de observación de TIA Portal. B1 detecta la caja, pero Tag_BoxPresent_B1 (%I0.3) está en FALSE."
+  - id: TH-MEDIA-FUNDAMENTALS-12
+    type: image
+    src: media/fundamentals-12.png
+    alt: "Recreación de GRAPH: S40 sigue activa y S41 inactiva. T40 evalúa PartAtStop_2 en FALSE aunque PartAtStop_Sensor (%I0.5) está en TRUE."
 
 sections:
   - id: TH-01-ELECTRICAL-FOUNDATIONS
@@ -46,7 +94,7 @@ sections:
 
       En el cuadro de una cinta conviven ambas: entra AC y una fuente entrega DC al control. El primer paso para interpretar una lectura es saber qué tipo de tensión esperamos y entre qué puntos se define.
     media_ids:
-      - TH-MEDIA-AUTOMATED-FACTORY
+      - TH-MEDIA-FUNDAMENTALS-01
 
   - id: TH-29-ELEC-SUPPLY-VOLTAGES
     title: "Electricidad 2 · Tensiones del cuadro: 230, 400 y 24 V"
@@ -60,7 +108,8 @@ sections:
       El neutro (N) es un conductor del sistema de AC. El conductor de protección (PE) cumple una función protectora. El 0 V DC es la referencia del circuito de control. Según el diseño puede existir una unión prevista entre 0 V y tierra, pero las tres etiquetas no son intercambiables.
 
       En una señal del sensor, ¿respecto a qué referencia tiene sentido interpretar «24 V»? Respecto al 0 V de ese circuito, no respecto a cualquier borne que parezca una referencia. En EE-0001 usarás esa distinción para leer el esquema.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-02
 
   - id: TH-30-ELEC-OHM-AND-MEASUREMENT
     title: "Electricidad 3 · Ley de Ohm, potencia y medida"
@@ -72,7 +121,8 @@ sections:
       Una interrupción abre el camino y la corriente de esa rama deja de circular. Un corto crea un camino no previsto de baja impedancia. Una conexión degradada puede añadir resistencia: aunque dé continuidad al comprobarla sin carga, con corriente puede aparecer una caída apreciable en esa conexión. Por eso una lectura de tensión, una prueba de continuidad y el estado del PLC responden a preguntas distintas.
 
       En la simulación EE-0001, compara la salida del sensor con la entrada PLC antes de decidir dónde está el problema. No diagnostiques un canal averiado a partir de un solo FALSE. En un equipo real la continuidad solo se comprueba bajo el procedimiento autorizado de aislamiento y ausencia de tensión; la lección no sustituye ese procedimiento.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-03
 
   - id: TH-31-DRAWING-TYPES
     title: "Planos 1 · Qué documento abrir"
@@ -82,7 +132,8 @@ sections:
       Un unifilar resume cómo se distribuye la alimentación, normalmente con una sola línea para representar un circuito de varias fases. El esquema de potencia muestra el camino de energía hasta la carga y los elementos de protección y maniobra. El esquema de mando explica cómo se genera una orden y qué condiciones la autorizan. El plano de bornes o la lista de conexiones indica dónde termina cada conductor; la disposición del armario dice dónde está físicamente el componente.
 
       En la cinta, para saber qué alimenta el motor empezarías por potencia. Para saber por qué no recibe orden, empezarías por mando o por la lógica PLC, según el diseño. Para encontrar X1:17 en el armario, usarías la documentación de bornes y la disposición. Una vista física no sustituye al esquema funcional. En EE-0001, elige el documento a partir de la pregunta que quieres responder.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-04
 
   - id: TH-32-DRAWING-SHEET
     title: "Planos 2 · Leer un folio eléctrico"
@@ -94,7 +145,8 @@ sections:
       Por ejemplo, X1:17 en la EE-0001 identifica el borne 17 del bornero X1; I0.3 es una dirección de entrada, no otro número de borne. El esquema y la vista de armario cumplen papeles distintos. Si la etiqueta coincide pero el plano pertenece a otra revisión, aún no has confirmado el recorrido.
 
       Referencias de consulta: UNE-EN 61082-1, preparación y presentación de documentación electrotécnica; UNE-EN IEC 81346-1, estructura y designaciones de referencia; base IEC 60617, símbolos gráficos para esquemas. Consulta la edición y las convenciones del proyecto. Este ejemplo enseña a leer documentación, no certifica que un plano concreto cumpla una norma.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-05
 
   - id: TH-33-DRAWING-CROSS-REFERENCES
     title: "Planos 3 · Seguir una referencia cruzada"
@@ -104,7 +156,8 @@ sections:
       La designación identifica un objeto; la referencia cruzada te lleva a otra representación del objeto o al punto donde continúa una conexión. En un ejemplo, la bobina y un contacto del mismo contactor comparten designación. La indicación de folio y zona permite saltar de uno al otro. Un marcador de continuidad de hilo indica otro tipo de salto: dónde sigue ese conductor o potencial. La sintaxis de folio y coordenada depende de las convenciones del proyecto.
 
       Un método funciona en ambos casos: parte de una etiqueta verificada, lee la referencia y localiza el folio o zona de destino; confirma allí la designación, terminal o señal antes de continuar. En la EE-0001 sigue B1, su conductor BK, X1:17 y la entrada I0.3 con las referencias del ejercicio; no confundas la dirección del PLC con la identificación física del equipo.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-06
 
   - id: TH-16-PNEUMATIC-ENERGY
     title: "Neumática 1 · Preparación del aire, presión y fuerza"
@@ -116,7 +169,8 @@ sections:
       En una instalación, la unidad de preparación puede reunir aislamiento, filtro y regulador. El filtro separa partículas y, según el equipo, condensados; el regulador establece la presión de suministro aguas abajo. La lubricación solo se incluye cuando el diseño la necesita. El manómetro del regulador no mide ambas cámaras del cilindro ni demuestra que haya caudal suficiente durante el movimiento.
 
       En la EE-0004, una lectura de suministro normal permite seguir investigando: no descarta una restricción local ni demuestra que el empujador llegue a tiempo. En equipos reales, aislar también implica gestionar la energía neumática residual según el procedimiento autorizado.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-07
 
   - id: TH-17-VALVES-ACTUATORS
     title: "Neumática 2 · Válvulas direccionales y cilindros"
@@ -128,7 +182,8 @@ sections:
       En un montaje didáctico, al extender se alimenta la cámara sin vástago y se descarga la del vástago; al retraer, se invierte el recorrido. Una válvula 5/3 añade una posición central, cuyo comportamiento depende de cómo se configuren sus conexiones. Para identificar puertos, posición en reposo y accionamiento, lee el símbolo y la documentación del equipo: no supongas que todas las válvulas responden igual.
 
       En un empujador, una orden en el PLC, una bobina actuada, una corredera desplazada y un vástago al final de carrera son observaciones distintas. En EE-0004, sigue esa cadena antes de atribuir el fallo a la válvula o al sensor.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-08
 
   - id: TH-18-PNEUMATIC-FLOW-CONTROL
     title: "Neumática 3 · Caudal, velocidad y fin de carrera"
@@ -140,7 +195,8 @@ sections:
       Cuando el PLC espera un fin de carrera, un timeout solo dice que no recibió confirmación a tiempo. Un cilindro que empieza a moverse pero tarda más de lo esperado no es lo mismo que uno que nunca se mueve o uno que llega y no es detectado. Compara orden, inicio del movimiento, llegada física y señal final.
 
       En la EE-0004 la presión general está disponible: el empujador se retrasa por una restricción del escape. La lección no propone subir presión o ampliar tiempos para ocultar el síntoma; enseña a reconocer la diferencia entre disponer de presión y poder desplazar el aire durante la carrera.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-09
 
   - id: TH-34-PLC-HARDWARE-DIAGNOSTICS
     title: "Diagnóstico PLC 1 · Vista online y búfer de diagnóstico"
@@ -152,7 +208,8 @@ sections:
       Compara el alcance con la topología y el estado actual. Si varios equipos consecutivos dejan de estar disponibles, delimita dónde acaba la parte operativa y dónde empieza la afectada. El patrón señala una frontera para comprobar, no demuestra aún un cable roto. A la inversa, equipos disponibles no garantizan que el valor que usa la lógica sea el correcto.
 
       En EE-0006, aplica el método a la pérdida de un tramo PROFINET. La misma pregunta sirve con otro PLC: qué se perdió, cuándo y qué sigue funcionando. La actividad es de diagnóstico, sin cambios de configuración.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-10
 
   - id: TH-35-PLC-WATCH-TABLE
     title: "Diagnóstico PLC 2 · Watch Table: observar la señal"
@@ -164,7 +221,8 @@ sections:
       Compara por tramos. Si la salida del sensor ya no cambia cuando pasa la pieza, la discrepancia aparece en campo. Si el sensor detecta y la entrada no refleja el evento, investiga la ruta hasta el PLC antes de afirmar qué componente falló. Si la entrada sí responde, sigue el valor que usa el bloque. Una indicación local del sensor tampoco sustituye a la evidencia de su salida.
 
       En EE-0001, B1 detecta, pero I0.3 y Tag_BoxPresent_B1 se observan en FALSE. Esa observación acota la investigación, pero no identifica por sí sola la causa. Aquí la Watch Table se usa solo para leer: no modificar ni forzar variables. Puedes practicar el razonamiento en D2R sin instalar TIA Portal.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-11
 
   - id: TH-25-SEQUENCE-STATE-CONTROL
     title: "Diagnóstico PLC 3 · Lógica online, pasos y transiciones"
@@ -178,7 +236,8 @@ sections:
       En EE-0007, T40 usa PartAtStop_2 aunque la entrada asociada a PartAtStop_Sensor sí indica caja presente. En EE-0010, en cambio, la señal de campo funciona y la lógica retiene la secuencia por una condición real. No adelantes pasos ni fuerces una transición para explicar la diferencia; busca evidencia en campo, entrada y programa.
 
       Tras corregir la causa confirmada, verifica que la transición pasa a verdadera, que finaliza el paso anterior, que se activa el siguiente y que la recuperación se mantiene en ciclos representativos.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-12
 
   - id: TH-02-PLC-INPUTS-OUTPUTS
     title: Entradas y salidas de PLC

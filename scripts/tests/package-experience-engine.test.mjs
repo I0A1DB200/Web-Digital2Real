@@ -305,7 +305,24 @@ test("preview packages every eligible canonical Experience", async t => {
       }
     }
   }
-  assert.equal(theoryEs.media.length, 7);
+  assert.equal(theoryEs.media.length, 18);
+  assert.equal(theoryEn.media.length, theoryEs.media.length);
+  const fundamentals = Array.from({ length: 12 }, (_, i) =>
+    "TH-MEDIA-FUNDAMENTALS-" + String(i + 1).padStart(2, "0"));
+  for (const theory of [theoryEs, theoryEn]) {
+    assert.deepEqual(theory.sections.slice(0, 12).map(section => section.media_ids),
+      fundamentals.map(id => [id]));
+  }
+  for (const [index, id] of fundamentals.entries()) {
+    const es = theoryEs.media.find(media => media.id === id);
+    const en = theoryEn.media.find(media => media.id === id);
+    assert.ok(es?.alt && en?.alt && es.alt !== en.alt);
+    assert.equal(es.src, en.src, "both locales share one image per lesson");
+    const number = String(index + 1).padStart(2, "0");
+    assert.equal(es.src, "environments/ENV-001/media/fundamentals-" + number + ".png");
+    const bytes = await readFile(path.join(generatedRoot, es.src));
+    assert.equal(bytes.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  }
   await Promise.all(theoryEs.media.map(item => access(path.join(generatedRoot, item.src))));
   assert.equal(Object.hasOwn(catalog.environments[1], "theory"), true);
   assert.deepEqual(catalog.environments[1].theory.sectionIds, [

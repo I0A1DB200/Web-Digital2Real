@@ -15,6 +15,30 @@ media:
     alt: Comparison between robust and marginal photoelectric detection under displacement, vibration, contamination and target variation
   - id: TH-MEDIA-CONTROL-FEEDBACK-CHAIN
     alt: Command chain from operator and PLC to drive, motor and load, with a separate state and feedback return to PLC and HMI
+  - id: TH-MEDIA-FUNDAMENTALS-01
+    alt: "Teaching oscilloscope: the orange AC trace crosses zero; the blue DC trace stays above it."
+  - id: TH-MEDIA-FUNDAMENTALS-02
+    alt: "Labelled cabinet: drive, three-pole and two-pole protection, AC/DC power supply, CPU, I/O modules, terminal strip, wiring duct and DIN rail."
+  - id: TH-MEDIA-FUNDAMENTALS-03
+    alt: "24 V DC training bench with one ammeter in series in each branch: 1.2 kΩ and 20 mA; 2.4 kΩ and 10 mA. Illustrative readings."
+  - id: TH-MEDIA-FUNDAMENTALS-04
+    alt: "Binder beside the cabinet with five tabs: single-line, power, control, terminals and layout. The terminal drawing is compared with the terminal strip."
+  - id: TH-MEDIA-FUNDAMENTALS-05
+    alt: "Training drawing 05, revision B, with title block and grid. H1 identifies the lamp; B3 locates it on the sheet."
+  - id: TH-MEDIA-FUNDAMENTALS-06
+    alt: "Two-sheet training CAE drawing: the KM1 coil cross-reference lists main contacts, 13–14 NO and 21–22 NC; the contacts point back to the coil."
+  - id: TH-MEDIA-FUNDAMENTALS-07
+    alt: "Filter-regulator upstream of the valve and cylinder. The gauge shows an illustrative 6.0 bar supply pressure, not cylinder chamber pressure."
+  - id: TH-MEDIA-FUNDAMENTALS-08
+    alt: "Teaching cutaway of a double-acting cylinder beside a 5/2 valve. During extension, air feeds the cap-end chamber and exhausts from the rod-end chamber."
+  - id: TH-MEDIA-FUNDAMENTALS-09
+    alt: "Pusher with the exhaust flow control fitting at the rod end and a position sensor in the slot. The gauge shows 6 bar supply pressure."
+  - id: TH-MEDIA-FUNDAMENTALS-10
+    alt: "TIA Portal recreation: the CPU remains in RUN and zone 1 communicates. Zone 2 is not responding; the buffer records the event, not its cause."
+  - id: TH-MEDIA-FUNDAMENTALS-11
+    alt: "TIA Portal watch table recreation. B1 detects the box, but Tag_BoxPresent_B1 (%I0.3) is FALSE."
+  - id: TH-MEDIA-FUNDAMENTALS-12
+    alt: "GRAPH recreation: S40 stays active and S41 inactive. T40 evaluates PartAtStop_2 as FALSE even though PartAtStop_Sensor (%I0.5) is TRUE."
 
 sections:
   - id: TH-01-ELECTRICAL-FOUNDATIONS
@@ -28,7 +52,7 @@ sections:
 
       Both coexist in a conveyor cabinet: AC enters the cabinet and a power supply delivers DC to the controls. Before interpreting a reading, identify the expected type of voltage and the two points it is defined between.
     media_ids:
-      - TH-MEDIA-AUTOMATED-FACTORY
+      - TH-MEDIA-FUNDAMENTALS-01
 
   - id: TH-29-ELEC-SUPPLY-VOLTAGES
     title: "Electricity 2 · Cabinet voltages: 230, 400 and 24 V"
@@ -42,7 +66,8 @@ sections:
       Neutral (N) is a conductor in the AC system. Protective earth (PE) has a protective function. DC 0 V is the control circuit reference. A design may deliberately bond 0 V to earth, but the three labels are not interchangeable.
 
       What reference makes a sensor reading of “24 V” meaningful? Use that circuit's 0 V, not just any terminal that looks like a reference. Apply that distinction when reading the drawing in EE-0001.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-02
 
   - id: TH-30-ELEC-OHM-AND-MEASUREMENT
     title: "Electricity 3 · Ohm’s law, power and measurement"
@@ -54,7 +79,8 @@ sections:
       An open circuit breaks the path and current stops in that branch. A short circuit makes an unintended low-impedance path. A degraded connection can add resistance: it may pass a continuity check without load, yet develop a noticeable voltage drop while carrying current. A voltage reading, a continuity test and a PLC status therefore answer different questions.
 
       In simulation EE-0001, compare the sensor output with the PLC input before deciding where the problem lies. One FALSE value does not diagnose a defective input channel. On real equipment, continuity is checked only after authorized isolation and verification of absence of voltage. This lesson does not replace that procedure.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-03
 
   - id: TH-31-DRAWING-TYPES
     title: "Drawings 1 · Which document to open"
@@ -64,7 +90,8 @@ sections:
       A single-line diagram summarises power distribution, usually using one line to represent a multi-phase circuit. The power circuit diagram shows the energy path to the load along with protective and switching devices. The control circuit diagram shows how a command is generated and what permits it. A terminal plan or connection list shows where conductors terminate; a cabinet layout shows where components are installed.
 
       On the conveyor, start with the power drawing to see what supplies the motor. To find out why there is no command, start with the control drawing or the PLC logic, depending on the design. To locate X1:17 in the cabinet, use the terminal documentation and layout. A physical view does not replace a functional drawing. In EE-0001, choose the document that answers the question you need to ask.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-04
 
   - id: TH-32-DRAWING-SHEET
     title: "Drawings 2 · Read an electrical sheet"
@@ -76,7 +103,8 @@ sections:
       For example, X1:17 in EE-0001 means terminal 17 on terminal strip X1. I0.3 is an input address, not another terminal number. The circuit drawing and cabinet view serve different purposes. A matching device label on a drawing from the wrong revision does not confirm the route.
 
       References: UNE-EN 61082-1 for electrotechnical documentation preparation and presentation; UNE-EN IEC 81346-1 for structuring and reference designations; the IEC 60617 database for graphical symbols in diagrams. Check the edition and the project's conventions. This example teaches drawing literacy, not certification of a specific drawing.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-05
 
   - id: TH-33-DRAWING-CROSS-REFERENCES
     title: "Drawings 3 · Follow a cross-reference"
@@ -86,7 +114,8 @@ sections:
       A designation identifies an object. A cross-reference takes you to another representation of the object or to the point where a connection continues. For example, a coil and a contact on the same contactor share a designation. A sheet and zone reference lets you jump between them. A wire continuation marker indicates a different kind of jump: where that conductor or potential continues. Sheet and coordinate syntax depends on the project's conventions.
 
       Use the same method for both: start at a verified identifier, read the reference, locate the target sheet or zone and confirm the designation, terminal or signal before moving on. In EE-0001, use the exercise references to follow B1, its BK conductor, X1:17 and input I0.3. Keep the PLC address distinct from the physical equipment identifier.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-06
 
   - id: TH-16-PNEUMATIC-ENERGY
     title: "Pneumatics 1 · Air preparation, pressure and force"
@@ -98,7 +127,8 @@ sections:
       An air preparation assembly may provide isolation, filtration and regulation. The filter removes particles and, depending on the device, condensate. The regulator sets the downstream supply pressure. Lubrication is only included when the design requires it. The regulator gauge does not measure both cylinder chambers or demonstrate that flow is adequate during motion.
 
       In EE-0004, a normal supply reading lets you continue the investigation. It does not rule out a local restriction or prove that the pusher arrives in time. On real equipment, isolation also requires managing residual pneumatic energy under the authorised procedure.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-07
 
   - id: TH-17-VALVES-ACTUATORS
     title: "Pneumatics 2 · Directional valves and cylinders"
@@ -110,7 +140,8 @@ sections:
       In a training arrangement, extension supplies the cap-end chamber and exhausts the rod-end chamber. Retraction reverses the paths. A 5/3 valve adds a centre position; its function depends on the port connections. Use the symbol and device documentation to identify ports, rest position and actuation. Do not assume all valves respond the same way.
 
       On a pusher, a PLC command, an energised coil, a shifted spool and a rod at end of travel are different observations. In EE-0004, trace that chain before attributing the fault to the valve or the sensor.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-08
 
   - id: TH-18-PNEUMATIC-FLOW-CONTROL
     title: "Pneumatics 3 · Flow, speed and end of travel"
@@ -122,7 +153,8 @@ sections:
       When a PLC is waiting for an end position, a timeout only means confirmation was not received in time. A cylinder that starts but takes too long is different from one that never moves, or one that reaches position but is not detected. Compare the command, start of motion, physical arrival and final signal.
 
       In EE-0004, general supply pressure is available: the pusher is delayed by an exhaust restriction. The lesson does not recommend increasing the pressure or extending the timeout to hide the symptom. It teaches the difference between having pressure available and moving air during the stroke.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-09
 
   - id: TH-34-PLC-HARDWARE-DIAGNOSTICS
     title: "PLC diagnostics 1 · Online view and diagnostic buffer"
@@ -134,7 +166,8 @@ sections:
       Compare the scope with the topology and current status. If several consecutive devices disappear, locate where the healthy part ends and the affected part begins. The pattern identifies a boundary to check; it does not yet prove a cable is damaged. Conversely, available devices do not guarantee that the value used by the logic is the right one.
 
       In EE-0006, apply the method to a lost PROFINET segment. The same questions apply to another PLC: what was lost, when, and what still works? The exercise is for observation only, without configuration changes.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-10
 
   - id: TH-35-PLC-WATCH-TABLE
     title: "PLC diagnostics 2 · Watch Table: observe the signal"
@@ -146,7 +179,8 @@ sections:
       Compare one stage at a time. If the sensor output does not change as the part passes, the discrepancy is already in the field. If the sensor detects but the input does not reflect the event, investigate the path to the PLC before naming a failed component. If the input responds, follow the value the block actually uses. A local sensor indicator is not a substitute for evidence of its output.
 
       In EE-0001, B1 detects but I0.3 and Tag_BoxPresent_B1 are observed as FALSE. That narrows the investigation, but does not establish the cause on its own. Use the watch table here only to read values: no modifying or forcing. You can practise the reasoning in D2R without installing TIA Portal.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-11
 
   - id: TH-25-SEQUENCE-STATE-CONTROL
     title: "PLC diagnostics 3 · Online logic, steps and transitions"
@@ -160,7 +194,8 @@ sections:
       In EE-0007, T40 reads PartAtStop_2 even though the input associated with PartAtStop_Sensor indicates a part is present. In EE-0010, the field signal works and the logic holds the sequence because of a real process condition. Do not advance steps or force a transition to explain the difference. Compare evidence from the field, input and program.
 
       After correcting the confirmed cause, verify that the transition becomes true, the previous step ends, the next step becomes active and the change holds across representative cycles.
-    media_ids: []
+    media_ids:
+      - TH-MEDIA-FUNDAMENTALS-12
 
   - id: TH-02-PLC-INPUTS-OUTPUTS
     title: PLC inputs and outputs

@@ -1,25 +1,25 @@
 # ENV-001 · Fundamentos de Fábrica Automatizada
 
-Cambio editorial de texto, ES/EN. El itinerario de entrada tiene cuatro bloques de tres lecciones. A continuación se conservan las secciones de consulta, los identificadores previos y las imágenes existentes. Las diez Experiences, el Notebook, la navegación y el contrato de teoría no cambian.
+Cambio editorial de texto e imagen, ES/EN. El itinerario de entrada tiene cuatro bloques de tres lecciones. A continuación se conservan las secciones de consulta, los identificadores previos y las imágenes existentes. Las diez Experiences, el Notebook, la navegación y el contrato de teoría no cambian.
 
-## Temario y guía para la fase visual
+## Temario e imágenes
 
 | Bloque | Subbloque | Una imagen para responder a esta pregunta |
 |---|---|---|
-| Electricidad | Continua y alterna | ¿Cuándo invierte la polaridad? Cuadro común, fuente y un pequeño detalle de señal. |
+| Electricidad | Continua y alterna | ¿Cuándo invierte la polaridad? Un osciloscopio didáctico que compara ambas formas de onda. |
 | Electricidad | Tensiones del cuadro | ¿Entre qué dos puntos se define cada tensión? Entrada, fuente y control en la misma escena. |
-| Electricidad | Ohm, potencia y medida | ¿Por qué cambia la corriente con la misma tensión? Banco didáctico, las cifras se rotulan fuera de la imagen. |
+| Electricidad | Ohm, potencia y medida | ¿Por qué cambia la corriente con la misma tensión? Banco didáctico con fuente CC, dos resistencias y dos polímetros; lecturas calculadas. |
 | Planos | Tipos de documento | ¿Buscas una función, un borne o su posición física? Dossier y armario común. |
 | Planos | Partes de un folio | ¿Cómo sabes que es el folio y la revisión correctos? Usar documentación D2R comprobada. |
-| Planos | Referencias cruzadas | ¿Dónde reaparece el mismo dispositivo? Foto del equipo y dos recortes de un plano propio. |
+| Planos | Referencias cruzadas | ¿Dónde reaparece el mismo dispositivo? Plano CAE propio de dos folios con espejo de contactos de KM1. |
 | Neumática | Preparación, presión y fuerza | ¿Qué mide el manómetro de alimentación? Unidad de aire y empujador. |
 | Neumática | Válvulas y cilindros | ¿Qué cámara se alimenta y cuál descarga? Corte realista del mismo actuador. |
 | Neumática | Caudal y velocidad | ¿Por qué llega tarde aunque haya presión? Detalle del regulador de escape. |
-| Diagnóstico PLC | Hardware y búfer | ¿Es un equipo o una zona entera? Cuadro y evidencia online verificada o reproducción identificada. |
+| Diagnóstico PLC | Hardware y búfer | ¿Es un equipo o una zona entera? Recreación identificada de vista topológica y búfer. |
 | Diagnóstico PLC | Watch Table | ¿En qué punto deja de coincidir la señal con lo observado? B1, X1:17 e I0.3. |
-| Diagnóstico PLC | Lógica y GRAPH | ¿Qué operando lee realmente la transición? Posición física y evidencia de la secuencia. |
+| Diagnóstico PLC | Lógica y GRAPH | ¿Qué operando lee realmente la transición? Recreación de GRAPH: S40 activa, T40 falsa y S41 inactiva. |
 
-No hay nuevas imágenes en este cambio. Las evidencias de un ensayo real se deben distinguir de ilustraciones y reproducciones de datos. El texto y las etiquetas legibles en el móvil no dependen de la imagen.
+Una lámina D2R por lección, en PNG optimizado, compartida entre ES/EN con texto alternativo localizado. Algunas láminas conservan los rótulos del original validado; el texto de la lección y su alternativa cubren el significado en ambos idiomas. Las imágenes de los subbloques 1–9 son ilustraciones didácticas propias; el folio CAE no es una exportación de EPLAN. Las tres vistas PLC son recreaciones didácticas, no capturas ni resultados de una CPU real. Las referencias aportadas para diseñarlas no se incluyen en el repositorio. La portada del entorno y las figuras de consulta se conservan; la portada deja de repetirse en la lección 1.
 
 ## Fuentes de edición
 

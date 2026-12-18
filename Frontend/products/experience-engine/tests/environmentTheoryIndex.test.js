@@ -1,21 +1,18 @@
-import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+import { parseExperienceYaml } from "../../../../experience-engine/adapter/yamlExperienceAdapter.js";
 import { groupTheoryLessons } from "../components/environmentTheoryIndex.js";
 
-test("ENV-001 index groups all 35 localized lessons with the same route positions", async () => {
-  const groups = {};
-  for (const locale of ["es", "en"]) {
-    const data = JSON.parse(await readFile(new URL(
-      `../../../generated/experience-engine/environments/ENV-001/theory.${locale}.json`, import.meta.url
-    ), "utf8"));
-    groups[locale] = groupTheoryLessons(data.sections, locale);
-    assert.deepEqual(groups[locale].map(group => group.lessons.length), [3, 3, 3, 3, 23]);
-    const lessons = groups[locale].flatMap(group => group.lessons);
-    assert.deepEqual(lessons.map(lesson => lesson.index), data.sections.map((_, index) => index));
-    assert.deepEqual(lessons.map(lesson => lesson.title), data.sections.map(section => section.title));
+test("the 35 ENV-001 lessons have exactly one named module in ES and EN", async () => {
+  const url = new URL("../../../../content/environments/ENV-001-automated-factory/theory.yaml", import.meta.url);
+  const { sections } = parseExperienceYaml(await readFile(url, "utf8"));
+  for (const [locale, title] of [["es", "Sensores e IO-Link"], ["en", "Sensors and IO-Link"]]) {
+    const groups = groupTheoryLessons(sections, locale);
+    assert.deepEqual(groups.map(group => group.lessons.length), [4, 3, 5, 4, 4, 5, 3, 4, 3]);
+    const lessons = groups.flatMap(group => group.lessons).sort((a, b) => a.index - b.index);
+    assert.deepEqual(lessons.map(lesson => lesson.id), sections.map(section => section.id));
+    const sensorLesson = groups.find(group => group.title === title).lessons.find(lesson => lesson.id === "TH-06-PHOTOELECTRIC-SENSORS");
+    assert.equal(sensorLesson.index, 16);
   }
-  assert.notDeepEqual(groups.es.map(group => group.title), groups.en.map(group => group.title));
-  assert.deepEqual(groups.es.map(group => group.lessons.map(lesson => lesson.id)),
-    groups.en.map(group => group.lessons.map(lesson => lesson.id)));
 });

@@ -1,6 +1,6 @@
 import { environmentUiCopy } from "./experienceLocale.js";
 import { mobileTheoryImage } from "./theoryImageVariant.js";
-import { createTheoryIndex } from "./environmentTheoryIndex.js";
+import { createTheoryIndex } from "./environmentTheoryIndex.js?v=d2r-theory-modules-1";
 import { chooseEnvironmentPopoverPlacement } from "./environmentPopoverPosition.js";
 import { createEnvironmentProgressStore } from "./environmentProgressStore.js";
 import { scrollWorkspaceToTop } from "./scrollWorkspace.js";

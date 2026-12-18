@@ -1227,3 +1227,47 @@
     animation: none;
   }
 }
+
+.environment-theory-index {
+  margin-block: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--color-surface);
+}
+.environment-theory-index summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.75rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.environment-theory-index > summary {
+  font-weight: 650;
+}
+.environment-theory-index nav > details {
+  border-top: 1px solid var(--line);
+}
+.environment-theory-index__count {
+  display: inline-block;
+  margin-inline-start: 0.55rem;
+  color: var(--ink-soft);
+  font-size: 0.8em;
+}
+.environment-theory-index ul {
+  margin: 0;
+  padding: 0 0.75rem 0.5rem 1.65rem;
+}
+.environment-theory-index a {
+  display: block;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.environment-theory-index [aria-current="page"] {
+  font-weight: 700;
+}
+.environment-theory-index :is(summary, a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}

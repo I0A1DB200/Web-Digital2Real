@@ -1,4 +1,5 @@
 import { environmentUiCopy } from "./experienceLocale.js";
+import { createTheoryIndex } from "./environmentTheoryIndex.js";
 import { chooseEnvironmentPopoverPlacement } from "./environmentPopoverPosition.js";
 import { createEnvironmentProgressStore } from "./environmentProgressStore.js";
 import { scrollWorkspaceToTop } from "./scrollWorkspace.js";
@@ -196,7 +197,21 @@ export function createEnvironmentNavigator({
       const sectionContent = createElement(documentRef, "div", "environment-theory__content");
       sectionContent.setAttribute("lang", theory.locale ?? locale);
       appendText(documentRef, sectionContent, "span", "experience-panel__label", `${ui.theory} ${sectionIndex + 1} / ${theory.sections.length}`);
-      appendText(documentRef, sectionContent, "h2", "", section.title);
+      const heading = appendText(documentRef, sectionContent, "h2", "", section.title);
+      if (environment.id === "ENV-001") {
+        const indexPanel = createTheoryIndex({
+          documentRef, environmentId: environment.id, theory, locale: theory.locale ?? locale, sectionIndex,
+          select: index => {
+            if (index === sectionIndex) {
+              heading.setAttribute("tabindex", "-1");
+              heading.focus?.();
+              return;
+            }
+            return requestView({ environmentId: environment.id, theorySectionIndex: index });
+          }
+        });
+        if (indexPanel) sectionContent.appendChild(indexPanel);
+      }
       appendText(documentRef, sectionContent, "p", "experience-stage__situation", section.body);
       section.media_ids.forEach(id => {
         const media = mediaById.get(id);

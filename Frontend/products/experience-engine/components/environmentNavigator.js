@@ -1,4 +1,5 @@
 import { environmentUiCopy } from "./experienceLocale.js";
+import { mobileTheoryImage } from "./theoryImageVariant.js";
 import { createTheoryIndex } from "./environmentTheoryIndex.js";
 import { chooseEnvironmentPopoverPlacement } from "./environmentPopoverPosition.js";
 import { createEnvironmentProgressStore } from "./environmentProgressStore.js";
@@ -218,9 +219,24 @@ export function createEnvironmentNavigator({
         if (!media) return;
         const image = createElement(documentRef, "img", "experience-media__asset");
         image.decoding = "async";
-        image.src = `${baseUrl}/${media.src}`;
         image.alt = media.alt;
-        sectionContent.appendChild(image);
+        const prefix = `environments/${environment.id}/`;
+        const mobile = media.src.startsWith(prefix)
+          ? mobileTheoryImage(environment.id, media.src.slice(prefix.length))
+          : null;
+        if (mobile) {
+          const picture = createElement(documentRef, "picture", "");
+          const source = createElement(documentRef, "source", "");
+          source.setAttribute("media", "(max-width: 767px)");
+          source.setAttribute("type", "image/webp");
+          source.setAttribute("srcset", `${baseUrl}/${prefix}${mobile}`);
+          picture.appendChild(source);
+          picture.appendChild(image);
+          sectionContent.appendChild(picture);
+        } else {
+          sectionContent.appendChild(image);
+        }
+        image.src = `${baseUrl}/${media.src}`;
       });
       panel.appendChild(sectionContent);
       const actions = createElement(documentRef, "div", "environment-theory__actions");

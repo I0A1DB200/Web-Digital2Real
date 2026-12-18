@@ -77,6 +77,8 @@ export function createEnvironmentNavigator({
         media.dataset.imageTreatment = imageTreatment;
       }
       const image = createElement(documentRef, "img", "environment-card__image");
+      image.loading = "lazy";
+      image.decoding = "async";
       image.src = `${baseUrl}/${environment.background}`;
       image.alt = ui.environmentImage(environmentTitle(environment));
       image.width = environment.width;
@@ -172,6 +174,8 @@ export function createEnvironmentNavigator({
 
   function renderTheory(environment, theory, initialSectionIndex = 0) {
     leaveEnvironment();
+    leaveCatalog();
+    selectedEnvironment = environment;
     const shell = createElement(documentRef, "div", "experience-workspace__shell");
     const back = createButton(documentRef, ui.backToEnvironment, "experience-action experience-action--quiet");
     back.addEventListener("click", () => requestView({ environmentId: environment.id }));
@@ -198,6 +202,7 @@ export function createEnvironmentNavigator({
         const media = mediaById.get(id);
         if (!media) return;
         const image = createElement(documentRef, "img", "experience-media__asset");
+        image.decoding = "async";
         image.src = `${baseUrl}/${media.src}`;
         image.alt = media.alt;
         sectionContent.appendChild(image);
@@ -531,9 +536,12 @@ export function createEnvironmentNavigator({
     const theory = Number.isInteger(view.theorySectionIndex) && environment?.theory
       ? await onOpenTheory(environment) : null;
     if (generation !== restoreGeneration) return;
+    if (theory) {
+      renderTheory(environment, theory, view.theorySectionIndex);
+      return;
+    }
     renderEnvironment(view.environmentId);
-    if (theory) renderTheory(environment, theory, view.theorySectionIndex);
-    else if (view.hotspotId) {
+    if (view.hotspotId) {
       const record = hotspotRecords.find(item => item.experience.editorialId === view.hotspotId);
       if (record) togglePopover(record);
     }

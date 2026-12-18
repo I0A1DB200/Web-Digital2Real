@@ -774,6 +774,18 @@
   gap: 32px;
 }
 
+/* Reserve the displayed box before the ENV-001 theory plates arrive.
+   Keep the original cap and aspect ratio so actions below do not move. */
+.environment-theory__content img[src*="/ENV-001/media/fundamentals-"] {
+  --theory-plate-ratio: 1.5;
+  width: min(100%, calc(min(42vh, 30rem) * (var(--theory-plate-ratio))));
+  aspect-ratio: var(--theory-plate-ratio);
+}
+.environment-theory__content img[src$="/ENV-001/media/fundamentals-06.png"] { --theory-plate-ratio: 1174 / 1450; }
+.environment-theory__content img[src$="/ENV-001/media/fundamentals-10.png"] { --theory-plate-ratio: 1440 / 1450; }
+.environment-theory__content img[src$="/ENV-001/media/fundamentals-11.png"] { --theory-plate-ratio: 1800 / 862; }
+.environment-theory__content img[src$="/ENV-001/media/fundamentals-12.png"] { --theory-plate-ratio: 1800 / 908; }
+
 .experience-progress {
   display: grid;
   grid-template-columns: auto minmax(8rem, 1fr);

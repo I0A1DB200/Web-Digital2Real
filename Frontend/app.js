@@ -169,10 +169,12 @@ async function renderRoute() {
   if (hash !== window.location.hash) window.history.replaceState({ ...window.history.state,
     d2r: { ...position, hash } }, "", hash);
   requestedHash = hash;
-  const target = route.previewId
+  const theoryHeading = Number.isInteger(route.theorySectionIndex)
+    ? activeExperienceWorkspace?.element.querySelector('.environment-theory__content h2') : null;
+  const target = theoryHeading ?? (route.previewId
     ? app.querySelector('.environment-popover button')
     : route.view === 'experience-lab' && (route.environmentId || route.scenarioId) ? activeExperienceWorkspace.element.querySelector('h1, h2')
-      : app.querySelector('main');
+      : app.querySelector('main'));
   if (Number.isFinite(position?.scrollY)) {
     if (!route.environmentId || Math.abs(window.scrollY - position.scrollY) > 1) {
       window.scrollTo({ top: position.scrollY, left: 0, behavior: 'instant' });
@@ -187,9 +189,7 @@ async function renderRoute() {
       }
     }
   } else if (!route.previewId) {
-    const content = route.view === 'experience-lab' && (route.environmentId || route.scenarioId)
-      ? activeExperienceWorkspace.element.querySelector('h1, h2') : app.querySelector('main');
-    scrollToContent(content, { behavior: 'instant' });
+    scrollToContent(target, { behavior: 'instant' });
   }
   let previousFocus = null;
   try { previousFocus = position?.focus ? app.querySelector(position.focus) : null; } catch { /* stale focus key */ }

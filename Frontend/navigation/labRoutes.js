@@ -44,10 +44,11 @@ export function parentRoute(route) {
   return { view: 'experience-lab' };
 }
 
-// Preserve the current reading position within an ENV, including opening its previewed Experience.
+// Keep map/preview position, but start a different theory lesson at its heading.
 export function preserveLabViewport(previous, next) {
   if (previous.view !== 'experience-lab' || next.view !== 'experience-lab'
     || !next.environmentId || next.environmentId !== previous.environmentId) return false;
+  if (previous.theorySectionIndex !== next.theorySectionIndex) return false;
   return (!next.experienceId && !previous.experienceId)
     || Boolean(previous.previewId && next.experienceId === previous.previewId);
 }

@@ -522,13 +522,17 @@ test("a generated artifact opens and completes through Experience Lab without co
     }],
     [`./generated/experience-engine/experiences/${artifact.identity.id}.json`, artifact]
   ]);
+  let theoryRequests = 0;
   const workspace = createExperienceWorkspace({
     documentRef,
-    fetchImpl: async location => ({
-      ok: responses.has(location),
-      status: responses.has(location) ? 200 : 404,
-      json: async () => structuredClone(responses.get(location))
-    }),
+    fetchImpl: async location => {
+      if (location.endsWith("/theory.es.json")) theoryRequests++;
+      return {
+        ok: responses.has(location),
+        status: responses.has(location) ? 200 : 404,
+        json: async () => structuredClone(responses.get(location))
+      };
+    },
     importPlayer: async () => ({ ExperiencePlayer })
   });
 
@@ -556,6 +560,10 @@ test("a generated artifact opens and completes through Experience Lab without co
   assert.match(workspace.element.text, /Referencia PNP/);
   findButton(workspace.element, "Complete Theory").click();
   assert.match(workspace.element.text, /Theory 2 \/ 2/);
+  await workspace.restoreRoute({ view: "experience-lab", environmentId: "ENV-001", theorySectionIndex: 1 });
+  assert.match(workspace.element.text, /Referencia PNP/);
+  assert.equal(theoryRequests, 1, "Reuse theory data when the route changes sections");
+  await workspace.restoreRoute({ view: "experience-lab", environmentId: "ENV-001" });
   const hotspot = workspace.element.find(element => element.className === "environment-hotspot");
   assert.equal(workspace.element.find(element => element.className === "environment-stage").dataset.environmentId, "ENV-001");
   assert.equal(hotspot.tagName, "BUTTON");

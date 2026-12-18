@@ -37,6 +37,10 @@ test('Lab entry starts at page top; only related ENV and preview transitions pre
  assert.equal(preserveLabViewport({view:'engineering-notes'},lab),false);
  assert.equal(preserveLabViewport(lab,env),false);
  assert.equal(preserveLabViewport(env,preview),true);
+ const theory={...env,theorySectionIndex:0};
+ assert.equal(preserveLabViewport(env,theory),false);
+ assert.equal(preserveLabViewport(theory,{...theory,theorySectionIndex:1}),false);
+ assert.equal(preserveLabViewport(theory,env),false);
  assert.equal(preserveLabViewport(preview,experience),true);
  assert.equal(preserveLabViewport(preview,{...env,experienceId:'OTHER'}),false);
  assert.equal(preserveLabViewport(preview,{...experience,environmentId:'OTHER'}),false);

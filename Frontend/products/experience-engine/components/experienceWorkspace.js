@@ -46,6 +46,7 @@ export function createExperienceWorkspace({
   let currentContent = null;
   let requestRevision = 0;
   const sessions = new Map();
+  const theoryRequests = new Map();
 
   function show(content) {
     currentContent = content;
@@ -391,7 +392,14 @@ export function createExperienceWorkspace({
       } : null,
       onOpenTheory: async environment => {
         const theoryLocale = selectTheoryLocale(environment.theory, targetLocale);
-        const theory = await loadJson(`${baseUrl}/${environment.theory.locales[theoryLocale]}`, fetchImpl);
+        const path = `${baseUrl}/${environment.theory.locales[theoryLocale]}`;
+        if (!theoryRequests.has(path)) {
+          theoryRequests.set(path, loadJson(path, fetchImpl).catch(error => {
+            theoryRequests.delete(path);
+            throw error;
+          }));
+        }
+        const theory = await theoryRequests.get(path);
         const experienceIds = environment.hotspots.map(hotspot =>
           catalog.experiences.find(item => item.editorialId === hotspot.experienceEditorialId)?.id).filter(Boolean);
         progressStore.registerEnvironment({

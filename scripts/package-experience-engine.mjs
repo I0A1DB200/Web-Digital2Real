@@ -19,6 +19,7 @@ import {
 } from "../experience-engine/localization/experienceLocalization.js";
 import { packageExperience } from "../experience-engine/packaging/experiencePackagingPipeline.js";
 import { validateEnvironmentDefinition } from "../experience-engine/validation/environmentDefinitionValidator.js";
+import { mobileTheoryImage } from "../Frontend/products/experience-engine/components/theoryImageVariant.js";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const defaultRepositoryRoot = path.resolve(scriptDirectory, "..");
@@ -282,10 +283,13 @@ async function resolveTheory(definition, packageDirectory) {
     assertInside(packageDirectory, declaredSource);
     await access(declaredSource);
   }
-  const referencedMedia = canonical.media.filter(item => referencedIds.has(item.id)).map(item => {
-    const mediaSource = path.resolve(packageDirectory, item.src);
-    assertInside(packageDirectory, mediaSource);
-    return { id: item.id, source: mediaSource };
+  const referencedMedia = canonical.media.filter(item => referencedIds.has(item.id)).flatMap(item => {
+    const mobile = mobileTheoryImage(definition.environment.id, item.src);
+    return [item.src, ...(mobile ? [mobile] : [])].map(src => {
+      const mediaSource = path.resolve(packageDirectory, src);
+      assertInside(packageDirectory, mediaSource);
+      return { id: item.id, source: mediaSource };
+    });
   });
   for (const item of referencedMedia) await access(item.source);
   return { canonical, locales, artifacts, referencedMedia, defaultLocale: canonical.default_locale };

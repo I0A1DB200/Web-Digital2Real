@@ -12,7 +12,7 @@ import { createSimulatorCatalog } from "./components/simulatorCatalog.js";
 import { createSimulatorViewer } from "./components/simulatorViewer.js";
 import { createAbout } from "./components/about.js";
 import { applyCharacterReveal } from "./components/heroTextReveal.js";
-import { createExperienceWorkspace } from "./products/experience-engine/components/experienceWorkspace.js";
+import { createExperienceWorkspace } from "./products/experience-engine/components/experienceWorkspace.js?v=d2r-reader-media-1";
 
 import { parseRoute, formatRoute, parentRoute, preserveLabViewport } from "./navigation/labRoutes.js";
 import { scrollToContent } from "./components/scrollToContent.js";
@@ -141,12 +141,13 @@ async function renderRoute() {
   }
   renderView(route.view);
   if (route.view === 'experience-lab') {
+    updateSimulatorCatalog(route);
     await experienceLabReady;
     if (revision !== routeRevision) return;
-    activeSimulatorCatalog.element.hidden = Boolean(route.environmentId || route.scenarioId);
     try {
       route = await activeExperienceWorkspace.restoreRoute(route);
-      activeSimulatorCatalog.element.hidden = Boolean(route.environmentId || route.scenarioId);
+      if (revision !== routeRevision) return;
+      updateSimulatorCatalog(route);
     } catch {
       if (revision !== routeRevision) return;
       activeRoute = route;
@@ -295,8 +296,6 @@ function renderExperienceLabView() {
   if (experienceLabPage) return experienceLabPage;
   const page = document.createElement("div");
   page.className = "experience-lab-view";
-  activeSimulatorCatalog = createSimulatorCatalog(site.simulators, openSimulator);
-  const simulatorCatalog = activeSimulatorCatalog.element;
   const workspace = createExperienceWorkspace({
     localePreference,
     onNavigate: navigateRoute,
@@ -307,10 +306,27 @@ function renderExperienceLabView() {
     }
   });
   activeExperienceWorkspace = workspace;
-  page.append(simulatorCatalog, workspace.element);
+  page.append(workspace.element);
   experienceLabPage = page;
   experienceLabReady = workspace.initialise();
   return page;
+}
+
+function updateSimulatorCatalog(route) {
+  if (route.environmentId || route.scenarioId) {
+    if (activeSimulatorCatalog?.element.isConnected) {
+      revealObserver?.unobserve(activeSimulatorCatalog.element);
+      activeSimulatorCatalog.element.remove();
+    }
+    return;
+  }
+  activeSimulatorCatalog ??= createSimulatorCatalog(site.simulators, openSimulator);
+  const { element } = activeSimulatorCatalog;
+  if (!element.isConnected) {
+    experienceLabPage.prepend(element);
+    if (revealObserver) revealObserver.observe(element);
+    else element.classList.add("is-visible");
+  }
 }
 
 function openSimulator(simulator, returnFocusTo) {

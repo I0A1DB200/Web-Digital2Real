@@ -12,7 +12,7 @@ import { createSimulatorCatalog } from "./components/simulatorCatalog.js";
 import { createSimulatorViewer } from "./components/simulatorViewer.js";
 import { createAbout } from "./components/about.js";
 import { applyCharacterReveal } from "./components/heroTextReveal.js";
-import { createExperienceWorkspace } from "./products/experience-engine/components/experienceWorkspace.js?v=d2r-reader-media-1";
+import { createExperienceWorkspace } from "./products/experience-engine/components/experienceWorkspace.js?v=d2r-theory-modules-1";
 
 import { parseRoute, formatRoute, parentRoute, preserveLabViewport } from "./navigation/labRoutes.js";
 import { scrollToContent } from "./components/scrollToContent.js";

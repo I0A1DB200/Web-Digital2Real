@@ -2,16 +2,57 @@ import { formatRoute } from "../../../navigation/labRoutes.js";
 
 const modules = [
   ["Electricidad", "Electricity", [
-    "TH-01-ELECTRICAL-FOUNDATIONS", "TH-29-ELEC-SUPPLY-VOLTAGES", "TH-30-ELEC-OHM-AND-MEASUREMENT"
+    "TH-01-ELECTRICAL-FOUNDATIONS",
+    "TH-29-ELEC-SUPPLY-VOLTAGES",
+    "TH-30-ELEC-OHM-AND-MEASUREMENT",
+    "TH-04-ELECTRICAL-MEASUREMENT"
   ]],
   ["Lectura de planos", "Reading electrical drawings", [
-    "TH-31-DRAWING-TYPES", "TH-32-DRAWING-SHEET", "TH-33-DRAWING-CROSS-REFERENCES"
+    "TH-31-DRAWING-TYPES",
+    "TH-32-DRAWING-SHEET",
+    "TH-33-DRAWING-CROSS-REFERENCES"
+  ]],
+  ["Sensores e IO-Link", "Sensors and IO-Link", [
+    "TH-03-INDUSTRIAL-SENSOR-WIRING",
+    "TH-05-SENSOR-LANDSCAPE",
+    "TH-06-PHOTOELECTRIC-SENSORS",
+    "TH-07-SENSOR-ECOSYSTEM",
+    "TH-26-IO-LINK-DEVICE-ARCHITECTURE"
   ]],
   ["Neumática", "Pneumatics", [
-    "TH-16-PNEUMATIC-ENERGY", "TH-17-VALVES-ACTUATORS", "TH-18-PNEUMATIC-FLOW-CONTROL"
+    "TH-16-PNEUMATIC-ENERGY",
+    "TH-17-VALVES-ACTUATORS",
+    "TH-18-PNEUMATIC-FLOW-CONTROL",
+    "TH-19-ELECTRO-PNEUMATIC-DIAGNOSIS"
   ]],
-  ["Diagnóstico de PLC con TIA Portal", "PLC diagnostics with TIA Portal", [
-    "TH-34-PLC-HARDWARE-DIAGNOSTICS", "TH-35-PLC-WATCH-TABLE", "TH-25-SEQUENCE-STATE-CONTROL"
+  ["Motores, variadores y mando", "Motors, drives and control", [
+    "TH-09-MOTORS",
+    "TH-10-VARIABLE-FREQUENCY-DRIVES",
+    "TH-13-COMMAND-STATE-FEEDBACK",
+    "TH-14-CONTROL-AUTHORITY"
+  ]],
+  ["PLC, TIA Portal y HMI", "PLC, TIA Portal and HMI", [
+    "TH-34-PLC-HARDWARE-DIAGNOSTICS",
+    "TH-35-PLC-WATCH-TABLE",
+    "TH-25-SEQUENCE-STATE-CONTROL",
+    "TH-02-PLC-INPUTS-OUTPUTS",
+    "TH-27-HMI-INFORMATION-ARCHITECTURE"
+  ]],
+  ["Redes industriales", "Industrial networks", [
+    "TH-11-INDUSTRIAL-COMMUNICATIONS",
+    "TH-12-PROFINET-FUNDAMENTALS",
+    "TH-24-NETWORK-FAULT-BOUNDARY"
+  ]],
+  ["Seguridad de máquinas", "Machine safety", [
+    "TH-20-MACHINE-SAFETY-FUNDAMENTALS",
+    "TH-21-SAFETY-DEVICES-DUAL-CHANNELS",
+    "TH-22-SAFETY-PLC-SAFE-FUNCTIONS",
+    "TH-23-SAFETY-DIAGNOSIS-RESET"
+  ]],
+  ["Método de diagnóstico", "Troubleshooting methods", [
+    "TH-08-INTERMITTENT-FAULTS",
+    "TH-15-SYSTEMATIC-TROUBLESHOOTING",
+    "TH-28-SYSTEM-LEVEL-CAUSAL-TROUBLESHOOTING"
   ]]
 ];
 

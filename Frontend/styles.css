@@ -7,7 +7,7 @@
 @import url("./styles/notebook.css");
 @import url("./styles/about.css");
 @import url("./styles/responsive.css?v=d2r-identity-4");
-@import url("./products/experience-engine/styles/experience-workspace.css");
+@import url("./products/experience-engine/styles/experience-workspace.css?v=d2r-theory-touch-1");
 @import url("./styles/footer.css");
 
 /* Keep public references secondary to the interactive Lab. */

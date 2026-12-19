@@ -20,10 +20,21 @@ const yaml = async (file, base = root) => parseExperienceYaml(await readFile(new
 const correctIds = ["DEC-01-CHECK-HEALTH","DEC-02-INSPECT-SENSOR","DEC-03-MEASURE-GEOMETRY","DEC-04-COMPARE-SECURED","DEC-05-CORRELATE-STATE","DEC-06-INSTALLATION-DISTANCE","DEC-07-CORRECT-GEOMETRY","DEC-08-VERIFY-FULL-CHAIN"];
 const hashes = ["06688db7c775b7548660903117abddeda63b58e1a293c189f660a29bb84c92ae","acb144f65133dba0511bb9dcce1715b344ee117503e7dfd2367d811e794357ac","e7ef1b3ead364705ff82c1e8fa6e0f16130dd1d368bfa226e7de09f87b4a3437","2effa1caedcbd4d43161e08c5eff3ec75558d7fafb5096bc593c00ac3b8c5d3d","6f565598438b30608c9c9655e708d87642f6454252feb0a51a90242bfcaeabeb","af8d172bd790096ee48da90039927b567269ce81d426cc859b96c3e682701200","acc8ee38186c297e12ecc50196bbcbd97b478958d68d1bde101057bac34f6f57"];
 const theoryIds = [
-  "TH-01-INSTRUMENTATION-FOUNDATIONS", "TH-02-INDUCTIVE-SENSING",
-  "TH-03-DISTANCE-MEASUREMENT", "TH-04-SIGNALS-AND-DIAGNOSIS"
+  "TH-01-INST-MEASUREMENT-CHAIN",
+  "TH-02-INST-MEASUREMENT-QUALITY",
+  "TH-03-INST-CALIBRATION",
+  "TH-04-INST-CURRENT-LOOP",
+  "TH-05-INST-LOOP-HEADROOM",
+  "TH-06-INST-VOLTAGE-REFERENCE",
+  "TH-07-INST-INDUCTIVE",
+  "TH-08-INST-DISTANCE",
+  "TH-09-INST-TEMPERATURE",
+  "TH-10-INST-RESPONSE-TIME",
+  "TH-11-INST-POSITION-FEEDBACK",
 ];
 const legacyTheoryIds = [
+  "TH-01-INSTRUMENTATION-FOUNDATIONS", "TH-02-INDUCTIVE-SENSING",
+  "TH-03-DISTANCE-MEASUREMENT", "TH-04-SIGNALS-AND-DIAGNOSIS",
   "TH-01-FIELD-INSTRUMENTATION-CHAIN", "TH-02-ANALOG-SIGNAL-LOOPS", "TH-03-SENSOR-OUTPUT-TYPES",
   "TH-04-TRANSMITTERS-AND-SETPOINTS", "TH-05-ANALOG-FAULTS", "TH-06-COMMISSIONING-AND-VALIDATION",
   "TH-07-INDUCTIVE-SENSING-CONDITIONS", "TH-08-RATED-AND-SECURED-DISTANCE",
@@ -142,7 +153,7 @@ test("ENV-002 registers EE-0011 once and adds reusable Theory with matching ES/E
   ]);
   const validation = validateEnvironmentDefinition(environment, { experienceEditorialIds: ["EE-0011", "EE-0012", "EE-0013", "EE-0014", "EE-0015", "EE-0016", "EE-0017", "EE-0018", "EE-0019", "EE-0020"], theory, theoryLocales: { en: english } });
   assert.equal(validation.valid, true, JSON.stringify(validation.incidents));
-  assert.equal(theory.sections.length, 4);
+  assert.equal(theory.sections.length, 11);
   assert.deepEqual(theory.sections.map(item => item.id), english.sections.map(item => item.id));
   assert.deepEqual(theory.sections.map(item => item.id), theoryIds);
   for (const document of [theory, english]) {
@@ -151,12 +162,15 @@ test("ENV-002 registers EE-0011 once and adds reusable Theory with matching ES/E
     legacyTheoryIds.forEach(id => assert.equal(serialized.includes(id), false, id));
     assert.equal(document.sections.every(section => Array.isArray(section.media_ids)), true);
   }
-  assert.match(theory.sections[0].title, /Bloque 01.*Cadena de medida/);
-  assert.match(theory.sections[1].title, /Bloque 02.*Interfaces.*detección inductiva/);
-  assert.match(theory.sections[2].body, /altura.*distancia sensor[–-]base.*distancia sensor[–-]objeto/i);
-  assert.match(english.sections[2].body, /height.*sensor-to-base distance.*sensor-to-object distance/i);
-  assert.match(theory.sections[3].body, /No es universal/);
-  assert.match(english.sections[3].body, /not universal/);
+  assert.match(theory.sections[0].title, /Qué mide el instrumento/);
+  assert.match(theory.sections[6].title, /Inductivos/);
+  assert.match(theory.sections[7].body, /250 mm.*180 mm.*70 mm/u);
+  assert.match(english.sections[7].body, /250 mm.*180 mm.*70 mm/u);
+  assert.match(theory.sections[10].body, /posición.*readback/is);
+  assert.match(english.sections[10].body, /position.*readback/is);
+  assert.equal(theory.media.length, 11);
+  assert.deepEqual(english.media.map(item => item.id), theory.media.map(item => item.id));
+  assert.deepEqual(theory.sections.map(item => item.media_ids), english.sections.map(item => item.media_ids));
 });
 
 const readYaml = yaml;

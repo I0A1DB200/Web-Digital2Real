@@ -18,3 +18,17 @@ test("only the 12 approved ENV-001 plates have smaller WebP variants", async () 
     assert.equal(mobileTheoryImage("ENV-001", filename), null);
   }
 });
+
+test("all eleven ENV-002 plates have approved, smaller mobile companion files", async () => {
+  const root = new URL("../../../../content/environments/ENV-002-field-instrumentation/", import.meta.url);
+  for (let index = 1; index <= 11; index += 1) {
+    const original = `media/instrumentation-${String(index).padStart(2, "0")}.png`;
+    const variant = mobileTheoryImage("ENV-002", original);
+    const [desktop, phone] = await Promise.all([original, variant].map(file => readFile(new URL(file, root))));
+    assert.equal(phone.toString("ascii", 8, 12), "WEBP");
+    assert.ok(phone.length < desktop.length, variant);
+  }
+  for (const source of ["media/instrumentation-12.png", "media/instrumentation-02-mobile.webp", "../media/instrumentation-01.png"]) {
+    assert.equal(mobileTheoryImage("ENV-002", source), null);
+  }
+});

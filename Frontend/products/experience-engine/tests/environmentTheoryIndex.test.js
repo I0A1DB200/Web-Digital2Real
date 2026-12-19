@@ -16,3 +16,17 @@ test("the 35 ENV-001 lessons have exactly one named module in ES and EN", async 
     assert.equal(sensorLesson.index, 16);
   }
 });
+
+test("ENV-002 maps the same eleven ordered lessons into four bilingual modules", async () => {
+  const root = new URL("../../../../content/environments/ENV-002-field-instrumentation/", import.meta.url);
+  const pages = await Promise.all(["theory.yaml", "locales/theory.en.yaml"].map(async path => parseExperienceYaml(await readFile(new URL(path, root), "utf8"))));
+  for (const [i, locale] of ["es", "en"].entries()) {
+    const groups = groupTheoryLessons(pages[i].sections, locale, "ENV-002");
+    assert.deepEqual(groups.map(group => group.lessons.length), [3, 3, 3, 2]);
+    assert.deepEqual(groups.flatMap(group => group.lessons.map(lesson => lesson.id)), pages[0].sections.map(section => section.id));
+    assert.equal(groups[3].title, i ? "Response and feedback" : "Respuesta y confirmación");
+    assert.ok(pages[i].sections.every(section => !/EE[-‑–]\d{4}/u.test(section.body)));
+  }
+  assert.ok(pages[0].sections.every((section, index) => section.media_ids[0] === pages[0].media[index].id));
+  assert.deepEqual(groupTheoryLessons(pages[0].sections, "es", "ENV-003"), []);
+});

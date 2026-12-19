@@ -4,49 +4,154 @@ supported_locales:
   - es
   - en
 
-media: []
+media:
+  - id: TH-MEDIA-INST-01
+    type: image
+    src: media/instrumentation-01.png
+    alt: "Un manómetro y un transmisor, conectados a la misma tubería, muestran cómo la presión del proceso llega a una pantalla."
+  - id: TH-MEDIA-INST-02
+    type: image
+    src: media/instrumentation-02.png
+    alt: "Dos manómetros comparten la misma toma. Una lectura puede repetirse y, aun así, diferir de la referencia."
+  - id: TH-MEDIA-INST-03
+    type: image
+    src: media/instrumentation-03.png
+    alt: "La bomba manual aplica presión. El registro distingue la referencia, la lectura antes del ajuste y la lectura posterior."
+  - id: TH-MEDIA-INST-04
+    type: image
+    src: media/instrumentation-04.png
+    alt: "Una pinza de proceso mide 12 mA en un solo conductor. En el rango 0–10 bar, corresponde a 5 bar."
+  - id: TH-MEDIA-INST-05
+    type: image
+    src: media/instrumentation-05.png
+    alt: "Escena distinta del ejemplo de cálculo: el polímetro muestra una caída ilustrativa de 2,40 V entre los dos lados de un mismo borne."
+  - id: TH-MEDIA-INST-06
+    type: image
+    src: media/instrumentation-06.png
+    alt: "Cada polímetro mide respecto a su COM local: 5,00 V en el transmisor y 4,60 V en la entrada del PLC."
+  - id: TH-MEDIA-INST-07
+    type: image
+    src: media/instrumentation-07.png
+    alt: "Dos placas intercambiables, de acero y aluminio, permiten comparar el margen de detección de un inductivo sin cambiar la distancia."
+  - id: TH-MEDIA-INST-08
+    type: image
+    src: media/instrumentation-08.png
+    alt: "El láser mide 180 mm hasta la tapa, no la altura. Con la cinta a 250 mm, la caja mide 70 mm."
+  - id: TH-MEDIA-INST-09
+    type: image
+    src: media/instrumentation-09.png
+    alt: "En un mismo bloque a 100 °C, la Pt100 presenta aproximadamente 138,5 Ω y el termopar K unos 3,10 mV con la unión fría a 25 °C."
+  - id: TH-MEDIA-INST-10
+    type: image
+    src: media/instrumentation-10.png
+    alt: "Escena distinta del ejemplo de filtrado: la referencia directa (azul) responde antes que el transmisor remoto (naranja). La tendencia no prueba la causa."
+  - id: TH-MEDIA-INST-11
+    type: image
+    src: media/instrumentation-11.png
+    alt: "El actuador cruza la cinta a 90°. El sensor delantero confirma la extensión; su señal de retorno al PLC es el readback."
 
 sections:
-  - id: TH-01-INSTRUMENTATION-FOUNDATIONS
-    title: "Bloque 01 — Cadena de medida y evidencia"
+  - id: TH-01-INST-MEASUREMENT-CHAIN
+    title: "Qué mide el instrumento y qué muestra la pantalla"
     body: |-
-      La instrumentación industrial observa variables físicas como presión, temperatura, nivel, caudal, posición o vibración y las convierte en información utilizable por un sistema de control. La cadena puede incluir el proceso, el elemento sensible o transductor, un transmisor, un acondicionador, bornes y cableado, una entrada de PLC, la lógica de decisión, un actuador y la representación en HMI. Cada frontera aporta una evidencia distinta: magnitud física, señal eléctrica, valor de proceso, estado lógico o efecto físico.
+      La presión dentro de una tubería es una magnitud física. El sensor responde a ella; el transmisor acondiciona esa respuesta y la entrega como una señal que otro equipo puede leer. La entrada del PLC convierte la señal en un dato; el programa lo escala a unidades de ingeniería y la HMI lo presenta. Esas funciones pueden estar repartidas o integradas en el mismo aparato. Una medida directa observa la magnitud de interés; una derivada la calcula a partir de otras lecturas y un modelo, como estimar nivel a partir de distancia. La variable medida (PV) describe el proceso; la consigna (SP) expresa el valor que se quiere alcanzar.
 
-      Sensor, transductor, transmisor y acondicionador no son sinónimos. Un sensor responde a una variable, un transductor convierte esa respuesta, un transmisor la entrega en una señal utilizable y un acondicionador puede filtrarla, aislarla o adaptarla. Una medida directa procede del fenómeno observado; una medida derivada se calcula a partir de una referencia y un modelo. La variable medida describe el proceso y la consigna define el valor de referencia con el que la lógica decide cuándo actuar.
+      Ejemplo. Un manómetro de referencia indica 5 bar, el transmisor de 0–10 bar entrega 12 mA y la HMI muestra 6 bar. Si se comparan el mismo punto y el mismo instante, las dos primeras lecturas concuerdan. La siguiente pregunta es si el PLC ya calcula 6 bar o si solo los muestra la pantalla. La primera discrepancia acota la búsqueda; no identifica todavía la causa.
+    media_ids:
+      - TH-MEDIA-INST-01
 
-      Las señales pueden ser analógicas, discretas, digitales o de comunicación. Que una etapa posterior muestre un valor no demuestra por sí solo que las etapas anteriores estén sanas: una HMI puede mostrar una escala incorrecta, una entrada puede tener una referencia defectuosa y una salida puede estar en el estado equivocado aunque el sensor esté alimentado.
-
-      El diagnóstico empieza por una condición física conocida, una frontera de medida, un resultado esperado y una comparación con una referencia independiente. La primera discrepancia verificable acota la búsqueda; el síntoma final no identifica por sí solo la causa. Este método evita saltar directamente a sustituir el instrumento y mantiene separadas observación, hipótesis, intervención y verificación.
-    media_ids: []
-
-  - id: TH-02-INDUCTIVE-SENSING
-    title: "Bloque 02 — Interfaces de campo y detección inductiva"
+  - id: TH-02-INST-MEASUREMENT-QUALITY
+    title: "Resolución, repetibilidad y exactitud"
     body: |-
-      Una interfaz de campo debe analizarse como una relación entre fuente, carga, referencia y límite de funcionamiento. En un lazo 4–20 mA, la fuente debe conservar tensión suficiente después de la resistencia del transmisor, los cables, los bornes y la entrada; si la carga total reduce el margen disponible, la corriente puede dejar de representar correctamente el proceso aunque el escalado del PLC sea correcto. En 0–10 V, la referencia común, la impedancia de entrada, el retorno, el apantallamiento y las diferencias de potencial forman parte de la medida.
+      La resolución marca el menor cambio que distingue una lectura. La repetibilidad describe cuánto se parecen las lecturas repetidas bajo las mismas condiciones. La exactitud se refiere a lo cerca que está el resultado del valor de referencia; mostrar más decimales no la mejora. La incertidumbre expresa la dispersión razonablemente atribuible a la medida y no se deduce solo de lo estable que parece la pantalla. Vocabulario Internacional de Metrología, JCGM.
 
-      La normalización eléctrica no equivale a unidades de ingeniería. El escalado transforma un rango de señal en un rango de proceso y debe comprobarse por separado de la señal física: una corriente correcta puede mostrar una presión incorrecta si el rango, el cero, el span o las alarmas están mal configurados. La calibración compara el instrumento con una referencia conocida; la verificación comprueba que la cadena instalada produce el comportamiento esperado. Ambas deben quedar diferenciadas.
+      Ejemplo. Ante una referencia de 5,00 bar, un instrumento muestra 5,19; 5,20 y 5,19 bar. La indicación cambia en pasos de 0,01 bar y las lecturas están muy juntas, pero se apartan unos +0,19 bar de la referencia. Para juzgar si pasa una tolerancia hay que tener en cuenta la incertidumbre de la comparación. Repetir en otros puntos ayuda a distinguir una desviación aproximadamente constante de otra que crece con la escala.
+    media_ids:
+      - TH-MEDIA-INST-02
 
-      Un sensor de proximidad inductivo genera un campo electromagnético alterno en su cara activa. El material, tamaño, forma, orientación, alineación, separación, velocidad, montaje enrasado o no enrasado y metal próximo influyen en la respuesta. La detección depende de la interacción entre el campo y el objetivo, no solo de que la pieza sea visible. Las distancias nominales y las distancias de funcionamiento asegurado deben leerse según la documentación aplicable; no existe un factor universal que pueda extrapolarse.
-
-      En señales discretas, PNP, NPN y contacto seco describen formas distintas de conmutar y referenciar la carga. En termopares, una inversión de polaridad puede producir una tendencia opuesta aunque el módulo esté alimentado. IO-Link y otras comunicaciones pueden transportar valores, estados y parámetros, pero no sustituyen la comprobación de alimentación, cableado, configuración y significado de cada dato. Un dispositivo energizado o comunicando no demuestra que la medida sea válida.
-    media_ids: []
-
-  - id: TH-03-DISTANCE-MEASUREMENT
-    title: "Bloque 03 — Geometría, distancia y calidad de la medida"
+  - id: TH-03-INST-CALIBRATION
+    title: "Calibrar no es ajustar ni verificar"
     body: |-
-      El comportamiento de un instrumento depende tanto del principio físico como de su instalación. Una instalación estable exige una referencia conocida, superficies correctamente identificadas, orientación coherente y ausencia de offsets o desplazamientos no compensados. La alimentación confirma una condición eléctrica, pero no demuestra por sí sola que la magnitud medida sea válida.
+      Calibrar relaciona lo que indica el instrumento con valores de referencia conocidos y sus incertidumbres. Ajustar modifica el instrumento para cambiar su respuesta. Verificar comprueba con evidencias si cumple un requisito definido. Verificar solo el transmisor tampoco demuestra que la cadena instalada indique bien en PLC y HMI. JCGM · Fluke: calibración de lazos.
 
-      Un instrumento de distancia estima la separación entre una referencia física del instrumento y una superficie. Esa lectura no se convierte automáticamente en altura, nivel, espesor ni criterio de aceptación. Para obtener una magnitud derivada se necesita una referencia estable, superficies correctamente identificadas, la misma unidad y un modelo geométrico coherente; por ejemplo, una altura puede calcularse como distancia sensor–base menos distancia sensor–objeto cuando ambas pertenecen al mismo eje.
+      Ejemplo. Para un transmisor de 0–10 bar, registra la referencia y la indicación a 0, 5 y 10 bar antes de cualquier intervención. Si los errores son +0,20, +0,20 y +0,20 bar, se parecen a un desplazamiento de cero; si son 0, +0,20 y +0,40 bar, sugieren un error de ganancia. Son patrones, no un diagnóstico definitivo. Tras un ajuste autorizado, repite y conserva el antes y el después. Para verificar la cadena, compara además la salida y el valor que llega al usuario.
+    media_ids:
+      - TH-MEDIA-INST-03
 
-      La calidad de una medida incluye resolución, repetibilidad, exactitud, incertidumbre, alineación, temperatura, obstrucciones y condiciones de montaje. También incluye su comportamiento en el tiempo: ruido, filtrado, histéresis, saturación, resistencia intermitente, tiempo de respuesta y retardos. Una restricción en una línea de impulso puede retrasar la respuesta sin cambiar inmediatamente la presión real; una lectura estable no siempre significa que la cadena responda con la velocidad necesaria.
-    media_ids: []
-
-  - id: TH-04-SIGNALS-AND-DIAGNOSIS
-    title: "Bloque 04 — Decisión, actuación y verificación"
+  - id: TH-04-INST-CURRENT-LOOP
+    title: "Lazo 4–20 mA y escalado"
     body: |-
-      Una medida continua puede ser plausible mientras una salida discreta permanece inactiva porque la decisión depende de un umbral, una ventana, una histéresis, una polaridad o un modo de salida. La medición describe un valor y la salida comunica el resultado de una función de decisión. No es universal que 0 signifique “no detectado” o que 1 signifique “detectado”; hay que comprobar el estado normal, el criterio configurado y la correspondencia con la entrada de control.
+      En un transmisor lineal de 4–20 mA, 4 mA corresponden al límite inferior configurado y 20 mA al superior. El 4 es un cero vivo: una señal válida en el extremo inferior no significa ausencia de corriente. Una corriente fuera del rango puede indicar, entre otras posibilidades, una condición de diagnóstico o una pérdida de alimentación. Confirma su significado en la documentación del equipo y de la entrada, no con un umbral supuesto. Fluke: calibración y escalado.
 
-      La cadena de actuación añade otra frontera: una orden de PLC no demuestra que exista energía disponible, que la válvula o el accionamiento haya actuado ni que el mecanismo haya alcanzado su posición. La realimentación confirma una condición distinta de la orden. Por eso conviene separar comando, energía, efecto físico y confirmación, especialmente en actuadores neumáticos y en señales de posición.
+      Ejemplo. Para 0–10 bar, la fracción del rango es (corriente en mA − 4) / 16. Con 12 mA: (12 − 4) / 16 = 0,5; 0,5 × 10 = 5 bar. El rango inferior no siempre es cero: en un instrumento de −1 a 9 bar, la misma corriente equivale a 4 bar. Si la entrada recibe 12 mA y el PLC calcula 6 bar en el primer ejemplo, comprueba los límites configurados y la conversión del valor bruto antes de culpar al transmisor.
+    media_ids:
+      - TH-MEDIA-INST-04
 
-      La trazabilidad sigue el recorrido fenómeno físico → sensor → medida → función de decisión → señal → entrada de control → lógica → actuador → respuesta física y HMI. Un diagnóstico sólido formula una hipótesis, define el punto seguro donde medir, establece el resultado esperado, compara el resultado real, aísla la discrepancia y solo entonces interviene. Después debe verificar recuperación con condiciones representativas, repetición de ciclos o una referencia independiente. Corregir una causa no equivale a demostrar que el sistema se ha recuperado; los parámetros también deben leerse de vuelta y comprobar su persistencia cuando corresponda.
-    media_ids: []
+  - id: TH-05-INST-LOOP-HEADROOM
+    title: "Continuidad y margen bajo carga"
+    body: |-
+      Un circuito puede tener continuidad y aun así no proporcionar al transmisor la tensión mínima que necesita para mantener la corriente. La fuente debe cubrir la tensión mínima del equipo y las caídas de los elementos en serie. La caída resistiva aumenta con la corriente; por eso un lazo puede funcionar abajo y fallar arriba. Por otro lado, un borne intermitente puede producir caídas breves incluso si el proceso no cambia. Fluke: alimentación de lazo.
+
+      Ejemplo. Con una fuente ideal de 24 V, 700 Ω de carga total externa y un transmisor que necesita al menos 12 V, a 12 mA caen 8,4 V en la carga y al transmisor le quedan 15,6 V. A 20 mA quedarían solo 10 V: el circuito no garantiza el extremo alto. Una limitación repetible cerca de valores altos orienta a falta de margen; cortes breves y erráticos a proceso estable orientan a una intermitencia. Compara corriente y tensión disponible durante el mismo evento.
+
+      En la ilustración: Escena distinta del ejemplo de cálculo: el polímetro muestra una caída ilustrativa de 2,40 V entre los dos lados de un mismo borne.
+    media_ids:
+      - TH-MEDIA-INST-05
+
+  - id: TH-06-INST-VOLTAGE-REFERENCE
+    title: "0–10 V: la referencia también se mide"
+    body: |-
+      Una entrada de tensión mide la diferencia entre dos puntos, no el potencial de un cable por sí solo. Si la referencia del transmisor y la de la entrada quedan a distinto potencial, ambos equipos pueden leer tensiones distintas para el mismo nivel. Un conductor de retorno con caída, corrientes compartidas o ruido pueden cambiar esa diferencia. El apantallamiento y la referencia de señal cumplen funciones distintas; no se corrigen haciendo puentes improvisados.
+
+      Ejemplo. El transmisor mantiene su salida en 5,0 V respecto a su propio común. Supón que la entrada de señal llega sin otra caída y que el común del PLC está 0,4 V por encima del común del transmisor: la entrada leería 4,6 V. Si la diferencia aparece al activarse una carga cercana pero la referencia física de nivel sigue estable, compara la tensión en cada extremo usando la referencia local correspondiente. Cambiar la escala no elimina una referencia que se mueve.
+    media_ids:
+      - TH-MEDIA-INST-06
+
+  - id: TH-07-INST-INDUCTIVE
+    title: "Inductivos: detectar metal no basta como especificación"
+    body: |-
+      Un inductivo genera un campo alterno en su cara activa. Una pieza metálica altera ese campo; el sensor conmuta si la interacción basta según su diseño. Material, geometría, distancia, orientación, metal cercano y tipo de montaje cambian el margen. La distancia nominal se define en condiciones de referencia: no es el espacio garantizado para cualquier pieza. Lee la distancia de funcionamiento asegurada y las condiciones del modelo instalado. ifm: tecnología inductiva.
+
+      Ejemplo. Dos piezas de las mismas dimensiones pasan por la misma guía, pero el sensor confirma una y la otra no. Compara material, distancia real en el peor punto y estado local de conmutación. Después contrasta el dato o estado de IO‑Link con el PLC: «dispositivo en línea» acredita comunicación, no detección.
+    media_ids:
+      - TH-MEDIA-INST-07
+
+  - id: TH-08-INST-DISTANCE
+    title: "Medir distancia no es decidir si una pieza pasa"
+    body: |-
+      Un sensor de distancia mide desde una referencia hasta la superficie que ve. La altura solo puede deducirse si se conoce dónde está la base y ambas lecturas son comparables en eje y unidades. Una ventana define qué lecturas se aceptan. La histéresis usa umbrales de entrada y salida distintos para evitar conmutaciones repetidas cerca de un límite; no equivale a promediar la lectura. Comprueba también si la salida está configurada como activa dentro o fuera de la ventana.
+
+      Ejemplo. Hay 250 mm del sensor a la base y 180 mm hasta la cara superior de una caja: la altura es 70 mm. Si el criterio de altura es 65–75 mm, la ventana equivalente programada en distancia es 175–185 mm, suponiendo esa base y ese eje. Si la ventana quedó en 165–175 mm, una lectura correcta de 180 mm puede dar rechazo. Compara lectura, ventana, salida y estado que recibe el PLC antes de cambiar el expulsor.
+    media_ids:
+      - TH-MEDIA-INST-08
+
+  - id: TH-09-INST-TEMPERATURE
+    title: "Pt100 y termopar: dos principios que no se intercambian"
+    body: |-
+      Un Pt100 es un sensor resistivo de platino de 100 Ω a 0 °C. El equipo mide resistencia; el tipo de conexión determina cómo se reduce o compensa el efecto de los hilos. Un termopar genera una pequeña tensión relacionada con la diferencia de temperatura entre la unión de medida y la referencia. El instrumento necesita el tipo correcto de termopar y compensar la unión de referencia. También importan la polaridad y la compatibilidad del cable de extensión. No deduzcas la polaridad por un color que des por universal. Siemens: entradas RTD y termopar.
+
+      Ejemplo. Una referencia independiente sube durante una rampa controlada, pero la lectura del termopar baja. Esa tendencia orienta a polaridad o configuración, pero no prueba por sí sola el fallo. Revisa qué está leyendo el módulo y contrasta el comportamiento después de corregir solo la causa demostrada.
+    media_ids:
+      - TH-MEDIA-INST-09
+
+  - id: TH-10-INST-RESPONSE-TIME
+    title: "Dónde empieza el retraso: proceso, instrumento o software"
+    body: |-
+      Acertar en régimen estable no demuestra que la medida responda a tiempo. Una restricción parcial en el tubo de impulso puede hacer que la presión tarde en llegar al elemento sensible; la amortiguación del transmisor o el filtrado posterior pueden producir un efecto parecido en pantalla. El propio HMI también tiene un ritmo de refresco. Superpón tendencias con una base temporal común: referencia física, salida del transmisor o entrada sin el filtro del programa, valor que usa la lógica y, si aporta algo, HMI. Yokogawa: obstrucción en líneas de impulso.
+
+      Ejemplo. Ante un salto simulado de 4 a 6 bar, la referencia y la entrada sin el filtro del programa llegan a 6; el valor de control tarda 1,75 s. El primer retraso visible aparece después de esa entrada: comprueba filtro, ciclo o actualización del dato. Si ya llega tarde la señal del instrumento, el tramo a investigar se adelanta: toma, tubo de impulso, instrumento y amortiguación. La gráfica localiza una frontera; no prueba por sí sola una obstrucción.
+
+      En la ilustración: Escena distinta del ejemplo de filtrado: la referencia directa (azul) responde antes que el transmisor remoto (naranja). La tendencia no prueba la causa.
+    media_ids:
+      - TH-MEDIA-INST-10
+
+  - id: TH-11-INST-POSITION-FEEDBACK
+    title: "Posición física y confirmación en PLC"
+    body: |-
+      La posición es un hecho físico; la confirmación es la información que recibe el control. En muchos cilindros, un sensor magnético exterior detecta el imán del pistón cuando entra en su zona de detección. El sensor entrega una señal a una entrada del PLC. El programa lee esa entrada y puede usarla como una de las condiciones para pasar al siguiente paso. El sensor confirma que el pistón está en su zona, no mide toda la carrera.
+
+      Ejemplo. Un empujador neumático tiene un sensor para la posición recogida y otro para la extendida. Al avanzar, sale de la zona del primero y entra en la del segundo. El PLC puede esperar la confirmación de «extendido» antes de continuar. Ver el vástago extendido, ver el sensor activo y ver la entrada del PLC activa son tres observaciones distintas. La orden de avance no sustituye a ninguna de ellas.
+
+      En la ilustración: El actuador cruza la cinta a 90°. El sensor delantero confirma la extensión; su señal de retorno al PLC es el readback.
+    media_ids:
+      - TH-MEDIA-INST-11

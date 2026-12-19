@@ -1,6 +1,6 @@
 import { environmentUiCopy } from "./experienceLocale.js";
-import { mobileTheoryImage } from "./theoryImageVariant.js";
-import { createTheoryIndex } from "./environmentTheoryIndex.js?v=d2r-theory-modules-1";
+import { mobileTheoryImage } from "./theoryImageVariant.js?v=d2r-env-002-theory-1";
+import { createTheoryIndex } from "./environmentTheoryIndex.js?v=d2r-env-002-theory-1";
 import { chooseEnvironmentPopoverPlacement } from "./environmentPopoverPosition.js";
 import { createEnvironmentProgressStore } from "./environmentProgressStore.js";
 import { scrollWorkspaceToTop } from "./scrollWorkspace.js";
@@ -199,20 +199,18 @@ export function createEnvironmentNavigator({
       sectionContent.setAttribute("lang", theory.locale ?? locale);
       appendText(documentRef, sectionContent, "span", "experience-panel__label", `${ui.theory} ${sectionIndex + 1} / ${theory.sections.length}`);
       const heading = appendText(documentRef, sectionContent, "h2", "", section.title);
-      if (environment.id === "ENV-001") {
-        const indexPanel = createTheoryIndex({
-          documentRef, environmentId: environment.id, theory, locale: theory.locale ?? locale, sectionIndex,
-          select: index => {
-            if (index === sectionIndex) {
-              heading.setAttribute("tabindex", "-1");
-              heading.focus?.();
-              return;
-            }
-            return requestView({ environmentId: environment.id, theorySectionIndex: index });
+      const indexPanel = createTheoryIndex({
+        documentRef, environmentId: environment.id, theory, locale: theory.locale ?? locale, sectionIndex,
+        select: index => {
+          if (index === sectionIndex) {
+            heading.setAttribute("tabindex", "-1");
+            heading.focus?.();
+            return;
           }
-        });
-        if (indexPanel) sectionContent.appendChild(indexPanel);
-      }
+          return requestView({ environmentId: environment.id, theorySectionIndex: index });
+        }
+      });
+      if (indexPanel) sectionContent.appendChild(indexPanel);
       appendText(documentRef, sectionContent, "p", "experience-stage__situation", section.body);
       section.media_ids.forEach(id => {
         const media = mediaById.get(id);

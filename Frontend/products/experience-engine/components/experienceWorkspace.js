@@ -1,6 +1,6 @@
 import { findScenario, scenarios, simulatorContext } from "../../../simulators/framework/diagnostic-scenarios.js";
 import { experienceUiCopy, supportedLocale, localeStorage, readLocale, saveLocale } from "./experienceLocale.js";
-import { createEnvironmentNavigator } from "./environmentNavigator.js?v=d2r-theory-modules-1";
+import { createEnvironmentNavigator } from "./environmentNavigator.js?v=d2r-env-002-theory-1";
 import { createEnvironmentProgressStore } from "./environmentProgressStore.js";
 import { scrollWorkspaceToTop } from "./scrollWorkspace.js";
 

@@ -1,46 +1,131 @@
 locale: en
-media: []
+
+media:
+  - id: TH-MEDIA-INST-01
+    alt: "A gauge and a transmitter connected to the same pipe show how process pressure reaches a display."
+  - id: TH-MEDIA-INST-02
+    alt: "Two gauges share the same tapping point. A reading can repeat and still differ from the reference."
+  - id: TH-MEDIA-INST-03
+    alt: "The hand pump applies pressure. The record distinguishes the reference, the as-found reading and the as-left reading."
+  - id: TH-MEDIA-INST-04
+    alt: "A process clamp measures 12 mA on one conductor. That represents 5 bar on a 0–10 bar range."
+  - id: TH-MEDIA-INST-05
+    alt: "Separate from the calculation example: the meter shows an illustrative 2.40 V drop across the two sides of one terminal."
+  - id: TH-MEDIA-INST-06
+    alt: "Each meter uses its local common: 5.00 V at the transmitter and 4.60 V at the PLC input."
+  - id: TH-MEDIA-INST-07
+    alt: "Interchangeable steel and aluminium plates let you compare an inductive sensor's detection margin at the same gap."
+  - id: TH-MEDIA-INST-08
+    alt: "The laser reads 180 mm to the top, not box height. With the belt 250 mm away, the box is 70 mm high."
+  - id: TH-MEDIA-INST-09
+    alt: "In the same 100 °C dry block, the Pt100 gives about 138.5 Ω and the type K thermocouple about 3.10 mV with a 25 °C reference junction."
+  - id: TH-MEDIA-INST-10
+    alt: "Separate from the filtering example: the direct reference (blue) responds before the remote transmitter (orange). The trend does not prove the cause."
+  - id: TH-MEDIA-INST-11
+    alt: "The actuator crosses the belt at 90°. The front sensor confirms extension; its return signal to the PLC is the readback."
+
 sections:
-  - id: TH-01-INSTRUMENTATION-FOUNDATIONS
-    title: "Block 01 — Measurement chain and evidence"
+  - id: TH-01-INST-MEASUREMENT-CHAIN
+    title: "What the instrument measures and what the screen shows"
     body: |-
-      Industrial instrumentation observes physical variables such as pressure, temperature, level, flow, position or vibration and converts them into information that a control system can use. The chain may include the process, a sensing element or transducer, a transmitter, a conditioner, terminals and wiring, a PLC input, decision logic, an actuator and an HMI representation. Each boundary provides different evidence: a physical quantity, an electrical signal, a process value, a logic state or a physical effect.
+      Pipe pressure is a physical quantity. A sensor responds to it, and a transmitter conditions that response and provides a signal another device can read. The PLC input converts the signal into data, the program scales it into engineering units, and the HMI displays it. These functions may sit in separate devices or in one instrument. A direct measurement observes the quantity of interest; a derived measurement uses other readings and a model, such as estimating level from distance. The process variable (PV) describes the process. The setpoint (SP) is the target.
 
-      Sensor, transducer, transmitter and conditioner are not synonyms. A sensor responds to a variable, a transducer converts that response, a transmitter delivers it as a usable signal, and a conditioner may filter, isolate or adapt it. A direct measurement comes from the observed phenomenon; a derived measurement is calculated from a reference and a model. The measured variable describes the process, while the setpoint defines the reference value used by logic to decide when to act.
+      Example. A reference gauge reads 5 bar, a 0–10 bar transmitter delivers 12 mA, and the HMI displays 6 bar. If the readings represent the same point and time, the first two agree. Next check whether the PLC already calculates 6 bar or whether only the display shows it. The first mismatch narrows the search; it does not prove the cause.
+    media_ids:
+      - TH-MEDIA-INST-01
 
-      Signals may be analog, discrete, digital or communication based. A value shown by a downstream stage does not by itself prove that the upstream stages are healthy: an HMI may show an incorrect scale, an input may have a faulty reference, and an output may be in the wrong state even when the sensor is powered.
-
-      Diagnosis starts with a known physical condition, a measurement boundary, an expected result and a comparison with an independent reference. The first verified discrepancy narrows the search; the final symptom does not identify the cause by itself. This method avoids jumping straight to component replacement and keeps observation, hypothesis, intervention and verification separate.
-    media_ids: []
-
-  - id: TH-02-INDUCTIVE-SENSING
-    title: "Block 02 — Field interfaces and inductive detection"
+  - id: TH-02-INST-MEASUREMENT-QUALITY
+    title: "Resolution, repeatability and accuracy"
     body: |-
-      A field interface must be analyzed as a relationship between source, load, reference and operating limit. In a 4–20 mA loop, the source must retain enough voltage after the resistance of the transmitter, cables, terminals and input; if total burden reduces the available margin, current may stop representing the process correctly even when PLC scaling is correct. In 0–10 V systems, common reference, input impedance, return path, shielding and potential differences are part of the measurement.
+      Resolution is the smallest change a reading can distinguish. Repeatability describes agreement between successive readings under the same conditions. Accuracy is about how close a result is to its reference; showing more digits does not improve it. Measurement uncertainty expresses the spread reasonably attributable to the measurement and cannot be inferred just from a steady display. International Vocabulary of Metrology, JCGM.
 
-      Electrical normalization is not the same as engineering units. Scaling maps a signal range to a process range and must be checked separately from the physical signal: a correct current can display an incorrect pressure when range, zero, span or alarms are configured incorrectly. Calibration compares the instrument with a known reference; verification checks that the installed chain produces the expected behavior. They must remain distinct.
+      Example. Against a 5.00 bar reference, an instrument displays 5.19, 5.20 and 5.19 bar. The indication changes in steps of 0.01 bar and the readings cluster closely, but they are about +0.19 bar above the reference. Judging whether the instrument meets a tolerance also requires considering the comparison uncertainty. Repeating elsewhere in the range helps distinguish a nearly constant offset from an error that grows with the reading.
+    media_ids:
+      - TH-MEDIA-INST-02
 
-      An inductive proximity sensor generates an alternating electromagnetic field at its active face. Target material, size, shape, orientation, alignment, gap, speed, flush or non-flush mounting and nearby metal influence the response. Detection depends on the interaction between the field and the target, not only on the part being visible. Nominal distances and assured operating distances must be read according to the applicable documentation; no universal factor should be extrapolated.
-
-      In discrete signals, PNP, NPN and dry contact describe different ways of switching and referencing the load. In thermocouples, reversed polarity can produce an opposite trend even though the module is powered. IO-Link and other communications can carry values, states and parameters, but they do not replace checks of supply, wiring, configuration and the meaning of each data item. A powered or communicating device does not prove that the measurement is valid.
-    media_ids: []
-
-  - id: TH-03-DISTANCE-MEASUREMENT
-    title: "Block 03 — Geometry, distance and measurement quality"
+  - id: TH-03-INST-CALIBRATION
+    title: "Calibration, adjustment and verification"
     body: |-
-      Instrument behavior depends on both the physical principle and the installation. A stable installation requires a known reference, correctly identified surfaces, coherent orientation and no uncompensated offsets or displacement. Supply confirms an electrical condition, but does not by itself prove that the measured quantity is valid.
+      Calibration relates instrument indications to known reference values and their uncertainties. Adjustment changes the response of the instrument. Verification checks whether a defined requirement is met. Checking the transmitter alone does not establish that the installed chain reads correctly at the PLC and HMI. JCGM · Fluke: loop calibration.
 
-      A distance instrument estimates separation between a physical instrument reference and a surface. That reading does not automatically become height, level, thickness or an acceptance criterion. To obtain a derived quantity, use a stable reference, correctly identified surfaces, the same unit and a coherent geometric model; for example, height can be calculated as sensor-to-base distance minus sensor-to-object distance when both belong to the same axis.
+      Example. For a 0–10 bar transmitter, record the reference and the indication at 0, 5 and 10 bar before any intervention. Errors of +0.20, +0.20 and +0.20 bar resemble a zero offset; 0, +0.20 and +0.40 bar suggest a gain error. These are patterns, not definitive diagnoses. After an authorized adjustment, repeat the comparison and retain both sets of readings. To verify the chain, also compare its output and the value the user sees.
+    media_ids:
+      - TH-MEDIA-INST-03
 
-      Measurement quality includes resolution, repeatability, accuracy, uncertainty, alignment, temperature, obstructions and mounting conditions. It also includes behavior over time: noise, filtering, hysteresis, saturation, intermittent resistance, response time and delay. A restriction in an impulse line can delay the response without immediately changing the actual pressure; a stable reading does not always mean that the chain responds fast enough.
-    media_ids: []
-
-  - id: TH-04-SIGNALS-AND-DIAGNOSIS
-    title: "Block 04 — Decision, actuation and verification"
+  - id: TH-04-INST-CURRENT-LOOP
+    title: "The 4–20 mA loop and scaling"
     body: |-
-      A continuous measurement can be plausible while a discrete output remains inactive because the decision depends on a threshold, window, hysteresis, polarity or output mode. The measurement describes a value and the output communicates the result of a decision function. It is not universal that 0 means “not detected” or that 1 means “detected”; check the normal state, configured criterion and correspondence with the control input.
+      On a linear 4–20 mA transmitter, 4 mA represents the configured lower range value and 20 mA the upper value. The 4 mA baseline is a live zero: a valid low-end signal is not the absence of current. Out-of-range current can indicate a diagnostic state, loss of power or another condition. Check the installed transmitter and input documentation instead of assuming universal thresholds. Fluke: loop calibration and scaling.
 
-      The actuation chain adds another boundary: a PLC command does not prove that energy is available, that a valve or drive acted, or that the mechanism reached its position. Feedback confirms a different condition from the command. Therefore separate command, energy, physical effect and confirmation, especially for pneumatic actuators and position signals.
+      Example. For 0–10 bar, the fraction of span is (current in mA − 4) / 16. At 12 mA it is (12 − 4) / 16 = 0.5, so the result is 0.5 × 10 = 5 bar. The lower range value is not always zero: for −1 to 9 bar, the same current represents 4 bar. If the input receives 12 mA but the PLC calculates 6 bar in the first example, check the configured range and raw-value conversion before blaming the transmitter.
+    media_ids:
+      - TH-MEDIA-INST-04
 
-      Traceability follows the path physical phenomenon → sensor → measurement → decision function → signal → control input → logic → actuator → physical response and HMI. A sound diagnosis states a hypothesis, defines a safe measurement point, establishes the expected result, compares the actual result, isolates the discrepancy and only then intervenes. Recovery must then be verified under representative conditions, repeated cycles or an independent reference. Correcting a cause is not the same as proving recovery; parameters should also be read back and their persistence checked when required.
-    media_ids: []
+  - id: TH-05-INST-LOOP-HEADROOM
+    title: "Continuity and voltage headroom under load"
+    body: |-
+      A circuit can have continuity and still leave a transmitter without the minimum voltage it needs to maintain current. The supply must cover both the transmitter’s minimum and the voltage drops across the components in series. Resistive voltage drop increases with current, so a loop may work at the low end and fail near the top. An intermittent terminal connection, on the other hand, can produce brief drops even when the process is steady. Fluke: loop power.
+
+      Example. With an ideal 24 V supply, 700 Ω of total external load, and a transmitter that needs at least 12 V, the load drops 8.4 V at 12 mA, leaving 15.6 V at the transmitter. At 20 mA only 10 V would remain, so the circuit cannot guarantee the high end. A repeatable limit at high readings points toward low headroom; short erratic drops at steady process conditions point toward an intermittent path. Compare current and available voltage during the same event.
+
+      In the illustration: Separate from the calculation example: the meter shows an illustrative 2.40 V drop across the two sides of one terminal.
+    media_ids:
+      - TH-MEDIA-INST-05
+
+  - id: TH-06-INST-VOLTAGE-REFERENCE
+    title: "A 0–10 V reading includes its reference"
+    body: |-
+      A voltage input measures the difference between two points, not a wire’s potential in isolation. If the transmitter and input references sit at different potentials, the devices can see different voltages for the same level. Return-wire voltage drop, shared currents and noise can change that difference. Shielding and signal reference serve different purposes; do not make improvised links between them.
+
+      Example. The transmitter holds 5.0 V relative to its own common. Assume no other drop on the signal conductor and a PLC common 0.4 V above the transmitter common. The input reads 4.6 V. If the difference appears when a nearby load switches on but the physical level is steady, compare both ends with their respective local references. Rescaling does not fix a reference that moves.
+    media_ids:
+      - TH-MEDIA-INST-06
+
+  - id: TH-07-INST-INDUCTIVE
+    title: "Inductive sensing: “detects metal” is not a full specification"
+    body: |-
+      An inductive sensor creates an alternating field at its sensing face. A metal target disturbs the field, and the sensor switches when the interaction is strong enough for its design. Material, geometry, distance, orientation, nearby metal and mounting type all affect operating margin. Nominal distance assumes a reference target and reference conditions; it is not a guaranteed gap for any part. Check the assured operating distance and the conditions for the actual model. ifm: inductive sensor technology.
+
+      Example. Two parts of the same size pass the same guide, but only one is confirmed. Compare their materials, the actual gap at the worst point and the sensor’s local switching state. Then compare the IO-Link data or status with what the PLC receives. “Device online” establishes communication, not detection.
+    media_ids:
+      - TH-MEDIA-INST-07
+
+  - id: TH-08-INST-DISTANCE
+    title: "Measuring distance is not deciding whether a part passes"
+    body: |-
+      A distance sensor measures from a reference to the surface it sees. You can derive height only if you know where the base is and both readings share an axis and units. A window defines which readings are accepted. Hysteresis uses different entry and exit thresholds so that the output does not keep switching near a limit; it does not average the reading. Also check whether the output is set to activate inside or outside the window.
+
+      Example. It is 250 mm from sensor to base and 180 mm to the top of a box. Its height is 70 mm. An acceptable height of 65–75 mm translates to a distance window of 175–185 mm, assuming that base and axis. A window of 165–175 mm can reject a valid 180 mm reading. Check the reading, window, output and PLC input before blaming the reject mechanism.
+    media_ids:
+      - TH-MEDIA-INST-08
+
+  - id: TH-09-INST-TEMPERATURE
+    title: "Pt100 and thermocouple: different measuring principles"
+    body: |-
+      A Pt100 is a platinum resistance sensor rated at 100 Ω at 0 °C. The input measures resistance; the wiring arrangement determines how it reduces or compensates for lead resistance. A thermocouple produces a small voltage related to the temperature difference between the measuring and reference junctions. The instrument must use the correct thermocouple type and compensate for the reference junction. Polarity and compatible extension wire matter too. Do not rely on an assumed universal colour code. Siemens: RTD and thermocouple inputs.
+
+      Example. An independent reference rises during a controlled ramp but the thermocouple reading falls. That trend points toward polarity or configuration, but does not prove either. Check what the module is reading, then compare the trends again after correcting only the demonstrated cause.
+    media_ids:
+      - TH-MEDIA-INST-09
+
+  - id: TH-10-INST-RESPONSE-TIME
+    title: "Where the delay begins: process, instrument or software"
+    body: |-
+      A correct steady-state reading does not prove that the measurement responds in time. A partial restriction in an impulse line can delay pressure reaching the sensing element. Transmitter damping and downstream filtering can look similar on the screen. The HMI has a refresh rate of its own. Compare trends on a common time base: physical reference, transmitter output or input before the program filter, value used by the logic, and HMI if useful. Yokogawa: impulse-line blockage.
+
+      Example. On a simulated step from 4 to 6 bar, the reference and the input ahead of the program filter reach 6; the control value takes 1.75 s. The first visible delay is downstream of that input. Check filtering, scan timing or data updates. If the instrument output is already late, investigate farther upstream: the tapping point, impulse line, instrument and damping. The trend locates a boundary; it does not identify a blockage on its own.
+
+      In the illustration: Separate from the filtering example: the direct reference (blue) responds before the remote transmitter (orange). The trend does not prove the cause.
+    media_ids:
+      - TH-MEDIA-INST-10
+
+  - id: TH-11-INST-POSITION-FEEDBACK
+    title: "Physical position and PLC confirmation"
+    body: |-
+      Position is a physical fact; feedback is the information the controller receives. On many cylinders, an external magnetic sensor detects the piston magnet when it enters the sensing zone. The sensor sends a signal to a PLC input. The program reads that input and can use it as one condition for the next step. The sensor confirms that the piston is in its sensing zone; it does not measure the full stroke.
+
+      Example. A pneumatic pusher has one sensor for its retracted position and another for its extended position. During extension, it leaves the first sensing zone and enters the second. The PLC can wait for the extended-position feedback before continuing. Seeing the rod extended, seeing the sensor active and seeing the PLC input active are three different observations. The extend command is not a substitute for any of them.
+
+      In the illustration: The actuator crosses the belt at 90°. The front sensor confirms extension; its return signal to the PLC is the readback.
+    media_ids:
+      - TH-MEDIA-INST-11

@@ -5,89 +5,153 @@ supported_locales:
   - en
 
 media:
-  - id: TH-MEDIA-01-PHYSICAL-TOPOLOGIES
+  - id: TH-MEDIA-NET-01
     type: image
-    src: media/ENV-003-theory-01-media-topologies.png
-    alt: "Comparación de medios físicos y topologías de comunicación industrial"
-  - id: TH-MEDIA-02-CONTROL-NETWORKS
+    src: media/networks-01.png
+    alt: "Conector RJ45 de cobre, fibra con conectores LC dúplex y bornes para RS-485."
+  - id: TH-MEDIA-NET-02
     type: image
-    src: media/ENV-003-theory-02-control-networks.png
-    alt: "Arquitecturas PROFINET, PROFIBUS DP, EtherCAT, EtherNet/IP y CAN"
-  - id: TH-MEDIA-03-DATA-EXCHANGE
+    src: media/networks-02.png
+    alt: "Un switch con enlaces Ethernet en estrella frente a un bus RS-485 terminado en ambos extremos."
+  - id: TH-MEDIA-NET-03
     type: image
-    src: media/ENV-003-theory-03-data-exchange.png
-    alt: "Intercambio de datos entre dispositivos de campo, controlador, gateway y SCADA"
-  - id: TH-MEDIA-04-BMS-TELECONTROL
+    src: media/networks-03.png
+    alt: "Portátil de ingeniería con MAC, dirección IPv4, máscara y puerta de enlace de ejemplo."
+  - id: TH-MEDIA-NET-04
     type: image
-    src: media/ENV-003-theory-04-bms-telecontrol.png
-    alt: "Arquitecturas separadas de automatización de edificios y telecontrol de infraestructuras"
-  - id: TH-MEDIA-05-TROUBLESHOOTING-OT
+    src: media/networks-04.png
+    alt: "Traza didáctica con actualizaciones periódicas de E/S y una petición con su respuesta entre ciclos."
+  - id: TH-MEDIA-NET-05
     type: image
-    src: media/ENV-003-theory-05-troubleshooting-ot.png
-    alt: "Flujo de diagnóstico de redes industriales y zonas OT"
+    src: media/networks-05.png
+    alt: "Dos estaciones de E/S y una vista de ingeniería que compara la configuración con el estado en línea."
+  - id: TH-MEDIA-NET-06
+    type: image
+    src: media/networks-06.png
+    alt: "Tabla de observación con el valor bruto 253, el factor 0,1 y el resultado 25,3 bar."
+  - id: TH-MEDIA-NET-07
+    type: image
+    src: media/networks-07.png
+    alt: "Software de mapeo combina 40073 y 40074 en VoltageRms_V; el SCADA de demostración muestra 230,0 V."
+  - id: TH-MEDIA-NET-08
+    type: image
+    src: media/networks-08.png
+    alt: "El PLC es el servidor OPC UA y el cliente muestra el NodeId de TotalCajas y su valor 18."
+  - id: TH-MEDIA-NET-09
+    type: image
+    src: media/networks-09.png
+    alt: "La lectura puntual muestra 18; la suscripción recibe un cambio posterior a 19."
+  - id: TH-MEDIA-NET-10
+    type: image
+    src: media/networks-10.png
+    alt: "Vista Data Access View de UaExpert con las columnas Source Timestamp y Server Timestamp."
+  - id: TH-MEDIA-NET-11
+    type: image
+    src: media/networks-11.png
+    alt: "Dos enlaces Ethernet visibles y un portátil que muestra una respuesta a ping, una sesión OPC UA y el contador de 18 a 19."
 
 sections:
-  - id: TH-01-INDUSTRIAL-COMMUNICATION-FUNDAMENTALS
-    title: "Bloque 01 — Fundamentos de comunicaciones industriales"
+  - id: TH-01-NET-PHYSICAL-MEDIA
+    title: "Cobre, fibra y RS‑485"
     body: |-
-      Una comunicación industrial conecta equipos para intercambiar estados, medidas, órdenes y diagnósticos con un comportamiento que el proceso pueda utilizar. La cadena tiene varias fronteras: medio físico, interfaz eléctrica, enlace, direccionamiento, transporte, protocolo de aplicación e interpretación del dato. Ethernet sobre cobre y fibra, RS-485 y la capa física de CAN resuelven problemas distintos. Los conectores, apantallamientos, retornos, terminaciones y límites de cada interfaz forman parte de la instalación y no son detalles intercambiables.
+      El medio físico transporta la señal, no define por sí solo el protocolo. El cobre Ethernet transmite señales eléctricas por pares trenzados; la fibra transmite luz y no capta interferencias electromagnéticas en el trayecto óptico. RS‑485 define una interfaz eléctrica diferencial: el receptor interpreta la diferencia entre dos conductores, no el voltaje de uno solo respecto a tierra. Sobre RS‑485 pueden funcionar protocolos distintos, como Modbus RTU o PROFIBUS DP; compartir interfaz no los hace compatibles.
 
-      La topología cambia cómo se propaga una avería. Un bus necesita una línea común y terminación en sus extremos; una línea conecta los nodos de forma encadenada; una estrella concentra los enlaces en un switch; un anillo añade un camino cerrado y una estrategia de redundancia. MAC identifica una interfaz dentro del enlace, IP identifica una red lógica y la máscara, la subred, la puerta de enlace y el encaminamiento determinan hasta dónde puede llegar el tráfico. Un switch industrial aporta conmutación, diagnóstico de puertos y, cuando está configurado, segmentación o redundancia.
-
-      La comunicación cíclica transporta datos de proceso a intervalos previstos; la acíclica solicita parámetros, estados o diagnósticos cuando son necesarios. Latencia es el tiempo de entrega, jitter es su variación y determinismo es la capacidad de mantener un comportamiento acotado. El ruido electromagnético, una referencia de tierra inadecuada, un blindaje mal terminado o una terminación ausente pueden degradar una señal aunque el equipo muestre alimentación.
-
-      Un enlace Ethernet activo solo demuestra que existe una condición física de enlace. No demuestra que el PLC tenga la identidad correcta, que la sesión de aplicación esté establecida ni que el valor intercambiado sea válido. El primer diagnóstico debe separar conectividad física, comunicación lógica y significado del dato, midiendo en la frontera que pueda confirmar o descartar cada hipótesis.
+      Imagina una cinta con un switch Ethernet en su armario, un enlace de fibra hacia otro armario y un contador de energía conectado por RS‑485. Antes de elegir cable o repuesto, identifica los dos extremos, la interfaz y el protocolo. Un conector que encaja o un LED encendido no demuestra que dos equipos puedan intercambiar datos.
     media_ids:
-      - TH-MEDIA-01-PHYSICAL-TOPOLOGIES
+      - TH-MEDIA-NET-01
 
-  - id: TH-02-INDUSTRIAL-CONTROL-NETWORKS
-    title: "Bloque 02 — Redes de control industrial"
+  - id: TH-02-NET-TOPOLOGIES
+    title: "Topologías, switch y terminación"
     body: |-
-      PROFINET utiliza un controlador y dispositivos IO para intercambiar datos cíclicos y diagnósticos sobre una infraestructura Ethernet. La identidad de un dispositivo incluye su nombre de estación y su configuración IP; DCP permite asignar o localizar esa identidad durante la puesta en marcha. Un dispositivo puede tener enlace y dirección IP y, aun así, no entrar en intercambio cíclico si el nombre, la configuración de módulos o la relación con el controlador no coincide.
+      La topología describe cómo se conectan los equipos. En estrella, cada equipo tiene un enlace al switch; si falla un enlace periférico, los demás pueden seguir comunicando. En una línea encadenada, el fallo de un equipo intermedio puede dejar aislados a los siguientes. Un anillo solo ofrece un camino alternativo si la red tiene un mecanismo de redundancia compatible y configurado.
 
-      PROFIBUS DP se apoya en un bus RS-485 con maestro, estaciones y terminación en los extremos del segmento. La dirección de estación, la calidad física del cable y la terminación condicionan la comunicación y sus diagnósticos. EtherCAT mantiene una relación maestro-esclavos y un flujo de datos de proceso que recorre la topología; el estado de cada esclavo y el mapeo de PDO forman parte de la evidencia. No debe confundirse una topología de línea de EtherCAT con una red Ethernet conmutada genérica.
-
-      EtherNet/IP emplea CIP sobre Ethernet y distingue, según el servicio, mensajes explícitos para configuración, lectura o diagnóstico y mensajes implícitos para datos de E/S cíclicos. En CAN, CANopen y DeviceNet la capa física, la arbitraje del bus, la identificación de nodos y los estados de gestión son diferentes; CANopen añade NMT y heartbeat para supervisar nodos. Estos protocolos no son implementaciones intercambiables de una misma red: sus estados, herramientas y límites de diagnóstico cambian.
-
-      La arquitectura debe leerse antes de medir. Primero se identifica quién controla, quién es el dispositivo, qué medio los conecta, qué estado de protocolo se espera y dónde aparece el primer diagnóstico. La misma luz de enlace puede coexistir con un nombre PROFINET incorrecto, un esclavo PROFIBUS ausente, un PDO sin mapear o un nodo CANopen fuera de estado operativo.
+      En un bus RS‑485 lineal, la terminación en los extremos eléctricos reduce las reflexiones. No se termina cada derivación ni se aplica esa regla a un puerto Ethernet conmutado. En un plano de armario, localiza primero los extremos del segmento y distingue un enlace Ethernet individual de un bus compartido. Un LED Link indica enlace físico con el vecino; el plano te dice qué equipos dependen de él.
     media_ids:
-      - TH-MEDIA-02-CONTROL-NETWORKS
+      - TH-MEDIA-NET-02
 
-  - id: TH-03-DEVICE-COMMUNICATION-DATA-EXCHANGE
-    title: "Bloque 03 — Comunicación de dispositivos e intercambio de datos"
+  - id: TH-03-NET-ADDRESSING
+    title: "MAC, IP, máscara y puerta de enlace"
     body: |-
-      Modbus RTU utiliza un enlace serie, normalmente RS-485, con parámetros compartidos y un modelo cliente/servidor; la terminología histórica maestro/esclavo todavía aparece en documentación antigua. La dirección del dispositivo, los códigos de función, las bobinas, los registros y las respuestas de excepción delimitan qué se ha solicitado y cómo responde el servidor. Modbus TCP conserva el modelo de datos sobre Ethernet. Un registro de 16 bits, dos registros que forman un valor de 32 bits, el offset documental y el orden de bytes o palabras deben comprobarse antes de interpretar una magnitud.
+      La MAC identifica la interfaz en el enlace local; la IP permite dirigir tráfico entre redes. Con la máscara, el equipo decide si el destino está en su propia subred. Para un destino fuera de ella, necesita una ruta; en una configuración sencilla suele usar la puerta de enlace predeterminada. El switch reenvía tramas dentro de la red local; el router comunica redes distintas.
 
-      IO-Link conecta un maestro con un dispositivo punto a punto. Además de datos de proceso, puede transportar parámetros, identificación y diagnósticos; por ello una medida visible exige comprobar alimentación, puerto, configuración y significado del dato. HART añade información digital sobre una instrumentación de lazo de corriente, de modo que la variable analógica y la comunicación digital deben verificarse como evidencias relacionadas pero distintas.
-
-      OPC UA organiza la información mediante nodos, atributos, sesiones, suscripciones y elementos monitorizados. La calidad del dato y las marcas de tiempo ayudan a distinguir un valor válido, incierto o antiguo, pero no sustituyen la verificación de la fuente, la seguridad de la sesión ni la lógica de aplicación. Un gateway puede convertir protocolos y mapear etiquetas, pero no puede garantizar que unidades, escalado, estados o semántica sean equivalentes.
-
-      Cuando la comunicación responde correctamente, el diagnóstico continúa hasta el dato que consume la aplicación. Hay que separar fallo de transporte, excepción del protocolo, error de direccionamiento, formato de bytes, mapeo de etiquetas y uso incorrecto en PLC, SCADA o historiador. Comunicación correcta no equivale a interpretación correcta.
+      Ejemplo didáctico: un PLC con 192.0.2.10/24 considera local a 192.0.2.20, pero para llegar a un SCADA con 198.51.100.20 necesita una ruta. Si la puerta de enlace es 192.0.2.1, el PLC le entrega el tráfico dirigido al SCADA; la IP de destino sigue siendo la del SCADA. Que exista una ruta no significa que el servicio de aplicación esté disponible. Referencia: RFC 1122
     media_ids:
-      - TH-MEDIA-03-DATA-EXCHANGE
+      - TH-MEDIA-NET-03
 
-  - id: TH-04-BUILDING-INFRASTRUCTURE-COMMUNICATIONS
-    title: "Bloque 04 — Comunicaciones de edificios e infraestructuras"
+  - id: TH-04-NET-CYCLIC-EXCHANGE
+    title: "Intercambio cíclico, petición y tiempos"
     body: |-
-      BACnet está orientado a la interoperabilidad de automatización de edificios. BACnet/IP utiliza redes IP y BACnet MS/TP utiliza un bus RS-485; los routers pueden unir ambos dominios. Los dispositivos exponen instancias, objetos y propiedades que un BMS lee o escribe. Who-Is e I-Am ayudan a descubrir dispositivos, pero la visibilidad depende de la segmentación, el encaminamiento y la configuración de difusión. La existencia de un objeto no demuestra que su valor tenga la unidad, prioridad o calidad esperada.
+      El intercambio cíclico envía datos de proceso a intervalos previstos: por ejemplo, el estado de una entrada o una palabra de mando. El acíclico atiende solicitudes como leer un parámetro de un variador. La latencia mide cuánto tarda un dato en llegar; el jitter describe cuánto varía ese tiempo. Una media baja no garantiza que todas las entregas cumplan el plazo.
 
-      DNP3 se usa en monitorización y control remoto mediante puntos binarios, analógicos y contadores, además de eventos y marcas temporales. IEC 60870-5-104 proporciona telecontrol sobre TCP/IP con estaciones remotas, información de proceso y eventos para una arquitectura supervisora. En ambos casos importan la identidad de la estación, la sincronización temporal, la calidad del dato y el comportamiento ante pérdida o recuperación del enlace.
-
-      La automatización de máquina suele concentrar PLC, E/S y seguridad en una celda con tiempos y estados de ciclo acotados. La automatización de edificios coordina instalaciones distribuidas como climatización, iluminación y energía, con modelos de objetos y prioridades. El telecontrol de infraestructuras conecta activos geográficamente dispersos y necesita eventos, histórico, disponibilidad de comunicaciones y control remoto autorizado. Compartir Ethernet o IP no elimina estas diferencias de propósito y de diagnóstico.
-
-      Para investigar una integración, se debe identificar el dominio, la estación que inicia la comunicación, el objeto o punto solicitado, el camino de red y la evidencia temporal. El problema puede estar en el descubrimiento, en una subred sin ruta, en una instancia duplicada, en un punto mal mapeado o en una calidad de dato que la pantalla no está mostrando.
+      Si una E/S publica cada 8 ms, eso no implica que el SCADA refresque la pantalla cada 8 ms. En la cadena intervienen, entre otros, el ciclo del PLC, la adquisición del SCADA y su refresco visual. Para hablar de retraso, nombra los dos puntos que estás comparando: evento en origen y recepción, o recepción y visualización.
     media_ids:
-      - TH-MEDIA-04-BMS-TELECONTROL
+      - TH-MEDIA-NET-04
 
-  - id: TH-05-NETWORK-TROUBLESHOOTING-OT-SECURITY
-    title: "Bloque 05 — Diagnóstico de redes y seguridad OT"
+  - id: TH-05-NET-PROFINET-IDENTITY
+    title: "Identidad y estado: PROFINET como ejemplo"
     body: |-
-      Un diagnóstico seguro empieza confirmando el síntoma, identificando el equipo afectado y registrando qué cambió. Después comprueba alimentación, conectores, cableado y LEDs en ambos extremos; revisa la topología, los puertos, las VLAN o rutas previstas; y contrasta direccionamiento, máscara, puerta de enlace, nombre o identidad del dispositivo. El buffer de diagnóstico del controlador y el estado del protocolo ayudan a localizar la primera frontera que dejó de cumplir.
+      En PROFINET IO, el controlador intercambia datos de proceso con dispositivos de E/S según una configuración prevista. El nombre de estación identifica al dispositivo en esa configuración; no es lo mismo que su dirección IP ni que una etiqueta pegada al armario. La configuración también describe los módulos y submódulos esperados. El estado del dispositivo y sus diagnósticos aportan evidencia que un LED de enlace no puede dar.
 
-      La evidencia se amplía con contadores de errores del switch, pérdida de paquetes, CRC, descartes, duplicidad de dirección, estados de sesión, timeouts y respuestas de excepción. Un analizador como Wireshark puede observar tramas y tiempos; un puerto espejo o SPAN debe habilitarse de forma autorizada y controlada. Las herramientas específicas de PROFINET, PROFIBUS u otros protocolos permiten leer diagnósticos que un ping no puede mostrar.
-
-      El proceso debe formular una hipótesis pequeña y reversible, medir un resultado esperado y evitar cambios simultáneos. Tras una corrección se verifica la recuperación con condiciones representativas, ciclos repetidos, calidad del dato y persistencia de la configuración. Un ping solo confirma conectividad IP básica: un equipo puede responder y tener el protocolo industrial bloqueado, mal configurado o en un estado de error.
-
-      La seguridad OT aporta límites al diagnóstico. Las zonas separan activos con funciones y niveles de confianza; los conduits controlan los flujos entre zonas mediante reglas, acceso autorizado y registro. La segmentación, el acceso de ingeniería, las copias de configuración y la recuperación deben coordinarse con operación y seguridad. IEC 62443 ofrece un marco para razonar sobre zonas y conduits, pero no sustituye el diseño, las políticas ni la autorización concreta de la instalación.
+      Si dos islas de E/S son del mismo modelo, el parecido no te dice cuál pertenece a cada posición. En una puesta en marcha autorizada, compara el nombre configurado y el detectado, la configuración de módulos y el estado de intercambio de E/S. Cada comprobación responde a una pregunta distinta: qué equipo es, qué datos debería intercambiar y si ya los intercambia. Referencia: PI, descripción del sistema PROFINET
     media_ids:
-      - TH-MEDIA-05-TROUBLESHOOTING-OT
+      - TH-MEDIA-NET-05
+
+  - id: TH-06-NET-MODBUS-REGISTERS
+    title: "Modbus: registros, tipo y escala"
+    body: |-
+      Una respuesta válida de Modbus indica que la petición se atendió, no cómo interpretar la magnitud. Un registro tiene 16 bits. Un valor de 32 bits usa dos registros; consulta el orden de las palabras que especifica el equipo. Comprueba también qué tipo de registro lee la función y si la dirección del manual es una referencia de tabla o el desplazamiento que espera el cliente.
+
+      Supón que el manual declara un registro entero sin signo con resolución de 0,1 bar por unidad. Si recibes 253, el resultado es 25,3 bar. No es 253 bar ni una pieza contada. Anota dirección, tipo, escala y unidad antes de configurar la etiqueta. Si un valor ocupa dos registros, verifica además su orden con un valor de referencia conocido. Referencia: Modbus Application Protocol
+    media_ids:
+      - TH-MEDIA-NET-06
+
+  - id: TH-07-NET-TAG-MAPPING
+    title: "Gateways y correspondencia entre etiquetas"
+    body: |-
+      Un gateway enlaza dos sistemas. Según el modelo, puede reenviar peticiones, convertir protocolos o exponer datos que ha leído y almacenado. La correspondencia entre una dirección de origen y una etiqueta de destino se llama mapeo. Además de la dirección, importa qué conserva o transforma: tipo, unidad, escala, estado de validez y momento de actualización.
+
+      Un medidor entrega 253 décimas de bar. Si el gateway ya publica 25,3 bar, el SCADA no debe aplicar otra vez el factor 0,1. Si falla la comunicación aguas arriba, un gateway puede mantener el último valor; que el SCADA todavía pueda leerlo no confirma que siga llegando del instrumento. Comprueba qué estado o señal de actualización publica el gateway en esa condición.
+
+      En la imagen, un medidor expone la tensión eficaz como Float32 en dos registros: la referencia 40073 contiene la palabra menos significativa (LSW) y la 40074, la más significativa (MSW). El software las combina en una sola etiqueta, VoltageRms_V, que el SCADA de ejemplo muestra en voltios (230,0 V ilustrativos). Son referencias del mapa, no necesariamente los desplazamientos que pide el cliente.
+    media_ids:
+      - TH-MEDIA-NET-07
+
+  - id: TH-08-NET-OPCUA-NODES
+    title: "Servidor, cliente y nodo"
+    body: |-
+      El servidor OPC UA expone información en un espacio de direcciones. El cliente se conecta a un endpoint, establece una sesión y puede explorar o leer los nodos a los que tiene acceso. Un nodo puede representar, por ejemplo, un objeto o una variable. El nombre visible ayuda a encontrarla; el NodeId identifica el nodo dentro del espacio de direcciones del servidor. Dos etiquetas con el mismo texto no tienen por qué representar la misma variable.
+
+      En un banco didáctico, el PLC es la fuente y el servidor expone su contador TotalCajas. Un cliente de diagnóstico y el SCADA pueden observarlo. Antes de comparar lecturas, confirma que miran el mismo servidor y nodo. Poder abrir una sesión no demuestra que estés leyendo la variable correcta. Referencia: OPC Foundation, servicios OPC UA
+    media_ids:
+      - TH-MEDIA-NET-08
+
+  - id: TH-09-NET-OPCUA-SUBSCRIPTIONS
+    title: "Leer una vez y recibir cambios"
+    body: |-
+      Una lectura pide el valor en un momento determinado. Para recibir notificaciones, el cliente usa una suscripción y elementos monitorizados. El intervalo de muestreo indica con qué frecuencia se solicita observar el dato; el intervalo de publicación marca el ritmo al que la suscripción intenta entregar notificaciones pendientes. No son el ciclo del PLC ni aseguran que cada cambio llegue: también influyen el ritmo de la fuente, los filtros y las colas.
+
+      En el banco, lee una vez el contador a 18. Cuando pasa otra caja, la lectura inicial sigue siendo una observación pasada. En cambio, un cliente con el contador monitorizado puede recibir la actualización a 19. Si necesitas contar todos los eventos, no des por hecho que observar un bit en intervalos basta para ver pulsos breves. Referencia: OPC Foundation, muestreo
+    media_ids:
+      - TH-MEDIA-NET-09
+
+  - id: TH-10-NET-OPCUA-TIMESTAMPS
+    title: "Calidad, marcas de tiempo y dato actualizado"
+    body: |-
+      En OPC UA, un valor puede venir acompañado de un código de estado y marcas de tiempo. El estado informa de la calidad que comunica el servidor para ese dato; no calibra el sensor ni valida que se haya elegido la etiqueta correcta. La marca de origen sitúa el valor en su fuente; la del servidor indica cuándo este recibió el valor o supo que seguía siendo válido. La hora en la pantalla puede ser otra: comprueba de dónde sale.
+
+      Si no pasa ninguna caja, un 18 estable y una marca de origen antigua no prueban una pérdida de comunicación. En un banco, observa un cambio normal de 18 a 19 en el PLC y comprueba su llegada al cliente junto con el estado. Eso demuestra la entrega de ese cambio, no que la fotocélula cuente bien. Referencias: marca de origen y marca del servidor.
+
+      Captura de UaExpert (Unified Automation). En la vista Data Access View, fíjate en las columnas Source Timestamp y Server Timestamp, a la derecha. La captura muestra dónde consultarlas; una sola vista no demuestra que un dato se esté actualizando.
+    media_ids:
+      - TH-MEDIA-NET-10
+
+  - id: TH-11-NET-LAYERED-DIAGNOSIS
+    title: "Qué demuestra cada comprobación"
+    body: |-
+      Un LED Link indica enlace físico en ese puerto. Una respuesta a ping indica que se intercambiaron mensajes ICMP entre los extremos probados; no demuestra que la aplicación industrial funcione, y no recibir respuesta tampoco basta para declarar caído el equipo. El diagnóstico de protocolo da evidencia del estado del intercambio; una respuesta válida no garantiza que la unidad o escala sean correctas. Comparar un cambio en el origen y en el consumidor añade evidencia de que ese cambio llegó.
+
+      En un banco, sigue la misma variable desde el PLC hasta el SCADA y anota dónde se ve por última vez el comportamiento esperado. Compara identidad, valor, unidad y cambio, en ese orden. En planta, usa observación autorizada y evita cambiar direcciones, forzar señales o quitar protecciones como método de diagnóstico.
+
+      Otros dominios. En un edificio, BACnet permite leer propiedades de objetos, por ejemplo la temperatura de una sala. En telecontrol, protocolos como DNP3 o IEC 60870‑5‑104 representan puntos y eventos de estaciones remotas. Cambian los modelos y los tiempos esperados; permanece la pregunta: ¿qué evidencia respalda ese dato?
+    media_ids:
+      - TH-MEDIA-NET-11

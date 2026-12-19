@@ -369,11 +369,17 @@ test("preview packages every eligible canonical Experience", async t => {
     { experienceEditorialId: "EE-0030", x: 90, y: 60 }
   ]);
   assert.deepEqual(env003.theory.sectionIds, [
-    "TH-01-INDUSTRIAL-COMMUNICATION-FUNDAMENTALS",
-    "TH-02-INDUSTRIAL-CONTROL-NETWORKS",
-    "TH-03-DEVICE-COMMUNICATION-DATA-EXCHANGE",
-    "TH-04-BUILDING-INFRASTRUCTURE-COMMUNICATIONS",
-    "TH-05-NETWORK-TROUBLESHOOTING-OT-SECURITY"
+    "TH-01-NET-PHYSICAL-MEDIA",
+    "TH-02-NET-TOPOLOGIES",
+    "TH-03-NET-ADDRESSING",
+    "TH-04-NET-CYCLIC-EXCHANGE",
+    "TH-05-NET-PROFINET-IDENTITY",
+    "TH-06-NET-MODBUS-REGISTERS",
+    "TH-07-NET-TAG-MAPPING",
+    "TH-08-NET-OPCUA-NODES",
+    "TH-09-NET-OPCUA-SUBSCRIPTIONS",
+    "TH-10-NET-OPCUA-TIMESTAMPS",
+    "TH-11-NET-LAYERED-DIAGNOSIS"
   ]);
   assert.deepEqual(env003.theory.locales, {
     es: "environments/ENV-003/theory.es.json",
@@ -402,10 +408,19 @@ test("preview packages every eligible canonical Experience", async t => {
   }
   const env003TheoryEs = await readJson(path.join(generatedRoot, "environments/ENV-003/theory.es.json"));
   const env003TheoryEn = await readJson(path.join(generatedRoot, "environments/ENV-003/theory.en.json"));
-  assert.equal(env003TheoryEs.sections.length, 5);
-  assert.equal(env003TheoryEs.media.length, 5);
+  assert.equal(env003TheoryEs.sections.length, 11);
+  assert.equal(env003TheoryEs.media.length, 11);
   assert.deepEqual(env003TheoryEs.sections.map(item => item.id), env003TheoryEn.sections.map(item => item.id));
-  await Promise.all(env003TheoryEs.media.map(item => access(path.join(generatedRoot, item.src))));
+  assert.deepEqual(env003TheoryEn.media.map(item => item.src), env003TheoryEs.media.map(item => item.src));
+  await Promise.all(env003TheoryEs.media.map(async (item, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    assert.equal(item.src, `environments/ENV-003/media/networks-${number}.png`);
+    assert.deepEqual(env003TheoryEs.sections[index].media_ids, [item.id]);
+    assert.deepEqual(env003TheoryEn.sections[index].media_ids, [item.id]);
+    assert.notEqual(env003TheoryEn.media[index].alt, item.alt);
+    await access(path.join(generatedRoot, item.src));
+    await access(path.join(generatedRoot, item.src.replace(/\.png$/u, "-mobile.webp")));
+  }));
   assert.equal(catalog.experiences.some(item => item.editorialId === "EE-0909"), false);
   await access(path.join(
     root,

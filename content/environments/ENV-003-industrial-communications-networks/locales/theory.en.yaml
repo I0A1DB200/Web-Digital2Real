@@ -1,78 +1,131 @@
 locale: en
+
 media:
-  - id: TH-MEDIA-01-PHYSICAL-TOPOLOGIES
-    alt: "Comparison of industrial communication physical media and topologies"
-  - id: TH-MEDIA-02-CONTROL-NETWORKS
-    alt: "PROFINET, PROFIBUS DP, EtherCAT, EtherNet/IP and CAN architectures"
-  - id: TH-MEDIA-03-DATA-EXCHANGE
-    alt: "Data exchange between field devices, controller, gateway and SCADA"
-  - id: TH-MEDIA-04-BMS-TELECONTROL
-    alt: "Separate building automation and utility telecontrol architectures"
-  - id: TH-MEDIA-05-TROUBLESHOOTING-OT
-    alt: "Industrial network troubleshooting workflow and OT zones"
+  - id: TH-MEDIA-NET-01
+    alt: "Copper RJ45 plug, duplex LC fibre connectors and RS-485 terminals."
+  - id: TH-MEDIA-NET-02
+    alt: "A switch with star-wired Ethernet links contrasted with an RS-485 bus terminated at both ends."
+  - id: TH-MEDIA-NET-03
+    alt: "Engineering laptop with an example MAC address, IPv4 address, subnet mask and default gateway."
+  - id: TH-MEDIA-NET-04
+    alt: "Teaching trace showing periodic I/O updates and a request and reply between cycles."
+  - id: TH-MEDIA-NET-05
+    alt: "Two I/O stations and an engineering view comparing configuration with online status."
+  - id: TH-MEDIA-NET-06
+    alt: "Watch table showing the raw value of 253, the factor of 0.1 and the result of 25.3 bar."
+  - id: TH-MEDIA-NET-07
+    alt: "Mapping software combines 40073 and 40074 into VoltageRms_V; the demo SCADA shows 230.0 V."
+  - id: TH-MEDIA-NET-08
+    alt: "The PLC is the OPC UA server, and the client shows the NodeId of TotalCajas and its value of 18."
+  - id: TH-MEDIA-NET-09
+    alt: "The one-off read shows 18; the subscription receives a subsequent change to 19."
+  - id: TH-MEDIA-NET-10
+    alt: "UaExpert Data Access View with Source Timestamp and Server Timestamp columns."
+  - id: TH-MEDIA-NET-11
+    alt: "Two visible Ethernet links and a laptop showing a ping reply, an OPC UA session and the counter changing from 18 to 19."
 
 sections:
-  - id: TH-01-INDUSTRIAL-COMMUNICATION-FUNDAMENTALS
-    title: "Block 01 — Industrial communication fundamentals"
+  - id: TH-01-NET-PHYSICAL-MEDIA
+    title: "Copper, fibre and RS‑485"
     body: |-
-      Industrial communication connects equipment so it can exchange states, measurements, commands and diagnostics with behavior that the process can use. The chain has several boundaries: physical medium, electrical interface, link, addressing, transport, application protocol and data interpretation. Ethernet over copper and fiber, RS-485 and the CAN physical layer solve different problems. Connectors, shielding, returns, termination and interface limits are part of the installation, not interchangeable details.
+      The physical medium carries the signal; it does not define the protocol. Copper Ethernet carries electrical signals over twisted pairs. Fibre carries light and is not affected by electromagnetic interference along the optical path. RS‑485 defines a differential electrical interface: the receiver responds to the difference between two conductors rather than the voltage of just one conductor relative to ground. Modbus RTU and PROFIBUS DP can both use RS‑485, but a common interface does not make the protocols compatible.
 
-      Topology changes how a fault propagates. A bus needs a shared line and termination at its ends; a line connects nodes in sequence; a star concentrates links in a switch; a ring adds a closed path and a redundancy strategy. MAC identifies an interface on the link, IP identifies a logical network, and mask, subnet, gateway and routing determine how far traffic can travel. An industrial switch provides forwarding, port diagnostics and, when configured, segmentation or redundancy.
-
-      Cyclic communication carries process data at expected intervals; acyclic communication requests parameters, states or diagnostics when needed. Latency is delivery time, jitter is its variation and determinism is the ability to keep behavior bounded. Electromagnetic noise, a poor ground reference, an incorrectly terminated shield or missing termination can degrade a signal even when equipment shows power.
-
-      An active Ethernet link proves only a physical link condition. It does not prove that the PLC has the correct identity, that the application session is established or that the exchanged value is valid. Initial diagnosis should separate physical connectivity, logical communication and data meaning, measuring at the boundary that can confirm or reject each hypothesis.
+      Picture a conveyor with an Ethernet switch in its panel, a fibre link to a second panel, and an energy meter connected over RS‑485. Before choosing a cable or spare, identify both endpoints, the interface and the protocol. A connector that fits or an illuminated LED does not prove that the devices can exchange data.
     media_ids:
-      - TH-MEDIA-01-PHYSICAL-TOPOLOGIES
+      - TH-MEDIA-NET-01
 
-  - id: TH-02-INDUSTRIAL-CONTROL-NETWORKS
-    title: "Block 02 — Industrial control networks"
+  - id: TH-02-NET-TOPOLOGIES
+    title: "Topologies, switches and termination"
     body: |-
-      PROFINET uses a controller and IO devices to exchange cyclic data and diagnostics over Ethernet infrastructure. A device identity includes its station name and IP configuration; DCP can assign or locate that identity during commissioning. A device may have link and an IP address and still fail to enter cyclic exchange if its name, module configuration or controller relationship does not match.
+      Topology describes how devices connect. In a star, each device has its own link to a switch; losing one edge link can leave the others working. In a daisy chain, losing an intermediate device can isolate the devices beyond it. A ring provides an alternative path only when the network has a compatible, configured redundancy mechanism.
 
-      PROFIBUS DP relies on an RS-485 bus with a master, stations and termination at the segment ends. Station address, physical cable quality and termination shape communication and diagnostics. EtherCAT maintains a master-slave relationship and a process-data flow through its topology; each slave state and PDO mapping form part of the evidence. An EtherCAT line topology must not be confused with a generic switched Ethernet network.
-
-      EtherNet/IP uses CIP over Ethernet and distinguishes, depending on the service, explicit messages for configuration, reading or diagnosis from implicit messages for cyclic I/O data. In CAN, CANopen and DeviceNet, the physical layer, bus arbitration, node identification and management states are different; CANopen adds NMT and heartbeat for node supervision. These protocols are not interchangeable implementations of one network: their states, tools and diagnostic boundaries change.
-
-      Read the architecture before measuring. Identify who controls, who is the device, which medium connects them, what protocol state is expected and where the first diagnostic appears. The same link light can coexist with a wrong PROFINET name, a missing PROFIBUS slave, an unmapped PDO or a CANopen node outside its operational state.
+      On a linear RS‑485 bus, termination at the two electrical ends reduces reflections. This does not mean terminating every branch, and the same rule does not apply to a switched Ethernet port. On a panel drawing, find the ends of the segment and distinguish a single Ethernet link from a shared bus. A Link LED shows a physical link to the neighbour; the drawing shows which devices depend on it.
     media_ids:
-      - TH-MEDIA-02-CONTROL-NETWORKS
+      - TH-MEDIA-NET-02
 
-  - id: TH-03-DEVICE-COMMUNICATION-DATA-EXCHANGE
-    title: "Block 03 — Device communication and data exchange"
+  - id: TH-03-NET-ADDRESSING
+    title: "MAC, IP, subnet mask and default gateway"
     body: |-
-      Modbus RTU uses a serial link, commonly RS-485, with shared parameters and a client/server model; historical master/slave terminology still appears in older documentation. Device address, function codes, coils, registers and exception responses define what was requested and how the server responds. Modbus TCP keeps the data model over Ethernet. A 16-bit register, two registers forming a 32-bit value, a documentation offset and byte or word order must be checked before interpreting a quantity.
+      A MAC address identifies an interface on the local link; an IP address lets traffic be directed between networks. A device uses its subnet mask to decide whether the destination is on its own subnet. For an off-subnet destination, it needs a route; a simple configuration typically uses a default gateway. A switch forwards frames within the local network; a router joins separate networks.
 
-      IO-Link connects a master to a point-to-point device. In addition to process data it can carry parameters, identification and diagnostics; therefore a visible measurement still requires checks of supply, port, configuration and data meaning. HART adds digital information to current-loop instrumentation, so the analog variable and digital communication must be verified as related but distinct evidence.
-
-      OPC UA organizes information through nodes, attributes, sessions, subscriptions and monitored items. Data quality and timestamps help distinguish a valid, uncertain or stale value, but do not replace verification of the source, session security or application logic. A gateway can convert protocols and map tags, but cannot guarantee that units, scaling, states or semantics are equivalent.
-
-      When communication responds correctly, diagnosis continues to the data consumed by the application. Separate transport failure, protocol exception, addressing error, byte format, tag mapping and incorrect use in PLC, SCADA or historian. Correct communication does not equal correct interpretation.
+      Teaching example: a PLC at 192.0.2.10/24 treats 192.0.2.20 as local, but it needs a route to reach a SCADA system at 198.51.100.20. If the gateway is 192.0.2.1, the PLC hands the traffic to that gateway; the destination IP is still the SCADA system's. Having a route does not mean the application service is available. Reference: RFC 1122
     media_ids:
-      - TH-MEDIA-03-DATA-EXCHANGE
+      - TH-MEDIA-NET-03
 
-  - id: TH-04-BUILDING-INFRASTRUCTURE-COMMUNICATIONS
-    title: "Block 04 — Building and infrastructure communications"
+  - id: TH-04-NET-CYCLIC-EXCHANGE
+    title: "Cyclic exchange, requests and timing"
     body: |-
-      BACnet is oriented toward interoperability in building automation. BACnet/IP uses IP networks and BACnet MS/TP uses an RS-485 bus; routers can join both domains. Devices expose instances, objects and properties that a BMS reads or writes. Who-Is and I-Am help discover devices, but visibility depends on segmentation, routing and broadcast configuration. An object being visible does not prove that its value has the expected unit, priority or quality.
+      Cyclic exchange sends process data at scheduled intervals, such as an input state or a control word. Acyclic communication handles requests such as reading a drive parameter. Latency is how long delivery takes; jitter is how much that delay varies. A low average does not guarantee that every delivery meets its deadline.
 
-      DNP3 is used for remote monitoring and control through binary, analog and counter points, as well as events and timestamps. IEC 60870-5-104 provides telecontrol over TCP/IP with remote stations, process information and events for a supervisory architecture. In both cases station identity, time synchronization, data quality and behavior during link loss or recovery matter.
-
-      Machine automation usually concentrates PLC, I/O and safety in a cell with bounded cycle times and states. Building automation coordinates distributed facilities such as HVAC, lighting and energy with object models and priorities. Infrastructure telecontrol connects geographically dispersed assets and needs events, history, communication availability and authorized remote control. Sharing Ethernet or IP does not remove these differences in purpose and diagnosis.
-
-      To investigate an integration, identify the domain, the station initiating communication, the requested object or point, the network path and the time-related evidence. The fault may be in discovery, an unrouted subnet, a duplicate instance, a mis-mapped point or data quality that the screen does not show.
+      An I/O device publishing every 8 ms does not mean the SCADA screen refreshes every 8 ms. The PLC scan, SCADA acquisition and screen refresh can all contribute to the observed delay. When describing a delay, name the two points you are comparing: source event and receipt, or receipt and display.
     media_ids:
-      - TH-MEDIA-04-BMS-TELECONTROL
+      - TH-MEDIA-NET-04
 
-  - id: TH-05-NETWORK-TROUBLESHOOTING-OT-SECURITY
-    title: "Block 05 — Network troubleshooting and OT security"
+  - id: TH-05-NET-PROFINET-IDENTITY
+    title: "Identity and state: PROFINET as an example"
     body: |-
-      Safe diagnosis starts by confirming the symptom, identifying the affected equipment and recording what changed. Then check power, connectors, cabling and LEDs at both ends; review topology, ports, VLANs or expected routes; and compare addressing, mask, gateway, device name or identity. The controller diagnostic buffer and protocol state help locate the first boundary that stopped meeting its contract.
+      In PROFINET IO, the controller exchanges process data with I/O devices according to an expected configuration. The station name identifies a device in that configuration; it is not the same as its IP address or a sticker on a cabinet. The configuration also describes the expected modules and submodules. Device state and diagnostics provide evidence that a Link LED cannot.
 
-      Extend the evidence with switch error counters, packet loss, CRC, discards, duplicate addresses, session states, timeouts and exception responses. An analyzer such as Wireshark can observe frames and timing; a mirror or SPAN port must be enabled in an authorized and controlled way. Protocol-specific tools for PROFINET, PROFIBUS or other networks expose diagnostics that ping cannot show.
-
-      The process should state a small reversible hypothesis, measure an expected result and avoid simultaneous changes. After correction, verify recovery under representative conditions, repeated cycles, data quality and configuration persistence. A ping confirms only basic IP connectivity: a device can respond while the industrial protocol is blocked, misconfigured or in an error state.
-
-      OT security adds diagnostic boundaries. Zones separate assets with different functions and trust levels; conduits control flows between zones through rules, authorized access and logging. Segmentation, engineering access, configuration backups and recovery must be coordinated with operations and security. IEC 62443 provides a framework for reasoning about zones and conduits, but does not replace the installation's design, policies or concrete authorization.
+      If two remote I/O stations are the same model, their appearance does not tell you which belongs at each location. During authorised commissioning, compare the configured and detected station names, the module configuration and the I/O exchange status. Each check answers a different question: which device this is, what it should exchange and whether the exchange is running. Reference: PI, PROFINET System Description
     media_ids:
-      - TH-MEDIA-05-TROUBLESHOOTING-OT
+      - TH-MEDIA-NET-05
+
+  - id: TH-06-NET-MODBUS-REGISTERS
+    title: "Modbus: registers, data types and scaling"
+    body: |-
+      A successful Modbus response tells you the request was answered, not what the number means. A register holds 16 bits. A 32-bit value takes two registers; check the device's documented word order. Also check which register type the function reads and whether the address in the manual is a table reference or the offset expected by the client.
+
+      Suppose the manual defines an unsigned integer register with 0.1 bar per count. If the register returns 253, the pressure is 25.3 bar. It is not 253 bar, and it is not a count of parts. Record the address, data type, scale and unit before configuring the tag. If the value spans two registers, check word order against a known reference value as well. Reference: Modbus Application Protocol
+    media_ids:
+      - TH-MEDIA-NET-06
+
+  - id: TH-07-NET-TAG-MAPPING
+    title: "Gateways and tag mapping"
+    body: |-
+      A gateway connects two systems. Depending on the model, it may forward requests, convert between protocols or expose data it previously read and stored. Mapping connects a source address to a destination tag. In addition to the address, check what the gateway preserves or transforms: data type, unit, scale, validity status and update time.
+
+      A meter returns 253 tenths of a bar. If the gateway already publishes 25.3 bar, the SCADA system must not multiply by 0.1 again. If upstream communication fails, a gateway may retain the last value; the SCADA system's ability to read it does not prove it is still arriving from the instrument. Check what validity or update information the gateway exposes in that condition.
+
+      In the illustration, a meter exposes RMS voltage as a Float32 in two registers: reference 40073 holds the least significant word (LSW) and 40074 the most significant word (MSW). The mapping software combines them into a single tag, VoltageRms_V, which the example SCADA displays in volts (an illustrative 230.0 V). These are register references, not necessarily the offsets the client expects.
+    media_ids:
+      - TH-MEDIA-NET-07
+
+  - id: TH-08-NET-OPCUA-NODES
+    title: "Server, client and node"
+    body: |-
+      An OPC UA server exposes information in an address space. A client connects to an endpoint, establishes a session and can browse or read permitted nodes. A node may represent an object or a variable. Its display name helps you find it; its NodeId identifies it in that server's address space. Two labels with identical text need not represent the same variable.
+
+      On a training bench, the PLC is the source and the server exposes its TotalCajas (total boxes) counter. A diagnostic client and the SCADA system can observe it. Before comparing readings, confirm that both use the same server and node. Establishing a session does not prove you are reading the intended variable. Reference: OPC Foundation, OPC UA Services
+    media_ids:
+      - TH-MEDIA-NET-08
+
+  - id: TH-09-NET-OPCUA-SUBSCRIPTIONS
+    title: "Reading once and receiving changes"
+    body: |-
+      A read requests the value at a point in time. To receive notifications, a client uses a subscription and monitored items. The sampling interval specifies how often sampling of the data is requested; the publishing interval sets the rhythm at which the subscription attempts to deliver pending notifications. Neither is the PLC scan time, and neither guarantees that every change arrives: source timing, filters and queues matter too.
+
+      On the bench, read the counter once at 18. When another box passes, that reading is still a past observation. A client monitoring the counter can receive the update to 19. If you need to count every event, do not assume periodic observation of a bit will capture short pulses. Reference: OPC Foundation, sampling interval
+    media_ids:
+      - TH-MEDIA-NET-09
+
+  - id: TH-10-NET-OPCUA-TIMESTAMPS
+    title: "Quality, timestamps and freshness"
+    body: |-
+      An OPC UA value can carry a status code and timestamps. The status reports the quality assigned to that data by the server; it does not calibrate the sensor or prove that you chose the right tag. The source timestamp dates the value at its source; the server timestamp indicates when the server received the value or knew it was still valid. The timestamp on the screen may represent something else: check where it comes from.
+
+      If no box passes, a steady value of 18 and an old source timestamp do not prove communication loss. On a training bench, observe a normal change from 18 to 19 at the PLC and check that it reaches the client, along with its status. This shows that the change arrived, not that the photoelectric sensor is counting accurately. References: source timestamp and server timestamp.
+
+      UaExpert screenshot (Unified Automation). In Data Access View, look for the Source Timestamp and Server Timestamp columns on the right. The screenshot shows where to find them; a single view does not prove that a value is updating.
+    media_ids:
+      - TH-MEDIA-NET-10
+
+  - id: TH-11-NET-LAYERED-DIAGNOSIS
+    title: "What each check proves"
+    body: |-
+      A Link LED shows a physical link on that port. A ping reply shows that ICMP messages were exchanged between the tested endpoints; it does not prove the industrial application works, and lack of a reply is not enough to declare the device down. Protocol diagnostics give evidence about exchange status; even a successful reply does not guarantee the right unit or scale. Comparing a change at the source and at the consumer adds evidence that the change arrived.
+
+      On a training bench, follow the same variable from PLC to SCADA and note the last point where it behaves as expected. Compare identity, value, unit and change, in that order. In a plant, use authorised observation. Do not change addresses, force signals or remove protections as a diagnostic shortcut.
+
+      Other domains. In buildings, BACnet can expose object properties such as room temperature. In telecontrol, protocols such as DNP3 or IEC 60870‑5‑104 represent points and events from remote stations. The models and timing expectations differ; the question remains: what evidence supports the value?
+    media_ids:
+      - TH-MEDIA-NET-11

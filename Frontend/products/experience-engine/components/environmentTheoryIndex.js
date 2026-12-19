@@ -71,9 +71,18 @@ const instrumentationModules = [
   ]]
 ];
 
+const networkModules = [
+  ["Medio físico y direccionamiento", "Physical media and addressing", ["TH-01-NET-PHYSICAL-MEDIA", "TH-02-NET-TOPOLOGIES", "TH-03-NET-ADDRESSING"]],
+  ["Redes de máquina", "Machine networks", ["TH-04-NET-CYCLIC-EXCHANGE", "TH-05-NET-PROFINET-IDENTITY"]],
+  ["Del dato bruto al dato útil", "From raw data to useful values", ["TH-06-NET-MODBUS-REGISTERS", "TH-07-NET-TAG-MAPPING"]],
+  ["Del PLC al SCADA con OPC UA", "From PLC to SCADA with OPC UA", ["TH-08-NET-OPCUA-NODES", "TH-09-NET-OPCUA-SUBSCRIPTIONS", "TH-10-NET-OPCUA-TIMESTAMPS"]],
+  ["Diagnóstico por capas", "Layer-by-layer diagnosis", ["TH-11-NET-LAYERED-DIAGNOSIS"]]
+];
+
 const modulesByEnvironment = new Map([
   ["ENV-001", factoryModules],
-  ["ENV-002", instrumentationModules]
+  ["ENV-002", instrumentationModules],
+  ["ENV-003", networkModules]
 ]);
 
 export function groupTheoryLessons(sections, locale, environmentId = "ENV-001") {

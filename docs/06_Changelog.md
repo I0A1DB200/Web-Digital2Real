@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 · ENV-002 illustrated theory
+
+- Integrated 11 bilingual field instrumentation lessons, four module groups and responsive WebP assets. Existing practice IDs and results are unchanged; new theory uses independent completion IDs.
+
 ## 2026-12-04 — Transparent V3 header variant
 
 - Removed the white rectangle around the V3 header logo and responsive isotipo using transparent variants derived from the supplied PNGs. Changed charcoal lettering to warm paper ivory while preserving the original orange pixels and geometry.

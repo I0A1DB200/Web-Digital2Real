@@ -1,6 +1,6 @@
 import { formatRoute } from "../../../navigation/labRoutes.js";
 
-const modules = [
+const factoryModules = [
   ["Electricidad", "Electricity", [
     "TH-01-ELECTRICAL-FOUNDATIONS",
     "TH-29-ELEC-SUPPLY-VOLTAGES",
@@ -56,7 +56,29 @@ const modules = [
   ]]
 ];
 
-export function groupTheoryLessons(sections, locale) {
+const instrumentationModules = [
+  ["De la magnitud a la medida", "From physical quantity to measured value", [
+    "TH-01-INST-MEASUREMENT-CHAIN", "TH-02-INST-MEASUREMENT-QUALITY", "TH-03-INST-CALIBRATION"
+  ]],
+  ["Señales analógicas", "Analog signals", [
+    "TH-04-INST-CURRENT-LOOP", "TH-05-INST-LOOP-HEADROOM", "TH-06-INST-VOLTAGE-REFERENCE"
+  ]],
+  ["Sensores y criterios de detección", "Sensors and detection criteria", [
+    "TH-07-INST-INDUCTIVE", "TH-08-INST-DISTANCE", "TH-09-INST-TEMPERATURE"
+  ]],
+  ["Respuesta y confirmación", "Response and feedback", [
+    "TH-10-INST-RESPONSE-TIME", "TH-11-INST-POSITION-FEEDBACK"
+  ]]
+];
+
+const modulesByEnvironment = new Map([
+  ["ENV-001", factoryModules],
+  ["ENV-002", instrumentationModules]
+]);
+
+export function groupTheoryLessons(sections, locale, environmentId = "ENV-001") {
+  const modules = modulesByEnvironment.get(environmentId);
+  if (!modules) return [];
   const spanish = locale === "es";
   const lessons = sections.map((section, index) => ({ index, id: section.id, title: section.title }));
   const mappedIds = new Set(modules.flatMap(([, , ids]) => ids));
@@ -74,7 +96,7 @@ export function groupTheoryLessons(sections, locale) {
 
 export function createTheoryIndex({ documentRef, environmentId, theory, locale, sectionIndex, select }) {
   const spanish = locale === "es";
-  const groups = groupTheoryLessons(theory.sections, locale);
+  const groups = groupTheoryLessons(theory.sections, locale, environmentId);
   if (groups.length < 2) return null;
   const title = spanish ? "Índice por módulos" : "Module index";
   const panel = documentRef.createElement("details");

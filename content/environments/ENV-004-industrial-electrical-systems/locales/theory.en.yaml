@@ -1,28 +1,126 @@
-locale: "en"
-media: []
+locale: en
+
+media:
+  - id: TH-MEDIA-ELEC-01
+    alt: "24 V DC training bench with two multimeters: 24 V across a 240 Ω resistor and 100 mA through the circuit."
+  - id: TH-MEDIA-ELEC-02
+    alt: "Two 240 Ω resistors on the same supply: one path in series and two branches in parallel."
+  - id: TH-MEDIA-ELEC-03
+    alt: "Training bench: 12 W for 30 minutes equals 6 Wh."
+  - id: TH-MEDIA-ELEC-04
+    alt: "Oscilloscope: +24 V DC and a 24 V RMS sine wave with peaks of about ±34 V."
+  - id: TH-MEDIA-ELEC-05
+    alt: "Common voltages: 230 V line to neutral, 400 V line to line and 24 V DC at a power supply output."
+  - id: TH-MEDIA-ELEC-06
+    alt: "Green-and-yellow protective bonding conductor to the cabinet door, separate from the 0 V DC return."
+  - id: TH-MEDIA-ELEC-07
+    alt: "Three distinct scenes: overload, short circuit and leakage to the enclosure."
+  - id: TH-MEDIA-ELEC-08
+    alt: "KM1 contactor: the coil operates the contacts; main and auxiliary contacts perform different functions."
+  - id: TH-MEDIA-ELEC-09
+    alt: "Recreation of a nameplate with separate 50 Hz and 60 Hz ratings. At 50 Hz the rated speed is 1370 rpm, not the 1500 rpm synchronous speed of a four-pole motor."
+  - id: TH-MEDIA-ELEC-10
+    alt: "In the terminal drawing and cabinet, W216 goes to X1:16, W217 to X1:17 and W218 to X1:18."
+  - id: TH-MEDIA-ELEC-11
+    alt: "With the load operating, the source measures 24 V and the load 20 V. The difference alone does not locate the segment responsible."
+
 sections:
-  -
-    id: "TH-01-NOTEBOOK-READING-PATH"
-    title: "Block 01 — Electrical fundamentals and measurement"
-    body: "Interpret quantities and select instruments with judgement.\n\nNotebook reading path: open Engineering Notes and select category “Electrical fundamentals and measurement”. Follow this reading order; complete self-checks and answers are in each entry. Preview: content and translation await technical review.\n\nNB-EL-01 → article-009: Voltage, current, resistance and a closed circuit\nNB-EL-02 → article-010: AC, DC, frequency and RMS values\nNB-EL-03 → article-011: Power, energy and industrial loads\nNB-EL-04 → article-012: Multimeters, clamps and interpreting measurements\nNB-EL-05 → article-013: Measurement quality and differential diagnosis"
-    media_ids: []
-  -
-    id: "TH-02-NOTEBOOK-READING-PATH"
-    title: "Block 02 — Electrical distribution and protection"
-    body: "Follow energy from supply to load and understand what each device protects.\n\nNotebook reading path: open Engineering Notes and select category “Electrical distribution and protection”. Follow this reading order; complete self-checks and answers are in each entry. Preview: content and translation await technical review.\n\nNB-EL-06 → article-014: Single-phase and three-phase supplies\nNB-EL-07 → article-015: Industrial 24 VDC power supplies\nNB-EL-08 → article-016: Fuses, circuit breakers and overcurrent protection\nNB-EL-09 → article-017: RCDs, insulation and PE\nNB-EL-10 → article-018: Selectivity, segregation and distribution"
-    media_ids: []
-  -
-    id: "TH-03-NOTEBOOK-READING-PATH"
-    title: "Block 03 — Control and power circuits"
-    body: "Explain how a command controls an actuator without confusing control and power.\n\nNotebook reading path: open Engineering Notes and select category “Control and power circuits”. Follow this reading order; complete self-checks and answers are in each entry. Preview: content and translation await technical review.\n\nNB-EL-11 → article-019: Control versus power\nNB-EL-12 → article-020: Contactors, coils and auxiliaries\nNB-EL-13 → article-021: Pushbuttons, seal-in and interlocks\nNB-EL-14 → article-022: Three-phase motors, nameplates and overload relays\nNB-EL-15 → article-023: Relays, timers and PLC outputs"
-    media_ids: []
-  -
-    id: "TH-04-NOTEBOOK-READING-PATH"
-    title: "Block 04 — Reading schematics and wiring"
-    body: "Locate components and measurement points from documentation.\n\nNotebook reading path: open Engineering Notes and select category “Reading schematics and wiring”. Follow this reading order; complete self-checks and answers are in each entry. Preview: content and translation await technical review.\n\nNB-EL-16 → article-024: Symbols and conventions\nNB-EL-17 → article-025: Designations and cross-references\nNB-EL-18 → article-026: Terminals, potentials and numbering\nNB-EL-19 → article-027: Reading control schematics\nNB-EL-20 → article-028: Traceability and revision control"
-    media_ids: []
-  -
-    id: "TH-05-NOTEBOOK-READING-PATH"
-    title: "Block 05 — Electrical diagnosis and safety"
-    body: "Construct discriminating checks and verify repair without compromising safety.\n\nNotebook reading path: open Engineering Notes and select category “Electrical diagnosis and safety”. Follow this reading order; complete self-checks and answers are in each entry. Preview: content and translation await technical review.\n\nNB-EL-21 → article-029: Diagnostic method\nNB-EL-22 → article-030: Isolation, lockout and proving absence of voltage\nNB-EL-23 → article-031: Diagnosis by comparison and under load\nNB-EL-24 → article-032: Insulation and leakage\nNB-EL-25 → article-033: Verification, recurrence and documentation"
-    media_ids: []
+
+  - id: TH-01-ELEC-QUANTITIES
+    title: "Voltage, current and resistance"
+    body: |-
+      Voltage is the potential difference between two points, measured in volts (V). Current is the charge passing through a cross-section per unit of time, measured in amperes (A). Resistance describes opposition to current flow, measured in ohms (Ω). For a constant resistance, Ohm's law relates the three: V = I × R.
+
+      A 240 Ω resistor connected across 24 V carries 0.10 A. If the circuit opens, the supply can still read 24 V, but current no longer flows through that path. An unlit lamp does not tell you that its supply has disappeared.
+    media_ids:
+      - TH-MEDIA-ELEC-01
+
+  - id: TH-02-ELEC-SERIES-PARALLEL
+    title: "Series, parallel and branches"
+    body: |-
+      A series circuit has one path. The same current flows through each element and the voltage drops add up. Parallel branches share the same two supply nodes: each has the same voltage across those nodes and the total current is the sum of the branch currents.
+
+      With two 240 Ω resistors and an ideal 24 V supply, the series circuit carries 50 mA and each resistor drops 12 V. In parallel, each sees 24 V and draws 100 mA, so the supply delivers 200 mA. The same idea explains how several sensors can share one supply: each branch draws its own current, but the branches share the source and may share part of the return path.
+    media_ids:
+      - TH-MEDIA-ELEC-02
+
+  - id: TH-03-ELEC-POWER-ENERGY
+    title: "Power, energy and heat"
+    body: |-
+      Power describes how fast energy is transferred. For a steady DC load, P = V × I. For a resistor, P = I² × R also applies. Doubling the current through an unchanged resistance quadruples the power it dissipates as heat. At constant power, energy is E = P × t.
+
+      A 24 V load drawing 0.5 A receives 12 W. At that power, it uses 6 Wh in half an hour. In a control cabinet, some power can be lost as heat in a resistive connection. Watts describe the rate of energy transfer; watt-hours describe how much energy was transferred. Do not apply the DC power equation directly to a non-resistive AC load.
+    media_ids:
+      - TH-MEDIA-ELEC-03
+
+  - id: TH-04-ELEC-DC-AC-RMS
+    title: "Polarity, frequency and RMS"
+    body: |-
+      Direct current (DC) does not reverse direction, although its magnitude can vary. Alternating current (AC) periodically reverses direction. Frequency counts complete cycles per second: 50 Hz means 50 cycles each second. The root mean square (RMS) value of an AC voltage is the DC voltage that would produce the same average power in the same resistor.
+
+      A 24 V RMS sine wave peaks at about 34 V. An ideal 24 V DC source maintains 24 V relative to its return. Both produce the same average power in an ideal resistor, but that does not make them interchangeable for a coil or electronic device. Check whether the device is rated for AC or DC.
+    media_ids:
+      - TH-MEDIA-ELEC-04
+
+  - id: TH-05-ELEC-SUPPLY-VOLTAGES
+    title: "Single-phase, three-phase and common voltages"
+    body: |-
+      A single-phase load receives one AC voltage, for example between line and neutral. A balanced three-phase supply has three phases spaced 120° apart. Because of that phase difference, line-to-line voltage is not the arithmetic sum of the line-to-neutral voltages. On a nominal 230/400 V system, the RMS voltage is 230 V line-to-neutral and 400 V line-to-line; the nominal grid frequency in Spain is 50 Hz. Spanish low-voltage regulation, Article 4.
+
+      One cabinet can supply single-phase equipment at 230 V AC, a compatible three-phase motor at 400 V AC and sensors at 24 V DC through a power supply. These are separate circuits. The example does not identify the voltage in a particular installation without its documentation.
+    media_ids:
+      - TH-MEDIA-ELEC-05
+
+  - id: TH-06-ELEC-CONDUCTORS
+    title: "Line, neutral, protective earth and 24 V return"
+    body: |-
+      A line conductor is live. A neutral conductor, where provided, can carry normal load current. The protective earth (PE) conductor connects exposed conductive parts to the protective system and is not used as a normal load return. In a DC circuit, 0 V identifies a reference and may serve as a load return. Whether it is bonded to earth depends on the design.
+
+      Picture a metal enclosure, a power supply and a sensor. PE belongs to the enclosure's protection; the supply's 0 V belongs to the sensor circuit. A bond shown on one drawing does not make the conductors interchangeable or establish how another machine is wired.
+    media_ids:
+      - TH-MEDIA-ELEC-06
+
+  - id: TH-07-ELEC-PROTECTIONS
+    title: "Overload, short circuit and leakage"
+    body: |-
+      An overload occurs when more current than intended flows through a normal path for longer than allowed. A short circuit creates a very low-impedance path between points at different potentials and can cause a sudden rise in current. Leakage takes a path outside the intended circuit, for example through damaged insulation to an enclosure. It may operate a residual current device even when the overcurrent is too small to trip a circuit breaker.
+
+      A fuse or overcurrent circuit breaker responds to overcurrent according to its characteristics. A residual current device (RCD) detects an imbalance in the currents through it. A motor overload relay protects against overheating due to overload but does not, by itself, replace short-circuit protection. Which device operated is a clue, not a diagnosis or authorisation to reset it. Overcurrent · RCDs.
+    media_ids:
+      - TH-MEDIA-ELEC-07
+
+  - id: TH-08-ELEC-CONTACTORS
+    title: "Relays, contactors and NO/NC contacts"
+    body: |-
+      An electromechanical relay or contactor uses a coil to actuate contacts. The control circuit energises the coil. The contactor's main contacts switch the power load; auxiliary contacts can be used in control logic or to report status. Normally open (NO) and normally closed (NC) describe a contact's reference state, not its state during operation.
+
+      In a training circuit, a normally open push-button requests a start. A normally open auxiliary contact can keep the coil energised after release while the rest of the circuit permits operation. This is a seal-in or holding circuit. A start command, contactor position and motor rotation are three distinct observations. An ordinary auxiliary contact does not prove a safety condition.
+    media_ids:
+      - TH-MEDIA-ELEC-08
+
+  - id: TH-09-ELEC-MOTOR-NAMEPLATE
+    title: "What a motor nameplate does and does not tell you"
+    body: |-
+      A nameplate states ratings such as voltage and connection, frequency, current, mechanical output power and speed. On an example plate marked 230 Δ / 400 Y, 230 V line-to-line corresponds to delta (Δ), and 400 V line-to-line corresponds to star (Y). With star in this example, the winding voltage is about 400/√3 ≈ 231 V. This illustrates how to read a nameplate; it is not a wiring instruction.
+
+      On a directly connected three-phase motor, phase sequence affects the direction of the rotating magnetic field. Loss of one phase can reduce torque and overheat a motor without stopping it straight away. Excessive mechanical load can also raise current, but it is a different phenomenon. The plate provides a reference for comparison, not a diagnosis by itself.
+    media_ids:
+      - TH-MEDIA-ELEC-09
+
+  - id: TH-10-ELEC-TERMINAL-DRAWINGS
+    title: "From schematic to terminal"
+    body: |-
+      The power schematic shows how the load is supplied; the control schematic shows the conditions that govern it. A terminal diagram identifies the connections leading to other equipment. The device tag identifies the device; a cross-reference takes you to another representation of the same device or to a marked continuation. A wire identifier and a terminal designation are different clues.
+
+      For example, coil KM1 appears on one sheet and its auxiliary contact on another. The cross-reference links them; terminal X1:17 tells you where a conductor ends. To follow the full circuit, identify the return path as well. If you mix drawing revisions, two individually plausible details may no longer fit together.
+    media_ids:
+      - TH-MEDIA-ELEC-10
+
+  - id: TH-11-ELEC-VOLTAGE-READINGS
+    title: "What a reading actually proves"
+    body: |-
+      A voltage reading only makes sense if you know the two points being compared and the state of the circuit. A conductor may show voltage relative to a reference even though the load is not getting the potential difference it needs across its own terminals. A resistive connection may leave almost the full voltage available with no load but drop part of it when current flows. The voltage drop is I × R.
+
+      In simulated data, the source stays at 24 V. There are 24 V across the load's terminals at idle and 20 V when it draws current. If a 4 V drop appears on the outgoing path and the return drop is negligible, those readings put the loss on the outgoing path, not inside the supply. Record both points, the units and whether the load was drawing current before drawing a conclusion. Spanish electrical risk regulation, RD 614/2001.
+    media_ids:
+      - TH-MEDIA-ELEC-11

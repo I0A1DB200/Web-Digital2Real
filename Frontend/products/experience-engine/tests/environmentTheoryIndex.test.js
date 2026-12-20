@@ -28,7 +28,7 @@ test("ENV-002 maps the same eleven ordered lessons into four bilingual modules",
     assert.ok(pages[i].sections.every(section => !/EE[-‑–]\d{4}/u.test(section.body)));
   }
   assert.ok(pages[0].sections.every((section, index) => section.media_ids[0] === pages[0].media[index].id));
-  assert.deepEqual(groupTheoryLessons(pages[0].sections, "es", "ENV-004"), []);
+  assert.deepEqual(groupTheoryLessons(pages[0].sections, "es", "ENV-999"), []);
 });
 
 test("ENV-003 groups all eleven lessons in five bilingual modules", async () => {
@@ -40,5 +40,18 @@ test("ENV-003 groups all eleven lessons in five bilingual modules", async () => 
     assert.deepEqual(groups.flatMap(group => group.lessons.map(lesson => lesson.id)), pages[0].sections.map(section => section.id));
     assert.equal(groups[4].title, i ? "Layer-by-layer diagnosis" : "Diagnóstico por capas");
     assert.ok(pages[i].sections.every(section => !/EE[-‑–]\d{4}/u.test(section.body)));
+  }
+});
+
+test("ENV-004 groups all eleven illustrated lessons once in both languages", async () => {
+  const root = new URL("../../../../content/environments/ENV-004-industrial-electrical-systems/", import.meta.url);
+  const pages = await Promise.all(["theory.yaml", "locales/theory.en.yaml"].map(async path => parseExperienceYaml(await readFile(new URL(path, root), "utf8"))));
+  for (const [i, locale] of ["es", "en"].entries()) {
+    const groups = groupTheoryLessons(pages[i].sections, locale, "ENV-004");
+    assert.deepEqual(groups.map(group => group.lessons.length), [3, 2, 2, 2, 2]);
+    assert.deepEqual(groups.flatMap(group => group.lessons.map(lesson => lesson.id)), pages[0].sections.map(section => section.id));
+    assert.equal(groups[4].title, i ? "Electrical drawings and measurement" : "Planos y medición");
+    assert.equal(pages[i].media.length, 11);
+    assert.ok(pages[i].sections.every((section, index) => section.media_ids.length === 1 && section.media_ids[0] === pages[i].media[index].id && !/EE[-‑–]\d{4}/u.test(section.body)));
   }
 });

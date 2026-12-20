@@ -1,32 +1,152 @@
 version: "1.0.0"
-default_locale: "es"
+default_locale: es
 supported_locales:
-  - "es"
-  - "en"
-media: []
+  - es
+  - en
+
+media:
+  - id: TH-MEDIA-ELEC-01
+    type: image
+    src: media/electrical-01.png
+    alt: "Banco de 24 V CC con dos polímetros: 24 V en una resistencia de 240 Ω y 100 mA en el circuito."
+  - id: TH-MEDIA-ELEC-02
+    type: image
+    src: media/electrical-02.png
+    alt: "Dos resistencias de 240 Ω con la misma fuente: un solo camino en serie y dos ramales en paralelo."
+  - id: TH-MEDIA-ELEC-03
+    type: image
+    src: media/electrical-03.png
+    alt: "Banco didáctico: 12 W durante 30 minutos equivalen a 6 Wh."
+  - id: TH-MEDIA-ELEC-04
+    type: image
+    src: media/electrical-04.png
+    alt: "Osciloscopio: +24 V CC y una senoide de 24 V eficaces con picos de unos ±34 V."
+  - id: TH-MEDIA-ELEC-05
+    type: image
+    src: media/electrical-05.png
+    alt: "Tensiones habituales: 230 V entre fase y neutro, 400 V entre fases y 24 V CC a la salida de una fuente."
+  - id: TH-MEDIA-ELEC-06
+    type: image
+    src: media/electrical-06.png
+    alt: "Conductor de protección verde y amarillo unido a la puerta del cuadro, separado del retorno de 0 V CC."
+  - id: TH-MEDIA-ELEC-07
+    type: image
+    src: media/electrical-07.png
+    alt: "Tres escenas distintas: sobrecarga, cortocircuito y fuga a la carcasa."
+  - id: TH-MEDIA-ELEC-08
+    type: image
+    src: media/electrical-08.png
+    alt: "Contactor KM1: la bobina gobierna los contactos; los principales y los auxiliares tienen funciones distintas."
+  - id: TH-MEDIA-ELEC-09
+    type: image
+    src: media/electrical-09.png
+    alt: "Recreación de una placa con datos nominales separados para 50 y 60 Hz. A 50 Hz indica 1370 rpm, no la velocidad síncrona de 1500 rpm de un motor de cuatro polos."
+  - id: TH-MEDIA-ELEC-10
+    type: image
+    src: media/electrical-10.png
+    alt: "En el plano y el cuadro, W216 llega a X1:16, W217 a X1:17 y W218 a X1:18."
+  - id: TH-MEDIA-ELEC-11
+    type: image
+    src: media/electrical-11.png
+    alt: "Con la carga funcionando se miden 24 V en la fuente y 20 V en la carga. La diferencia no localiza por sí sola el tramo responsable."
+
 sections:
-  -
-    id: "TH-01-NOTEBOOK-READING-PATH"
-    title: "Bloque 01 — Fundamentos eléctricos y medición"
-    body: "Interpretar magnitudes y seleccionar instrumentos con criterio.\n\nItinerario Notebook: abre Engineering Notes y selecciona la categoría «Fundamentos eléctricos y medición». Conserva este orden de lectura; las comprobaciones y respuestas completas están en cada entrada. Preview: contenido y traducción pendientes de revisión técnica.\n\nNB-EL-01 → article-009: Tensión, corriente, resistencia y circuito cerrado\nNB-EL-02 → article-010: AC, DC, frecuencia y valores eficaces\nNB-EL-03 → article-011: Potencia, energía y cargas industriales\nNB-EL-04 → article-012: Multímetro, pinza y lectura de medidas\nNB-EL-05 → article-013: Calidad de la medida y diagnóstico diferencial"
-    media_ids: []
-  -
-    id: "TH-02-NOTEBOOK-READING-PATH"
-    title: "Bloque 02 — Distribución eléctrica y protecciones"
-    body: "Seguir la energía desde la alimentación hasta la carga y comprender qué protege cada dispositivo.\n\nItinerario Notebook: abre Engineering Notes y selecciona la categoría «Distribución eléctrica y protecciones». Conserva este orden de lectura; las comprobaciones y respuestas completas están en cada entrada. Preview: contenido y traducción pendientes de revisión técnica.\n\nNB-EL-06 → article-014: Alimentación monofásica y trifásica\nNB-EL-07 → article-015: Fuentes industriales de 24 VDC\nNB-EL-08 → article-016: Fusibles, magnetotérmicos y protección de sobreintensidad\nNB-EL-09 → article-017: Diferenciales, aislamiento y PE\nNB-EL-10 → article-018: Selectividad, separación y distribución"
-    media_ids: []
-  -
-    id: "TH-03-NOTEBOOK-READING-PATH"
-    title: "Bloque 03 — Circuitos de mando y potencia"
-    body: "Explicar cómo una orden gobierna un actuador sin confundir control y potencia.\n\nItinerario Notebook: abre Engineering Notes y selecciona la categoría «Circuitos de mando y potencia». Conserva este orden de lectura; las comprobaciones y respuestas completas están en cada entrada. Preview: contenido y traducción pendientes de revisión técnica.\n\nNB-EL-11 → article-019: Mando frente a potencia\nNB-EL-12 → article-020: Contactores, bobinas y auxiliares\nNB-EL-13 → article-021: Pulsadores, auto-mantenimiento y enclavamientos\nNB-EL-14 → article-022: Motores trifásicos, placa y relé de sobrecarga\nNB-EL-15 → article-023: Relés, temporizadores y salidas PLC"
-    media_ids: []
-  -
-    id: "TH-04-NOTEBOOK-READING-PATH"
-    title: "Bloque 04 — Interpretación de esquemas y cableado"
-    body: "Localizar componentes y puntos de medida a partir de documentación.\n\nItinerario Notebook: abre Engineering Notes y selecciona la categoría «Interpretación de esquemas y cableado». Conserva este orden de lectura; las comprobaciones y respuestas completas están en cada entrada. Preview: contenido y traducción pendientes de revisión técnica.\n\nNB-EL-16 → article-024: Símbolos y convenciones\nNB-EL-17 → article-025: Designación y referencias cruzadas\nNB-EL-18 → article-026: Borneros, potenciales y numeración\nNB-EL-19 → article-027: Lectura de esquemas de mando\nNB-EL-20 → article-028: Trazabilidad y control de revisiones"
-    media_ids: []
-  -
-    id: "TH-05-NOTEBOOK-READING-PATH"
-    title: "Bloque 05 — Diagnóstico eléctrico y seguridad"
-    body: "Construir pruebas discriminantes y verificar reparación sin comprometer seguridad.\n\nItinerario Notebook: abre Engineering Notes y selecciona la categoría «Diagnóstico eléctrico y seguridad». Conserva este orden de lectura; las comprobaciones y respuestas completas están en cada entrada. Preview: contenido y traducción pendientes de revisión técnica.\n\nNB-EL-21 → article-029: Método de diagnóstico\nNB-EL-22 → article-030: Consignación y comprobación de ausencia de tensión\nNB-EL-23 → article-031: Diagnóstico por comparación y bajo carga\nNB-EL-24 → article-032: Aislamiento y fugas\nNB-EL-25 → article-033: Verificación, recurrencia y documentación"
-    media_ids: []
+
+  - id: TH-01-ELEC-QUANTITIES
+    title: "Tensión, corriente y resistencia"
+    body: |-
+      La tensión es la diferencia de potencial entre dos puntos, en voltios (V). La corriente es la carga que atraviesa una sección por unidad de tiempo, en amperios (A). La resistencia expresa la oposición al paso de la corriente, en ohmios (Ω). Para una resistencia constante, la ley de Ohm relaciona las tres: U = I × R.
+
+      Una resistencia de 240 Ω conectada a 24 V conduce 0,10 A. Si se abre el circuito, la fuente puede seguir indicando 24 V, pero ya no hay corriente en ese camino. Que una lámpara no ilumine no significa que la alimentación haya desaparecido.
+    media_ids:
+      - TH-MEDIA-ELEC-01
+
+  - id: TH-02-ELEC-SERIES-PARALLEL
+    title: "Serie, paralelo y ramales"
+    body: |-
+      En serie hay un solo camino: la misma corriente pasa por todos los elementos y las caídas de tensión se suman. En paralelo, los ramales comparten los dos nodos de alimentación: tienen la misma tensión entre esos nodos y la corriente total es la suma de las corrientes de los ramales.
+
+      Con dos resistencias de 240 Ω y una fuente ideal de 24 V, en serie circulan 50 mA y caen 12 V en cada una. En paralelo, cada una recibe 24 V y toma 100 mA: la fuente entrega 200 mA. Esta es la idea detrás de alimentar varios sensores desde una fuente: cada ramal tiene su consumo, pero todos comparten la fuente y pueden compartir parte del retorno.
+    media_ids:
+      - TH-MEDIA-ELEC-02
+
+  - id: TH-03-ELEC-POWER-ENERGY
+    title: "Potencia, energía y calor"
+    body: |-
+      La potencia describe a qué ritmo se transfiere energía. Para una carga de continua con valores estables, P = U × I. En una resistencia también vale P = I² × R: si se duplica la corriente sin cambiar la resistencia, se cuadruplica la potencia disipada en calor. Si la potencia es constante, la energía es E = P × t.
+
+      Una carga de 24 V que consume 0,5 A recibe 12 W. Si funciona media hora a esa potencia, consume 6 Wh. En un cuadro, parte de la potencia puede perderse en una conexión resistiva y calentarla. Los vatios describen el ritmo de transferencia; los vatios-hora, cuánta energía se ha transferido. No apliques la fórmula de potencia en continua sin más a una carga alterna no resistiva.
+    media_ids:
+      - TH-MEDIA-ELEC-03
+
+  - id: TH-04-ELEC-DC-AC-RMS
+    title: "Polaridad, frecuencia y valor eficaz"
+    body: |-
+      En corriente continua (CC), la corriente no invierte su sentido, aunque su intensidad puede variar. En alterna (CA), lo invierte periódicamente. La frecuencia cuenta los ciclos completos por segundo: 50 Hz son 50 ciclos por segundo. El valor eficaz o RMS de una tensión alterna indica qué tensión continua produciría la misma potencia media en la misma resistencia.
+
+      Una senoide de 24 V eficaces alcanza un pico de unos 34 V. Una fuente ideal de 24 V CC mantiene 24 V respecto a su retorno. Ambas producen la misma potencia media en una resistencia ideal, pero no son intercambiables para una bobina o un equipo electrónico: hay que distinguir si el equipo está especificado para CA o CC.
+    media_ids:
+      - TH-MEDIA-ELEC-04
+
+  - id: TH-05-ELEC-SUPPLY-VOLTAGES
+    title: "Monofásica, trifásica y tensiones habituales"
+    body: |-
+      Una carga monofásica recibe una sola tensión alterna, por ejemplo entre fase y neutro. Una red trifásica equilibrada tiene tres fases desfasadas 120° entre sí. Por ese desfase, la tensión entre fases no es la suma aritmética de las tensiones fase-neutro. En una red nominal 230/400 V hay 230 V eficaces entre fase y neutro y 400 V entre fases; la frecuencia nominal en España es 50 Hz. REBT, artículo 4.
+
+      Un mismo cuadro puede alimentar equipos monofásicos a 230 V CA, un motor trifásico compatible a 400 V CA y sensores a 24 V CC mediante una fuente. Son circuitos distintos. El ejemplo no permite identificar la tensión de una instalación concreta sin consultar su documentación.
+    media_ids:
+      - TH-MEDIA-ELEC-05
+
+  - id: TH-06-ELEC-CONDUCTORS
+    title: "Fase, neutro, tierra y retorno de 24 V"
+    body: |-
+      La fase es un conductor activo. El neutro, cuando está distribuido, puede llevar corriente de servicio. El conductor de protección (PE) vincula las masas metálicas accesibles al sistema de protección; no se usa como retorno de servicio. En continua, 0 V identifica una referencia del circuito y puede ser el retorno de sus cargas; que esté o no unido a tierra depende del diseño.
+
+      Imagina una envolvente metálica, una fuente y un sensor. El PE pertenece a la protección de la envolvente; el 0 V de la fuente pertenece al circuito del sensor. Que dos puntos aparezcan unidos en un plano concreto no hace intercambiables sus conductores ni permite suponer lo mismo en otro equipo.
+    media_ids:
+      - TH-MEDIA-ELEC-06
+
+  - id: TH-07-ELEC-PROTECTIONS
+    title: "Sobrecarga, cortocircuito y fuga"
+    body: |-
+      En una sobrecarga, una trayectoria normal conduce más corriente de la prevista durante más tiempo del admisible. Un cortocircuito crea una trayectoria de impedancia muy baja entre puntos de distinto potencial y puede producir un aumento brusco de corriente. Una fuga se desvía del camino previsto, por ejemplo hacia una carcasa por un aislamiento dañado. Puede bastar para que actúe un diferencial sin que haya sobrecorriente suficiente para que dispare un magnetotérmico.
+
+      Un fusible o un magnetotérmico actúa frente a sobrecorrientes según sus características. El diferencial detecta el desequilibrio entre las corrientes que pasan por él. El relé de sobrecarga de motor protege frente al calentamiento por sobrecarga, pero por sí solo no sustituye la protección de cortocircuito. El dispositivo que actuó es una pista, no un diagnóstico ni una autorización para rearmar. Sobrecorriente · Diferenciales.
+    media_ids:
+      - TH-MEDIA-ELEC-07
+
+  - id: TH-08-ELEC-CONTACTORS
+    title: "Relés, contactores y contactos NA/NC"
+    body: |-
+      Un relé electromecánico o contactor usa una bobina para accionar contactos. El circuito de mando alimenta la bobina; los contactos principales del contactor conmutan la carga de potencia y los auxiliares pueden participar en la lógica de mando o informar de su estado. Normalmente abierto (NA) y normalmente cerrado (NC) describen el estado de referencia del contacto, no su estado durante el funcionamiento.
+
+      En un mando didáctico, un pulsador NA solicita la marcha. Un contacto auxiliar NA puede mantener la alimentación de la bobina al soltarlo mientras el resto de la cadena permita la marcha: es el automantenimiento. Orden de marcha, posición del contactor y giro del motor son tres hechos distintos. Un contacto auxiliar ordinario tampoco demuestra una condición de seguridad.
+    media_ids:
+      - TH-MEDIA-ELEC-08
+
+  - id: TH-09-ELEC-MOTOR-NAMEPLATE
+    title: "La placa del motor y lo que no dice"
+    body: |-
+      La placa indica condiciones nominales: tensión y conexión, frecuencia, corriente, potencia mecánica nominal y velocidad. En el ejemplo 230 Δ / 400 Y, los 230 V entre fases corresponden a triángulo (Δ) y los 400 V entre fases a estrella (Y). En estrella, cada devanado recibe aproximadamente 400/√3 ≈ 231 V en ese ejemplo. Es una lectura de placa, no una instrucción de conexionado.
+
+      En un motor trifásico conectado directamente, el orden de las fases influye en el sentido del campo giratorio. La pérdida de una fase puede reducir el par y recalentar un motor sin que deje de girar de inmediato; una carga mecánica excesiva también puede elevar su corriente, pero es otro fenómeno. La placa da una referencia para comparar; no identifica por sí sola el origen de una anomalía.
+    media_ids:
+      - TH-MEDIA-ELEC-09
+
+  - id: TH-10-ELEC-TERMINAL-DRAWINGS
+    title: "Del esquema a la borna"
+    body: |-
+      El esquema de potencia muestra por dónde se alimenta la carga; el de mando, qué condiciones la gobiernan. El plano de bornas sitúa las conexiones hacia otros equipos. La designación identifica un aparato; la referencia cruzada te lleva a otra representación del mismo aparato o a la continuación indicada en ese plano. La numeración del hilo y la de la borna son pistas distintas.
+
+      En un ejemplo, la bobina KM1 aparece en una hoja y su contacto auxiliar en otra. La referencia cruzada los vincula; la borna X1:17 indica dónde termina un conductor. Para seguir el circuito completo, hay que identificar también el camino de retorno. Dos revisiones distintas del plano pueden dar pistas que parecen correctas por separado pero no encajan entre sí.
+    media_ids:
+      - TH-MEDIA-ELEC-10
+
+  - id: TH-11-ELEC-VOLTAGE-READINGS
+    title: "Qué demuestra una lectura"
+    body: |-
+      Una lectura de tensión solo tiene significado si se conocen los dos puntos comparados y el estado del circuito. Un conductor puede mostrar tensión respecto a una referencia y, aun así, la carga no recibir la diferencia de potencial que necesita entre sus propios bornes. Además, una conexión resistiva puede dejar casi toda la tensión disponible sin consumo y perder una parte al circular corriente: la caída es I × R.
+
+      En una captura simulada, la fuente permanece a 24 V. En reposo hay 24 V entre los bornes de la carga; al demandar corriente, quedan 20 V. Si 4 V aparecen en el tramo de ida y la caída del retorno es despreciable, los datos sitúan la pérdida en ese tramo, no en la fuente. Anota ambos puntos, las unidades y el estado de carga antes de sacar conclusiones. Riesgo eléctrico, RD 614/2001.
+    media_ids:
+      - TH-MEDIA-ELEC-11

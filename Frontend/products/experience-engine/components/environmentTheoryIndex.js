@@ -79,10 +79,19 @@ const networkModules = [
   ["Diagnóstico por capas", "Layer-by-layer diagnosis", ["TH-11-NET-LAYERED-DIAGNOSIS"]]
 ];
 
+const electricalModules = [
+  ["Magnitudes y circuitos", "Electrical quantities and circuits", ["TH-01-ELEC-QUANTITIES", "TH-02-ELEC-SERIES-PARALLEL", "TH-03-ELEC-POWER-ENERGY"]],
+  ["Corriente continua y alterna", "Direct and alternating current", ["TH-04-ELEC-DC-AC-RMS", "TH-05-ELEC-SUPPLY-VOLTAGES"]],
+  ["Distribución y protecciones", "Distribution and protection", ["TH-06-ELEC-CONDUCTORS", "TH-07-ELEC-PROTECTIONS"]],
+  ["Mando, potencia y motores", "Control, power and motors", ["TH-08-ELEC-CONTACTORS", "TH-09-ELEC-MOTOR-NAMEPLATE"]],
+  ["Planos y medición", "Electrical drawings and measurement", ["TH-10-ELEC-TERMINAL-DRAWINGS", "TH-11-ELEC-VOLTAGE-READINGS"]]
+];
+
 const modulesByEnvironment = new Map([
   ["ENV-001", factoryModules],
   ["ENV-002", instrumentationModules],
-  ["ENV-003", networkModules]
+  ["ENV-003", networkModules],
+  ["ENV-004", electricalModules]
 ]);
 
 export function groupTheoryLessons(sections, locale, environmentId = "ENV-001") {

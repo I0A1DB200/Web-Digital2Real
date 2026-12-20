@@ -38,12 +38,20 @@ test('ENV-004 preserves the original cover, all ten approved coordinates and rea
   const image = await readFile(`${envRoot}${env.visual.background}`);
   assert.equal(hash(image), mapping.cover_sha256);
   assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1672,941]);
-  assert.equal(theory.sections.length, 5);
+  assert.equal(theory.sections.length, 11);
   assert.deepEqual(theory.sections.map(s => s.id), en.sections.map(s => s.id));
-  assert.deepEqual(theory.media, []);
-  for (const note of mapping.notebooks) {
-    assert.ok(theory.sections[note.block-1].body.includes(note.canonical_id));
-    assert.ok(en.sections[note.block-1].body.includes(note.canonical_id));
+  assert.equal(theory.media.length, 11);
+  assert.deepEqual(theory.media.map(m => m.id), en.media.map(m => m.id));
+  const localized = [theory, en];
+  for (const [i, media] of theory.media.entries()) {
+    assert.equal(media.src, `media/electrical-${String(i+1).padStart(2,'0')}.png`);
+    for (const page of localized) {
+      assert.deepEqual(page.sections[i].media_ids, [media.id]);
+      assert.ok(page.media[i].alt.trim());
+      for (const note of mapping.notebooks) assert.ok(!page.sections[i].body.includes(note.canonical_id));
+    }
+    const mobile = await readFile(`${envRoot}${media.src.replace(/\.png$/u,'-mobile.webp')}`);
+    assert.equal(mobile.toString('ascii', 8, 12), 'WEBP');
   }
   assert.doesNotMatch(JSON.stringify(env), /Review_Only/);
 });

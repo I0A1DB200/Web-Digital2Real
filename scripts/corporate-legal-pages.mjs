@@ -25,6 +25,12 @@ const contact = a(email, "mailto:" + email);
 
 export function corporateLegalIdentity({ production = false, environment = {} } = {}) {
   if (!production) return fixture;
+  if (environment.D2R_LEGAL_EDITION === "editorial") {
+    if (environment.D2R_LEGAL_TAX_ID || environment.D2R_LEGAL_POSTAL_ADDRESS) {
+      throw new Error("Editorial release must not receive the commercial identification secrets.");
+    }
+    return null;
+  }
   const tax = environment.D2R_LEGAL_TAX_ID;
   const address = environment.D2R_LEGAL_POSTAL_ADDRESS;
   if (typeof tax !== "string" || !/^(?:[0-9]{8}|[KLMXYZ][0-9]{7})[A-Z]$/u.test(tax)
@@ -49,14 +55,14 @@ function notice(locale, identity) {
   return p(es ? "Digital2Real es un sitio de divulgación y aprendizaje de automatización industrial." :
       "Digital2Real is an educational website about industrial automation.") +
     fact(es ? "Titular" : "Site operator", esc(operator)) +
-    fact(es ? "NIF" : "Spanish tax ID (NIF)", esc(identity.tax)) +
-    fact(es ? "Domicilio" : "Address", esc(identity.address + (es ? ", España" : ", Spain"))) +
+    (identity ? fact(es ? "NIF" : "Spanish tax ID (NIF)", esc(identity.tax)) +
+      fact(es ? "Domicilio" : "Address", esc(identity.address + (es ? ", España" : ", Spain"))) : "") +
     fact(es ? "Contacto" : "Contact", contact) +
     p(es ? "Los simuladores y su documentación tienen fines didácticos y no sustituyen la validación de una instalación real." :
       "The simulators and documentation are educational and do not replace validation of a real installation.");
 }
 
-function privacy(locale, prefix, environmentProgress) {
+function privacy(locale, prefix, environmentProgress, identity) {
   const es = locale === "es";
   const ui = locales[locale];
   const github = a("GitHub Pages", "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement");
@@ -66,8 +72,8 @@ function privacy(locale, prefix, environmentProgress) {
   const githubTransfers = a(es ? "documenta" : "documents", "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#international-data-transfers");
   const aepd = a(es ? "Agencia Española de Protección de Datos" : "Spanish Data Protection Agency", "https://www.aepd.es/");
   return section(es ? "Responsable del tratamiento" : "Data controller", details(locale) +
-    "<p>" + esc(es ? "El domicilio del titular figura en el " : "The operator’s postal address is listed in the ") +
-    a(ui.notice, prefix + ui.paths.notice + "/") + ".</p>") +
+    (identity ? "<p>" + esc(es ? "El domicilio del titular figura en el " : "The operator’s postal address is listed in the ") +
+      a(ui.notice, prefix + ui.paths.notice + "/") + ".</p>" : "")) +
     section(es ? "Datos y finalidades" : "Data and purposes", p(es
       ? "Si nos escribes, tratamos tu dirección de correo, lo que incluyas en el mensaje y los datos técnicos necesarios para responder. Usamos estos datos para gestionar la consulta, sobre la base de nuestro interés legítimo en responder y mantener el canal de contacto."
       : "If you email us, we process your email address, what you include in the message and the technical information needed to reply. We use this information to manage your inquiry, based on our legitimate interest in responding and maintaining the contact channel.") +
@@ -105,7 +111,7 @@ export function corporateLegalPages({ production = false, environment = {}, envi
     const alt = locales[other].paths[type];
     const prefix = locale === "es" ? "../" : "../../";
     const sibling = type === "notice" ? "privacy" : "notice";
-    const body = type === "notice" ? notice(locale, identity) : privacy(locale, prefix, environmentProgress);
+    const body = type === "notice" ? notice(locale, identity) : privacy(locale, prefix, environmentProgress, identity);
     const html = `<!DOCTYPE html>
 <html lang="${locale}">
 <head>

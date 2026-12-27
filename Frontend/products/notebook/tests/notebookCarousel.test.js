@@ -498,3 +498,39 @@ test("renders minimal accessible arrows and thin segmented progress", async () =
   assert.match(styles, /\.notebook-carousel__position-label\s*\{[\s\S]*?clip:\s*rect\(0 0 0 0\)/u);
   assert.match(styles, /prefers-reduced-motion:[\s\S]*?\.notebook-carousel__segment\s*\{[\s\S]*?transition:\s*none/u);
 });
+
+test("a fast horizontal flick projects momentum without requiring a long drag", () => {
+  const { carousel } = setup();
+  const viewport = byClass(carousel.element, "notebook-carousel__viewport")[0];
+  const send = (type, x, y, timeStamp) => viewport.dispatchEvent(createEvent(type, { pointerType: "touch", pointerId: 7, clientX: x, clientY: y, timeStamp }));
+  send("pointerdown", 180, 120, 10);
+  send("pointermove", 158, 120, 20);
+  send("pointerup", 154, 120, 25);
+  assert.equal(carousel.getState().activeIndex, 1);
+});
+
+test("cancelled vertical gesture and stale velocity never turn a page", () => {
+  const { carousel } = setup();
+  const viewport = byClass(carousel.element, "notebook-carousel__viewport")[0];
+  const send = (type, x, y, timeStamp) => viewport.dispatchEvent(createEvent(type, { pointerType: "touch", pointerId: 8, clientX: x, clientY: y, timeStamp }));
+  send("pointerdown", 180, 120, 10);
+  send("pointermove", 175, 150, 20);
+  send("pointerup", 80, 175, 25);
+  assert.equal(carousel.getState().activeIndex, 0);
+  send("pointerdown", 180, 120, 100);
+  send("pointermove", 158, 120, 110);
+  send("pointerup", 155, 120, 300);
+  assert.equal(carousel.getState().activeIndex, 0);
+});
+
+test("capture transferred from the touched card does not cancel the carousel swipe", () => {
+  const { carousel } = setup();
+  const viewport = byClass(carousel.element, "notebook-carousel__viewport")[0];
+  const card = byClass(carousel.element, "notebook-carousel__card").find(item=>item.getAttribute("data-position")==="0");
+  const e = (type, x, timeStamp) => createEvent(type,{ pointerType:"touch",pointerId:5,clientX:x,clientY:100,timeStamp });
+  viewport.dispatchEvent(e("pointerdown",180,10));
+  viewport.dispatchEvent(e("pointermove",110,50));
+  card.dispatchEvent(e("lostpointercapture",110,60));
+  viewport.dispatchEvent(e("pointerup",110,200));
+  assert.equal(carousel.getState().activeIndex,1);
+});

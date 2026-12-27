@@ -24,3 +24,126 @@
   text-underline-offset: .22em;
 }
 .article-viewer__related a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* D2R editorial-industrial interaction system, V1.
+   Keep the approved identity, content and native navigation intact. */
+:root {
+  --d2r-panel: linear-gradient(155deg, #1a1e24 0%, #0e1116 56%);
+  --d2r-panel-border: rgba(242,240,236,.18);
+  --d2r-copper-light: #efa660;
+  --d2r-control: linear-gradient(#292e35,#15191e);
+  --d2r-control-primary: linear-gradient(#422e20,#211912);
+  --d2r-press-time: 90ms;
+  --d2r-release-time: 150ms;
+}
+
+/* Two independent simulators and four distinct environments; balanced shelves. */
+.simulator-catalog { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.environment-catalog { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.simulator-card, .environment-card {
+  border-radius: 12px;
+  border-color: var(--d2r-panel-border);
+  background: var(--d2r-panel);
+  box-shadow: inset 0 1px 0 #ffffff08, 0 14px 28px #0005;
+  transition: border-color var(--d2r-release-time) ease;
+}
+.simulator-card__content, .environment-card__content { padding: clamp(1rem,2vw,1.35rem); }
+.simulator-card__title, .environment-card__title { font-weight: 650; letter-spacing: -.025em; }
+.simulator-card__description, .environment-card__description { line-height: 1.55; }
+.simulator-card__eyebrow, .simulator-card__open-label,
+.experience-workspace__eyebrow, .experience-panel__label { color: var(--d2r-copper-light); }
+.simulator-card__media, .environment-card__media { border-bottom: 1px solid var(--d2r-panel-border); }
+.simulator-card__image { transition: transform 160ms ease; }
+.simulator-card__main, .environment-card__main { touch-action: manipulation; }
+.environment-card__menu-button { min-width: 44px; min-height: 44px; border-radius: 8px; }
+.topbar__nav, .language-selector { box-shadow: inset 0 1px 0 #ffffff12, 0 4px 12px #0004; }
+.topbar__nav::before { background: linear-gradient(#33373d,#24282e); border-color: #67666a; }
+.language-selector__option[aria-pressed="true"] { color: #050505; background: var(--d2r-copper-light); }
+
+.experience-panel, .experience-card {
+  border-radius: 12px;
+  border-color: var(--d2r-panel-border);
+  background: var(--d2r-panel);
+}
+.environment-theory__content > h2 { font-size: clamp(1.7rem,3vw,2.4rem); line-height: 1.16; letter-spacing: -.035em; text-wrap: balance; }
+.environment-theory__content > p { max-inline-size: 72ch; font-size: clamp(1rem,1.2vw,1.125rem); line-height: 1.72; }
+.environment-theory__content > picture { display: block; }
+.environment-theory__content .experience-media__asset { border-radius: 8px; border: 1px solid var(--d2r-panel-border); }
+.environment-theory-index summary, .environment-theory-index a { min-height: 44px; }
+.environment-theory-index > summary { background: var(--d2r-control); }
+.environment-theory-index a[aria-current="page"] { color: var(--color-ink); }
+.environment-theory__actions { display: flex; justify-content: flex-end; gap: .75rem; }
+
+/* Shared pressed-state response: visual feedback on press, navigation on click.
+   No wait, no JS dependency, no new network requests. */
+:is(.experience-action,.notebook-carousel__control,.notebook-carousel__filter-toggle,.environment-card__menu-button) {
+  border: 1px solid #52575e;
+  border-radius: 8px;
+  background: var(--d2r-control);
+  color: var(--color-ink);
+  box-shadow: 0 3px 0 #080a0b, inset 0 1px 0 #ffffff10;
+  touch-action: manipulation;
+  transition: transform var(--d2r-release-time) ease-out, border-color var(--d2r-release-time) ease-out, box-shadow var(--d2r-release-time) ease-out;
+}
+.experience-action--primary,
+.environment-theory__actions .experience-action--primary:is(:hover,:focus-visible) {
+  border-color: var(--brand-primary);
+  background: var(--d2r-control-primary);
+  color: var(--color-ink);
+  box-shadow: 0 3px 0 #74400a, inset 0 1px 0 #ffffff14;
+}
+:is(.experience-action,.notebook-carousel__control,.notebook-carousel__filter-toggle,.environment-card__menu-button,.language-selector__option,.topbar__link):not(:disabled):active {
+  transform: translateY(2px) scale(.98);
+  transition-duration: var(--d2r-press-time);
+  box-shadow: inset 0 2px 6px #0006;
+}
+:is(.simulator-card__main,.environment-card__main):active { opacity: .92; }
+:is(.experience-action,.notebook-carousel__control,.notebook-carousel__filter-toggle,.environment-card__menu-button,.topbar__link,.language-selector__option):focus-visible {
+  outline: 2px solid var(--d2r-copper-light);
+  outline-offset: 3px;
+}
+.experience-action:disabled { opacity: .6; cursor: default; }
+.notebook-carousel__track {
+  transform: translate3d(var(--d2r-drag-x,0px),0,0);
+}
+.notebook-carousel__track[data-settling="true"] {
+  transition: transform 150ms cubic-bezier(.2,.8,.2,1);
+}
+@media (max-width: 767px) {
+  .simulator-catalog, .environment-catalog { grid-template-columns: minmax(0,1fr); }
+  .environment-theory__actions .experience-action { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notebook-carousel__track[data-settling="true"],
+  .simulator-card__image, .topbar__nav::before,
+  :is(.experience-action,.notebook-carousel__control,.notebook-carousel__filter-toggle,.environment-card__menu-button,.language-selector__option,.topbar__link) {
+    transition: none;
+  }
+  :is(.experience-action,.notebook-carousel__control,.notebook-carousel__filter-toggle,.environment-card__menu-button,.language-selector__option,.topbar__link):not(:disabled):active {
+    transform: none;
+  }
+  .notebook-carousel__track { transform: none; }
+}
+
+/* The card remains a single link, with a visibly actionable label at the
+   same baseline across both machines (no nested button). */
+.simulator-card__main { grid-template-rows: auto 1fr; align-content: stretch; }
+.simulator-card__content { grid-template-rows: auto auto auto 1fr auto; }
+.simulator-card__note { color: var(--color-ink-soft); }
+.simulator-card__open-label {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  margin-top: .55rem;
+  padding: .6rem .95rem;
+  border: 1px solid var(--brand-primary);
+  border-radius: 8px;
+  background: var(--d2r-control-primary);
+  color: var(--color-ink);
+  box-shadow: 0 3px 0 #74400a, inset 0 1px 0 #ffffff14;
+  font-size: .86rem;
+}
+.simulator-card__open-label::after { content: "→"; color: var(--d2r-copper-light); }
+.simulator-card__main:active .simulator-card__open-label { box-shadow: inset 0 2px 6px #0006; }

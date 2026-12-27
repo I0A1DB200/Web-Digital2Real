@@ -116,7 +116,7 @@ export function corporateLegalPages({ production = false, environment = {}, envi
   <title>${esc(ui[type])} | Digital2Real</title>
   <link rel="canonical" href="${origin}/${route}/">
   <link rel="alternate" hreflang="${other}" href="${origin}/${alt}/">
-  <link rel="icon" href="${prefix}assets/brand/favicon.ico">
+  <link rel="icon" href="${prefix}assets/brand/favicon.ico?v=d2r-5">
   <link rel="stylesheet" href="${prefix}styles/corporate-legal.css">
 </head>
 <body>

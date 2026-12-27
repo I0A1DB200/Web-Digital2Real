@@ -83,7 +83,7 @@ ${alternate}
   <meta property="og:title" content="${e(p.title)}">
   <meta property="og:description" content="${e(p.description)}">
   <meta property="og:url" content="${canonical}">
-  <link rel="icon" href="/assets/brand/favicon.ico?v=d2r-4">
+  <link rel="icon" href="/assets/brand/favicon.ico?v=d2r-5">
   <link rel="stylesheet" href="/styles/brand.css">
   <link rel="stylesheet" href="/styles/seo-pilot.css">
 </head>
@@ -91,7 +91,7 @@ ${alternate}
   <header class="masthead">
     <nav class="wrap navigation" aria-label="${e(p.navigation)}">
       <a class="brand" href="/">
-        <img src="/assets/brand/d2r-isotipo-approved-dark.png" alt="" width="34" height="34">
+        <img src="/assets/brand/d2r-v4-mobile.webp" alt="" width="34" height="34">
         <span>Digital2Real</span>
       </a>
       <a class="language" lang="${other}" hreflang="${other}" href="${localePages[other].path}">${other === "en" ? "English" : "Español"}</a>

@@ -30,7 +30,7 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
   padding: 0 max(1rem,env(safe-area-inset-right)) 0 max(1rem,env(safe-area-inset-left));
   border-bottom: 1px solid var(--ws-line); background: var(--ws-bg); position: sticky; top: 0; z-index: 4;
 }
-[data-d2r-shell] > header img { width: 7rem; max-height: 2rem; object-fit: contain; }
+[data-d2r-shell] > header img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
 [data-d2r-shell] > header > nav { display: flex; flex: 1; justify-content: center; gap: .3rem; }
 [data-d2r-shell] > header > nav button {
   display: inline-flex; gap: .4rem; align-items: center; min-height: 3.25rem;
@@ -137,7 +137,7 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
   [data-d2r-shell] > header { padding-block: .45rem; gap: .4rem .65rem; }
   [data-d2r-shell] > header > nav { display: none; }
   [data-d2r-shell] > header > select,[data-d2r-shell] .d2r-mobile-explorer { display: block; justify-self: start; }
-  [data-d2r-shell] > header img { width: 5.5rem; }
+  [data-d2r-shell] > header img { width: 2.25rem; height: 2.25rem; }
   [data-d2r-shell] :is(button,select) { min-height: 44px; }
   .d2r-scene-layout,.d2r-hardware,.d2r-software,.d2r-diagnostics { grid-template-columns: minmax(0,1fr); }
   .d2r-stage { height: clamp(12rem,43dvh,28rem); }

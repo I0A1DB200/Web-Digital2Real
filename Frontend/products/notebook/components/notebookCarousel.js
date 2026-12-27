@@ -27,6 +27,7 @@ export function createNotebookCarousel(articles, onOpen, {
   let activeIndex = 0;
   let menuExpanded = false;
   let pointerStart = null;
+  let suppressClickUntil = 0;
 
   const element = documentRef.createElement("section");
   element.className = "notebook-carousel";
@@ -209,22 +210,69 @@ export function createNotebookCarousel(articles, onOpen, {
     }
   }
 
+  // Keep the existing accessible controls. A horizontal touch drag follows the
+  // finger; vertical scrolling, taps and keyboard activation retain their meaning.
+  const now = event => Number.isFinite(event.timeStamp) ? event.timeStamp : 0;
+  function setDrag(x, settle = false) {
+    if (settle) track.setAttribute("data-settling", "true");
+    else track.removeAttribute("data-settling");
+    track.style?.setProperty("--d2r-drag-x", `${x}px`);
+  }
+
   function handlePointerDown(event) {
-    if (event.pointerType === "mouse") return;
-    pointerStart = { x: event.clientX, y: event.clientY };
+    if (event.pointerType === "mouse" || event.isPrimary === false || pointerStart) return;
+    if (event.target?.closest?.(".notebook-carousel__control")) return;
+    suppressClickUntil = 0;
+    setDrag(0);
+    pointerStart = { id: event.pointerId, x: event.clientX, y: event.clientY,
+      lastX: event.clientX, lastTime: now(event), velocity: 0, horizontal: false };
+  }
+
+  function handlePointerMove(event) {
+    const p = pointerStart;
+    if (!p || p.id !== event.pointerId) return;
+    const dx = event.clientX - p.x;
+    const dy = event.clientY - p.y;
+    if (!p.horizontal) {
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+        pointerStart = null;
+        return;
+      }
+      if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) return;
+      p.horizontal = true;
+      viewport.setPointerCapture?.(event.pointerId);
+    }
+    const dt = now(event) - p.lastTime;
+    if (dt > 0) p.velocity = (event.clientX - p.lastX) / dt;
+    p.lastX = event.clientX;
+    p.lastTime = now(event);
+    const limit = Math.max(100, (viewport.clientWidth || 320) * 0.7);
+    setDrag(Math.max(-limit, Math.min(limit, dx)));
   }
 
   function handlePointerUp(event) {
-    if (!pointerStart || event.pointerType === "mouse") return;
-    const horizontal = event.clientX - pointerStart.x;
-    const vertical = event.clientY - pointerStart.y;
+    const p = pointerStart;
+    if (!p || event.pointerType === "mouse" || p.id !== event.pointerId) return;
+    const horizontal = event.clientX - p.x;
+    const vertical = event.clientY - p.y;
     pointerStart = null;
-    if (Math.abs(horizontal) < SWIPE_THRESHOLD || Math.abs(horizontal) <= Math.abs(vertical)) return;
-    move(horizontal < 0 ? 1 : -1);
+    const isSwipe = p.horizontal || (Math.abs(horizontal) >= SWIPE_THRESHOLD && Math.abs(horizontal) > Math.abs(vertical));
+    // Short, deliberate flicks can complete a swipe. A last-moment reversal
+    // matters, and a stationary pause does not inherit stale velocity.
+    const velocity = now(event) - p.lastTime <= 90 ? p.velocity : 0;
+    const projected = horizontal + Math.max(-65, Math.min(65, velocity * 75));
+    if (isSwipe) suppressClickUntil = now(event) + 350;
+    if (isSwipe && Math.abs(projected) >= SWIPE_THRESHOLD) {
+      setDrag(0);
+      move(projected < 0 ? 1 : -1);
+    } else {
+      setDrag(0, p.horizontal);
+    }
   }
 
   function handlePointerCancel() {
     pointerStart = null;
+    setDrag(0, true);
   }
 
   previous.addEventListener("click", () => move(-1));
@@ -232,8 +280,20 @@ export function createNotebookCarousel(articles, onOpen, {
   filterToggle.addEventListener("click", () => setMenuExpanded(!menuExpanded));
   element.addEventListener("keydown", handleKeydown);
   viewport.addEventListener("pointerdown", handlePointerDown);
+  viewport.addEventListener("pointermove", handlePointerMove);
   viewport.addEventListener("pointerup", handlePointerUp);
   viewport.addEventListener("pointercancel", handlePointerCancel);
+  viewport.addEventListener("lostpointercapture", event => {
+    if (event.target === viewport && pointerStart?.horizontal) handlePointerCancel();
+  });
+  viewport.addEventListener("click", event => {
+    // A drag is not an article activation; keyboard clicks (detail 0) still work.
+    if (suppressClickUntil && event.detail !== 0 && now(event) <= suppressClickUntil) {
+      suppressClickUntil = 0;
+      event.preventDefault();
+      event.stopImmediatePropagation?.();
+    }
+  }, true);
   render();
 
   return Object.freeze({

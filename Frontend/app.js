@@ -5,7 +5,7 @@ import { getNotebook } from "./generated/notebooks/notebook.js";
 
 import { createFooter } from "./components/footer.js";
 import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-identity-5";
-import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js";
+import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js?v=d2r-fluid-1";
 import { createNotebookMotorHero } from "./products/notebook/components/notebookMotorHero.js";
 import { createArticleViewer } from "./components/articleViewer.js";
 import { createSimulatorCatalog } from "./components/simulatorCatalog.js";

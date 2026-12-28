@@ -1,5 +1,14 @@
 # Project Status
 
+## 2026-12-28 — Notebook editorial pilot
+
+| State | Evidence and delivery |
+|---|---|
+| Draft | Warm editorial Notebook carousel using canonical note data; 23 existing focused tests pass. |
+| Blocked | Chromium binary unavailable in the execution environment; actual desktop/mobile browser QA and production assets remain unverified. |
+| Next | Review draft, run full site and visual regression, refine before integration; no publication performed. |
+
+
 ## Project Version
 
 | Status | Value |

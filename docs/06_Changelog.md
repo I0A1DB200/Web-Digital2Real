@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 — Notebook editorial pilot (draft)
+
+- Propose a warm-paper Notebook carousel with existing articles, filters and controls; keep other product surfaces unchanged.
+- Browser, desktop/mobile visual and full integration QA remain pending; do not merge or publish until completed.
+
+
 ## 2026-12-19 · ENV-002 illustrated theory
 
 - Integrated 11 bilingual field instrumentation lessons, four module groups and responsive WebP assets. Existing practice IDs and results are unchanged; new theory uses independent completion IDs.

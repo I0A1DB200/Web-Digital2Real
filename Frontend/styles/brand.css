@@ -5,6 +5,16 @@
   --brand-primary-soft: rgba(179, 96, 2, 0.18);
   --brand-primary-muted: rgba(179, 96, 2, 0.62);
 
+  /* Warm editorial palette for the Notebook landing surface. */
+  --notebook-paper: #f7f3eb;
+  --notebook-card-paper: #fffdf9;
+  --notebook-graphite: #222426;
+  --notebook-secondary: #55595b;
+  --notebook-rule: #c9c4ba;
+  --notebook-orange: #f15a24;
+  --notebook-orange-text: #a9360c;
+  --notebook-orange-soft: #ffeadc;
+
   /* Editorial backgrounds and surfaces */
   --color-bg: #050505;
   --color-bg-soft: #0a0a0a;
@@ -49,3 +59,4 @@
   --duration-quick: 0.32s;
   --reveal-offset: 28px;
 }
+

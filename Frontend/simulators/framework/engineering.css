@@ -1,3 +1,5 @@
+@import url("../../styles/d2r-ux-tokens.css?v=2");
+
 body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
 [data-d2r-shell] {
   --ws-bg: #0b0d10;
@@ -206,4 +208,47 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
   [data-d2r-shell] :is(button[data-command],.d2r-camera-button,.d2r-primary):not(:disabled):active {
     transition: none; transform: none;
   }
+}
+
+/* Shared D2R V2 diagnostics surface. No simulator state changes. */
+[data-d2r-shell] {
+ --ws-bg:var(--d2r-v2-bg); --ws-panel:var(--d2r-v2-graphite);
+ --ws-line:var(--d2r-v2-line); --ws-copy:var(--d2r-v2-ink);
+ --ws-muted:var(--d2r-v2-muted); --ws-accent:var(--d2r-v2-action);
+}
+[data-d2r-shell] > header { background:#0a0c0f; border-bottom-color:#51555c; }
+[data-d2r-shell] > header > nav [aria-current="page"] {
+ border-bottom-color:var(--d2r-v2-action); background:#2a211a;
+ border-radius:8px 8px 0 0;
+}
+[data-d2r-shell] .d2r-controls,
+[data-d2r-shell] :is(.d2r-status,.d2r-inspector,.d2r-instruments,.d2r-space>nav,.d2r-software .d2r-center) {
+ background:var(--d2r-v2-panel); border-radius:12px;
+ border-color:var(--d2r-v2-line); box-shadow:inset 0 1px 0 #ffffff10;
+}
+[data-d2r-shell] .d2r-stage {
+ border-radius:12px;border-color:#5a6068;box-shadow:0 12px 24px #0007;
+}
+[data-d2r-shell] .d2r-status-summary { background:#171d24; padding:.8rem; }
+[data-d2r-shell] .d2r-status { padding:.65rem .8rem; }
+[data-d2r-shell] .d2r-status :is(.metric,.hmi-counts,.kv),[data-d2r-shell] .d2r-watch-grid {
+ font-family:var(--d2r-v2-mono);font-variant-numeric:tabular-nums;
+}
+[data-d2r-shell] .d2r-status .metric { padding-block:.45rem; }
+[data-d2r-shell] .d2r-controls { padding:.7rem; }
+[data-d2r-shell] :is(button[data-command],.d2r-camera-button,.d2r-primary):not(:disabled) {
+ background:var(--d2r-v2-control); border-color:#696e76; border-radius:var(--d2r-v2-control-radius);
+ box-shadow:var(--d2r-v2-control-depth);
+}
+[data-d2r-shell] :is([data-command="start"],#play,.d2r-primary):not(:disabled) {
+ background:var(--d2r-v2-primary); border-color:var(--d2r-v2-copper);color:var(--d2r-v2-ink);
+ box-shadow:0 3px 0 #74400a,inset 0 1px 0 #ffffff14;
+}
+[data-d2r-shell] :is(button[data-command],.d2r-camera-button,.d2r-primary):not(:disabled):active { box-shadow:inset 0 2px 6px #0008; }
+[data-d2r-shell] .d2r-watch-grid th { background:#181d24; color:var(--d2r-v2-secondary); }
+[data-d2r-shell] .d2r-tabbar [aria-pressed="true"] { color:var(--d2r-v2-action); }
+[data-d2r-shell] .d2r-library { background:var(--d2r-v2-panel);border-radius:12px; }
+@media(max-width:760px) {
+ [data-d2r-shell] .d2r-controls { padding:.5rem; }
+ [data-d2r-shell] .d2r-scene-layout { gap:.65rem; }
 }

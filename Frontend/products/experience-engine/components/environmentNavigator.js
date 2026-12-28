@@ -91,6 +91,7 @@ export function createEnvironmentNavigator({
       appendText(documentRef, content, "span", "environment-card__title", environmentTitle(environment));
       appendText(documentRef, content, "span", "environment-card__description", localizeEnvironmentPresentation(environment, locale).description);
       appendText(documentRef, content, "span", "environment-card__count", ui.experienceCount(environment.capacity));
+      appendText(documentRef, content, "span", "environment-card__open-label", ui.openEnvironment);
       main.appendChild(content);
       main.addEventListener("click", () => {
         requestView({ environmentId: environment.id });

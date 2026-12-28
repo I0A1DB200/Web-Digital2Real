@@ -1107,6 +1107,7 @@ test("ENV-002 localizes catalog, accessible labels, environment and Theory title
     assert.equal(image.src, "./generated/experience-engine/environments/ENV-002-field-instrumentation.png");
     const main = navigator.element.find(item => item.className === "environment-card__main");
     assert.ok(main.attributes["aria-label"].endsWith(expectedTitle));
+    assert.equal(navigator.element.find(item => item.className === "environment-card__open-label").text, language === "es" ? "Abrir entorno" : "Open environment");
     main.click();
     assert.ok(navigator.element.find(item => item.text === expectedTitle));
     assert.equal(navigator.element.find(item => item.className === "environment-stage__image").alt, expectedTitle);

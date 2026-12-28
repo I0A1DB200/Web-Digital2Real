@@ -33,3 +33,28 @@ Referencia: [Apple Design, Emil Kowalski](https://github.com/emilkowalski/skills
 Ensayo en rama aislada. Revisar la interfaz y la respuesta a gestos, probar
 el build publish y preservar la separación de accesos. Sin merge ni despliegue
 hasta autorización expresa y la compuerta de publicación habitual.
+
+## V2 — criterios visuales aprobados (28/12/2026)
+
+La portada es Notebook directamente: no titular publicitario, no escena
+introductoria, no animación que bloquee el carrusel. Se conserva H1 localizado,
+metadatos y ruta de entrada. Estilo editorial-industrial V2 aislado en
+`Frontend/styles/ux-v2.css`; paleta, materiales y tiempos compartidos en
+`Frontend/styles/d2r-ux-tokens.css`, consumidos también por el framework 3D.
+
+Criterios aprobados (referencia del mood board + guía Apple Design):
+1. Minimalismo: priorizar el carrusel y la acción real.
+2. Profundidad: superficies y pulsación con contraste; evitar sombras sobre
+   texto o evidencias.
+4. Material translúcido: solo navegación, con fondo opaco de respaldo.
+6. Microinteracciones: feedback en :active, transición corta, sin bloquear
+   entradas, swipe existente y teclado.
+7. Modo oscuro consistente, contraste y foco visible.
+8. Máquinas industriales e imágenes ya aprobadas como protagonistas;
+   no alterar señales, posiciones, hotspot, gráficos, escalas ni planos.
+9. Tipografía editorial y lectura técnica, sin titulares gigantes.
+La composición móvil es de una fila compacta; las secciones de teoría
+pueden usar dos columnas de escritorio, manteniendo el orden DOM.
+La interfaz privada de Mi D2R se valida aparte; no está en la publicación
+corporativa. No introducir IA, librerías, imágenes, fuentes o recursos
+pesados, pagos ni cambios de datos. Propuesta, no release automático.

@@ -323,7 +323,7 @@
   pointer-events: auto;
 }
 
-.notes-section:not([data-motor-state="scene-entering"]):not([data-motor-state="settled"])
+.notes-section:not(.notes-section--direct):not([data-motor-state="scene-entering"]):not([data-motor-state="settled"])
   .notebook-carousel .notebook-card {
   opacity: 0 !important;
 }
@@ -1480,4 +1480,47 @@
   .notebook-carousel__segment {
     transition: none;
   }
+}
+
+
+/* Notebook-first landing: the content is usable immediately, without a
+   hero, entrance animation or motor scene. Legacy motor styling stays
+   available to the isolated component and does not gate the new entry. */
+.notes-section.notes-section--direct {
+  padding-top: clamp(.5rem, 1.8vw, 1.4rem);
+  border: 0;
+  overflow: hidden;
+  min-width: 0;
+}
+.notebook-direct-heading {
+  position: relative;
+  margin: 0 0 clamp(1rem, 2vw, 1.8rem);
+}
+.notebook-direct-heading h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+.notes-section--direct .notebook-carousel-host {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  pointer-events: auto;
+}
+.notes-section--direct :is(.notebook-carousel__filters,.notebook-carousel__responsive-filters) {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.notes-section--direct .notebook-carousel__control {
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  .notes-section.notes-section--direct { padding-top: .25rem; }
+  .notebook-direct-heading { margin-bottom: .85rem; }
+  .notes-section--direct .notebook-carousel__controls { margin-top: 20px; }
 }

@@ -155,13 +155,15 @@ test("settles immediately without animated work for reduced motion", () => {
   assert.equal(windowRef.listeners.size, 0);
 });
 
-test("mounts one motor image in a unified scene with staged cards and filters", async () => {
+test("lands directly on the Notebook; retains the isolated motor presentation styles", async () => {
   const [application, styles] = await Promise.all([
     readFile(new URL("../../../app.js", import.meta.url), "utf8"),
     readFile(new URL("../../../styles/notebook.css", import.meta.url), "utf8")
   ]);
-  assert.match(application, /<section class="notes-section"[\s\S]*notebook-motor-host[\s\S]*notebook-carousel-host/u);
-  assert.doesNotMatch(application, /<header class="editorial-hero[^>]*>[\s\S]*notebook-motor-host[\s\S]*<\/header>/u);
+  assert.match(application, /<section class="notes-section notes-section--direct"[\s\S]*<h1 id="notes-title"[\s\S]*notebook-carousel-host/u);
+  assert.doesNotMatch(application, /editorial-hero|notebook-motor-host|createNotebookMotorHero|applyCharacterReveal/u);
+  assert.match(styles, /\.notes-section--direct \.notebook-carousel-host\s*\{[\s\S]*?opacity:\s*1;[\s\S]*?pointer-events:\s*auto/u);
+  assert.match(styles, /\.notes-section:not\(\.notes-section--direct\)/u);
   assert.match(styles, /data-motor-state="scene-entering"\] \.notebook-motor__image/u);
   assert.match(styles, /@keyframes notebook-motor-unified-entry/u);
   assert.doesNotMatch(styles, /motor-entering|motor-active|cards-assembling|motor-backgrounding|filters-revealing/u);

@@ -1,0 +1,25 @@
+/* D2R approved mood board: shared interaction and presentation tokens.
+   Technical signals remain separate from navigational copper. */
+:root {
+  --d2r-v2-bg: #050505;
+  --d2r-v2-graphite: #0e1116;
+  --d2r-v2-raised: #181d24;
+  --d2r-v2-ink: #f2f0ec;
+  --d2r-v2-secondary: #c8c7c3;
+  --d2r-v2-muted: #a7a9ae;
+  --d2r-v2-action: #efa660;
+  --d2r-v2-copper: #b36002;
+  --d2r-v2-signal: #2bc4df;
+  --d2r-v2-line: #363b42;
+  --d2r-v2-panel: linear-gradient(145deg,#191e25 0%,#10141a 55%,#0e1116 100%);
+  --d2r-v2-control: linear-gradient(180deg,#323942,#1b2027 55%,#14181e);
+  --d2r-v2-primary: linear-gradient(180deg,#4b3424,#2c2018 65%,#241910);
+  --d2r-v2-depth: 0 16px 38px #0007,inset 0 1px 0 #ffffff0f;
+  --d2r-v2-control-depth: 0 3px 0 #06080a,inset 0 1px 0 #ffffff14;
+  --d2r-v2-radius: 16px;
+  --d2r-v2-control-radius: 10px;
+  --d2r-v2-press: 90ms;
+  --d2r-v2-release: 170ms;
+  --d2r-v2-ease: cubic-bezier(.2,.8,.2,1);
+  --d2r-v2-mono: ui-monospace,SFMono-Regular,Consolas,monospace;
+}

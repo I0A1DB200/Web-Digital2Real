@@ -6,13 +6,11 @@ import { getNotebook } from "./generated/notebooks/notebook.js";
 import { createFooter } from "./components/footer.js";
 import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-identity-5";
 import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js?v=d2r-fluid-1";
-import { createNotebookMotorHero } from "./products/notebook/components/notebookMotorHero.js";
 import { createArticleViewer } from "./components/articleViewer.js";
 import { createSimulatorCatalog } from "./components/simulatorCatalog.js";
 import { createSimulatorViewer } from "./components/simulatorViewer.js";
 import { createAbout } from "./components/about.js";
-import { applyCharacterReveal } from "./components/heroTextReveal.js";
-import { createExperienceWorkspace } from "./products/experience-engine/components/experienceWorkspace.js?v=d2r-env-003-theory-1";
+import { createExperienceWorkspace } from "./products/experience-engine/components/experienceWorkspace.js?v=d2r-ux-v2";
 
 import { parseRoute, formatRoute, parentRoute, preserveLabViewport } from "./navigation/labRoutes.js";
 import { scrollToContent } from "./components/scrollToContent.js";
@@ -75,7 +73,6 @@ let activeExperienceWorkspace = null;
 let activeNavbar = null;
 let activeFooter = null;
 let activeExperienceId = null;
-let activeNotebookMotorHero = null;
 let experienceLabPage = null;
 let experienceLabReady = null;
 let routeRevision = 0;
@@ -135,7 +132,7 @@ async function renderRoute() {
     ? null : window.history.state?.d2r;
   routing = true;
   let route = parseRoute(window.location.hash);
-  // Stop old hero/Player smooth scrolling before its content is replaced, including Back/Forward.
+  // Stop old view/Player smooth scrolling before its content is replaced, including Back/Forward.
   if (activeRoute.experienceId || !route.environmentId) {
     window.scrollTo({ top: window.scrollY, left: 0, behavior: 'instant' });
   }
@@ -208,8 +205,6 @@ function renderView(view) {
   }
 
   disconnectRevealObserver();
-  activeNotebookMotorHero?.destroy();
-  activeNotebookMotorHero = null;
   activeNotebookCarousel = null;
   closeArticle();
   closeSimulatorViewer();
@@ -237,7 +232,6 @@ function renderView(view) {
   }
   updateFooterVisibility();
   updateNavigationLanguage();
-  activeNotebookMotorHero?.initialise(main.querySelector(".notes-section"));
 
   initialiseRevealAnimations();
 }
@@ -245,50 +239,23 @@ function renderView(view) {
 function renderEngineeringNotesView() {
   const section = document.createElement("section");
   section.className = "engineering-view";
-  section.setAttribute("aria-labelledby", "home-title");
-
+  section.setAttribute("aria-labelledby", "notes-title");
   section.innerHTML = `
-    <header class="editorial-hero reveal">
-      <h1 id="home-title">${site.home.title}</h1>
-      <button class="editorial-hero__arrow" type="button" aria-label="${site.home.notebookLabel}">
-        <svg viewBox="0 0 100 120" aria-hidden="true" focusable="false">
-          <path d="M12 10 C80 10 82 48 66 100 M48 78 L66 101 L88 83" />
-        </svg>
-      </button>
-    </header>
-
-    <section class="notes-section" aria-labelledby="notes-title">
-      <header class="section-introduction reveal">
-        <div>
-          <h2 id="notes-title">${site.engineeringNotes.title}</h2>
-        </div>
+    <section class="notes-section notes-section--direct">
+      <header class="notebook-direct-heading">
+        <h1 id="notes-title">${site.engineeringNotes.title}</h1>
       </header>
-      <div class="notebook-notes-composition">
-        <div class="notebook-motor-host"></div>
-        <div class="notebook-carousel-host"></div>
-      </div>
+      <div class="notebook-carousel-host"></div>
     </section>
-
   `;
 
-  const heroHeading = section.querySelector(".editorial-hero h1");
-  if (heroHeading instanceof HTMLElement) applyCharacterReveal(heroHeading, { stagger: 32, duration: 480 });
-  section.querySelector('.editorial-hero__arrow').addEventListener('click', () => {
-    scrollToContent(section.querySelector('#notes-title'), { focus: true });
-  });
-
   const carouselHost = section.querySelector(".notebook-carousel-host");
-  const motorHost = section.querySelector(".notebook-motor-host");
-
-  if (!(carouselHost instanceof HTMLElement) || !(motorHost instanceof HTMLElement)) {
+  if (!(carouselHost instanceof HTMLElement)) {
     throw new Error("Digital2Real could not render the Engineering Notes composition.");
   }
 
   activeNotebookCarousel = createNotebookCarousel(notebook, openArticle);
   carouselHost.appendChild(activeNotebookCarousel.element);
-  activeNotebookMotorHero = createNotebookMotorHero();
-  motorHost.appendChild(activeNotebookMotorHero.element);
-
   return section;
 }
 
@@ -427,23 +394,15 @@ localePreference.subscribe((locale, pending) => {
   if (activeSimulator) activeSimulatorViewer?.update(activeSimulator);
   activeNotebookCarousel?.updateArticles(notebook);
   if (activeArticleViewer) activeArticleViewer.updateArticle(notebook.find(article => article.id === activeArticleViewer.getArticleId()));
-  const textUpdates = {
-    ".editorial-hero h1": site.home.title,
-    "#notes-title": site.engineeringNotes.title
-  };
-  if (currentView === "engineering-notes") for (const [selector, text] of Object.entries(textUpdates)) {
-    const element = app.querySelector(selector);
-    if (element) {
-      element.textContent = text;
-      if (selector === ".editorial-hero h1") applyCharacterReveal(element, { stagger: 32, duration: 480 });
-    }
+  if (currentView === "engineering-notes") {
+    const heading = app.querySelector("#notes-title");
+    if (heading) heading.textContent = site.engineeringNotes.title;
   }
   if (currentView === 'about') {
     disconnectRevealObserver();
     app.querySelector('.about-view')?.replaceWith(createAbout(site));
     initialiseRevealAnimations();
   }
-  app.querySelector('.editorial-hero__arrow')?.setAttribute('aria-label', site.home.notebookLabel);
   updateNavigationLanguage();
   activeFooter?.update(site);
 });

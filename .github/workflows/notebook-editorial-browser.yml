@@ -88,6 +88,15 @@ jobs:
               await page.locator('dialog.simulator-viewer').focus();
               await page.keyboard.press('Escape');
               await page.locator('dialog.simulator-viewer').waitFor({state:'detached'});
+              await page.locator('.home-discovery__simulators .home-discovery__card').nth(1).click();
+              await page.locator('dialog.simulator-viewer[open]').waitFor();
+              const secondSimulator = page.frameLocator('dialog.simulator-viewer iframe');
+              await secondSimulator.locator('[data-d2r-shell] > header img').waitFor({state:'visible'});
+              assert.ok((await secondSimulator.locator('[data-d2r-shell] > header img').getAttribute('src')).includes('d2r-notebook-mark.svg'), 'Cobot uses the approved logo');
+              await page.screenshot({path:'notebook-cobot-'+width+'.png',fullPage:true});
+              await page.locator('dialog.simulator-viewer').focus();
+              await page.keyboard.press('Escape');
+              await page.locator('dialog.simulator-viewer').waitFor({state:'detached'});
               const previous = await page.locator('.notebook-card[aria-current="true"] h2').innerText();
               await page.locator('.notebook-carousel__control--next').click();
               const next = await page.locator('.notebook-card[aria-current="true"] h2').innerText();

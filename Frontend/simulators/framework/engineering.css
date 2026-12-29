@@ -252,3 +252,61 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
  [data-d2r-shell] .d2r-controls { padding:.5rem; }
  [data-d2r-shell] .d2r-scene-layout { gap:.65rem; }
 }
+
+
+/* Editorial shell around the independent simulation; preserve the canvas and status signals. */
+body:has([data-d2r-shell]) { background: var(--notebook-paper); }
+[data-d2r-shell] {
+  --ws-bg: var(--notebook-paper);
+  --ws-panel: var(--notebook-card-paper);
+  --ws-line: var(--notebook-rule);
+  --ws-copy: var(--notebook-graphite);
+  --ws-muted: var(--notebook-secondary);
+  --ws-accent: var(--notebook-orange-text);
+  --d2r-v2-graphite: var(--notebook-card-paper);
+  --d2r-v2-line: var(--notebook-rule);
+  --d2r-v2-ink: var(--notebook-graphite);
+  --d2r-v2-secondary: var(--notebook-secondary);
+  --d2r-v2-muted: var(--notebook-secondary);
+  --d2r-v2-panel: var(--notebook-card-paper);
+  --d2r-v2-control: var(--notebook-card-paper);
+  --d2r-v2-primary: var(--notebook-orange-text);
+  --d2r-v2-action: var(--notebook-orange-text);
+  --d2r-v2-copper: var(--notebook-orange-text);
+  --d2r-v2-control-depth: 0 2px 0 var(--notebook-rule);
+  background: var(--notebook-paper);
+  color: var(--notebook-graphite);
+  color-scheme: light;
+}
+[data-d2r-shell] > header {
+  background: var(--notebook-graphite);
+  color: var(--notebook-paper);
+  border-color: var(--notebook-rule);
+  color-scheme: dark;
+}
+[data-d2r-shell] > header :is(button,select) {
+  color: var(--notebook-paper);
+  background: var(--notebook-graphite);
+  border-color: var(--notebook-rule);
+}
+[data-d2r-shell] > header .d2r-language [aria-pressed="true"] {
+  background: var(--notebook-orange);
+  color: var(--notebook-graphite);
+}
+[data-d2r-shell] :is(button,select,input[type="search"]) {
+  color: var(--notebook-graphite);
+  background: var(--notebook-card-paper);
+  border-color: var(--notebook-rule);
+}
+[data-d2r-shell] :is([data-command="start"],#play,.d2r-primary):not(:disabled) {
+  color: var(--notebook-card-paper);
+  background: var(--notebook-orange-text);
+  border-color: var(--notebook-orange-text);
+  box-shadow: none;
+}
+[data-d2r-shell] .d2r-status-summary,
+[data-d2r-shell] .d2r-watch-grid th { background: var(--notebook-card-paper); }
+[data-d2r-shell] .d2r-watch-grid [aria-current="true"] { background: var(--notebook-orange-soft); }
+[data-d2r-shell] a { color: var(--notebook-orange-text); }
+[data-d2r-shell] .d2r-code { color: var(--notebook-paper); }
+[data-d2r-shell] :focus-visible { outline-color: var(--notebook-orange-text); }

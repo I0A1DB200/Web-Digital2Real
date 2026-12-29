@@ -44,6 +44,11 @@ jobs:
               page.on('pageerror', e => errors.push(e.message));
               await page.goto('http://127.0.0.1:8765/Frontend/', {waitUntil:'networkidle'});
               await page.locator('.notebook-card[aria-current="true"]').waitFor();
+              await page.getByRole('button',{name:'Español'}).click();
+              await page.waitForFunction(() => document.documentElement.lang === 'es');
+              const arrow = await page.locator('.notebook-carousel__control--previous').boundingBox();
+              const title = await page.locator('.notebook-card[aria-current="true"] h2').boundingBox();
+              assert.ok(arrow && title && arrow.y + arrow.height <= title.y, 'Arrow must not overlap the active note title');
               await page.screenshot({path:'notebook-'+width+'.png',fullPage:true});
               const previous = await page.locator('.notebook-card[aria-current="true"] h2').innerText();
               await page.locator('.notebook-carousel__control--next').click();

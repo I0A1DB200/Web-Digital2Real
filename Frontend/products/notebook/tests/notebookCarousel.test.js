@@ -209,6 +209,16 @@ test("derives categories dynamically in canonical first-seen order without mutat
   assert.equal(JSON.stringify(articles), before);
 });
 
+test("places carousel controls before category filters in reading order", () => {
+  const { carousel } = setup();
+  assert.deepEqual(carousel.element.children.map(node => node.className), [
+    "notebook-carousel__viewport",
+    "notebook-carousel__controls",
+    "notebook-carousel__filters",
+    "notebook-carousel__responsive-filters"
+  ]);
+});
+
 test("has deterministic All state and renders a circular five-card window without mutation", () => {
   const before = JSON.stringify(articles);
   const { carousel } = setup();
@@ -534,3 +544,4 @@ test("capture transferred from the touched card does not cancel the carousel swi
   viewport.dispatchEvent(e("pointerup",110,200));
   assert.equal(carousel.getState().activeIndex,1);
 });
+

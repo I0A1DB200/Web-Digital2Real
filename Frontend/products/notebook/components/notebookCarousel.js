@@ -75,7 +75,7 @@ export function createNotebookCarousel(articles, onOpen, {
   next.classList.add("notebook-carousel__control--next");
   viewport.append(previous, next);
   controls.appendChild(position);
-  element.append(filters, responsiveFilters, viewport, controls);
+  element.append(viewport, controls, filters, responsiveFilters);
 
   function filteredArticles() {
     if (activeCategory === ALL_CATEGORIES) return source;
@@ -378,3 +378,4 @@ function visiblePositions(collectionLength) {
 function modulo(value, divisor) {
   return ((value % divisor) + divisor) % divisor;
 }
+

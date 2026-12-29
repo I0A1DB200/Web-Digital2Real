@@ -4,8 +4,8 @@
 
 | State | Evidence and delivery |
 |---|---|
-| Draft | Warm editorial Notebook carousel using canonical note data; 23 existing focused tests pass. |
-| Blocked | Chromium binary unavailable in the execution environment; actual desktop/mobile browser QA and production assets remain unverified. |
+| Draft | Warm editorial Notebook carousel using canonical note data; 24 focused tests pass. Initial browser run passed at 390 and 1440 px; visual review identified issues that have since been adjusted and require another run. |
+| Pending | Re-run hosted browser QA after the mobile control and background fixes; inspect updated screenshots. |
 | Next | Review draft, run full site and visual regression, refine before integration; no publication performed. |
 
 

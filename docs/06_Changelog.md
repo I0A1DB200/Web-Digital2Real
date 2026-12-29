@@ -2,6 +2,7 @@
 
 ## 2026-12-29 — Experience Lab cover preview (draft)
 
+- Center the mobile Notebook category filter and keep its menu within the viewport.
 - Prepare four illustrative editorial cover candidates for ENV-001 through ENV-004 on the landing-page cards only. Original environment maps and in-experience imagery remain unchanged. Candidate visuals and publishing are pending owner review.
 
 

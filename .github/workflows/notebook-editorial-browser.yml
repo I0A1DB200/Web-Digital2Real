@@ -92,7 +92,12 @@ jobs:
               await page.keyboard.press('Escape');
               await page.locator('.article-viewer').waitFor({state:'detached'});
               if (width < 700) {
-                await page.locator('.notebook-carousel__filter-toggle').click();
+                const filterButton = page.locator('.notebook-carousel__filter-toggle');
+                const filterBox = await filterButton.boundingBox();
+                assert.ok(Math.abs(filterBox.x + filterBox.width / 2 - width / 2) <= 2, 'Mobile category button is centered');
+                await filterButton.click();
+                const menu = await page.locator('.notebook-carousel__filter-menu').boundingBox();
+                assert.ok(menu && menu.x >= 0 && menu.x + menu.width <= width, 'Expanded category menu stays in viewport');
                 await page.locator('.notebook-carousel__filter-menu-option').nth(1).click();
               } else {
                 await page.locator('.notebook-carousel__filters .notebook-carousel__filter').nth(1).click();

@@ -123,6 +123,8 @@ jobs:
               assert.notEqual(next,previous, 'Next must show a different note');
               await page.locator('.notebook-card[aria-current="true"]').click();
               await page.locator('.article-viewer').waitFor({state:'visible', timeout:5000});
+              assert.equal(await page.locator(".article-viewer__panel").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(247, 243, 235)", "Article uses editorial paper");
+              await page.locator(".article-viewer__panel").screenshot({path:"notebook-article-"+width+".png"});
               await page.keyboard.press('Escape');
               await page.locator('.article-viewer').waitFor({state:'detached'});
               if (width < 700) {

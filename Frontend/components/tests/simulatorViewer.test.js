@@ -50,7 +50,7 @@ test("simulator viewer embeds the local HTML in a modal dialog", () => {
   assert.equal(viewer.element.tagName, "dialog");
   assert.equal(viewer.element.open, true);
   assert.equal(viewer.element.parentNode, documentRef.body);
-  assert.equal(frame.getAttribute("src"), "simulators/d2r-inspection-cell/index.html?v=d2r-identity-1");
+  assert.equal(frame.getAttribute("src"), "simulators/d2r-inspection-cell/index.html?v=d2r-editorial-interior-1");
   assert.equal(frame.title, "D2R Inspection Cell · 3D Simulator");
   assert.equal(viewer.element.getAttribute("aria-label"), getSite("en").simulators[0].title);
 
@@ -66,7 +66,7 @@ test("simulator viewer updates its title and stays on the local HTML route", () 
   viewer.update(getSite("es").simulators[1]);
 
   assert.equal(viewer.element.getAttribute("aria-label"), "Programación de cobot / Paletizado");
-  assert.equal(findByClass(viewer.element, "simulator-viewer__frame").getAttribute("src"), "simulators/cobot/index.html?v=d2r-identity-1");
+  assert.equal(findByClass(viewer.element, "simulator-viewer__frame").getAttribute("src"), "simulators/cobot/index.html?v=d2r-editorial-interior-1");
 });
 
 test("simulator viewer rejects external iframe URLs", () => {

@@ -591,3 +591,9 @@ body:has(.about-view) #app {
 }
 body:has(.experience-workspace) .site-footer,
 body:has(.about-view) .site-footer { color: var(--notebook-graphite); }
+
+/* Consistent masthead on every route. */
+.topbar { background: var(--notebook-graphite); border-bottom: 2px solid var(--notebook-orange); }
+.topbar__nav { background: var(--notebook-graphite); border-color: var(--notebook-rule); box-shadow: none; }
+.topbar__nav::before { background: var(--notebook-secondary); border-color: var(--notebook-rule); box-shadow: none; }
+.language-selector { background: var(--notebook-graphite); border-color: var(--notebook-rule); }

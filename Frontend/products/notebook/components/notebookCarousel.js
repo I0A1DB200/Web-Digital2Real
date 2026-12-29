@@ -8,7 +8,8 @@ const VISIBLE_RADIUS = 2;
 
 export function createNotebookCarousel(articles, onOpen, {
   documentRef = globalThis.document,
-  cardFactory = createNotebookCard
+  cardFactory = createNotebookCard,
+  showRecent = true
 } = {}) {
   if (!Array.isArray(articles)) {
     throw new TypeError("Notebook carousel requires an article array.");
@@ -82,7 +83,8 @@ export function createNotebookCarousel(articles, onOpen, {
   recent.append(recentHeading, recentList);
   viewport.append(previous, next);
   controls.appendChild(position);
-  element.append(viewport, controls, filters, responsiveFilters, recent);
+  element.append(viewport, controls, filters, responsiveFilters);
+  if (showRecent) element.append(recent);
 
   function filteredArticles() {
     if (activeCategory === ALL_CATEGORIES) return source;
@@ -106,6 +108,7 @@ export function createNotebookCarousel(articles, onOpen, {
   }
 
   function renderRecent() {
+    if (!showRecent) return;
     recentHeading.textContent = copy.latest;
     recentList.replaceChildren();
     const articles = filteredArticles().map((article, index) => ({ article, index }));

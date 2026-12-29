@@ -52,8 +52,31 @@ jobs:
               await page.waitForFunction(() => { const i = document.querySelector('.brand__image'); return i && i.complete && i.naturalWidth > 0; });
               const imageUrl = await page.locator('.brand__image').evaluate(el => el.currentSrc);
               assert.ok(imageUrl.includes(width < 1081 ? 'd2r-notebook-mark.svg' : 'd2r-notebook-logo.svg'), 'Notebook uses the selected brand');
-              await page.locator('.notebook-carousel__recent-link').first().waitFor({state:'visible'});
+              assert.equal(await page.locator('.notebook-carousel__recent').count(),0, 'Latest notes section is removed from home');
+              await page.locator('.home-discovery__track .home-discovery__card').first().waitFor({state:'visible'});
+              assert.equal(await page.locator('.home-discovery__simulators .home-discovery__card').count(),2);
+              for (const img of await page.locator('.home-discovery img').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate(i => i.decode()); }
+              await page.locator('.home-discovery__track').evaluate(el => { el.scrollLeft = 0; });
+              await page.locator('.home-discovery__simulators').evaluate(el => { el.scrollLeft = 0; });
+              await page.emulateMedia({reducedMotion:'reduce'});
+              await page.getByRole('button',{name:'Siguiente simulación 3D'}).click();
+              await page.waitForFunction(() => document.querySelector('.home-discovery__simulators').scrollLeft > 10);
+              await page.getByRole('button',{name:'Anterior simulación 3D'}).click();
+              await page.waitForFunction(() => document.querySelector('.home-discovery__simulators').scrollLeft <= 2);
+              await page.emulateMedia({reducedMotion:'no-preference'});
+              await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
+              await page.waitForFunction(() => window.scrollY === 0);
               await page.screenshot({path:'notebook-'+width+'.png',fullPage:true});
+              const environmentCount = await page.locator('.home-discovery__track .home-discovery__card').count();
+              assert.ok(environmentCount > 0, 'Actual environment catalogue is visible');
+              await page.locator('.home-discovery__track .home-discovery__card').first().click();
+              await page.waitForFunction(() => location.hash.startsWith('#experience-lab/env/'));
+              await page.locator('.topbar__link[data-view="engineering-notes"]').click();
+              await page.locator('.home-discovery__simulators .home-discovery__card').first().click();
+              await page.locator('dialog.simulator-viewer[open]').waitFor();
+              await page.locator('dialog.simulator-viewer').focus();
+              await page.keyboard.press('Escape');
+              await page.locator('dialog.simulator-viewer').waitFor({state:'detached'});
               const previous = await page.locator('.notebook-card[aria-current="true"] h2').innerText();
               await page.locator('.notebook-carousel__control--next').click();
               const next = await page.locator('.notebook-card[aria-current="true"] h2').innerText();
@@ -68,12 +91,12 @@ jobs:
               } else {
                 await page.locator('.notebook-carousel__filters .notebook-carousel__filter').nth(1).click();
               }
-              await page.locator('.notebook-carousel__recent-link').first().click();
+              await page.locator('.notebook-card[aria-current="true"]').click();
               await page.locator('.article-viewer').waitFor({state:'visible', timeout:5000});
               await page.keyboard.press('Escape');
               await page.getByRole('button',{name:'English'}).click();
               await page.waitForFunction(() => document.documentElement.lang === 'en');
-              assert.equal(await page.locator('.notebook-carousel__recent-heading').innerText(),'Latest notes');
+              assert.equal(await page.locator('.notebook-carousel__recent').count(),0);
               await page.locator('.topbar__link[data-view="experience-lab"]').click();
               await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-v4-header.webp'));
               await page.locator('.topbar__link[data-view="engineering-notes"]').click();

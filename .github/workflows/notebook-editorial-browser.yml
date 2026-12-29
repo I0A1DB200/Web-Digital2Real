@@ -133,7 +133,7 @@ jobs:
               await page.goto("http://127.0.0.1:8765/Frontend/aviso-legal/", {waitUntil:"networkidle"});
               assert.equal(await page.locator("h1").innerText(), "Aviso legal");
               assert.ok((await page.locator(".legal-brand img").getAttribute("src")).includes("d2r-notebook-mark.svg"));
-              assert.equal(await page.locator("header").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(32, 32, 32)");
+              assert.equal(await page.locator("header").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(34, 36, 38)");
               assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,"Legal page has no horizontal overflow");
               await page.screenshot({path:"notebook-legal-"+width+".png",fullPage:true});
               await page.close();

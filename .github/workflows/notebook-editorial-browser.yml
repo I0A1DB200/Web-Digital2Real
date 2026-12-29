@@ -89,6 +89,13 @@ jobs:
               await page.locator(".environment-theory__section").waitFor({state:"visible"});
               assert.equal(await page.locator(".environment-theory__section").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(255, 253, 249)", "Theory uses editorial surface");
               await page.screenshot({path:"notebook-theory-"+width+".png",fullPage:true});
+              await page.locator(".environment-theory-index > summary").click();
+              await page.locator(".environment-theory-index nav > details > summary").first().click();
+              const chapterLink = page.locator(".environment-theory-index nav > details[open] a").first();
+              await chapterLink.waitFor({state:"visible"});
+              assert.equal(await chapterLink.evaluate(el => getComputedStyle(el).color), "rgb(34, 36, 38)", "Expanded index links remain readable");
+              assert.equal(await page.locator(".environment-theory-index nav > details").first().evaluate(el => getComputedStyle(el).backgroundColor), "rgb(255, 253, 249)", "Expanded index uses editorial surface");
+              await page.screenshot({path:"notebook-index-"+width+".png",fullPage:true});
               await page.locator('.topbar__link[data-view="engineering-notes"]').click();
               await page.locator('.home-discovery__simulators .home-discovery__card').first().click();
               await page.locator('dialog.simulator-viewer[open]').waitFor();

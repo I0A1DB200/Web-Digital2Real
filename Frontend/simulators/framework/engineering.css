@@ -310,3 +310,5 @@ body:has([data-d2r-shell]) { background: var(--notebook-paper); }
 [data-d2r-shell] a { color: var(--notebook-orange-text); }
 [data-d2r-shell] .d2r-code { color: var(--notebook-paper); }
 [data-d2r-shell] :focus-visible { outline-color: var(--notebook-orange-text); }
+
+[data-d2r-shell] > header a { color: var(--notebook-paper); }

@@ -2,7 +2,7 @@
 
 ## 2026-12-29 — Home editorial discovery (in review)
 
-- User story: discover existing engineering notes, Experience Lab environments and 3D simulators from one editorial landing page, without changing their images or authored content.
+- User story: discover existing engineering notes, Experience Lab environments and 3D simulators in a second carousel from one editorial landing page, without changing their images or authored content.
 - Acceptance: carousel uses the published environment catalogue and opens each environment; simulator cards open the existing viewers; ES/EN and mobile layouts remain usable. Browser and deployment review pending.
 
 

@@ -52,7 +52,7 @@ const article = Object.freeze({
   coverAlt: "Industrial equipment"
 });
 
-test("renders one full-image editorial card with shared branding and footer", () => {
+test("renders an editorial card without visible numbering", () => {
   const documentRef = new DocumentStub();
   const opened = [];
   const card = createNotebookCard(article, selected => opened.push(selected), { documentRef });
@@ -60,10 +60,10 @@ test("renders one full-image editorial card with shared branding and footer", ()
   assert.equal(card.tagName, "BUTTON");
   assert.equal(card.children[0].className, "notebook-card__thumbnail");
   assert.equal(card.children[1].className, "notebook-card__content");
-  assert.equal(byClass(card, "notebook-card__brand").textContent, "D2R");
-  assert.equal(byClass(card, "notebook-card__identity").textContent, "Engineering Note #042");
+  assert.equal(byClass(card, "notebook-card__brand"), undefined);
+  assert.equal(byClass(card, "notebook-card__identity"), undefined);
   assert.equal(byClass(card, "notebook-card__excerpt"), undefined);
-  assert.equal(byClass(card, "notebook-card__category").textContent, "Industrial Automation");
+  assert.equal(byClass(card, "notebook-card__category"), undefined);
   assert.equal(byClass(card, "notebook-card__accent").getAttribute("aria-hidden"), "true");
   assert.equal(byClass(card, "notebook-card__open-icon").getAttribute("aria-hidden"), "true");
   assert.equal(card.getAttribute("aria-label"), `Read ${article.title}`);

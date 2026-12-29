@@ -619,3 +619,21 @@ body:has(.about-view) .site-footer a { color: var(--notebook-graphite); }
   background: var(--notebook-orange-soft);
   color: var(--notebook-orange-text);
 }
+
+/* Notebook articles share the same readable editorial palette. */
+.article-viewer__panel {
+  --bg: var(--notebook-paper);
+  --bg-soft: var(--notebook-card-paper);
+  --ink: var(--notebook-graphite);
+  --ink-soft: var(--notebook-secondary);
+  --muted: var(--notebook-secondary);
+  --line: var(--notebook-rule);
+  --line-soft: var(--notebook-rule);
+  --accent: var(--notebook-orange-text);
+  --color-surface: var(--notebook-card-paper);
+  --d2r-v2-panel: var(--notebook-card-paper);
+  --d2r-v2-line: var(--notebook-rule);
+  background: var(--notebook-paper);
+  color: var(--notebook-graphite);
+}
+.article-viewer__related a { color: var(--notebook-orange-text); }

@@ -143,13 +143,13 @@ test("uses the approved mark consistently across views", () => {
   const { header } = setup();
   const picture = byClass(header, "brand__picture");
   const [compact, logo] = picture.children;
-  assert.ok(compact.srcset.endsWith("d2r-notebook-mark.svg"));
-  assert.ok(logo.src.endsWith("d2r-notebook-logo.svg"));
+  assert.ok(compact.srcset.endsWith("d2r-notebook-mark-light.svg"));
+  assert.ok(logo.src.endsWith("d2r-notebook-logo-light.svg"));
   header.setActiveView("experience-lab");
-  assert.ok(compact.srcset.endsWith("d2r-notebook-mark.svg"));
-  assert.ok(logo.src.endsWith("d2r-notebook-logo.svg"));
+  assert.ok(compact.srcset.endsWith("d2r-notebook-mark-light.svg"));
+  assert.ok(logo.src.endsWith("d2r-notebook-logo-light.svg"));
   header.setActiveView("engineering-notes");
-  assert.ok(logo.src.endsWith("d2r-notebook-logo.svg"));
+  assert.ok(logo.src.endsWith("d2r-notebook-logo-light.svg"));
 });
 
 test("nested icon activates its existing button; destroy removes the handler", () => {

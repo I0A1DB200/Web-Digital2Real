@@ -1,0 +1,68 @@
+name: Notebook editorial browser review
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Generate the actual Notebook and preview
+        run: |
+          node scripts/package-notebook.mjs
+          node scripts/package-experience-engine.mjs --mode=preview
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/notebook-qa" --no-save --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/notebook-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Exercise Notebook in desktop and mobile
+        env:
+          NODE_PATH: ${{ runner.temp }}/notebook-qa/node_modules
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const errors = [];
+            for (const width of [1440,390]) {
+              const page = await browser.newPage({viewport:{width,height:900}, deviceScaleFactor:1});
+              page.on('pageerror', e => errors.push(e.message));
+              await page.goto('http://127.0.0.1:8765/Frontend/', {waitUntil:'networkidle'});
+              await page.locator('.notebook-card[aria-current="true"]').waitFor();
+              await page.screenshot({path:'notebook-'+width+'.png',fullPage:true});
+              const previous = await page.locator('.notebook-card[aria-current="true"] h2').innerText();
+              await page.locator('.notebook-carousel__control--next').click();
+              const next = await page.locator('.notebook-card[aria-current="true"] h2').innerText();
+              assert.notEqual(next,previous, 'Next must show a different note');
+              await page.locator('.notebook-card[aria-current="true"]').click();
+              await page.locator('.article-viewer').waitFor({state:'visible', timeout:5000});
+              assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,'No horizontal overflow');
+              await page.close();
+            }
+            await browser.close();
+            assert.deepEqual(errors,[]);
+          })().catch(e=>{ console.error(e); process.exit(1); });
+          JS
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notebook-editorial-browser
+          path: notebook-*.png
+          retention-days: 7
+          if-no-files-found: warn

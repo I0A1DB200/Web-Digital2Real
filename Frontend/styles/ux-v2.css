@@ -512,3 +512,135 @@
 }
 
 .notes-section--direct .notebook-card__open-icon { margin-left: auto; }
+
+
+/* Shared editorial presentation for interior pages. */
+body:has(.experience-workspace),
+body:has(.about-view),
+body:has(.experience-workspace) #app,
+body:has(.about-view) #app {
+  background: var(--notebook-paper);
+  color: var(--notebook-graphite);
+}
+.app-main:has(.experience-workspace),
+.app-main:has(.about-view) {
+  --color-bg: var(--notebook-paper);
+  --color-bg-soft: var(--notebook-card-paper);
+  --bg: var(--notebook-paper);
+  --bg-soft: var(--notebook-card-paper);
+  --color-surface: var(--notebook-card-paper);
+  --color-ink: var(--notebook-graphite);
+  --color-ink-soft: var(--notebook-secondary);
+  --color-muted: var(--notebook-secondary);
+  --color-line: var(--notebook-rule);
+  --color-line-soft: var(--notebook-rule);
+  --ink: var(--notebook-graphite);
+  --ink-soft: var(--notebook-secondary);
+  --muted: var(--notebook-secondary);
+  --line: var(--notebook-rule);
+  --line-soft: var(--notebook-rule);
+  --accent: var(--notebook-orange-text);
+  --accent-soft: var(--notebook-orange-soft);
+  --d2r-panel: var(--notebook-card-paper);
+  --d2r-panel-border: var(--notebook-rule);
+  --d2r-copper-light: var(--notebook-orange-text);
+  --d2r-control: var(--notebook-card-paper);
+  --d2r-control-primary: var(--notebook-orange-text);
+  --d2r-v2-ink: var(--notebook-graphite);
+  --d2r-v2-secondary: var(--notebook-secondary);
+  --d2r-v2-muted: var(--notebook-secondary);
+  --d2r-v2-action: var(--notebook-orange-text);
+  --d2r-v2-copper: var(--notebook-orange-text);
+  --d2r-v2-line: var(--notebook-rule);
+  --d2r-v2-panel: var(--notebook-card-paper);
+  --d2r-v2-control: var(--notebook-card-paper);
+  --d2r-v2-primary: var(--notebook-orange-text);
+  --d2r-v2-depth: 0 8px 24px rgba(34,36,38,.08);
+  --d2r-v2-control-depth: 0 2px 0 var(--notebook-rule);
+  color: var(--notebook-graphite);
+}
+.app-main:has(.experience-workspace) :is(.experience-action--primary,.simulator-card__open-label,.environment-card__open-label) {
+  color: var(--notebook-card-paper);
+  background: var(--notebook-orange-text);
+  border-color: var(--notebook-orange-text);
+  box-shadow: none;
+}
+.app-main:has(.experience-workspace) .environment-hotspot {
+  --hotspot-signal: var(--notebook-orange-text);
+  --hotspot-signal-soft: var(--brand-primary-soft);
+}
+.app-main:has(.experience-workspace) .environment-hotspot:active {
+  background: var(--notebook-orange-text);
+}
+.app-main:has(.experience-workspace) :is(.environment-popover,.environment-catalog-surface__panel) {
+  background: var(--notebook-card-paper);
+  color: var(--notebook-graphite);
+  border-color: var(--notebook-rule);
+}
+.app-main:has(.experience-workspace) .environment-popover__connector {
+  background: var(--notebook-orange-text);
+}
+.app-main:has(.experience-workspace) .environment-theory__content > .experience-panel__label {
+  background: var(--notebook-orange-soft);
+  color: var(--notebook-orange-text);
+  border-color: var(--notebook-rule);
+}
+.app-main:has(.experience-workspace) .environment-theory-index a[aria-current="page"] {
+  background: var(--notebook-orange-soft);
+  color: var(--notebook-orange-text);
+}
+.app-main:has(.experience-workspace) .environment-progress__track,
+.app-main:has(.experience-workspace) .environment-card__segment {
+  background: var(--notebook-rule);
+}
+.app-main:has(.experience-workspace) .environment-card__segment[data-complete="true"] {
+  background: var(--notebook-orange-text);
+}
+body:has(.experience-workspace) .site-footer,
+body:has(.about-view) .site-footer { background: var(--notebook-paper); border-color: var(--notebook-rule); color: var(--notebook-secondary); }
+body:has(.experience-workspace) .site-footer a,
+body:has(.about-view) .site-footer a { color: var(--notebook-graphite); }
+
+/* Consistent masthead on every route. */
+.topbar { background: var(--notebook-graphite); border-bottom: 2px solid var(--notebook-orange); }
+.topbar__nav { background: var(--notebook-graphite); border-color: var(--notebook-rule); box-shadow: none; }
+.topbar__nav::before { background: var(--notebook-secondary); border-color: var(--notebook-rule); box-shadow: none; }
+.language-selector { background: var(--notebook-graphite); border-color: var(--notebook-rule); }
+
+.app-main:has(.experience-workspace) .environment-theory-index {
+  --theory-index-copper: var(--notebook-orange-text);
+  background: var(--notebook-card-paper);
+  border-color: var(--notebook-rule);
+  box-shadow: none;
+}
+.app-main:has(.experience-workspace) .environment-theory-index nav > details,
+.app-main:has(.experience-workspace) .environment-theory-index nav > details > summary {
+  background: var(--notebook-card-paper);
+  color: var(--notebook-graphite);
+  border-color: var(--notebook-rule);
+  box-shadow: none;
+}
+.app-main:has(.experience-workspace) .environment-theory-index__count { color: var(--notebook-secondary); }
+.app-main:has(.experience-workspace) .environment-theory-index li + li { border-color: var(--notebook-rule); }
+.app-main:has(.experience-workspace) .environment-theory-index a:hover {
+  background: var(--notebook-orange-soft);
+  color: var(--notebook-orange-text);
+}
+
+/* Notebook articles share the same readable editorial palette. */
+.article-viewer__panel {
+  --bg: var(--notebook-paper);
+  --bg-soft: var(--notebook-card-paper);
+  --ink: var(--notebook-graphite);
+  --ink-soft: var(--notebook-secondary);
+  --muted: var(--notebook-secondary);
+  --line: var(--notebook-rule);
+  --line-soft: var(--notebook-rule);
+  --accent: var(--notebook-orange-text);
+  --color-surface: var(--notebook-card-paper);
+  --d2r-v2-panel: var(--notebook-card-paper);
+  --d2r-v2-line: var(--notebook-rule);
+  background: var(--notebook-paper);
+  color: var(--notebook-graphite);
+}
+.article-viewer__related a { color: var(--notebook-orange-text); }

@@ -48,3 +48,13 @@ p { margin-block: .65rem 0; }
 }
 .article-footer { margin-top: 1.3rem; }
 .article-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Editorial identity shared with the main site. */
+:root { color-scheme: light; --copper-light: #ad3f1c; --readable-ink: #514d48; --color-line: #d3cdc3; --color-surface: #ede7dd; --color-ink: #202020; }
+body { background: #f7f3eb; color: #202020; }
+.masthead { background: #202020; border-bottom: 3px solid #f15a24; color: #f7f3eb; }
+.masthead .language { color: #f7f3eb; }
+.brand img { width: 90px; height: 40px; }
+.primary { color: #fff; background: #ad3f1c; border-color: #ad3f1c; box-shadow: none; }
+.primary:hover { color: #fff; background: #853014; }
+a:focus-visible { outline-color: #f15a24; }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29 — Experience Lab cover preview (draft)
+
+- Prepare four illustrative editorial cover candidates for ENV-001 through ENV-004 on the landing-page cards only. Original environment maps and in-experience imagery remain unchanged. Candidate visuals and publishing are pending owner review.
+
+
 ## 2026-12-29 — Home editorial discovery (in review)
 
 - User story: discover existing engineering notes, Experience Lab environments and 3D simulators in a second carousel from one editorial landing page, without changing their images or authored content.

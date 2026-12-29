@@ -95,6 +95,7 @@ jobs:
               assert.equal(await page.locator(".experience-introduction").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(255, 253, 249)", "Practice introduction uses a readable surface");
               await page.screenshot({path:"notebook-practice-"+width+".png",fullPage:true});
               await page.getByRole("button",{name:"Iniciar Experience"}).click();
+              await page.getByRole("button",{name:"Iniciar diagnóstico"}).click();
               await page.locator(".experience-panel.experience-stage").waitFor({state:"visible"});
               assert.equal(await page.locator(".experience-panel.experience-stage").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(255, 253, 249)", "Practice stage uses a readable surface");
               await page.screenshot({path:"notebook-practice-stage-"+width+".png",fullPage:true});

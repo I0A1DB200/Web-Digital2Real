@@ -56,7 +56,7 @@ export function createNavbar(site, currentView, onNavigate, {
   navigation.setAttribute("aria-label", "Main navigation");
 
   site.navigation.forEach(item => {
-    if (!item || typeof item.view !== "string" || typeof item.label !== "string") {
+    if (!item || item.view !== "about" || typeof item.label !== "string") {
       return;
     }
 
@@ -88,11 +88,10 @@ export function createNavbar(site, currentView, onNavigate, {
   function setActiveView(view) {
     const buttons = Array.from(navigation.children);
     const activeIndex = buttons.findIndex(button => button.dataset.view === view);
-    if (activeIndex < 0) return;
     const notebookBrand = view === "engineering-notes";
     compactLogo.srcset = new URL(notebookBrand ? "../assets/brand/d2r-notebook-mark-light.svg" : "../assets/brand/d2r-notebook-mark-light.svg", import.meta.url).href;
     logo.src = new URL(notebookBrand ? "../assets/brand/d2r-notebook-logo-light.svg" : "../assets/brand/d2r-notebook-logo-light.svg", import.meta.url).href;
-    navigation.style.setProperty("--nav-active-shift", `${activeIndex * 100}%`);
+    navigation.style.setProperty("--nav-active-shift", `${Math.max(0, activeIndex) * 100}%`);
     buttons.forEach((button, index) => {
       button.classList.toggle("is-active", index === activeIndex);
       if (index === activeIndex) button.setAttribute("aria-current", "page");

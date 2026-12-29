@@ -1,5 +1,5 @@
 import { notebookUi } from "../../../data/notebookUi.js?v=notebook-editorial-1";
-import { createNotebookCard } from "./notebookCard.js";
+import { createNotebookCard } from "./notebookCard.js?v=d2r-identity-1";
 
 const ALL_CATEGORIES = "__all__";
 const CATEGORY_MENU_ID = "notebook-carousel-category-menu";
@@ -204,7 +204,7 @@ export function createNotebookCarousel(articles, onOpen, {
   function renderPosition(collectionLength) {
     const label = documentRef.createElement("span");
     label.className = "notebook-carousel__position-label";
-    label.textContent = `${collectionLength === 0 ? 0 : activeIndex + 1} ${copy.of} ${collectionLength}`;
+    label.textContent = collectionLength === 0 ? copy.empty : filteredArticles()[activeIndex].title;
 
     const segments = documentRef.createElement("span");
     segments.className = "notebook-carousel__segments";

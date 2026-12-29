@@ -485,9 +485,10 @@
 .home-discovery__description { font-size: .85rem; line-height: 1.45; color: var(--notebook-secondary); }
 .home-discovery__controls { display: flex; justify-content: center; gap: .75rem; margin-top: .8rem; }
 .home-discovery__control { min-width: 44px; min-height: 44px; border-radius: 50%; border: 1px solid var(--notebook-rule); background: var(--notebook-card-paper); color: var(--notebook-graphite); cursor: pointer; }
-.home-discovery__simulators { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1.25rem; }
+.home-discovery__simulators { display: flex; gap: 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; padding: .5rem 1px; margin-top: 1.25rem; }
+.home-discovery__simulators > * { flex: 0 0 62%; scroll-snap-align: start; }
 .home-discovery__fallback { margin-top: 1rem; min-height: 44px; padding: .5rem 1rem; cursor: pointer; }
 @media (max-width: 760px) {
   .home-discovery__track > * { flex-basis: 84%; }
-  .home-discovery__simulators { grid-template-columns: 1fr; }
+  .home-discovery__simulators > * { flex-basis: 84%; }
 }

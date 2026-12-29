@@ -64,6 +64,7 @@ jobs:
               await page.locator('.topbar__link[data-view="engineering-notes"]').click();
               await page.locator('.home-discovery__simulators .home-discovery__card').first().click();
               await page.locator('dialog.simulator-viewer[open]').waitFor();
+              await page.locator('dialog.simulator-viewer').focus();
               await page.keyboard.press('Escape');
               await page.locator('dialog.simulator-viewer').waitFor({state:'detached'});
               const previous = await page.locator('.notebook-card[aria-current="true"] h2').innerText();

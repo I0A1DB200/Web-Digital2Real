@@ -1,13 +1,12 @@
 # Project Status
 
-## 2026-12-28 — Notebook editorial pilot
+## 2026-12-29 — Notebook editorial pilot
 
 | State | Evidence and delivery |
 |---|---|
-| Draft | Warm editorial Notebook carousel using canonical note data; 30 focused tests pass. Hosted browser testing passed at 390 and 1440 px for the previous revision; the selected Notebook logo has since been added. |
-| Pending | Run hosted browser QA against the updated brand artwork, navigation and cache revisions; inspect updated screenshots. |
-| Next | Review draft, run full site and visual regression, refine before integration; no publication performed. |
-
+| Draft for owner review | Warm editorial Notebook, existing notes and images, filtered latest-notes list and selected vector mark on the Notebook view. |
+| Validation | 30 focused tests; 680 repository tests; 3D contract checks; hosted Chromium at 390 and 1440 px, ES/EN, filtering, opening, reduced motion, logo switching and overflow. Browser run: 52484292877 (commit bcdaea9). |
+| Remaining | Product/visual review; Safari and physical touch devices not tested. No merge or publication performed. |
 
 ## Project Version
 

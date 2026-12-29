@@ -10,5 +10,13 @@ As a Digital2Real reader, I want to browse existing engineering notes in a clear
 - Desktop and mobile views must be inspected with real content and assets; keyboard focus, motion preferences, contrast and long titles must be checked.
 - No Experience Engine, note content, production account or binary asset changes are included. The selected vector brand is used in the Notebook view; existing artwork is retained in other views.
 
-## Status and scope
-Draft candidate only. The first hosted browser run passed at desktop and mobile widths and exposed layout refinements; a new run is required after those fixes. The latest-notes addition needs a new browser run. The visual board is a direction, not a source of technical facts. Existing focused tests pass but do not validate the new CSS. The branch includes palette ownership, scoped CSS, accessible DOM ordering, browser QA, cache version, this story and the required status/changelog entries. The selected vector logo is a view-scoped draft and needs visual approval before any production identity change.
+## Status and validation
+
+Draft for owner review. The branch includes palette ownership, scoped CSS, a localized latest-notes list, accessible DOM ordering, browser QA, cache versioning, this story and the required status/changelog entries. The selected vector logo is scoped to the Notebook view; existing artwork is retained elsewhere.
+
+- At commit bcdaea9, 30 focused tests and 680 repository tests passed; the 3D contract workflow passed.
+- Hosted Chromium at 390 and 1440 px exercised ES/EN switching, category filters, carousel navigation, opening articles through both paths, logo switching, reduced-motion CSS and horizontal overflow. Screenshots were inspected.
+- Contrast calculations for principal text combinations exceed 4.5:1. The visual board is a direction, not a source of technical facts.
+- Safari and physical touch devices were not tested. The favicon, private account area and the conceptual sidebar are not included.
+- Browser QA uses a temporary pinned Playwright install on a read-only GitHub Actions runner because the local Chromium executable is unavailable. No publish job runs on pull requests.
+- Owner review remains required before integration or production identity changes. Roll back by reverting the PR.

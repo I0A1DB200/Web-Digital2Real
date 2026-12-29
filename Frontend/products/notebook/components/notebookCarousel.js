@@ -1,4 +1,4 @@
-import { notebookUi } from "../../../data/notebookUi.js";
+import { notebookUi } from "../../../data/notebookUi.js?v=notebook-editorial-1";
 import { createNotebookCard } from "./notebookCard.js";
 
 const ALL_CATEGORIES = "__all__";
@@ -73,9 +73,16 @@ export function createNotebookCarousel(articles, onOpen, {
   position.setAttribute("aria-atomic", "true");
   const next = createControl(documentRef, "Next Engineering Note", "→");
   next.classList.add("notebook-carousel__control--next");
+  const recent = documentRef.createElement("section");
+  recent.className = "notebook-carousel__recent";
+  const recentHeading = documentRef.createElement("h2");
+  recentHeading.className = "notebook-carousel__recent-heading";
+  const recentList = documentRef.createElement("ul");
+  recentList.className = "notebook-carousel__recent-list";
+  recent.append(recentHeading, recentList);
   viewport.append(previous, next);
   controls.appendChild(position);
-  element.append(filters, responsiveFilters, viewport, controls);
+  element.append(viewport, controls, filters, responsiveFilters, recent);
 
   function filteredArticles() {
     if (activeCategory === ALL_CATEGORIES) return source;
@@ -95,6 +102,31 @@ export function createNotebookCarousel(articles, onOpen, {
     setMenuExpanded(false);
     renderFilters();
     renderCollection();
+    renderRecent();
+  }
+
+  function renderRecent() {
+    recentHeading.textContent = copy.latest;
+    recentList.replaceChildren();
+    const articles = filteredArticles().map((article, index) => ({ article, index }));
+    articles.sort((a, b) => {
+      const date = value => /^\d{4}-\d{2}-\d{2}$/u.test(value) ? value : "";
+      const left = date(a.article.published);
+      const right = date(b.article.published);
+      return right.localeCompare(left) || a.index - b.index;
+    });
+    articles.slice(0, 5).forEach(({ article }) => {
+      const item = documentRef.createElement("li");
+      const button = documentRef.createElement("button");
+      button.type = "button";
+      button.className = "notebook-carousel__recent-link";
+      button.textContent = article.title;
+      button.setAttribute("aria-label", `${copy.read} ${article.title}`);
+      button.addEventListener("click", () => onOpen(article, button));
+      item.appendChild(button);
+      recentList.appendChild(item);
+    });
+    recent.hidden = articles.length === 0;
   }
 
   function renderFilters() {
@@ -194,6 +226,7 @@ export function createNotebookCarousel(articles, onOpen, {
     next.setAttribute("aria-label", copy.next);
     renderFilters();
     renderCollection();
+    renderRecent();
   }
 
   function handleKeydown(event) {
@@ -378,3 +411,4 @@ function visiblePositions(collectionLength) {
 function modulo(value, divisor) {
   return ((value % divisor) + divisor) % divisor;
 }
+

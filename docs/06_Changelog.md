@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-28 — Notebook editorial pilot (draft)
+
+- Propose a warm-paper Notebook carousel with existing articles, filters and controls; keep other product surfaces unchanged.
+- Added a localized latest-notes list from the filtered source and the selected vector brand on the Notebook view; retained the existing brand in other views.
+- At commit bcdaea9, 680 repository tests and Chromium checks at 390/1440 px passed. Draft remains subject to visual review; Safari and physical touch devices remain untested.
+
+
 ## 2026-12-19 · ENV-002 illustrated theory
 
 - Integrated 11 bilingual field instrumentation lessons, four module groups and responsive WebP assets. Existing practice IDs and results are unchanged; new theory uses independent completion IDs.

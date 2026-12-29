@@ -1,5 +1,13 @@
 # Project Status
 
+## 2026-12-29 — Notebook editorial pilot
+
+| State | Evidence and delivery |
+|---|---|
+| Draft for owner review | Warm editorial Notebook, existing notes and images, filtered latest-notes list and selected vector mark on the Notebook view. |
+| Validation | 30 focused tests; 680 repository tests; 3D contract checks; hosted Chromium at 390 and 1440 px, ES/EN, filtering, opening, reduced motion, logo switching and overflow. Browser run: 52484292877 (commit bcdaea9). |
+| Remaining | Product/visual review; Safari and physical touch devices not tested. No merge or publication performed. |
+
 ## Project Version
 
 | Status | Value |

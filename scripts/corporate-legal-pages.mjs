@@ -117,11 +117,11 @@ export function corporateLegalPages({ production = false, environment = {}, envi
   <link rel="canonical" href="${origin}/${route}/">
   <link rel="alternate" hreflang="${other}" href="${origin}/${alt}/">
   <link rel="icon" href="${prefix}assets/brand/favicon.ico?v=d2r-5">
-  <link rel="stylesheet" href="${prefix}styles/corporate-legal.css">
+  <link rel="stylesheet" href="${prefix}styles/corporate-legal.css?v=d2r-light-header-1">
 </head>
 <body>
   <header><nav aria-label="${locale === "es" ? "Navegación" : "Navigation"}">
-    <a class="legal-brand" href="${prefix}" aria-label="${esc(ui.home)}"><img src="${prefix}assets/brand/d2r-notebook-mark.svg" alt="" width="90" height="40"></a>
+    <a class="legal-brand" href="${prefix}" aria-label="${esc(ui.home)}"><img src="${prefix}assets/brand/d2r-notebook-mark-light.svg" alt="" width="90" height="40"></a>
     <a class="legal-home" href="${prefix}">${esc(ui.home)}</a>
     <a lang="${other}" hreflang="${other}" href="${prefix}${alt}/">${esc(ui.language)}</a>
   </nav></header>

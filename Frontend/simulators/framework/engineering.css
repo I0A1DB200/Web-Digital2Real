@@ -216,7 +216,7 @@ body:has([data-d2r-shell]) { margin: 0; background: #0b0d10; }
  --ws-line:var(--d2r-v2-line); --ws-copy:var(--d2r-v2-ink);
  --ws-muted:var(--d2r-v2-muted); --ws-accent:var(--d2r-v2-action);
 }
-[data-d2r-shell] > header { background:#0a0c0f; border-bottom-color:#51555c; }
+[data-d2r-shell] > header { background:var(--notebook-graphite); border-bottom-color:var(--d2r-v2-line); }
 [data-d2r-shell] > header > nav [aria-current="page"] {
  border-bottom-color:var(--d2r-v2-action); background:#2a211a;
  border-radius:8px 8px 0 0;

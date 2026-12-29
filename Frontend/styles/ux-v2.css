@@ -560,7 +560,7 @@ body:has(.about-view) #app {
 }
 .app-main:has(.experience-workspace) .environment-hotspot {
   --hotspot-signal: var(--notebook-orange-text);
-  --hotspot-signal-soft: var(--notebook-orange-soft);
+  --hotspot-signal-soft: var(--brand-primary-soft);
 }
 .app-main:has(.experience-workspace) .environment-hotspot:active {
   background: var(--notebook-orange-text);
@@ -590,7 +590,9 @@ body:has(.about-view) #app {
   background: var(--notebook-orange-text);
 }
 body:has(.experience-workspace) .site-footer,
-body:has(.about-view) .site-footer { color: var(--notebook-graphite); }
+body:has(.about-view) .site-footer { background: var(--notebook-paper); border-color: var(--notebook-rule); color: var(--notebook-secondary); }
+body:has(.experience-workspace) .site-footer a,
+body:has(.about-view) .site-footer a { color: var(--notebook-graphite); }
 
 /* Consistent masthead on every route. */
 .topbar { background: var(--notebook-graphite); border-bottom: 2px solid var(--notebook-orange); }

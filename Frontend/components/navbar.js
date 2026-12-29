@@ -40,10 +40,10 @@ export function createNavbar(site, currentView, onNavigate, {
   picture.className = "brand__picture";
   const compactLogo = documentRef.createElement("source");
   compactLogo.media = "(max-width: 1080px)";
-  compactLogo.srcset = new URL("../assets/brand/d2r-v4-mobile.webp", import.meta.url).href;
+  compactLogo.srcset = new URL("../assets/brand/d2r-notebook-mark.svg", import.meta.url).href;
   const logo = documentRef.createElement("img");
   logo.className = "brand__image";
-  logo.src = new URL("../assets/brand/d2r-v4-header.webp", import.meta.url).href;
+  logo.src = new URL("../assets/brand/d2r-notebook-logo.svg", import.meta.url).href;
   logo.alt = "Digital2Real";
   logo.width = 384;
   logo.height = 379;
@@ -90,8 +90,8 @@ export function createNavbar(site, currentView, onNavigate, {
     const activeIndex = buttons.findIndex(button => button.dataset.view === view);
     if (activeIndex < 0) return;
     const notebookBrand = view === "engineering-notes";
-    compactLogo.srcset = new URL(notebookBrand ? "../assets/brand/d2r-notebook-mark.svg" : "../assets/brand/d2r-v4-mobile.webp", import.meta.url).href;
-    logo.src = new URL(notebookBrand ? "../assets/brand/d2r-notebook-logo.svg" : "../assets/brand/d2r-v4-header.webp", import.meta.url).href;
+    compactLogo.srcset = new URL(notebookBrand ? "../assets/brand/d2r-notebook-mark.svg" : "../assets/brand/d2r-notebook-mark.svg", import.meta.url).href;
+    logo.src = new URL(notebookBrand ? "../assets/brand/d2r-notebook-logo.svg" : "../assets/brand/d2r-notebook-logo.svg", import.meta.url).href;
     navigation.style.setProperty("--nav-active-shift", `${activeIndex * 100}%`);
     buttons.forEach((button, index) => {
       button.classList.toggle("is-active", index === activeIndex);

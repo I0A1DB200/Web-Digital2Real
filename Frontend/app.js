@@ -1,10 +1,10 @@
-import { getSite } from "./data/site.js?v=d2r-light-header-1";
+import { getSite } from "./data/site.js?v=d2r-simple-nav-1";
 import { createLocalePreference } from "./data/locale.js";
 import { createLanguageSelector } from "./components/languageSelector.js";
 import { getNotebook } from "./generated/notebooks/notebook.js";
 
 import { createFooter } from "./components/footer.js";
-import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-light-header-1";
+import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-simple-nav-1";
 import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js?v=d2r-identity-1";
 import { createArticleViewer } from "./components/articleViewer.js";
 import { createSimulatorCatalog } from "./components/simulatorCatalog.js";
@@ -423,7 +423,7 @@ function updateNavigationLanguage() {
     if (link) updateNavigationLabel(link, item.label);
   }
   const es = localePreference.getLocale() === "es";
-  activeNavbar?.querySelector(".brand")?.setAttribute("aria-label", es ? "Ir a notas de ingenier\u00eda" : "Go to Engineering Notes");
+  activeNavbar?.querySelector(".brand")?.setAttribute("aria-label", es ? "Ir al inicio" : "Go to home");
   activeNavbar?.querySelector(".topbar__nav")?.setAttribute("aria-label", es ? "Navegaci\u00f3n principal" : "Main navigation");
 }
 

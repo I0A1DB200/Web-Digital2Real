@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — Home editorial discovery (in review)
+
+- User story: discover existing engineering notes, Experience Lab environments and 3D simulators from one editorial landing page, without changing their images or authored content.
+- Acceptance: carousel uses the published environment catalogue and opens each environment; simulator cards open the existing viewers; ES/EN and mobile layouts remain usable. Browser and deployment review pending.
+
+
 ## 2026-12-28 — Notebook editorial pilot (draft)
 
 - Propose a warm-paper Notebook carousel with existing articles, filters and controls; keep other product surfaces unchanged.

@@ -1,4 +1,4 @@
-import { getSite } from "./data/site.js?v=d2r-identity-1";
+import { getSite } from "./data/site.js?v=d2r-editorial-interior-1";
 import { createLocalePreference } from "./data/locale.js";
 import { createLanguageSelector } from "./components/languageSelector.js";
 import { getNotebook } from "./generated/notebooks/notebook.js";

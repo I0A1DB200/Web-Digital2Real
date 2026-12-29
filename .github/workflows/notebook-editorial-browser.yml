@@ -122,6 +122,7 @@ jobs:
               await page.locator('dialog.simulator-viewer[open]').waitFor();
               const simulatorFrame = page.frameLocator('dialog.simulator-viewer iframe');
               await simulatorFrame.locator('[data-d2r-shell] > header img').waitFor({state:'visible'});
+              assert.equal(await simulatorFrame.locator('[data-d2r-shell] > header a[target="_top"]').getAttribute("href"), "../../index.html#engineering-notes", "Simulator logo links to home");
               assert.equal(await simulatorFrame.locator('[data-d2r-shell] > header').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(247, 243, 235)', 'Simulator header uses ivory');
               assert.ok((await simulatorFrame.locator('[data-d2r-shell] > header img').getAttribute('src')).includes('d2r-notebook-mark-light.svg'), 'Simulator uses the approved logo');
               assert.equal(await simulatorFrame.locator('[data-d2r-shell]').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(247, 243, 235)', 'Simulator uses editorial paper');

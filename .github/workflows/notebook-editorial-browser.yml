@@ -55,7 +55,7 @@ jobs:
               await page.locator('.notebook-carousel__recent-link').first().waitFor({state:'visible'});
               await page.locator('.home-discovery__track .home-discovery__card').first().waitFor({state:'visible'});
               assert.equal(await page.locator('.home-discovery__simulators .home-discovery__card').count(),2);
-              await page.waitForFunction(() => Array.from(document.querySelectorAll('.home-discovery img')).every(i => i.complete && i.naturalWidth > 0));
+              for (const img of await page.locator('.home-discovery img').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate(i => i.decode()); }
               await page.screenshot({path:'notebook-'+width+'.png',fullPage:true});
               const environmentCount = await page.locator('.home-discovery__track .home-discovery__card').count();
               assert.ok(environmentCount > 0, 'Actual environment catalogue is visible');

@@ -22,7 +22,7 @@ const localePages = {
     ],
     evidence: "Una conexión activa y un estado Good no prueban que el valor en pantalla sea reciente.",
     cta: "Probar el diagnóstico",
-    caption: "Práctica simulada · ENV-003 / EE-0030",
+    caption: "Práctica simulada",
     lab: "Volver al Experience Lab"
   },
   en: {
@@ -40,7 +40,7 @@ const localePages = {
     ],
     evidence: "An active connection and a Good status do not prove that the displayed value is fresh.",
     cta: "Try the troubleshooting exercise",
-    caption: "Simulated exercise · ENV-003 / EE-0030",
+    caption: "Simulated exercise",
     lab: "Back to Experience Lab"
   }
 };
@@ -73,7 +73,7 @@ function renderBilingualPages(id, localePages, destination) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
+  <meta name="theme-color" content="#202020">
   <title>${e(p.title)} | Digital2Real</title>
   <meta name="description" content="${e(p.description)}">
   <link rel="canonical" href="${canonical}">
@@ -91,7 +91,7 @@ ${alternate}
   <header class="masthead">
     <nav class="wrap navigation" aria-label="${e(p.navigation)}">
       <a class="brand" href="/">
-        <img src="/assets/brand/d2r-v4-mobile.webp" alt="" width="34" height="34">
+        <img src="/assets/brand/d2r-notebook-mark.svg" alt="" width="90" height="40">
         <span>Digital2Real</span>
       </a>
       <a class="language" lang="${other}" hreflang="${other}" href="${localePages[other].path}">${other === "en" ? "English" : "Español"}</a>
@@ -143,7 +143,7 @@ export function corporateSeoProductPages(catalog, publicFiles) {
         label: isSimulator ? (es ? "Simulador 3D" : "3D simulator") : (es ? "Entorno de práctica" : "Practice environment"),
         question: es ? "Qué vas a practicar" : "What you will practise",
         cta: isSimulator ? (es ? "Abrir el simulador" : "Open the simulator") : (es ? "Entrar al entorno" : "Explore the environment"),
-        caption: isSimulator ? (es ? "Simulación didáctica" : "Educational simulation") : `Experience Lab · ${product.id}`,
+        caption: isSimulator ? (es ? "Simulación didáctica" : "Educational simulation") : "Experience Lab",
         lab: es ? "Volver al Experience Lab" : "Back to Experience Lab"
       }];
     }));

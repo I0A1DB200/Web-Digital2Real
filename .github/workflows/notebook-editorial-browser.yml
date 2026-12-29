@@ -56,7 +56,9 @@ jobs:
               await page.locator('.home-discovery__track .home-discovery__card').first().waitFor({state:'visible'});
               assert.equal(await page.locator('.home-discovery__simulators .home-discovery__card').count(),2);
               const homeCoverSources = await page.locator('.home-discovery__track .home-discovery__card img').evaluateAll(imgs => imgs.map(i => i.getAttribute('src')));
-              assert.deepEqual(homeCoverSources.slice(0,4), [1,2,3,4].map(i => 'assets/images/home-covers/env-00' + i + '.webp'), 'Approved candidate covers match each environment');
+              assert.deepEqual(homeCoverSources.slice(0,3), [1,2,3].map(i => 'assets/images/home-covers/env-00' + i + '.webp'), 'Approved candidate covers match each environment');
+              assert.ok(homeCoverSources[3].startsWith('./generated/experience-engine/'), 'Rejected 004 cover is replaced by the existing environment image');
+              assert.equal(await page.locator('.home-discovery__eyebrow, .notebook-card__identity, .notebook-card__category').count(), 0, 'No editorial identifiers or categories in home cards');
               for (const img of await page.locator('.home-discovery img').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate(i => i.decode()); }
               await page.locator('.home-discovery__track').evaluate(el => { el.scrollLeft = 0; });
               await page.locator('.home-discovery__simulators').evaluate(el => { el.scrollLeft = 0; });
@@ -80,6 +82,9 @@ jobs:
               await page.locator('.topbar__link[data-view="engineering-notes"]').click();
               await page.locator('.home-discovery__simulators .home-discovery__card').first().click();
               await page.locator('dialog.simulator-viewer[open]').waitFor();
+              const simulatorFrame = page.frameLocator('dialog.simulator-viewer iframe');
+              await simulatorFrame.locator('[data-d2r-shell] > header img').waitFor({state:'visible'});
+              assert.ok((await simulatorFrame.locator('[data-d2r-shell] > header img').getAttribute('src')).includes('d2r-notebook-mark.svg'), 'Simulator uses the approved logo');
               await page.locator('dialog.simulator-viewer').focus();
               await page.keyboard.press('Escape');
               await page.locator('dialog.simulator-viewer').waitFor({state:'detached'});
@@ -109,7 +114,7 @@ jobs:
               await page.waitForFunction(() => document.documentElement.lang === 'en');
               assert.equal(await page.locator('.notebook-carousel__recent').count(),0);
               await page.locator('.topbar__link[data-view="experience-lab"]').click();
-              await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-v4-header.webp'));
+              await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-notebook-logo.svg'));
               await page.locator('.topbar__link[data-view="engineering-notes"]').click();
               await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-notebook-logo.svg'));
               await page.emulateMedia({reducedMotion:'reduce'});

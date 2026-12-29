@@ -312,3 +312,26 @@ body:has([data-d2r-shell]) { background: var(--notebook-paper); }
 [data-d2r-shell] :focus-visible { outline-color: var(--notebook-orange-text); }
 
 [data-d2r-shell] > header a { color: var(--notebook-paper); }
+
+
+/* Light masthead shared with the public site. */
+[data-d2r-shell] > header {
+  background: var(--notebook-paper);
+  color: var(--notebook-graphite);
+  border-bottom: 1px solid var(--notebook-rule);
+  color-scheme: light;
+}
+[data-d2r-shell] > header :is(button,select) {
+  color: var(--notebook-graphite);
+  background: var(--notebook-card-paper);
+  border-color: var(--notebook-rule);
+}
+[data-d2r-shell] > header a { color: var(--notebook-graphite); }
+[data-d2r-shell] > header > nav [aria-current="page"] {
+  background: var(--notebook-orange-soft);
+  border-bottom-color: var(--notebook-orange-text);
+}
+[data-d2r-shell] > header .d2r-language [aria-pressed="true"] {
+  background: var(--notebook-orange);
+  color: var(--notebook-graphite);
+}

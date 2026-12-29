@@ -71,16 +71,16 @@ const simulatorDefinitions = [
   {
     id: "d2r-inspection-cell",
     cover: "assets/images/labs/d2r-inspection-cell-cover.jpg",
-    htmlUrl: "simulators/d2r-inspection-cell/index.html",
+    htmlUrl: "simulators/d2r-inspection-cell/index.html?v=d2r-identity-1",
     en: {
-      eyebrow: "3D SIMULATOR · D2R-3D-001",
+      eyebrow: "3D SIMULATOR",
       title: "D2R Inspection Cell",
       description: "Requirements, mechanical, electrical and pneumatic design, hardware selection, PLC architecture, programming, HMI, Safety and commissioning.",
       projectNote: "Teaching simulation; it does not represent a physical machine or real commissioning.",
       imageAlt: "Concept render of the D2R inspection cell: feeder, conveyor, inspection camera, control cabinet, and side pusher."
     },
     es: {
-      eyebrow: "SIMULADOR 3D · D2R-3D-001",
+      eyebrow: "SIMULADOR 3D",
       title: "Célula de inspección D2R",
       description: "Requisitos, diseño mecánico, eléctrico y neumático, selección de hardware, arquitectura PLC, programación, HMI, Safety y puesta en marcha.",
       projectNote: "Simulación didáctica; no representa una máquina física ni una puesta en marcha real.",
@@ -90,16 +90,16 @@ const simulatorDefinitions = [
   {
     id: "cobot-palletizing",
     cover: "assets/images/d2r-cobot-palletizing-card.webp",
-    htmlUrl: "simulators/cobot/index.html",
+    htmlUrl: "simulators/cobot/index.html?v=d2r-identity-1",
     en: {
-      eyebrow: "3D SIMULATOR · COBOT V3.6",
+      eyebrow: "3D SIMULATOR",
       title: "Cobot Programming / Palletizing",
       description: "Operate the simulated palletizing cycle, follow it in PLC Watch or review the separate historical trace. DI_BoxSensor has no confirmed value in the V1.9 trace; its neutral representation does not mean OFF.",
       projectNote: "Didactic prototype; it is not a physical robot or a compiled TIA project. Motion is illustrative.",
       imageAlt: "Conceptual rendering of a cobot palletizing cell with conveyor and pallet; it does not prove a physical installation."
     },
     es: {
-      eyebrow: "SIMULADOR 3D · COBOT V3.6",
+      eyebrow: "SIMULADOR 3D",
       title: "Programación de cobot / Paletizado",
       description: "Opera el ciclo simulado de paletizado, sigue sus señales en PLC Watch o revisa la traza histórica por separado. DI_BoxSensor no tiene un valor confirmado en la traza V1.9; su representación neutra no significa OFF.",
       projectNote: "Prototipo didáctico; no representa un robot físico ni un proyecto TIA compilado. El movimiento es ilustrativo.",

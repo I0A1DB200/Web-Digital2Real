@@ -139,15 +139,15 @@ test("moves the active capsule on the same DOM node and preserves routing", () =
   assert.equal(byView(header, "about").getAttribute("aria-current"), "page");
 });
 
-test("uses the approved Notebook mark and restores existing artwork on other views", () => {
+test("uses the approved mark consistently across views", () => {
   const { header } = setup();
   const picture = byClass(header, "brand__picture");
   const [compact, logo] = picture.children;
   assert.ok(compact.srcset.endsWith("d2r-notebook-mark.svg"));
   assert.ok(logo.src.endsWith("d2r-notebook-logo.svg"));
   header.setActiveView("experience-lab");
-  assert.ok(compact.srcset.endsWith("d2r-v4-mobile.webp"));
-  assert.ok(logo.src.endsWith("d2r-v4-header.webp"));
+  assert.ok(compact.srcset.endsWith("d2r-notebook-mark.svg"));
+  assert.ok(logo.src.endsWith("d2r-notebook-logo.svg"));
   header.setActiveView("engineering-notes");
   assert.ok(logo.src.endsWith("d2r-notebook-logo.svg"));
 });

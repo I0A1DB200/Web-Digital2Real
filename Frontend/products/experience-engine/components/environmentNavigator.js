@@ -127,7 +127,6 @@ export function createEnvironmentNavigator({
     shell.appendChild(back);
     const heading = createElement(documentRef, "header", "environment-view__header");
     const title = createElement(documentRef, "div", "environment-view__title");
-    appendText(documentRef, title, "span", "experience-workspace__eyebrow", environment.id);
     appendText(documentRef, title, "h1", "", environmentTitle(environment));
     heading.appendChild(title);
     if (environment.theory && typeof onOpenTheory === "function") {
@@ -184,7 +183,7 @@ export function createEnvironmentNavigator({
     back.addEventListener("click", () => requestView({ environmentId: environment.id }));
     shell.appendChild(back);
     const header = createElement(documentRef, "header", "experience-workspace__catalog-header");
-    appendText(documentRef, header, "span", "experience-workspace__eyebrow", `${environment.id} · ${ui.theory}`);
+    appendText(documentRef, header, "span", "experience-workspace__eyebrow", ui.theory);
     appendText(documentRef, header, "h1", "", environmentTitle(environment));
     appendText(documentRef, header, "p", "experience-workspace__lede", ui.theoryLede);
     shell.appendChild(header);
@@ -394,7 +393,7 @@ export function createEnvironmentNavigator({
     track.setAttribute("aria-valuemin", "0");
     track.setAttribute("aria-valuemax", String(total));
     track.setAttribute("aria-valuenow", String(completed));
-    track.setAttribute("aria-label", `${selectedEnvironment.id} ${environmentTitle(selectedEnvironment)}: ${ui.environmentProgress}`);
+    track.setAttribute("aria-label", `${environmentTitle(selectedEnvironment)}: ${ui.environmentProgress}`);
     track.setAttribute("aria-valuetext", ui.completedValue(completed, total));
     const fill = createElement(documentRef, "span", "environment-progress__fill");
     fill.style.setProperty("--environment-progress", `${percentage}%`);
@@ -487,7 +486,6 @@ export function createEnvironmentNavigator({
     panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true");
     const titleId = `environment-${kind}-${environment.id}`;
     panel.setAttribute("aria-labelledby", titleId);
-    appendText(documentRef, panel, "span", "experience-workspace__eyebrow", environment.id);
     const title = appendText(documentRef, panel, "h2", "", kind === "skills" ? ui.knowledgeSkills : ui.certificatePreview);
     title.id = titleId;
     if (kind === "skills") {

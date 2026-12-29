@@ -121,7 +121,8 @@ export function corporateLegalPages({ production = false, environment = {}, envi
 </head>
 <body>
   <header><nav aria-label="${locale === "es" ? "Navegación" : "Navigation"}">
-    <a href="${prefix}">${esc(ui.home)}</a>
+    <a class="legal-brand" href="${prefix}" aria-label="${esc(ui.home)}"><img src="${prefix}assets/brand/d2r-notebook-mark.svg" alt="" width="90" height="40"></a>
+    <a class="legal-home" href="${prefix}">${esc(ui.home)}</a>
     <a lang="${other}" hreflang="${other}" href="${prefix}${alt}/">${esc(ui.language)}</a>
   </nav></header>
   <main>

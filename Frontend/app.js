@@ -1,17 +1,17 @@
-import { getSite } from "./data/site.js";
+import { getSite } from "./data/site.js?v=d2r-identity-1";
 import { createLocalePreference } from "./data/locale.js";
 import { createLanguageSelector } from "./components/languageSelector.js";
 import { getNotebook } from "./generated/notebooks/notebook.js";
 
 import { createFooter } from "./components/footer.js";
-import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=notebook-editorial-1";
-import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js?v=notebook-editorial-2";
+import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-identity-1";
+import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js?v=d2r-identity-1";
 import { createArticleViewer } from "./components/articleViewer.js";
 import { createSimulatorCatalog } from "./components/simulatorCatalog.js";
 import { createSimulatorViewer } from "./components/simulatorViewer.js";
 import { createAbout } from "./components/about.js";
-import { createHomeDiscovery } from "./components/homeDiscovery.js?v=home-covers-preview-1";
-import { createExperienceWorkspace } from "./products/experience-engine/components/experienceWorkspace.js?v=d2r-ux-v2";
+import { createHomeDiscovery } from "./components/homeDiscovery.js?v=d2r-identity-1";
+import { createExperienceWorkspace } from "./products/experience-engine/components/experienceWorkspace.js?v=d2r-identity-1";
 
 import { parseRoute, formatRoute, parentRoute, preserveLabViewport } from "./navigation/labRoutes.js";
 import { scrollToContent } from "./components/scrollToContent.js";

@@ -48,3 +48,13 @@ p { margin-block: .65rem 0; }
 }
 .article-footer { margin-top: 1.3rem; }
 .article-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Editorial identity shared with the main site. */
+:root { color-scheme: light; --copper-light: var(--notebook-orange-text); --readable-ink: var(--notebook-secondary); --color-line: var(--notebook-rule); --color-surface: var(--notebook-card-paper); --color-ink: var(--notebook-graphite); }
+body { background: var(--notebook-paper); color: var(--notebook-graphite); }
+.masthead { background: var(--notebook-graphite); border-bottom: 3px solid var(--brand-primary); color: var(--notebook-paper); }
+.masthead .language { color: var(--notebook-paper); }
+.brand img { width: 90px; height: 40px; }
+.primary { color: var(--notebook-card-paper); background: var(--notebook-orange-text); border-color: var(--notebook-orange-text); box-shadow: none; }
+.primary:hover { color: var(--notebook-card-paper); background: var(--notebook-graphite); }
+a:focus-visible { outline-color: var(--brand-primary); }

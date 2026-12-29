@@ -2,8 +2,7 @@
 const HOME_COVERS = Object.freeze({
   "ENV-001": "assets/images/home-covers/env-001.webp",
   "ENV-002": "assets/images/home-covers/env-002.webp",
-  "ENV-003": "assets/images/home-covers/env-003.webp",
-  "ENV-004": "assets/images/home-covers/env-004.webp"
+  "ENV-003": "assets/images/home-covers/env-003.webp"
 });
 
 export function createHomeDiscovery({ locale, simulators, openEnvironment, openSimulator }) {
@@ -35,7 +34,7 @@ export function createHomeDiscovery({ locale, simulators, openEnvironment, openS
     img.loading = 'lazy';
     img.decoding = 'async';
     const content = node('span', 'home-discovery__content');
-    content.append(node('span', 'home-discovery__eyebrow', eyebrow), node('strong', 'home-discovery__title', title));
+    content.append(node('strong', 'home-discovery__title', title));
     if (description) content.append(node('span', 'home-discovery__description', description));
     button.append(img, content);
     button.addEventListener('click', () => activate(button));

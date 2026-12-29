@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>D2R — Simulador de paletizado con cobot V3.6</title>
-<link rel="icon" href="../../assets/brand/favicon.ico?v=d2r-5"><link rel="stylesheet" href="../../styles/brand.css"><link rel="stylesheet" href="../framework/engineering.css?v=d2r-ux-v2"></head><body><template id="machine-presentation"><div id="stage" class="d2r-stage" tabindex="0"><span id="renderer-state" hidden></span><div id="load-info" role="status" class="overlay top-left">Preparing 3D scene…</div><div id="render-error" class="overlay error"></div></div><div class="hmi-buttons">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Digital2Real | Simulador de paletizado</title>
+<link rel="icon" href="../../assets/brand/favicon.ico?v=d2r-5"><link rel="stylesheet" href="../../styles/brand.css?v=d2r-identity-1"><link rel="stylesheet" href="../framework/engineering.css?v=d2r-identity-1"></head><body><template id="machine-presentation"><div id="stage" class="d2r-stage" tabindex="0"><span id="renderer-state" hidden></span><div id="load-info" role="status" class="overlay top-left">Preparing 3D scene…</div><div id="render-error" class="overlay error"></div></div><div class="hmi-buttons">
 <button type="button" id="cobot-start" data-command="start"><span>START</span></button>
 <button type="button" id="cobot-stop" data-command="stop"><span>FIN DE CAJA</span></button>
 <button type="button" id="cobot-reset" data-command="reset"><span>RESET HMI</span></button>
@@ -16,7 +16,7 @@ import { createCameraController } from '../framework/camera.js';
 import { resizeViewer, manageViewer, selectComponent } from '../framework/viewer.js';
 import { diagnosticAssignments, diagnosticDescriptions, withDiagnosticCases } from '../framework/diagnostics.js';
 import { diagnosticContext } from './diag-project.js';
-import { mountEngineeringShell } from '../framework/shell.js?v=d2r-panel-v2';
+import { mountEngineeringShell } from '../framework/shell.js?v=d2r-identity-1';
 import { loadThree, showViewerError } from '../framework/three.js';
 import manifest from './manifest.js';
 import { layoutDrawing, project as baseProject } from './project.js';

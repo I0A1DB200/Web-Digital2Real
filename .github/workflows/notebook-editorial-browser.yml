@@ -24,6 +24,8 @@ jobs:
         run: |
           node scripts/package-notebook.mjs
           node scripts/package-experience-engine.mjs --mode=preview
+          node --input-type=module -e 'import { corporateLegalPages } from "./scripts/corporate-legal-pages.mjs"; import { mkdir, writeFile } from "node:fs/promises"; import path from "node:path"; for (const [file, html] of Object.entries(corporateLegalPages())) { const dest = path.join("Frontend", file); await mkdir(path.dirname(dest), {recursive:true}); await writeFile(dest, html); }'
+          node --input-type=module -e 'import { corporateSeoPilotPages } from "./scripts/corporate-seo-pilot.mjs"; import { mkdir, writeFile } from "node:fs/promises"; import path from "node:path"; const catalog = {mode:"publish", environments:[{id:"ENV-003",lifecycle:"published",hotspots:[{experienceEditorialId:"EE-0030"}]}],experiences:[{id:"test",editorialId:"EE-0030",access:"free",class:"practice"}]}; for (const page of corporateSeoPilotPages(catalog)) { const dest = path.join("Frontend",page.path); await mkdir(path.dirname(dest),{recursive:true}); await writeFile(dest,page.html); }'
       - name: Install isolated browser test dependency
         run: |
           npm install --prefix "$RUNNER_TEMP/notebook-qa" --no-save --ignore-scripts playwright@1.58.2
@@ -33,6 +35,7 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/notebook-qa/node_modules
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          (cd Frontend && python3 -m http.server 8766 --bind 127.0.0.1 > "$RUNNER_TEMP/seo-http.log" 2>&1) &
           node <<'JS'
           const { chromium } = require('playwright');
           const assert = require('node:assert/strict');
@@ -56,7 +59,9 @@ jobs:
               await page.locator('.home-discovery__track .home-discovery__card').first().waitFor({state:'visible'});
               assert.equal(await page.locator('.home-discovery__simulators .home-discovery__card').count(),2);
               const homeCoverSources = await page.locator('.home-discovery__track .home-discovery__card img').evaluateAll(imgs => imgs.map(i => i.getAttribute('src')));
-              assert.deepEqual(homeCoverSources.slice(0,4), [1,2,3,4].map(i => 'assets/images/home-covers/env-00' + i + '.webp'), 'Approved candidate covers match each environment');
+              assert.deepEqual(homeCoverSources.slice(0,3), [1,2,3].map(i => 'assets/images/home-covers/env-00' + i + '.webp'), 'Approved candidate covers match each environment');
+              assert.ok(homeCoverSources[3].startsWith('./generated/experience-engine/'), 'Rejected 004 cover is replaced by the existing environment image');
+              assert.equal(await page.locator('.home-discovery__eyebrow, .notebook-card__identity, .notebook-card__category').count(), 0, 'No editorial identifiers or categories in home cards');
               for (const img of await page.locator('.home-discovery img').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate(i => i.decode()); }
               await page.locator('.home-discovery__track').evaluate(el => { el.scrollLeft = 0; });
               await page.locator('.home-discovery__simulators').evaluate(el => { el.scrollLeft = 0; });
@@ -80,6 +85,18 @@ jobs:
               await page.locator('.topbar__link[data-view="engineering-notes"]').click();
               await page.locator('.home-discovery__simulators .home-discovery__card').first().click();
               await page.locator('dialog.simulator-viewer[open]').waitFor();
+              const simulatorFrame = page.frameLocator('dialog.simulator-viewer iframe');
+              await simulatorFrame.locator('[data-d2r-shell] > header img').waitFor({state:'visible'});
+              assert.ok((await simulatorFrame.locator('[data-d2r-shell] > header img').getAttribute('src')).includes('d2r-notebook-mark.svg'), 'Simulator uses the approved logo');
+              await page.locator('dialog.simulator-viewer').focus();
+              await page.keyboard.press('Escape');
+              await page.locator('dialog.simulator-viewer').waitFor({state:'detached'});
+              await page.locator('.home-discovery__simulators .home-discovery__card').nth(1).click();
+              await page.locator('dialog.simulator-viewer[open]').waitFor();
+              const secondSimulator = page.frameLocator('dialog.simulator-viewer iframe');
+              await secondSimulator.locator('[data-d2r-shell] > header img').waitFor({state:'visible'});
+              assert.ok((await secondSimulator.locator('[data-d2r-shell] > header img').getAttribute('src')).includes('d2r-notebook-mark.svg'), 'Cobot uses the approved logo');
+              await page.screenshot({path:'notebook-cobot-'+width+'.png',fullPage:true});
               await page.locator('dialog.simulator-viewer').focus();
               await page.keyboard.press('Escape');
               await page.locator('dialog.simulator-viewer').waitFor({state:'detached'});
@@ -109,12 +126,24 @@ jobs:
               await page.waitForFunction(() => document.documentElement.lang === 'en');
               assert.equal(await page.locator('.notebook-carousel__recent').count(),0);
               await page.locator('.topbar__link[data-view="experience-lab"]').click();
-              await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-v4-header.webp'));
+              await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-notebook-logo.svg'));
               await page.locator('.topbar__link[data-view="engineering-notes"]').click();
               await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-notebook-logo.svg'));
               await page.emulateMedia({reducedMotion:'reduce'});
               assert.equal(await page.locator('.notebook-card[aria-current="true"]').evaluate(el => getComputedStyle(el).transitionDuration),'0s');
               assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,'No horizontal overflow');
+              await page.goto("http://127.0.0.1:8765/Frontend/aviso-legal/", {waitUntil:"networkidle"});
+              assert.equal(await page.locator("h1").innerText(), "Aviso legal");
+              assert.ok((await page.locator(".legal-brand img").getAttribute("src")).includes("d2r-notebook-mark.svg"));
+              assert.equal(await page.locator("header").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(34, 36, 38)");
+              assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,"Legal page has no horizontal overflow");
+              await page.screenshot({path:"notebook-legal-"+width+".png",fullPage:true});
+              await page.goto("http://127.0.0.1:8766/es/diagnostico/opc-ua-scada-no-actualiza/", {waitUntil:"networkidle"});
+              assert.ok((await page.locator(".brand img").getAttribute("src")).includes("d2r-notebook-mark.svg"));
+              assert.equal(await page.locator(".masthead").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(34, 36, 38)");
+              assert.doesNotMatch(await page.locator(".practice").innerText(), /ENV-|EE-/);
+              assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,"Detail page has no horizontal overflow");
+              await page.screenshot({path:"notebook-detail-"+width+".png",fullPage:true});
               await page.close();
             }
             await browser.close();

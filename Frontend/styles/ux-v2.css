@@ -539,6 +539,11 @@ body:has(.about-view) #app {
   --line-soft: var(--notebook-rule);
   --accent: var(--notebook-orange-text);
   --accent-soft: var(--notebook-orange-soft);
+  --d2r-panel: var(--notebook-card-paper);
+  --d2r-panel-border: var(--notebook-rule);
+  --d2r-copper-light: var(--notebook-orange-text);
+  --d2r-control: var(--notebook-card-paper);
+  --d2r-control-primary: var(--notebook-orange-text);
   --d2r-v2-ink: var(--notebook-graphite);
   --d2r-v2-secondary: var(--notebook-secondary);
   --d2r-v2-muted: var(--notebook-secondary);

@@ -83,6 +83,7 @@ jobs:
               await page.locator('.home-discovery__track .home-discovery__card').first().click();
               await page.waitForFunction(() => location.hash.startsWith('#experience-lab/env/'));
               await page.locator(".environment-stage").waitFor({state:"visible"});
+              const environmentHash = await page.evaluate(() => location.hash);
               assert.equal(await page.locator("#app").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(247, 243, 235)", "Environment uses editorial paper");
               await page.screenshot({path:"notebook-environment-"+width+".png",fullPage:true});
               await page.locator(".environment-hotspot").first().click({force:true});
@@ -91,8 +92,13 @@ jobs:
               await page.screenshot({path:"notebook-practice-preview-"+width+".png",fullPage:true});
               await page.getByRole("button",{name:"Iniciar investigación"}).click();
               await page.locator(".experience-introduction").waitFor({state:"visible"});
+              assert.equal(await page.locator(".experience-introduction").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(255, 253, 249)", "Practice introduction uses a readable surface");
               await page.screenshot({path:"notebook-practice-"+width+".png",fullPage:true});
-              await page.goBack();
+              await page.getByRole("button",{name:"Iniciar Experience"}).click();
+              await page.locator(".experience-panel.experience-stage").waitFor({state:"visible"});
+              assert.equal(await page.locator(".experience-panel.experience-stage").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(255, 253, 249)", "Practice stage uses a readable surface");
+              await page.screenshot({path:"notebook-practice-stage-"+width+".png",fullPage:true});
+              await page.goto("http://127.0.0.1:8765/Frontend/" + environmentHash, {waitUntil:"networkidle"});
               await page.locator(".environment-stage").waitFor({state:"visible"});
               await page.getByRole("button",{name:"Abrir teoría"}).click();
               await page.locator(".environment-theory__section").waitFor({state:"visible"});

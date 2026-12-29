@@ -25,6 +25,7 @@ jobs:
           node scripts/package-notebook.mjs
           node scripts/package-experience-engine.mjs --mode=preview
           node --input-type=module -e 'import { corporateLegalPages } from "./scripts/corporate-legal-pages.mjs"; import { mkdir, writeFile } from "node:fs/promises"; import path from "node:path"; for (const [file, html] of Object.entries(corporateLegalPages())) { const dest = path.join("Frontend", file); await mkdir(path.dirname(dest), {recursive:true}); await writeFile(dest, html); }'
+          node --input-type=module -e 'import { corporateSeoPilotPages } from "./scripts/corporate-seo-pilot.mjs"; import { mkdir, writeFile } from "node:fs/promises"; import path from "node:path"; const catalog = {mode:"publish", environments:[{id:"ENV-003",lifecycle:"published",hotspots:[{experienceEditorialId:"EE-0030"}]}],experiences:[{id:"test",editorialId:"EE-0030",access:"free",class:"practice"}]}; for (const page of corporateSeoPilotPages(catalog)) { const dest = path.join("Frontend",page.path); await mkdir(path.dirname(dest),{recursive:true}); await writeFile(dest,page.html); }'
       - name: Install isolated browser test dependency
         run: |
           npm install --prefix "$RUNNER_TEMP/notebook-qa" --no-save --ignore-scripts playwright@1.58.2
@@ -34,6 +35,7 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/notebook-qa/node_modules
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/http.log" 2>&1 &
+          (cd Frontend && python3 -m http.server 8766 --bind 127.0.0.1 > "$RUNNER_TEMP/seo-http.log" 2>&1) &
           node <<'JS'
           const { chromium } = require('playwright');
           const assert = require('node:assert/strict');
@@ -136,6 +138,12 @@ jobs:
               assert.equal(await page.locator("header").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(34, 36, 38)");
               assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,"Legal page has no horizontal overflow");
               await page.screenshot({path:"notebook-legal-"+width+".png",fullPage:true});
+              await page.goto("http://127.0.0.1:8766/es/diagnostico/opc-ua-scada-no-actualiza/", {waitUntil:"networkidle"});
+              assert.ok((await page.locator(".brand img").getAttribute("src")).includes("d2r-notebook-mark.svg"));
+              assert.equal(await page.locator(".masthead").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(34, 36, 38)");
+              assert.doesNotMatch(await page.locator(".practice").innerText(), /ENV-|EE-/);
+              assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,"Detail page has no horizontal overflow");
+              await page.screenshot({path:"notebook-detail-"+width+".png",fullPage:true});
               await page.close();
             }
             await browser.close();

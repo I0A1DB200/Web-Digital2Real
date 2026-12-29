@@ -57,6 +57,13 @@ jobs:
               assert.equal(await page.locator('.home-discovery__simulators .home-discovery__card').count(),2);
               for (const img of await page.locator('.home-discovery img').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate(i => i.decode()); }
               await page.locator('.home-discovery__track').evaluate(el => { el.scrollLeft = 0; });
+              await page.locator('.home-discovery__simulators').evaluate(el => { el.scrollLeft = 0; });
+              await page.emulateMedia({reducedMotion:'reduce'});
+              await page.getByRole('button',{name:'Siguiente simulación 3D'}).click();
+              await page.waitForFunction(() => document.querySelector('.home-discovery__simulators').scrollLeft > 10);
+              await page.getByRole('button',{name:'Anterior simulación 3D'}).click();
+              await page.waitForFunction(() => document.querySelector('.home-discovery__simulators').scrollLeft === 0);
+              await page.emulateMedia({reducedMotion:'no-preference'});
               await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
               await page.waitForFunction(() => window.scrollY === 0);
               await page.screenshot({path:'notebook-'+width+'.png',fullPage:true});

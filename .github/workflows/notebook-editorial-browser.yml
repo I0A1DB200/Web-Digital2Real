@@ -55,6 +55,8 @@ jobs:
               assert.equal(await page.locator('.notebook-carousel__recent').count(),0, 'Latest notes section is removed from home');
               await page.locator('.home-discovery__track .home-discovery__card').first().waitFor({state:'visible'});
               assert.equal(await page.locator('.home-discovery__simulators .home-discovery__card').count(),2);
+              const homeCoverSources = await page.locator('.home-discovery__track .home-discovery__card img').evaluateAll(imgs => imgs.map(i => i.getAttribute('src')));
+              assert.deepEqual(homeCoverSources.slice(0,4), [1,2,3,4].map(i => 'assets/images/home-covers/env-00' + i + '.webp'), 'Approved candidate covers match each environment');
               for (const img of await page.locator('.home-discovery img').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate(i => i.decode()); }
               await page.locator('.home-discovery__track').evaluate(el => { el.scrollLeft = 0; });
               await page.locator('.home-discovery__simulators').evaluate(el => { el.scrollLeft = 0; });
@@ -67,6 +69,10 @@ jobs:
               await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
               await page.waitForFunction(() => window.scrollY === 0);
               await page.screenshot({path:'notebook-'+width+'.png',fullPage:true});
+              await page.locator('.home-discovery__track').evaluate(el => el.scrollTo({left:el.scrollWidth, behavior:'instant'}));
+              await page.waitForFunction(() => { const el = document.querySelector('.home-discovery__track'); return el.scrollLeft >= el.scrollWidth - el.clientWidth - 2; });
+              await page.screenshot({path:'notebook-final-'+width+'.png',fullPage:true});
+              await page.locator('.home-discovery__track').evaluate(el => el.scrollTo({left:0, behavior:'instant'}));
               const environmentCount = await page.locator('.home-discovery__track .home-discovery__card').count();
               assert.ok(environmentCount > 0, 'Actual environment catalogue is visible');
               await page.locator('.home-discovery__track .home-discovery__card').first().click();
@@ -86,7 +92,12 @@ jobs:
               await page.keyboard.press('Escape');
               await page.locator('.article-viewer').waitFor({state:'detached'});
               if (width < 700) {
-                await page.locator('.notebook-carousel__filter-toggle').click();
+                const filterButton = page.locator('.notebook-carousel__filter-toggle');
+                const filterBox = await filterButton.boundingBox();
+                assert.ok(Math.abs(filterBox.x + filterBox.width / 2 - width / 2) <= 2, 'Mobile category button is centered');
+                await filterButton.click();
+                const menu = await page.locator('.notebook-carousel__filter-menu').boundingBox();
+                assert.ok(menu && menu.x >= 0 && menu.x + menu.width <= width, 'Expanded category menu stays in viewport');
                 await page.locator('.notebook-carousel__filter-menu-option').nth(1).click();
               } else {
                 await page.locator('.notebook-carousel__filters .notebook-carousel__filter').nth(1).click();

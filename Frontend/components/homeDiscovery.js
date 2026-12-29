@@ -1,3 +1,11 @@
+// Editorial-only images for the home cards; environment maps remain unchanged.
+const HOME_COVERS = Object.freeze({
+  "ENV-001": "assets/images/home-covers/env-001.webp",
+  "ENV-002": "assets/images/home-covers/env-002.webp",
+  "ENV-003": "assets/images/home-covers/env-003.webp",
+  "ENV-004": "assets/images/home-covers/env-004.webp"
+});
+
 export function createHomeDiscovery({ locale, simulators, openEnvironment, openSimulator }) {
   const root = document.createElement('div');
   root.className = 'home-discovery';
@@ -44,7 +52,9 @@ export function createHomeDiscovery({ locale, simulators, openEnvironment, openS
       const presentation = env.presentation ?? {};
       const title = presentation.title?.[currentLocale] ?? presentation.title?.en ?? presentation.title?.es ?? env.title;
       const description = presentation.description?.[currentLocale] ?? presentation.description?.en ?? presentation.description?.es ?? '';
-      track.append(card(title, description, `./generated/experience-engine/${env.background}`, title, env.id, () => openEnvironment(env.id)));
+      const image = HOME_COVERS[env.id] ?? `./generated/experience-engine/${env.background}`;
+      const imageAlt = HOME_COVERS[env.id] ? `${es ? 'Ilustración editorial de' : 'Editorial illustration of'} ${title}` : title;
+      track.append(card(title, description, image, imageAlt, env.id, () => openEnvironment(env.id)));
     });
     const controls = node('div', 'home-discovery__controls');
     for (const [label, direction, glyph] of [[es ? 'Anterior' : 'Previous', -1, '←'], [es ? 'Siguiente' : 'Next', 1, '→']]) {

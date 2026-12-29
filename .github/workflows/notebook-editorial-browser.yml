@@ -55,6 +55,8 @@ jobs:
               assert.equal(await page.locator('.notebook-carousel__recent').count(),0, 'Latest notes section is removed from home');
               await page.locator('.home-discovery__track .home-discovery__card').first().waitFor({state:'visible'});
               assert.equal(await page.locator('.home-discovery__simulators .home-discovery__card').count(),2);
+              const homeCoverSources = await page.locator('.home-discovery__track .home-discovery__card img').evaluateAll(imgs => imgs.map(i => i.getAttribute('src')));
+              assert.deepEqual(homeCoverSources.slice(0,4), [1,2,3,4].map(i => 'assets/images/home-covers/env-00' + i + '.webp'), 'Approved candidate covers match each environment');
               for (const img of await page.locator('.home-discovery img').all()) { await img.scrollIntoViewIfNeeded(); await img.evaluate(i => i.decode()); }
               await page.locator('.home-discovery__track').evaluate(el => { el.scrollLeft = 0; });
               await page.locator('.home-discovery__simulators').evaluate(el => { el.scrollLeft = 0; });

@@ -10,7 +10,7 @@ import { createArticleViewer } from "./components/articleViewer.js";
 import { createSimulatorCatalog } from "./components/simulatorCatalog.js";
 import { createSimulatorViewer } from "./components/simulatorViewer.js";
 import { createAbout } from "./components/about.js";
-import { createHomeDiscovery } from "./components/homeDiscovery.js?v=home-editorial-1";
+import { createHomeDiscovery } from "./components/homeDiscovery.js?v=home-editorial-2";
 import { createExperienceWorkspace } from "./products/experience-engine/components/experienceWorkspace.js?v=d2r-ux-v2";
 
 import { parseRoute, formatRoute, parentRoute, preserveLabViewport } from "./navigation/labRoutes.js";

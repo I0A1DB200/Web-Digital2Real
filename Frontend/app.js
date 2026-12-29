@@ -1,10 +1,10 @@
-import { getSite } from "./data/site.js?v=d2r-editorial-interior-1";
+import { getSite } from "./data/site.js?v=d2r-light-header-1";
 import { createLocalePreference } from "./data/locale.js";
 import { createLanguageSelector } from "./components/languageSelector.js";
 import { getNotebook } from "./generated/notebooks/notebook.js";
 
 import { createFooter } from "./components/footer.js";
-import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-identity-1";
+import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-light-header-1";
 import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js?v=d2r-identity-1";
 import { createArticleViewer } from "./components/articleViewer.js";
 import { createSimulatorCatalog } from "./components/simulatorCatalog.js";

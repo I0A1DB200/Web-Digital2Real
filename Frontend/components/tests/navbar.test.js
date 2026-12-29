@@ -120,9 +120,9 @@ test("renders approved icon links in a shared capsule with accessible names", ()
   assert.equal(navigation.style.getPropertyValue("--nav-active-shift"), "0%");
   assert.deepEqual(site.navigation.map(item => byView(header, item.view).getAttribute("aria-label")), site.navigation.map(item => item.label));
   assert.equal(byView(header, "engineering-notes").getAttribute("aria-current"), "page");
-  assert.ok(byView(header, "engineering-notes").children[0].src.endsWith("engineering-notebook.svg"));
-  assert.ok(byView(header, "experience-lab").children[0].src.endsWith("experience-lab.svg"));
-  assert.ok(byView(header, "about").children[0].src.endsWith("about-d2r.svg"));
+  assert.ok(byView(header, "engineering-notes").children[0].src.endsWith("engineering-notebook-light.svg"));
+  assert.ok(byView(header, "experience-lab").children[0].src.endsWith("experience-lab-light.svg"));
+  assert.ok(byView(header, "about").children[0].src.endsWith("about-d2r-light.svg"));
   assert.equal(all(header).filter(item => item.classList.contains("topbar__link")).length, 3);
 });
 
@@ -143,13 +143,13 @@ test("uses the approved mark consistently across views", () => {
   const { header } = setup();
   const picture = byClass(header, "brand__picture");
   const [compact, logo] = picture.children;
-  assert.ok(compact.srcset.endsWith("d2r-notebook-mark.svg"));
-  assert.ok(logo.src.endsWith("d2r-notebook-logo.svg"));
+  assert.ok(compact.srcset.endsWith("d2r-notebook-mark-light.svg"));
+  assert.ok(logo.src.endsWith("d2r-notebook-logo-light.svg"));
   header.setActiveView("experience-lab");
-  assert.ok(compact.srcset.endsWith("d2r-notebook-mark.svg"));
-  assert.ok(logo.src.endsWith("d2r-notebook-logo.svg"));
+  assert.ok(compact.srcset.endsWith("d2r-notebook-mark-light.svg"));
+  assert.ok(logo.src.endsWith("d2r-notebook-logo-light.svg"));
   header.setActiveView("engineering-notes");
-  assert.ok(logo.src.endsWith("d2r-notebook-logo.svg"));
+  assert.ok(logo.src.endsWith("d2r-notebook-logo-light.svg"));
 });
 
 test("nested icon activates its existing button; destroy removes the handler", () => {
@@ -173,7 +173,7 @@ test("locale updates preserve all approved icon artwork", () => {
   const notes = byView(header, "engineering-notes");
   updateNavigationLabel(notes, "Notas de ingeniería");
   assert.equal(notes.getAttribute("aria-label"), "Notas de ingeniería");
-  assert.ok(notes.children[0].src.endsWith("engineering-notebook.svg"));
+  assert.ok(notes.children[0].src.endsWith("engineering-notebook-light.svg"));
   assert.equal(notes.children.length, 1);
   assert.equal(all(header).filter(item => item.classList.contains("topbar__link")).length, 3);
 });

@@ -73,7 +73,7 @@ function renderBilingualPages(id, localePages, destination) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#202020">
+  <meta name="theme-color" content="#f7f3eb">
   <title>${e(p.title)} | Digital2Real</title>
   <meta name="description" content="${e(p.description)}">
   <link rel="canonical" href="${canonical}">
@@ -85,13 +85,13 @@ ${alternate}
   <meta property="og:url" content="${canonical}">
   <link rel="icon" href="/assets/brand/favicon.ico?v=d2r-5">
   <link rel="stylesheet" href="/styles/brand.css">
-  <link rel="stylesheet" href="/styles/seo-pilot.css">
+  <link rel="stylesheet" href="/styles/seo-pilot.css?v=d2r-light-header-1">
 </head>
 <body>
   <header class="masthead">
     <nav class="wrap navigation" aria-label="${e(p.navigation)}">
       <a class="brand" href="/">
-        <img src="/assets/brand/d2r-notebook-mark.svg" alt="" width="90" height="40">
+        <img src="/assets/brand/d2r-notebook-mark-light.svg" alt="" width="90" height="40">
         <span>Digital2Real</span>
       </a>
       <a class="language" lang="${other}" hreflang="${other}" href="${localePages[other].path}">${other === "en" ? "English" : "Español"}</a>

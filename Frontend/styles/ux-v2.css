@@ -644,3 +644,26 @@ body:has(.about-view) .site-footer a { color: var(--notebook-graphite); }
   color: var(--notebook-graphite);
 }
 .article-viewer__related a { color: var(--notebook-orange-text); }
+
+
+/* Light masthead: shared ivory, graphite and orange identity. */
+.topbar {
+  background: var(--notebook-paper);
+  border-bottom: 1px solid var(--notebook-rule);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.topbar__nav, .language-selector {
+  background: var(--notebook-card-paper);
+  border-color: var(--notebook-rule);
+  box-shadow: none;
+}
+.topbar__nav::before {
+  background: var(--notebook-orange-soft);
+  border-color: var(--notebook-orange-text);
+  box-shadow: none;
+}
+.language-selector__option:not([aria-pressed="true"]) { color: var(--notebook-graphite); }
+.language-selector__option[aria-pressed="true"] { background: var(--notebook-orange); color: var(--notebook-graphite); }
+.language-selector__option:hover:not(:disabled) { color: var(--notebook-graphite); }
+.language-selector__status:not(:empty) { background: var(--notebook-card-paper); color: var(--notebook-graphite); }

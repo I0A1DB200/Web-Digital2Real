@@ -1,7 +1,7 @@
 const NAVIGATION_ICONS = {
-  "engineering-notes": new URL("../assets/navigation/engineering-notebook.svg", import.meta.url).href,
-  "experience-lab": new URL("../assets/navigation/experience-lab.svg", import.meta.url).href,
-  "about": new URL("../assets/navigation/about-d2r.svg", import.meta.url).href
+  "engineering-notes": new URL("../assets/navigation/engineering-notebook-light.svg", import.meta.url).href,
+  "experience-lab": new URL("../assets/navigation/experience-lab-light.svg", import.meta.url).href,
+  "about": new URL("../assets/navigation/about-d2r-light.svg", import.meta.url).href
 };
 
 export function updateNavigationLabel(button, label) {
@@ -40,10 +40,10 @@ export function createNavbar(site, currentView, onNavigate, {
   picture.className = "brand__picture";
   const compactLogo = documentRef.createElement("source");
   compactLogo.media = "(max-width: 1080px)";
-  compactLogo.srcset = new URL("../assets/brand/d2r-notebook-mark.svg", import.meta.url).href;
+  compactLogo.srcset = new URL("../assets/brand/d2r-notebook-mark-light.svg", import.meta.url).href;
   const logo = documentRef.createElement("img");
   logo.className = "brand__image";
-  logo.src = new URL("../assets/brand/d2r-notebook-logo.svg", import.meta.url).href;
+  logo.src = new URL("../assets/brand/d2r-notebook-logo-light.svg", import.meta.url).href;
   logo.alt = "Digital2Real";
   logo.width = 384;
   logo.height = 379;
@@ -90,8 +90,8 @@ export function createNavbar(site, currentView, onNavigate, {
     const activeIndex = buttons.findIndex(button => button.dataset.view === view);
     if (activeIndex < 0) return;
     const notebookBrand = view === "engineering-notes";
-    compactLogo.srcset = new URL(notebookBrand ? "../assets/brand/d2r-notebook-mark.svg" : "../assets/brand/d2r-notebook-mark.svg", import.meta.url).href;
-    logo.src = new URL(notebookBrand ? "../assets/brand/d2r-notebook-logo.svg" : "../assets/brand/d2r-notebook-logo.svg", import.meta.url).href;
+    compactLogo.srcset = new URL(notebookBrand ? "../assets/brand/d2r-notebook-mark-light.svg" : "../assets/brand/d2r-notebook-mark-light.svg", import.meta.url).href;
+    logo.src = new URL(notebookBrand ? "../assets/brand/d2r-notebook-logo-light.svg" : "../assets/brand/d2r-notebook-logo-light.svg", import.meta.url).href;
     navigation.style.setProperty("--nav-active-shift", `${activeIndex * 100}%`);
     buttons.forEach((button, index) => {
       button.classList.toggle("is-active", index === activeIndex);

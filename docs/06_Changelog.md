@@ -1,5 +1,7 @@
 # Changelog
 
+- Se unifican las cabeceras públicas en marfil con navegación grafito y logotipo adaptado para fondo claro, conservando el acento naranja de D2R.
+
 - Se aplica la identidad editorial en los entornos, teoría, áreas de experiencia, simuladores y cabecera, manteniendo las señales y el funcionamiento de los equipos.
 
 - Se alinean las páginas legales y las fichas públicas con la paleta editorial y el logotipo aprobado; se retiran sus identificadores visibles sin alterar rutas ni textos legales.

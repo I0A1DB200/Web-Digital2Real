@@ -49,8 +49,8 @@ test("simulator catalog keeps both simulators outside Experience Engine records"
 
   assert.equal(cards.length, 2);
   assert.equal(findByClass(catalog.element, "simulator-catalog__title").textContent, "3D Engineering Simulators");
-  assert.equal(links[0].href, "simulators/d2r-inspection-cell/index.html?v=d2r-editorial-interior-1");
-  assert.equal(links[1].href, "simulators/cobot/index.html?v=d2r-editorial-interior-1");
+  assert.equal(links[0].href, "simulators/d2r-inspection-cell/index.html?v=d2r-light-header-1");
+  assert.equal(links[1].href, "simulators/cobot/index.html?v=d2r-light-header-1");
   assert.equal(links.every(link => link.target === undefined), true);
   links[1].listeners.click({ preventDefault() { prevented = true; } });
   assert.equal(prevented, true);

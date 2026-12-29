@@ -98,6 +98,8 @@ jobs:
               await page.getByRole("button",{name:"Iniciar diagnóstico"}).click();
               await page.locator(".experience-panel.experience-stage").waitFor({state:"visible"});
               assert.equal(await page.locator(".experience-panel.experience-stage").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(255, 253, 249)", "Practice stage uses a readable surface");
+              const decisionBackgrounds = await page.locator(".experience-decision").evaluateAll(els => els.map(el => getComputedStyle(el).backgroundColor));
+              assert.ok(decisionBackgrounds.length > 0 && decisionBackgrounds.every(color => ["rgb(255, 253, 249)","rgb(255, 234, 220)"].includes(color)), "Decision choices have readable backgrounds");
               await page.screenshot({path:"notebook-practice-stage-"+width+".png",fullPage:true});
               await page.goto("http://127.0.0.1:8765/Frontend/" + environmentHash, {waitUntil:"networkidle"});
               await page.locator(".environment-stage").waitFor({state:"visible"});

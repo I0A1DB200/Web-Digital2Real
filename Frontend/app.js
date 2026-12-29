@@ -5,7 +5,7 @@ import { getNotebook } from "./generated/notebooks/notebook.js";
 
 import { createFooter } from "./components/footer.js";
 import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=notebook-editorial-1";
-import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js?v=notebook-editorial-1";
+import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js?v=notebook-editorial-2";
 import { createArticleViewer } from "./components/articleViewer.js";
 import { createSimulatorCatalog } from "./components/simulatorCatalog.js";
 import { createSimulatorViewer } from "./components/simulatorViewer.js";
@@ -257,7 +257,7 @@ function renderEngineeringNotesView() {
     throw new Error("Digital2Real could not render the Engineering Notes composition.");
   }
 
-  activeNotebookCarousel = createNotebookCarousel(notebook, openArticle);
+  activeNotebookCarousel = createNotebookCarousel(notebook, openArticle, { showRecent: false });
   carouselHost.appendChild(activeNotebookCarousel.element);
   activeHomeDiscovery = createHomeDiscovery({
     locale: localePreference.getLocale(), simulators: site.simulators,

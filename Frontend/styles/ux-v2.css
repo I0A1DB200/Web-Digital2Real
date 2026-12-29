@@ -492,3 +492,14 @@
   .home-discovery__track > * { flex-basis: 84%; }
   .home-discovery__simulators > * { flex-basis: 84%; }
 }
+
+
+/* Centre the compact Notebook category control and its menu. */
+@media (max-width: 1024px) {
+  .notes-section--direct .notebook-carousel__responsive-filters {
+    align-self: center;
+    width: min(100%, 360px);
+    text-align: center;
+  }
+  .notes-section--direct .notebook-carousel__filter-menu { text-align: left; }
+}

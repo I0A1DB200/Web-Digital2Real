@@ -1,5 +1,7 @@
 # Changelog
 
+- Se simplifica la navegación principal: el logotipo vuelve al inicio y se mantienen Acerca de y el selector de idioma.
+
 - Se unifican las cabeceras públicas en marfil con navegación grafito y logotipo adaptado para fondo claro, conservando el acento naranja de D2R.
 
 - Se aplica la identidad editorial en los entornos, teoría, áreas de experiencia, simuladores y cabecera, manteniendo las señales y el funcionamiento de los equipos.

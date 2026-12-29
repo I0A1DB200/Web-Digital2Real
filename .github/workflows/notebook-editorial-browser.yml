@@ -117,11 +117,12 @@ jobs:
               assert.ok(["rgb(34, 36, 38)","rgb(169, 54, 12)"].includes(await chapterLink.evaluate(el => getComputedStyle(el).color)), "Expanded index links remain readable");
               assert.equal(await page.locator(".environment-theory-index nav > details").first().evaluate(el => getComputedStyle(el).backgroundColor), "rgb(255, 253, 249)", "Expanded index uses editorial surface");
               await page.screenshot({path:"notebook-index-"+width+".png",fullPage:true});
-              await page.locator('.topbar__link[data-view="engineering-notes"]').click();
+              await page.locator('.topbar .brand').click();
               await page.locator('.home-discovery__simulators .home-discovery__card').first().click();
               await page.locator('dialog.simulator-viewer[open]').waitFor();
               const simulatorFrame = page.frameLocator('dialog.simulator-viewer iframe');
               await simulatorFrame.locator('[data-d2r-shell] > header img').waitFor({state:'visible'});
+              assert.equal(await simulatorFrame.locator('[data-d2r-shell] > header a[target="_top"]').getAttribute("href"), "../../index.html#engineering-notes", "Simulator logo links to home");
               assert.equal(await simulatorFrame.locator('[data-d2r-shell] > header').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(247, 243, 235)', 'Simulator header uses ivory');
               assert.ok((await simulatorFrame.locator('[data-d2r-shell] > header img').getAttribute('src')).includes('d2r-notebook-mark-light.svg'), 'Simulator uses the approved logo');
               assert.equal(await simulatorFrame.locator('[data-d2r-shell]').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(247, 243, 235)', 'Simulator uses editorial paper');
@@ -166,9 +167,9 @@ jobs:
               await page.getByRole('button',{name:'English'}).click();
               await page.waitForFunction(() => document.documentElement.lang === 'en');
               assert.equal(await page.locator('.notebook-carousel__recent').count(),0);
-              await page.locator('.topbar__link[data-view="experience-lab"]').click();
+              await page.locator('.home-discovery__track .home-discovery__card').first().click();
               await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-notebook-logo-light.svg'));
-              await page.locator('.topbar__link[data-view="engineering-notes"]').click();
+              await page.locator('.topbar .brand').click();
               await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-notebook-logo-light.svg'));
               await page.emulateMedia({reducedMotion:"reduce"});
               await page.locator('.topbar__link[data-view="about"]').click();
@@ -177,7 +178,7 @@ jobs:
               assert.equal(await page.locator(".about-view h1").evaluate(el => getComputedStyle(el).color), "rgb(34, 36, 38)", "About title remains readable");
               assert.equal(await page.locator(".about-view p").first().evaluate(el => getComputedStyle(el).color), "rgb(85, 89, 91)", "About text remains readable");
               await page.screenshot({path:"notebook-about-"+width+".png",fullPage:true});
-              await page.locator('.topbar__link[data-view="engineering-notes"]').click();
+              await page.locator('.topbar .brand').click();
               await page.emulateMedia({reducedMotion:'reduce'});
               assert.equal(await page.locator('.notebook-card[aria-current="true"]').evaluate(el => getComputedStyle(el).transitionDuration),'0s');
               assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,'No horizontal overflow');

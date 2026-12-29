@@ -71,7 +71,7 @@ const simulatorDefinitions = [
   {
     id: "d2r-inspection-cell",
     cover: "assets/images/labs/d2r-inspection-cell-cover.jpg",
-    htmlUrl: "simulators/d2r-inspection-cell/index.html?v=d2r-light-header-1",
+    htmlUrl: "simulators/d2r-inspection-cell/index.html?v=d2r-simple-nav-1",
     en: {
       eyebrow: "3D SIMULATOR",
       title: "D2R Inspection Cell",
@@ -90,7 +90,7 @@ const simulatorDefinitions = [
   {
     id: "cobot-palletizing",
     cover: "assets/images/d2r-cobot-palletizing-card.webp",
-    htmlUrl: "simulators/cobot/index.html?v=d2r-light-header-1",
+    htmlUrl: "simulators/cobot/index.html?v=d2r-simple-nav-1",
     en: {
       eyebrow: "3D SIMULATOR",
       title: "Cobot Programming / Palletizing",

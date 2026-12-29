@@ -113,68 +113,36 @@ function setup() {
   return { documentRef, navigations, header, navigation: byClass(header, "topbar__nav") };
 }
 
-test("renders approved icon links in a shared capsule with accessible names", () => {
+test("renders only the accessible About control", () => {
   const { header, navigation } = setup();
-  assert.equal(navigation.id, "main-navigation");
-  assert.equal(navigation.style.getPropertyValue("--nav-item-count"), "3");
-  assert.equal(navigation.style.getPropertyValue("--nav-active-shift"), "0%");
-  assert.deepEqual(site.navigation.map(item => byView(header, item.view).getAttribute("aria-label")), site.navigation.map(item => item.label));
-  assert.equal(byView(header, "engineering-notes").getAttribute("aria-current"), "page");
-  assert.ok(byView(header, "engineering-notes").children[0].src.endsWith("engineering-notebook-light.svg"));
-  assert.ok(byView(header, "experience-lab").children[0].src.endsWith("experience-lab-light.svg"));
+  assert.equal(navigation.style.getPropertyValue("--nav-item-count"), "1");
+  assert.equal(byView(header, "engineering-notes"), undefined);
+  assert.equal(byView(header, "experience-lab"), undefined);
+  assert.equal(byView(header, "about").getAttribute("aria-label"), "About");
   assert.ok(byView(header, "about").children[0].src.endsWith("about-d2r-light.svg"));
-  assert.equal(all(header).filter(item => item.classList.contains("topbar__link")).length, 3);
 });
 
-test("moves the active capsule on the same DOM node and preserves routing", () => {
-  const { header, navigation, navigations } = setup();
-  header.setActiveView("about");
-  assert.equal(navigation.style.getPropertyValue("--nav-active-shift"), "200%");
-  assert.equal(byView(header, "engineering-notes").getAttribute("aria-current"), null);
-  assert.equal(byView(header, "about").getAttribute("aria-current"), "page");
-  byView(header, "about").click();
-  assert.deepEqual(navigations, ["about"]);
-  header.setActiveView("missing-account-route");
-  assert.equal(navigation.style.getPropertyValue("--nav-active-shift"), "200%");
-  assert.equal(byView(header, "about").getAttribute("aria-current"), "page");
-});
-
-test("uses the approved mark consistently across views", () => {
-  const { header } = setup();
-  const picture = byClass(header, "brand__picture");
-  const [compact, logo] = picture.children;
-  assert.ok(compact.srcset.endsWith("d2r-notebook-mark-light.svg"));
-  assert.ok(logo.src.endsWith("d2r-notebook-logo-light.svg"));
-  header.setActiveView("experience-lab");
-  assert.ok(compact.srcset.endsWith("d2r-notebook-mark-light.svg"));
-  assert.ok(logo.src.endsWith("d2r-notebook-logo-light.svg"));
-  header.setActiveView("engineering-notes");
-  assert.ok(logo.src.endsWith("d2r-notebook-logo-light.svg"));
-});
-
-test("nested icon activates its existing button; destroy removes the handler", () => {
+test("About selection clears on returning home; logo navigates home", () => {
   const { header, navigations } = setup();
-  byView(header, "experience-lab").children[0].click();
-  assert.deepEqual(navigations, ["experience-lab"]);
+  const about = byView(header, "about");
+  header.setActiveView("about");
+  assert.equal(about.getAttribute("aria-current"), "page");
+  about.children[0].click();
+  byClass(header, "brand").click();
+  assert.deepEqual(navigations, ["about", "engineering-notes"]);
+  header.setActiveView("engineering-notes");
+  assert.equal(about.getAttribute("aria-current"), null);
+  assert.equal(about.classList.contains("is-active"), false);
   header.destroy();
-  byView(header, "about").click();
-  assert.deepEqual(navigations, ["experience-lab"]);
+  about.click();
+  assert.deepEqual(navigations, ["about", "engineering-notes"]);
 });
 
-test("locale updates preserve all approved icon artwork", () => {
+test("translated About label retains its artwork", () => {
   const { header } = setup();
-  const lab = byView(header, "experience-lab");
-  const artwork = lab.children[0];
-  updateNavigationLabel(lab, "Laboratorio de experiencias");
-  assert.equal(lab.getAttribute("aria-label"), "Laboratorio de experiencias");
-  assert.equal(lab.getAttribute("title"), "Laboratorio de experiencias");
-  assert.equal(lab.children[0], artwork);
-  assert.equal(artwork.getAttribute("aria-hidden"), "true");
-  const notes = byView(header, "engineering-notes");
-  updateNavigationLabel(notes, "Notas de ingeniería");
-  assert.equal(notes.getAttribute("aria-label"), "Notas de ingeniería");
-  assert.ok(notes.children[0].src.endsWith("engineering-notebook-light.svg"));
-  assert.equal(notes.children.length, 1);
-  assert.equal(all(header).filter(item => item.classList.contains("topbar__link")).length, 3);
+  const about = byView(header, "about");
+  const icon = about.children[0];
+  updateNavigationLabel(about, "Acerca de");
+  assert.equal(about.getAttribute("aria-label"), "Acerca de");
+  assert.equal(about.children[0], icon);
 });
-

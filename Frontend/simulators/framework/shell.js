@@ -62,9 +62,13 @@ export function mountEngineeringShell(adapter, { content, viewportControls = [],
   const shell = element("div");
   shell.dataset.d2rShell = "workspace-v1";
   const header = element("header");
+  const brandLink = element("a");
+  brandLink.href = "../../index.html#engineering-notes";
+  brandLink.target = "_top";
   const brand = element("img");
   brand.src = new URL("../../assets/brand/d2r-notebook-mark-light.svg", import.meta.url);
   brand.alt = "Digital2Real";
+  brandLink.append(brand);
   const back = element("a");
   back.className = "d2r-catalog-return";
   back.href = "../../index.html#experience-lab";
@@ -186,11 +190,12 @@ export function mountEngineeringShell(adapter, { content, viewportControls = [],
     return [id, control];
   });
   panel.append(title, body);
-  header.append(brand, machine, nav, compact, languages, back);
+  header.append(brandLink, machine, nav, compact, languages, back);
   shell.append(header, panel);
   document.body.append(shell);
 
   function updateLabels() {
+    brandLink.setAttribute("aria-label", language === "en" ? "Go to home" : "Ir al inicio");
     shell.lang = language;
     document.documentElement.lang = language;
     machine.textContent = localized(presentation.title, language) ?? manifest.id;

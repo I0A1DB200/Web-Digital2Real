@@ -10,6 +10,7 @@ import { createArticleViewer } from "./components/articleViewer.js";
 import { createSimulatorCatalog } from "./components/simulatorCatalog.js";
 import { createSimulatorViewer } from "./components/simulatorViewer.js";
 import { createAbout } from "./components/about.js";
+import { createHomeDiscovery } from "./components/homeDiscovery.js?v=home-editorial-1";
 import { createExperienceWorkspace } from "./products/experience-engine/components/experienceWorkspace.js?v=d2r-ux-v2";
 
 import { parseRoute, formatRoute, parentRoute, preserveLabViewport } from "./navigation/labRoutes.js";
@@ -39,6 +40,7 @@ const languageControl = createLanguageSelector(localePreference);
 let site = getSite(localePreference.getLocale());
 let notebook = visibleNotebook(localePreference.getLocale());
 let activeNotebookCarousel = null;
+let activeHomeDiscovery = null;
 let renderedLocale = localePreference.getLocale();
 document.documentElement.lang = renderedLocale;
 
@@ -206,6 +208,7 @@ function renderView(view) {
 
   disconnectRevealObserver();
   activeNotebookCarousel = null;
+  activeHomeDiscovery = null;
   closeArticle();
   closeSimulatorViewer();
 
@@ -256,6 +259,12 @@ function renderEngineeringNotesView() {
 
   activeNotebookCarousel = createNotebookCarousel(notebook, openArticle);
   carouselHost.appendChild(activeNotebookCarousel.element);
+  activeHomeDiscovery = createHomeDiscovery({
+    locale: localePreference.getLocale(), simulators: site.simulators,
+    openEnvironment: environmentId => navigateRoute({ view: 'experience-lab', ...(environmentId ? { environmentId } : {}) }),
+    openSimulator
+  });
+  section.appendChild(activeHomeDiscovery.element);
   return section;
 }
 
@@ -393,6 +402,7 @@ localePreference.subscribe((locale, pending) => {
   const activeSimulator = site.simulators.find(simulator => simulator.id === activeSimulatorId);
   if (activeSimulator) activeSimulatorViewer?.update(activeSimulator);
   activeNotebookCarousel?.updateArticles(notebook);
+  activeHomeDiscovery?.update(locale, site.simulators);
   if (activeArticleViewer) activeArticleViewer.updateArticle(notebook.find(article => article.id === activeArticleViewer.getArticleId()));
   if (currentView === "engineering-notes") {
     const heading = app.querySelector("#notes-title");

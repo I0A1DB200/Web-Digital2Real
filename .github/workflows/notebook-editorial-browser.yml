@@ -24,6 +24,7 @@ jobs:
         run: |
           node scripts/package-notebook.mjs
           node scripts/package-experience-engine.mjs --mode=preview
+          node --input-type=module -e 'import { corporateLegalPages } from "./scripts/corporate-legal-pages.mjs"; import { mkdir, writeFile } from "node:fs/promises"; import path from "node:path"; for (const [file, html] of Object.entries(corporateLegalPages())) { const dest = path.join("Frontend", file); await mkdir(path.dirname(dest), {recursive:true}); await writeFile(dest, html); }'
       - name: Install isolated browser test dependency
         run: |
           npm install --prefix "$RUNNER_TEMP/notebook-qa" --no-save --ignore-scripts playwright@1.58.2
@@ -129,6 +130,12 @@ jobs:
               await page.emulateMedia({reducedMotion:'reduce'});
               assert.equal(await page.locator('.notebook-card[aria-current="true"]').evaluate(el => getComputedStyle(el).transitionDuration),'0s');
               assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,'No horizontal overflow');
+              await page.goto("http://127.0.0.1:8765/Frontend/aviso-legal/", {waitUntil:"networkidle"});
+              assert.equal(await page.locator("h1").innerText(), "Aviso legal");
+              assert.ok((await page.locator(".legal-brand img").getAttribute("src")).includes("d2r-notebook-mark.svg"));
+              assert.equal(await page.locator("header").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(32, 32, 32)");
+              assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,"Legal page has no horizontal overflow");
+              await page.screenshot({path:"notebook-legal-"+width+".png",fullPage:true});
               await page.close();
             }
             await browser.close();

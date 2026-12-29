@@ -64,9 +64,21 @@ export function createHomeDiscovery({ locale, simulators, openEnvironment, openS
       wrap.hidden = true;
     }
     const sims = section(es ? 'SIMULACIONES 3D' : '3D SIMULATIONS');
+    const simulatorCarousel = node('div', 'home-discovery__carousel');
     const grid = node('div', 'home-discovery__simulators');
+    grid.tabIndex = 0;
+    grid.setAttribute('aria-label', es ? 'Simulaciones 3D disponibles' : 'Available 3D simulations');
     currentSimulators.forEach(sim => grid.append(card(sim.title, sim.projectNote, sim.cover, sim.imageAlt, sim.eyebrow, button => openSimulator(sim, button))));
-    sims.append(grid);
+    const simulatorControls = node('div', 'home-discovery__controls');
+    for (const [label, direction, glyph] of [[es ? 'Anterior' : 'Previous', -1, '←'], [es ? 'Siguiente' : 'Next', 1, '→']]) {
+      const control = node('button', 'home-discovery__control', glyph);
+      control.type = 'button';
+      control.setAttribute('aria-label', `${label} ${es ? 'simulación 3D' : '3D simulation'}`);
+      control.addEventListener('click', () => grid.scrollBy({ left: direction * ((grid.querySelector('.home-discovery__card')?.offsetWidth ?? grid.clientWidth) + 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));
+      simulatorControls.append(control);
+    }
+    simulatorCarousel.append(grid, simulatorControls);
+    sims.append(simulatorCarousel);
     root.replaceChildren(lab, sims);
   }
   render();

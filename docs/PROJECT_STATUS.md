@@ -4,8 +4,8 @@
 
 | State | Evidence and delivery |
 |---|---|
-| Draft | Warm editorial Notebook carousel using canonical note data; 24 focused tests pass. Initial browser run passed at 390 and 1440 px; visual review identified issues that have since been adjusted and require another run. |
-| Pending | Re-run hosted browser QA after the mobile control and background fixes; inspect updated screenshots. |
+| Draft | Warm editorial Notebook carousel using canonical note data; 25 focused tests pass. Hosted browser testing passed at 390 and 1440 px for the previous revision; a latest-notes list has since been added. |
+| Pending | Run hosted browser QA against the latest-notes list and filtering; inspect updated screenshots. |
 | Next | Review draft, run full site and visual regression, refine before integration; no publication performed. |
 
 

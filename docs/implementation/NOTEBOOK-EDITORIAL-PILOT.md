@@ -6,8 +6,9 @@ As a Digital2Real reader, I want to browse existing engineering notes in a clear
 ## Acceptance criteria
 - The Notebook starts with the existing carousel, with warm paper, graphite and restrained orange styling.
 - Existing note content, category filters, keyboard controls, touch gestures and article opening remain available in Spanish and English.
+- The latest-notes list uses dates and titles from the same canonical filtered articles, opens the selected article and adds no invented content.
 - Desktop and mobile views must be inspected with real content and assets; keyboard focus, motion preferences, contrast and long titles must be checked.
 - No Experience Engine, note content, production account, navigation logo or binary asset changes are included.
 
 ## Status and scope
-Draft candidate only. The first hosted browser run passed at desktop and mobile widths and exposed layout refinements; a new run is required after those fixes. The visual board is a direction, not a source of technical facts. Existing focused tests pass but do not validate the new CSS. The branch includes palette ownership, scoped CSS, accessible DOM ordering, browser QA, cache version, this story and the required status/changelog entries. The approved experimental logo is not yet integrated; a separate review is required for production identity.
+Draft candidate only. The first hosted browser run passed at desktop and mobile widths and exposed layout refinements; a new run is required after those fixes. The latest-notes addition needs a new browser run. The visual board is a direction, not a source of technical facts. Existing focused tests pass but do not validate the new CSS. The branch includes palette ownership, scoped CSS, accessible DOM ordering, browser QA, cache version, this story and the required status/changelog entries. The approved experimental logo is not yet integrated; a separate review is required for production identity.

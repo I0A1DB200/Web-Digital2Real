@@ -49,6 +49,7 @@ jobs:
               const arrow = await page.locator('.notebook-carousel__control--previous').boundingBox();
               const title = await page.locator('.notebook-card[aria-current="true"] h2').boundingBox();
               assert.ok(arrow && title && arrow.y + arrow.height <= title.y, 'Arrow must not overlap the active note title');
+              await page.locator('.notebook-carousel__recent-link').first().waitFor({state:'visible'});
               await page.screenshot({path:'notebook-'+width+'.png',fullPage:true});
               const previous = await page.locator('.notebook-card[aria-current="true"] h2').innerText();
               await page.locator('.notebook-carousel__control--next').click();
@@ -56,6 +57,22 @@ jobs:
               assert.notEqual(next,previous, 'Next must show a different note');
               await page.locator('.notebook-card[aria-current="true"]').click();
               await page.locator('.article-viewer').waitFor({state:'visible', timeout:5000});
+              await page.keyboard.press('Escape');
+              await page.locator('.article-viewer').waitFor({state:'detached'});
+              if (width < 700) {
+                await page.locator('.notebook-carousel__filter-toggle').click();
+                await page.locator('.notebook-carousel__filter-menu-option').nth(1).click();
+              } else {
+                await page.locator('.notebook-carousel__filters .notebook-carousel__filter').nth(1).click();
+              }
+              await page.locator('.notebook-carousel__recent-link').first().click();
+              await page.locator('.article-viewer').waitFor({state:'visible', timeout:5000});
+              await page.keyboard.press('Escape');
+              await page.getByRole('button',{name:'English'}).click();
+              await page.waitForFunction(() => document.documentElement.lang === 'en');
+              assert.equal(await page.locator('.notebook-carousel__recent-heading').innerText(),'Latest notes');
+              await page.emulateMedia({reducedMotion:'reduce'});
+              assert.equal(await page.locator('.notebook-card[aria-current="true"]').evaluate(el => getComputedStyle(el).transitionDuration),'0s');
               assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,'No horizontal overflow');
               await page.close();
             }

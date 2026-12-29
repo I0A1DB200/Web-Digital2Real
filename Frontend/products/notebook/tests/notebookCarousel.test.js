@@ -215,8 +215,28 @@ test("places carousel controls before category filters in reading order", () => 
     "notebook-carousel__viewport",
     "notebook-carousel__controls",
     "notebook-carousel__filters",
-    "notebook-carousel__responsive-filters"
+    "notebook-carousel__responsive-filters",
+    "notebook-carousel__recent"
   ]);
+});
+
+test("latest notes use real dates, follow filters and open the chosen article", () => {
+  const source = [
+    { ...articles[0], published: "2026-01-03" },
+    { ...articles[1], published: "2026-02-01" },
+    { ...articles[2], published: "2026-01-12" }
+  ];
+  const { carousel, opened } = setup(source);
+  let links = byClass(carousel.element, "notebook-carousel__recent-link");
+  assert.deepEqual(links.map(link => link.textContent), ["Two", "Three", "One"]);
+  links[0].click();
+  assert.equal(opened[0].publication.id, "article-002");
+  assert.equal(opened[0].opener, links[0]);
+  byText(carousel.element, "Controls").click();
+  links = byClass(carousel.element, "notebook-carousel__recent-link");
+  assert.deepEqual(links.map(link => link.textContent), ["Three", "One"]);
+  carousel.updateArticles(source.map(entry => ({ ...entry, locale: "es" })));
+  assert.equal(byClass(carousel.element, "notebook-carousel__recent-heading")[0].textContent, "Últimas notas");
 });
 
 test("has deterministic All state and renders a circular five-card window without mutation", () => {

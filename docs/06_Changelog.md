@@ -1,5 +1,7 @@
 # Changelog
 
+- Se aplica la identidad editorial en los entornos, teoría, áreas de experiencia, simuladores y cabecera, manteniendo las señales y el funcionamiento de los equipos.
+
 - Se alinean las páginas legales y las fichas públicas con la paleta editorial y el logotipo aprobado; se retiran sus identificadores visibles sin alterar rutas ni textos legales.
 
 ## 2026-12-29 — Identidad visual unificada (revisión)

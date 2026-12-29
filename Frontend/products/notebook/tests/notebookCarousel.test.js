@@ -565,3 +565,17 @@ test("capture transferred from the touched card does not cancel the carousel swi
   assert.equal(carousel.getState().activeIndex,1);
 });
 
+
+
+test("home can omit latest notes while keeping filtering and article opening", () => {
+  const documentRef = new FakeDocument();
+  const opened = [];
+  const carousel = createNotebookCarousel(articles, article => opened.push(article), {
+    documentRef, cardFactory: cardFactory(documentRef), showRecent: false
+  });
+  assert.equal(byClass(carousel.element, "notebook-carousel__recent").length, 0);
+  byText(carousel.element, "Networks").click();
+  assert.equal(carousel.getState().filteredCount, 2);
+  activeCard(carousel.element).click();
+  assert.equal(opened[0].id, "article-002");
+});

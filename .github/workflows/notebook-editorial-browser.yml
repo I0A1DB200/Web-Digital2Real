@@ -85,6 +85,15 @@ jobs:
               await page.locator(".environment-stage").waitFor({state:"visible"});
               assert.equal(await page.locator("#app").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(247, 243, 235)", "Environment uses editorial paper");
               await page.screenshot({path:"notebook-environment-"+width+".png",fullPage:true});
+              await page.locator(".environment-hotspot").first().click({force:true});
+              await page.locator(".environment-popover").waitFor({state:"visible"});
+              assert.equal(await page.locator(".environment-popover").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(255, 253, 249)", "Practice preview uses editorial surface");
+              await page.screenshot({path:"notebook-practice-preview-"+width+".png",fullPage:true});
+              await page.getByRole("button",{name:"Iniciar investigación"}).click();
+              await page.locator(".experience-introduction").waitFor({state:"visible"});
+              await page.screenshot({path:"notebook-practice-"+width+".png",fullPage:true});
+              await page.goBack();
+              await page.locator(".environment-stage").waitFor({state:"visible"});
               await page.getByRole("button",{name:"Abrir teoría"}).click();
               await page.locator(".environment-theory__section").waitFor({state:"visible"});
               assert.equal(await page.locator(".environment-theory__section").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(255, 253, 249)", "Theory uses editorial surface");

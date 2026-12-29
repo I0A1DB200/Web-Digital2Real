@@ -599,3 +599,23 @@ body:has(.about-view) .site-footer a { color: var(--notebook-graphite); }
 .topbar__nav { background: var(--notebook-graphite); border-color: var(--notebook-rule); box-shadow: none; }
 .topbar__nav::before { background: var(--notebook-secondary); border-color: var(--notebook-rule); box-shadow: none; }
 .language-selector { background: var(--notebook-graphite); border-color: var(--notebook-rule); }
+
+.app-main:has(.experience-workspace) .environment-theory-index {
+  --theory-index-copper: var(--notebook-orange-text);
+  background: var(--notebook-card-paper);
+  border-color: var(--notebook-rule);
+  box-shadow: none;
+}
+.app-main:has(.experience-workspace) .environment-theory-index nav > details,
+.app-main:has(.experience-workspace) .environment-theory-index nav > details > summary {
+  background: var(--notebook-card-paper);
+  color: var(--notebook-graphite);
+  border-color: var(--notebook-rule);
+  box-shadow: none;
+}
+.app-main:has(.experience-workspace) .environment-theory-index__count { color: var(--notebook-secondary); }
+.app-main:has(.experience-workspace) .environment-theory-index li + li { border-color: var(--notebook-rule); }
+.app-main:has(.experience-workspace) .environment-theory-index a:hover {
+  background: var(--notebook-orange-soft);
+  color: var(--notebook-orange-text);
+}

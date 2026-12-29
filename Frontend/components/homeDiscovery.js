@@ -74,7 +74,7 @@ export function createHomeDiscovery({ locale, simulators, openEnvironment, openS
       const control = node('button', 'home-discovery__control', glyph);
       control.type = 'button';
       control.setAttribute('aria-label', `${label} ${es ? 'simulación 3D' : '3D simulation'}`);
-      control.addEventListener('click', () => grid.scrollBy({ left: direction * ((grid.querySelector('.home-discovery__card')?.offsetWidth ?? grid.clientWidth) + 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));
+      control.addEventListener('click', () => grid.scrollTo({ left: direction > 0 ? grid.scrollWidth : 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));
       simulatorControls.append(control);
     }
     simulatorCarousel.append(grid, simulatorControls);

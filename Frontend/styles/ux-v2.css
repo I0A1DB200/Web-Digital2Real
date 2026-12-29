@@ -526,6 +526,8 @@ body:has(.about-view) #app {
 .app-main:has(.about-view) {
   --color-bg: var(--notebook-paper);
   --color-bg-soft: var(--notebook-card-paper);
+  --bg: var(--notebook-paper);
+  --bg-soft: var(--notebook-card-paper);
   --color-surface: var(--notebook-card-paper);
   --color-ink: var(--notebook-graphite);
   --color-ink-soft: var(--notebook-secondary);

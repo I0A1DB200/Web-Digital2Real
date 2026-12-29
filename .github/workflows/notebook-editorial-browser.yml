@@ -69,6 +69,10 @@ jobs:
               await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
               await page.waitForFunction(() => window.scrollY === 0);
               await page.screenshot({path:'notebook-'+width+'.png',fullPage:true});
+              await page.locator('.home-discovery__track').evaluate(el => { el.scrollLeft = el.scrollWidth; });
+              await page.waitForFunction(() => document.querySelector('.home-discovery__track').scrollLeft > 10);
+              await page.screenshot({path:'notebook-final-'+width+'.png',fullPage:true});
+              await page.locator('.home-discovery__track').evaluate(el => { el.scrollLeft = 0; });
               const environmentCount = await page.locator('.home-discovery__track .home-discovery__card').count();
               assert.ok(environmentCount > 0, 'Actual environment catalogue is visible');
               await page.locator('.home-discovery__track .home-discovery__card').first().click();

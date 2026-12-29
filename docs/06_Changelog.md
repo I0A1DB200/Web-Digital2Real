@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 — Identidad visual unificada (revisión)
+
+- Unifica el logotipo y acentos de navegación en las vistas principales y simuladores, y elimina identificadores editoriales visibles de las tarjetas. Los identificadores internos y contadores de funcionamiento permanecen intactos.
+- Retira la portada de ENV-004 rechazada y vuelve temporalmente a la imagen ya existente del entorno. Sustitución definitiva pendiente de propuesta y revisión.
+
+
 ## 2026-12-29 — Experience Lab cover preview (draft)
 
 - Center the mobile Notebook category filter and keep its menu within the viewport.

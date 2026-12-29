@@ -667,3 +667,8 @@ body:has(.about-view) .site-footer a { color: var(--notebook-graphite); }
 .language-selector__option[aria-pressed="true"] { background: var(--notebook-orange); color: var(--notebook-graphite); }
 .language-selector__option:hover:not(:disabled) { color: var(--notebook-graphite); }
 .language-selector__status:not(:empty) { background: var(--notebook-card-paper); color: var(--notebook-graphite); }
+
+/* A single About control replaces the former section selector. */
+.topbar__nav { width: 56px; }
+.topbar__nav:not(:has(.topbar__link.is-active))::before { opacity: 0; }
+@media (max-width: 700px) { .topbar__nav { width: 56px; } }

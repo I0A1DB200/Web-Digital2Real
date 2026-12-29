@@ -963,7 +963,8 @@ test("environment progress counts unique active assignments and updates without 
     assert.equal(bar.attributes["aria-valuemin"], "0");
     assert.equal(bar.attributes["aria-valuemax"], String(total));
     assert.equal(bar.attributes["aria-valuenow"], String(completed));
-    assert.match(bar.attributes["aria-label"], /ENV-/);
+    assert.match(bar.attributes["aria-label"], /Test environment/);
+    assert.doesNotMatch(bar.attributes["aria-label"], /ENV-/);
     assert.equal(bar.children[0].style.properties["--environment-progress"], `${total ? completed / total * 100 : 0}%`);
     assert.equal(bar.children[0].dataset.empty, String(completed === 0));
     const card = navigator.element.find(item => item.className === "environment-progress");

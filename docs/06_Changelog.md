@@ -1,5 +1,7 @@
 # Changelog
 
+- Se alinean las páginas legales y las fichas públicas con la paleta editorial y el logotipo aprobado; se retiran sus identificadores visibles sin alterar rutas ni textos legales.
+
 ## 2026-12-29 — Identidad visual unificada (revisión)
 
 - Unifica el logotipo y acentos de navegación en las vistas principales y simuladores, y elimina identificadores editoriales visibles de las tarjetas. Los identificadores internos y contadores de funcionamiento permanecen intactos.

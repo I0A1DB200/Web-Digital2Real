@@ -958,12 +958,12 @@ test("environment progress counts unique active assignments and updates without 
     }, { id: "ENV-EMPTY", title: "Empty", width: 100, height: 50, hotspots: [] }]
   });
   navigator.renderEnvironment("ENV-TEST");
-  const check = (completed, total) => {
+  const check = (completed, total, title = "Test environment") => {
     const bar = navigator.element.find(item => item.attributes.role === "progressbar");
     assert.equal(bar.attributes["aria-valuemin"], "0");
     assert.equal(bar.attributes["aria-valuemax"], String(total));
     assert.equal(bar.attributes["aria-valuenow"], String(completed));
-    assert.match(bar.attributes["aria-label"], /Test environment/);
+    assert.equal(bar.attributes["aria-label"], `${title}: Environment progress`);
     assert.doesNotMatch(bar.attributes["aria-label"], /ENV-/);
     assert.equal(bar.children[0].style.properties["--environment-progress"], `${total ? completed / total * 100 : 0}%`);
     assert.equal(bar.children[0].dataset.empty, String(completed === 0));
@@ -980,7 +980,7 @@ test("environment progress counts unique active assignments and updates without 
   progressStore.complete(experiences[0].id);
   check(10, 10);
   navigator.renderEnvironment("ENV-EMPTY");
-  check(0, 0);
+  check(0, 0, "Empty");
   assert.doesNotMatch(navigator.element.text, /being prepared|se está preparando/u);
   navigator.destroy();
   progressStore.complete("unassigned");

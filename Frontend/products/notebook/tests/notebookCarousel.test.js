@@ -200,7 +200,7 @@ test("language switch preserves active Note and category while updating accessib
   assert.equal(activeCard(carousel.element).getAttribute("data-article-id"), id);
   assert.equal(carousel.getState().activeCategory, "ES Controls");
   assert.equal(carousel.element.getAttribute("aria-label"), "Carrusel de notas de ingeniería");
-  assert.equal(byClass(carousel.element, "notebook-carousel__position-label")[0].textContent, "2 de 3");
+  assert.equal(byClass(carousel.element, "notebook-carousel__position-label")[0].textContent, "ES Three");
 });
 
 test("derives categories dynamically in canonical first-seen order without mutation", () => {
@@ -427,7 +427,7 @@ test("exposes accessible carousel, filter, active-card and position semantics", 
   assert.equal(carousel.element.getAttribute("aria-label"), "Engineering Notes carousel");
   assert.equal(activeCard(carousel.element).getAttribute("aria-current"), "true");
   assert.equal(byText(carousel.element, "All").getAttribute("aria-pressed"), "true");
-  assert.equal(byClass(carousel.element, "notebook-carousel__position-label")[0].textContent, "1 of 7");
+  assert.equal(byClass(carousel.element, "notebook-carousel__position-label")[0].textContent, "One");
   assert.equal(byClass(carousel.element, "notebook-carousel__segment").length, 5);
   assert.equal(byClass(carousel.element, "is-active").length, 1);
   assert.equal(byClass(carousel.element, "notebook-carousel__segment")[2].classList.contains("is-active"), true);

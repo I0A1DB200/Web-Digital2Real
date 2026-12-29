@@ -1,4 +1,4 @@
-import { notebookUi } from "../../../data/notebookUi.js";
+import { notebookUi } from "../../../data/notebookUi.js?v=notebook-editorial-1";
 import { createNotebookCard } from "./notebookCard.js";
 
 const ALL_CATEGORIES = "__all__";

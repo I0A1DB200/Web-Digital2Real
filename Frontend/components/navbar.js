@@ -89,6 +89,9 @@ export function createNavbar(site, currentView, onNavigate, {
     const buttons = Array.from(navigation.children);
     const activeIndex = buttons.findIndex(button => button.dataset.view === view);
     if (activeIndex < 0) return;
+    const notebookBrand = view === "engineering-notes";
+    compactLogo.srcset = new URL(notebookBrand ? "../assets/brand/d2r-notebook-mark.svg" : "../assets/brand/d2r-v4-mobile.webp", import.meta.url).href;
+    logo.src = new URL(notebookBrand ? "../assets/brand/d2r-notebook-logo.svg" : "../assets/brand/d2r-v4-header.webp", import.meta.url).href;
     navigation.style.setProperty("--nav-active-shift", `${activeIndex * 100}%`);
     buttons.forEach((button, index) => {
       button.classList.toggle("is-active", index === activeIndex);
@@ -117,3 +120,4 @@ export function createNavbar(site, currentView, onNavigate, {
 
   return header;
 }
+

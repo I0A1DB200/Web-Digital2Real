@@ -49,6 +49,9 @@ jobs:
               const arrow = await page.locator('.notebook-carousel__control--previous').boundingBox();
               const title = await page.locator('.notebook-card[aria-current="true"] h2').boundingBox();
               assert.ok(arrow && title && arrow.y + arrow.height <= title.y, 'Arrow must not overlap the active note title');
+              await page.waitForFunction(() => { const i = document.querySelector('.brand__image'); return i && i.complete && i.naturalWidth > 0; });
+              const imageUrl = await page.locator('.brand__image').evaluate(el => el.currentSrc);
+              assert.ok(imageUrl.includes(width < 1081 ? 'd2r-notebook-mark.svg' : 'd2r-notebook-logo.svg'), 'Notebook uses the selected brand');
               await page.locator('.notebook-carousel__recent-link').first().waitFor({state:'visible'});
               await page.screenshot({path:'notebook-'+width+'.png',fullPage:true});
               const previous = await page.locator('.notebook-card[aria-current="true"] h2').innerText();
@@ -71,6 +74,10 @@ jobs:
               await page.getByRole('button',{name:'English'}).click();
               await page.waitForFunction(() => document.documentElement.lang === 'en');
               assert.equal(await page.locator('.notebook-carousel__recent-heading').innerText(),'Latest notes');
+              await page.locator('.topbar__link[data-view="experience-lab"]').click();
+              await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-v4-header.webp'));
+              await page.locator('.topbar__link[data-view="engineering-notes"]').click();
+              await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-notebook-logo.svg'));
               await page.emulateMedia({reducedMotion:'reduce'});
               assert.equal(await page.locator('.notebook-card[aria-current="true"]').evaluate(el => getComputedStyle(el).transitionDuration),'0s');
               assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),true,'No horizontal overflow');

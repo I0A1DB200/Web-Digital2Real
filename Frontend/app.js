@@ -4,8 +4,8 @@ import { createLanguageSelector } from "./components/languageSelector.js";
 import { getNotebook } from "./generated/notebooks/notebook.js";
 
 import { createFooter } from "./components/footer.js";
-import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=d2r-identity-5";
-import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js?v=d2r-fluid-1";
+import { createNavbar, updateNavigationLabel } from "./components/navbar.js?v=notebook-editorial-1";
+import { createNotebookCarousel } from "./products/notebook/components/notebookCarousel.js?v=notebook-editorial-1";
 import { createArticleViewer } from "./components/articleViewer.js";
 import { createSimulatorCatalog } from "./components/simulatorCatalog.js";
 import { createSimulatorViewer } from "./components/simulatorViewer.js";
@@ -425,3 +425,4 @@ window.addEventListener("focusin", saveNavigationPosition);
 window.addEventListener("pagehide", event => { if (!event.persisted) activeExperienceWorkspace?.destroy(); });
 window.openExperience = openExperience;
 renderRoute();
+

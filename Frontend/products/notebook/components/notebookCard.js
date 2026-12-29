@@ -36,18 +36,6 @@ export function createNotebookCard(article, onOpen, {
 
   const content = documentRef.createElement("div");
   content.className = "notebook-card__content";
-  const articleNumber = getArticleNumber(article);
-
-  const branding = documentRef.createElement("div");
-  branding.className = "notebook-card__branding";
-  appendTextElement(branding, "span", "notebook-card__brand", "D2R");
-  appendTextElement(
-    branding,
-    "span",
-    "notebook-card__identity",
-    articleNumber ? `${copy.note} #${articleNumber}` : copy.note
-  );
-  content.appendChild(branding);
   appendTextElement(content, "h2", "", title);
 
   const accent = documentRef.createElement("span");
@@ -55,13 +43,8 @@ export function createNotebookCard(article, onOpen, {
   accent.setAttribute("aria-hidden", "true");
   content.appendChild(accent);
 
-  const category = createCategory(documentRef, article);
   const footer = documentRef.createElement("div");
   footer.className = "notebook-card__footer";
-
-  if (category) {
-    footer.appendChild(category);
-  }
 
   if (onOpen) {
     const openIcon = documentRef.createElement("span");
@@ -91,19 +74,6 @@ function createThumbnail(documentRef, article) {
   return figure;
 }
 
-function createCategory(documentRef, article) {
-  const category = Array.isArray(article.categories)
-    ? article.categories.find(value => getText(value))
-    : "";
-
-  if (!category) return null;
-
-  const element = documentRef.createElement("span");
-  element.className = "notebook-card__category";
-  element.textContent = category;
-  return element;
-}
-
 function appendTextElement(container, tagName, className, value) {
   const text = getText(value);
 
@@ -115,11 +85,6 @@ function appendTextElement(container, tagName, className, value) {
   element.className = className;
   element.textContent = text;
   container.appendChild(element);
-}
-
-function getArticleNumber(article) {
-  const match = getText(article.id).match(/(\d+)$/);
-  return match ? match[1].padStart(3, "0") : "";
 }
 
 function getText(value, fallback = "") {

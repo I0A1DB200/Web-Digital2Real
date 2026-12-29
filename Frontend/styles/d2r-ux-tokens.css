@@ -7,8 +7,8 @@
   --d2r-v2-ink: #f2f0ec;
   --d2r-v2-secondary: #c8c7c3;
   --d2r-v2-muted: #a7a9ae;
-  --d2r-v2-action: #efa660;
-  --d2r-v2-copper: #b36002;
+  --d2r-v2-action: var(--notebook-orange);
+  --d2r-v2-copper: var(--brand-primary);
   --d2r-v2-signal: #2bc4df;
   --d2r-v2-line: #363b42;
   --d2r-v2-panel: linear-gradient(145deg,#191e25 0%,#10141a 55%,#0e1116 100%);

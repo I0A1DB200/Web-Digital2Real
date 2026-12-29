@@ -166,9 +166,12 @@ jobs:
               await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-notebook-logo.svg'));
               await page.locator('.topbar__link[data-view="engineering-notes"]').click();
               await page.waitForFunction(() => document.querySelector('.brand__image')?.src.includes('d2r-notebook-logo.svg'));
+              await page.emulateMedia({reducedMotion:"reduce"});
               await page.locator('.topbar__link[data-view="about"]').click();
               await page.locator(".about-view").waitFor({state:"visible"});
               assert.equal(await page.locator("#app").evaluate(el => getComputedStyle(el).backgroundColor), "rgb(247, 243, 235)", "About uses editorial paper");
+              assert.equal(await page.locator(".about-view h1").evaluate(el => getComputedStyle(el).color), "rgb(34, 36, 38)", "About title remains readable");
+              assert.equal(await page.locator(".about-view p").first().evaluate(el => getComputedStyle(el).color), "rgb(85, 89, 91)", "About text remains readable");
               await page.screenshot({path:"notebook-about-"+width+".png",fullPage:true});
               await page.locator('.topbar__link[data-view="engineering-notes"]').click();
               await page.emulateMedia({reducedMotion:'reduce'});

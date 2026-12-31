@@ -1,5 +1,7 @@
 # Changelog
 
+- Se muestra el encabezado editorial de Notas de ingeniería, con punto naranja y subtítulo adaptado a ES/EN.
+
 - Se simplifica la navegación principal: el logotipo vuelve al inicio y se mantienen Acerca de y el selector de idioma.
 
 - Se unifican las cabeceras públicas en marfil con navegación grafito y logotipo adaptado para fondo claro, conservando el acento naranja de D2R.

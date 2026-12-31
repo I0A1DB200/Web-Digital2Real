@@ -1,4 +1,4 @@
-import { getSite } from "./data/site.js?v=d2r-simple-nav-1";
+import { getSite } from "./data/site.js?v=d2r-notes-heading-1";
 import { createLocalePreference } from "./data/locale.js";
 import { createLanguageSelector } from "./components/languageSelector.js";
 import { getNotebook } from "./generated/notebooks/notebook.js";
@@ -247,6 +247,7 @@ function renderEngineeringNotesView() {
     <section class="notes-section notes-section--direct">
       <header class="notebook-direct-heading">
         <h1 id="notes-title">${site.engineeringNotes.title}</h1>
+        <p class="notebook-direct-heading__subtitle">${site.engineeringNotes.subtitle}</p>
       </header>
       <div class="notebook-carousel-host"></div>
     </section>
@@ -407,6 +408,8 @@ localePreference.subscribe((locale, pending) => {
   if (currentView === "engineering-notes") {
     const heading = app.querySelector("#notes-title");
     if (heading) heading.textContent = site.engineeringNotes.title;
+    const subtitle = app.querySelector(".notebook-direct-heading__subtitle");
+    if (subtitle) subtitle.textContent = site.engineeringNotes.subtitle;
   }
   if (currentView === 'about') {
     disconnectRevealObserver();

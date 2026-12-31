@@ -26,7 +26,7 @@ export function getSite(locale) {
       privacyLabel: "Privacidad", privacyPath: "privacidad/" },
     navigation: site.navigation.map(item => ({ ...item, label: ({ "engineering-notes": "Notas de ingeniería", "experience-lab": "Experience Lab", about: "Acerca de" })[item.view] ?? item.label })),
     home: { ...site.home, title: "Aprende automatización industrial a través de la ingeniería real.", notebookLabel: "Ir a Engineering Notebook" },
-    engineeringNotes: { title: "Notas de ingeniería" },
+    engineeringNotes: { title: "Notas de ingeniería", subtitle: "Ideas para la práctica" },
     about: {
       eyebrow: "Acerca de Digital2Real",
       title: "La ingeniería empieza por problemas reales.",
@@ -162,7 +162,8 @@ export const site = {
   },
 
   engineeringNotes: {
-    title: "Engineering Notes"
+    title: "Engineering Notes",
+    subtitle: "Ideas for practice"
   },
 
   about: {

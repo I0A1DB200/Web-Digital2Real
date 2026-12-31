@@ -49,7 +49,7 @@ jobs:
               await page.locator('.notebook-card[aria-current="true"]').waitFor();
               await page.getByRole('button',{name:'Español'}).click();
               await page.waitForFunction(() => document.documentElement.lang === 'es');
-              assert.equal(await page.locator('#notes-title').innerText(), 'Notas de ingeniería');
+              assert.equal(await page.locator('#notes-title').textContent(), 'Notas de ingeniería');
               assert.equal(await page.locator('.notebook-direct-heading__subtitle').innerText(), 'Ideas para la práctica');
               assert.equal(await page.locator('#notes-title').isVisible(), true);
               const arrow = await page.locator('.notebook-carousel__control--previous').boundingBox();
@@ -169,7 +169,7 @@ jobs:
               await page.keyboard.press('Escape');
               await page.getByRole('button',{name:'English'}).click();
               await page.waitForFunction(() => document.documentElement.lang === 'en');
-              assert.equal(await page.locator('#notes-title').innerText(), 'Engineering Notes');
+              assert.equal(await page.locator('#notes-title').textContent(), 'Engineering Notes');
               assert.equal(await page.locator('.notebook-direct-heading__subtitle').innerText(), 'Ideas for practice');
               assert.equal(await page.locator('.notebook-carousel__recent').count(),0);
               await page.locator('.home-discovery__track .home-discovery__card').first().click();
